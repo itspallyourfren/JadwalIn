@@ -18,7 +18,7 @@
     "TEK_04": {
       "name": "The Zeigarnik Effect",
       "description": "Opening the first chapter and reading just a little so your brain stays eager to finish the rest.",
-      "specialEffect": "Curiosity spark: If course Comprehension is under 30 pts, immediately grants +20 Comprehension Points."
+      "specialEffect": "Curiosity trigger: If Understanding for this course is below 30 points, you immediately gain an extra +12 Understanding."
     },
     "TEK_05": {
       "name": "Seinfeld Strategy",
@@ -38,7 +38,7 @@
     "TEK_08": {
       "name": "The 10-Minute Rule",
       "description": "Committing to working on your assignment for just ten minutes before deciding whether to stop.",
-      "specialEffect": "Anti-slump catalyst (Active if Joy > 3): 50% chance to grant either +30 Progress to a random active task OR +25 Comprehension."
+      "specialEffect": "Anti-procrastination starter (Active if Joy > 3): 50% chance to trigger one surprise:\n• Option A: +20 Task Progress to 1 random active task on your desk, OR\n• Option B: +18 Understanding to 1 random course."
     },
     "TEK_09": {
       "name": "Eat That Frog!",
@@ -133,7 +133,7 @@
     "TEK_27": {
       "name": "Action Method Sprint",
       "description": "Transforming messy creative ideas into immediate actionable next steps with defined verbs.",
-      "specialEffect": "Rapid execution: Adds +12 Progress immediately without requiring deep comprehension."
+      "specialEffect": "High-energy action sprint: If your current Energy is at least 8, gain a lightning +6 Task Progress bonus (total +17 Progress!)."
     },
     "TEK_28": {
       "name": "Ivy Lee Method",
@@ -148,7 +148,7 @@
     "TEK_30": {
       "name": "Kanban Focus",
       "description": "Moving sticky notes across your board from To Do to In Progress and finally to Done.",
-      "specialEffect": "Visual momentum: Whenever an active task completes this phase, immediately draws +1 extra card."
+      "specialEffect": "Workflow board push: Grants bonus Task Progress to all active tasks on your desk equal to 4x the total number of active tasks (1 task: +4, 2 tasks: +8, 3 tasks: +12)."
     },
     "TEK_31": {
       "name": "5-Second Rule",
@@ -163,7 +163,7 @@
     "TEK_33": {
       "name": "Biological Prime Time",
       "description": "Scheduling your most demanding academic work during your natural personal peak energy hours.",
-      "specialEffect": "Circadian rhythm (1x per Chapter, 0⚡):\n• Morning: +3 Joy & +10 Comprehension (random course).\n• Noon: +10 Progress & +12 Comprehension.\n• Afternoon: +4 Energy & -3 Stress.\n• Night: -6 Stress, -3 Joy & +4 Energy."
+      "specialEffect": "Student circadian rhythm (1x per Chapter, 0 Energy Cost):\n• Morning: +3 Joy, +15 Understanding (target course), & Prime Focus (+35% Understanding & Progress for 2 Phases).\n• Afternoon: +18 Progress (target task), +12 Understanding (target course), & +1 Energy.\n• Evening: Restore +6 Energy, +2 Joy, & -4 Stress.\n• Night: -7 Stress, +4 Energy, +2 Joy, & +8 Progress (target task)."
     },
     "TEK_34": {
       "name": "Parkinson's Law",
@@ -193,7 +193,7 @@
     "TEK_39": {
       "name": "Sleep Consolidation",
       "description": "Going to bed early after studying to let your sleeping brain consolidate memories overnight.",
-      "specialEffect": "Delayed nocturnal payout: Grants +15 Comprehension that unlocks automatically at next Morning dawn."
+      "specialEffect": "Sleep Memory Consolidation (1x per Chapter):\n• Instantly grants +5 Energy, +3 Joy, -5 Stress, and purifies all active negative conditions.\n• Clear Mind: For 1 full Cycle tomorrow (4 Phases), Mental Burden is locked at 1 and all Understanding & Progress gains increase by +25%.\n• Next Morning Delayed Effect: Gains Understanding in today's most-studied course (12 + 4 per study session today, max 24) with no high-stress penalty."
     },
     "TEK_40": {
       "name": "Power Nap",
@@ -208,7 +208,7 @@
     "TEK_42": {
       "name": "Nature Break",
       "description": "Stepping outside to walk through campus trees and greenery to restore tired mental focus.",
-      "specialEffect": "Restorative scenery: Lowers Stress by -3 and restores +2 Joy without consuming working hours."
+      "specialEffect": "Natural Attention Restoration:\n• Instantly grants +1 Energy, +2 Joy, and -2 Stress.\n• If the previous action was Study: Extra calm boosts recovery to -3 Stress and +3 Joy.\n• Next Phase Queue: Grants 1 free Reroll [R] without consuming your cycle quota."
     },
     "TEK_43": {
       "name": "Peer Teaching",
@@ -240,7 +240,7 @@
       "description": "Predicting how well you actually understood a topic right after reading to counter the illusion of competence.",
       "specialEffect": "Metacognitive calibration: Tests your self-assessment; accurate predictions reward massive Joy and +15 Comprehension."
     },
-    "TEK_49": {
+    "TEK_60": {
       "name": "If-Then Plan",
       "description": "Setting explicit if-then triggers in advance, like: 'If it hits 2 PM, then I open my thesis draft.'",
       "specialEffect": "Pre-commitment binding: Automatically executes pledged study bonus when conditions trigger."
@@ -288,7 +288,7 @@
     "TEK_58": {
       "name": "Deliberate Practice",
       "description": "Focusing single-mindedly on practicing your weakest syllabus areas with continuous targeted feedback.",
-      "specialEffect": "Expert calibration: Ultimate capstone practice granting +22 Progress and +18 Comprehension on major projects."
+      "specialEffect": "High-Intensity Deliberate Practice (1x per Semester):\n• Strict Requirement: Understanding of the selected task's course must be at least 50%.\n• Grants +10 Understanding, +38 Progress, -7 Energy, -3 Joy, and +3 Stress.\n• Office Hours Synergy: If Office Hours was used within the last Cycle, all Understanding & Progress gains are multiplied by 1.5x (+15 Understanding & +57 Progress), plus Semester Experience (+15% Understanding & Progress until semester end)."
     },
     "FAL_01": {
       "name": "Ad Hominem",
@@ -324,6 +324,66 @@
       "name": "Me Time",
       "description": "Spending personal free time playing favorite games, watching movies, and unwinding in the dorm room with zero deadline pressure.",
       "specialEffect": "Self-Care Without Skipping Time:\n• Only appears if you choose Keep Playing in the post-task phase.\n• Restores +4 Energy, +4 Joy, reduces -4 Stress, removes 1 active debuff, and grants +1 Reroll.\n• Plays within 1 normal phase without skipping cycles.\n• Exhausts permanently after 1 use."
+    },
+    "NEG_01": {
+      "name": "Memorabilia",
+      "description": "Those old photographs feel far warmer than facing today's assignments.",
+      "specialEffect": "Unplayable & undiscardable.\n\nNormal Effect (20% chance): Reduces Joy by -3 and locks your current hand cards to return unchanged for 2 phases (priority override).\n\nRumination Empower: All study cards gain the 'Memory' tag during Rumination—every card triples (3x)! If Stress <= Energy Cost, it is Positive Memory (3x); if Stress > Energy Cost, it turns Cursed Memory (still 3x effects, then exhausts permanently on play)."
+    },
+    "NEG_02": {
+      "name": "Claustrophobia",
+      "description": "Piles of film canisters and room shelves seem to close in until breathing feels tight.",
+      "specialEffect": "Unplayable & undiscardable.\n\nNormal Effect (20% chance): Next phase draws only 1 guaranteed technique card (free from Logical Fallacy or Negative Thought cards).\n\nRumination Empower: All hand cards receive 'Claustrum'. After any action this phase, every hand card (except Negative Thoughts) immediately moves to Exhaust permanently."
+    },
+    "NEG_03": {
+      "name": "Learned Helplessness",
+      "description": "No matter how carefully I plan my schedule, everything feels destined to fall apart anyway.",
+      "specialEffect": "Unplayable & undiscardable.\n\nNormal Effect (20% chance): Energy stays locked at 3 for 2 phases (neither rises nor drops; only cards costing <= 3 Energy are playable).\n\nRumination Empower: Next phase Energy sets to 10, with 1 random card marked mandatory. Fighting back by taking another action drops Energy to 0 the turn after."
+    },
+    "NEG_04": {
+      "name": "Avoidant",
+      "description": "It feels safer to close my eyes to the towering task list before my head splits open.",
+      "specialEffect": "Unplayable & undiscardable.\n\nNormal Effect (20% chance): Next phase draws zero technique cards (you must rely on Quick Rest).\n\nRumination Surge: Regardless of what action you take this phase, all desk tasks are unpinned back to drawer, Stress +2, and up to 2 non-Final-Project active tasks lose -20 Progress (zero tasks dropped)."
+    },
+    "NEG_05": {
+      "name": "Titled",
+      "description": "Harsh labels and whispered judgments keep echoing inside my mind.",
+      "specialEffect": "Unplayable & undiscardable.\n\nNormal Effect (20% chance): Disables all special card effects for 2 phases (cards grant static base stats only).\n\nRumination Empower: Permanently stamps 1 stacking Negative Title (Naughty Child: -3 Und; Ugly Child: -1 Rest Joy; Dirty Child: -1 Rest Energy; Useless Child: -5 Prog; Stupid Child: Min Mental Burden 6)."
+    },
+    "SIN_01": {
+      "name": "Mask of Wrath",
+      "description": "Raw onstage fury channels into explosive power to shatter stalled coursework.",
+      "specialEffect": "Karsa's exclusive Persona Mask. Buff: Task Progress is doubled (2x) and Understanding +25%. Drawback: Stress gains are doubled (2x) and card Energy cost increases by +2. Higher chance when Stress hits 10."
+    },
+    "SIN_02": {
+      "name": "Mask of Pride",
+      "description": "Solitary spotlight arrogance demands total focus without another task stealing the stage.",
+      "specialEffect": "Karsa's exclusive Persona Mask. Buff: With exactly 1 desk task, gain +25 Progress, +25 Understanding, and 20% splash to drawer tasks. Drawback: Redraw forbidden (unless hand is stuck), Rest always turns negative, & >1 desk task adds +3 Stress."
+    },
+    "SIN_03": {
+      "name": "Mask of Greed",
+      "description": "Hunger to hoard every script fills both hands while pinning the actor to one spot.",
+      "specialEffect": "Karsa's exclusive Persona Mask. Buff: 5-card hand, 2x Understanding, plus +1 Joy & -1 Stress per play. Drawback: Energy locks at 4 (>4 Energy cards unplayable); Rest & Redraw blocked unless hand stuck or Stress>=8 / Joy<=2."
+    },
+    "SIN_04": {
+      "name": "Mask of Sloth",
+      "description": "Unburdened slow steps grant breathing room to restore an exhausted performer.",
+      "specialEffect": "Karsa's exclusive Persona Mask. Buff: All cards cost 0 Energy (priority), -1 Stress per play, and Rest Energy/Joy recovery doubles (2x). Drawback: Progress gains are reduced by -45%."
+    },
+    "SIN_05": {
+      "name": "Mask of Gluttony",
+      "description": "Stage gluttony devours three scenes in a single breathless strike.",
+      "specialEffect": "Karsa's exclusive Persona Mask. Buff: Playing 1 card executes up to 3 study cards in hand simultaneously, discarding only the picked card. Drawback: Highest Energy cost, worst Joy, and highest Stress across those cards apply."
+    },
+    "SIN_06": {
+      "name": "Mask of Envy",
+      "description": "Hunger to catch up blazes brightly at the start of a script and fades near the finish line.",
+      "specialEffect": "Karsa's exclusive Persona Mask. Buff: Progress hits 2.2x at 0-25%, 1.6x at 26-50%, and +10 Understanding at <=50%. Drawback: Drops to 0.6x at 51-75% and 0.2x above 75%."
+    },
+    "SIN_07": {
+      "name": "Mask of Lust",
+      "description": "Rapture from thunderous applause converts joyful passion into soaring progress until spent.",
+      "specialEffect": "Karsa's exclusive Persona Mask. Buff: Each point of current Joy adds +25% Progress & +25% Understanding, plus +1 Joy per card play. Drawback: Drains all remaining Energy to 0 right after play."
     }
   },
   "courses": {
@@ -410,7 +470,25 @@
     "Biokimia Struktur & Kinetika Enzim": "Structural Biochemistry & Enzyme Kinetics",
     "Kimia Anorganik & Struktur Kristal": "Inorganic Chemistry & Crystal Structures",
     "Metodologi Riset Kimia & Keselamatan Lab B3": "Chemical Research Methods & Hazardous Lab Safety",
-    "Kegiatan Mahasiswa": "Student Activities"
+    "Kegiatan Mahasiswa": "Student Activities",
+    "Komposisi & Orkestrasi Modern": "Modern Composition & Orchestration",
+    "Harmoni Lanjut & Kontrapung": "Advanced Harmony & Counterpoint",
+    "Solmisasi & Pelatihan Pendengaran": "Solfege & Ear Training",
+    "Musik Kamar & Ansambel Resital": "Chamber Music & Recital Ensemble",
+    "Sejarah Musik Klasik & Estetika": "Classical Music History & Aesthetics",
+    "Manajemen Pertunjukan & Akustik": "Stage Management & Acoustics",
+    "Sinematografi & Tata Kamera Analog": "Cinematography & Analog Camera Craft",
+    "Penulisan Skenario & Dramaturgi": "Screenwriting & Dramaturgy",
+    "Penyuntingan Film & Tata Suara": "Film Editing & Sound Design",
+    "Penyutradaraan Film Fiksi": "Fiction Film Directing",
+    "Produksi & Manajemen Film Independen": "Independent Film Production & Management",
+    "Sejarah Perfilman Dunia & Estetika": "World Cinema History & Aesthetics",
+    "Seni Peran & Method Acting": "Acting & Method Acting",
+    "Dramaturgi & Analisis Naskah": "Dramaturgy & Script Analysis",
+    "Vokal Panggung & Olah Tubuh": "Stage Voice & Physical Movement",
+    "Penyutradaraan Teater Kontemporer": "Contemporary Theatre Directing",
+    "Sejarah Teater Klasik & Modern": "Classical & Modern Theatre History",
+    "Tata Artistik & Manajemen Panggung": "Stagecraft & Production Management"
   },
   "rests": {
     "IST_01": {
@@ -460,6 +538,38 @@
     "IST_12": {
       "name": "Impulsive Room Cleaning",
       "description": "Suddenly vacuuming and organizing shelves just to delay starting homework."
+    },
+    "IST_13": {
+      "name": "Light Campus Jog",
+      "description": "Jogging or cycling casually along the green campus trail to loosen tight muscles."
+    },
+    "IST_14": {
+      "name": "Journaling & Self-Reflection",
+      "description": "Putting your thoughts on paper and sorting out personal priorities calmly in a notebook."
+    },
+    "IST_15": {
+      "name": "Brewing Warm Tea",
+      "description": "Brewing a warm cup of tea in the dorm kitchen and sipping it slowly before returning to your desk."
+    },
+    "IST_16": {
+      "name": "Brief Park Bench Pause",
+      "description": "Sitting quietly on a campus park bench for a moment while watching leaves sway in the breeze."
+    },
+    "IST_17": {
+      "name": "Quick Body Stretch",
+      "description": "Standing up from your study chair for a moment to stretch stiff shoulders, neck, and back."
+    },
+    "IST_18": {
+      "name": "Hallway Small Talk",
+      "description": "Running into a friend in the building corridor and exchanging a quick ten-minute chat."
+    },
+    "IST_19": {
+      "name": "Fresh Air & Light Snack",
+      "description": "Taking a short walk to the campus gate to grab a warm snack and watch the street bustle."
+    },
+    "IST_20": {
+      "name": "Tidying Study Desk",
+      "description": "Reorganizing stacked books, loose notes, and stationery on your desk so your mind feels clearer."
     }
   },
   "characters": {
@@ -789,33 +899,54 @@
     },
     "CHR-13": {
       "name": "Seruni",
-      "major": "B.M. Music Performance",
+      "major": "B.A. Music Performance & Composition",
       "faculty": "Faculty of Performing Arts",
       "traitName": "Magical Melody",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A graceful music performance student who perceives study activities as melodic notes in a grand score."
+      "positiveTrait": "Sarasvati Passive & 7-Slot Score: Each note played grants +1 Sarasvati stack & +3 on Score Explosion (10/cycle; permanent +1 Understanding & Progress per stack scaled by Stress). ~60% cards roll active notes, new notes give +1 Energy & +1 Joy, and note #7 blasts 7→1 up to 7x!",
+      "negativeTrait": "Post-Concert Fatigue (1 full cycle: -1 hand card & Rest Energy capped at +1), Stage Adrenaline (-4 Energy, +2 Stress), and Stage Fright at Stress 10.",
+      "finalProjectSpawn": "Early Recital (Days 5-12, 100 Und / 100 Prog) & Graduation Concert (Days 13-16, 250 Total Und [+150 more = 100% Grade A], 120 Prog + 1x Score Explosion).",
+      "description": "A gifted Music student who turns every study session into notes on a musical score building toward consecutive recital stages.",
+      "extendedLore": "Seruni is a warm, expressive Music student who hears every study effort as a note arranged upon sheet music. To her, studying is not a robotic grind—it is crafting Do through Si into shimmering stage harmony. This semester challenges her with two linked milestones in her major composition course: an Early Recital before mid-semester ends, followed by her culminating Graduation Concert.",
+      "skillName": "Magical Melody",
+      "summary": "~60% of cards carry active Do–Si notes (zero duds). Each note grants +1 permanent Sarasvati stack (+3 on activation = 10/cycle) boosting card Understanding & Progress scaled by Stress! New unique notes pay +1 Energy & +1 Joy, and note #7 blasts 7→1 immediately.",
+      "coreMechanicDesc": "Sarasvati Passive: +1 stack per note & +3 on explosion (10/cycle), adding permanent +1 Understanding & +1 Progress per stack to study cards (100% at Stress 0–3, 75% at 4–6, 50% at 7–9, 25% at 10). ~60% of drawn cards carry a note; note #7 immediately detonates all 7 notes 7→1 (Do +14 Und, Re +2 Joy, Mi -2 Stress, Fa 25% splash, Sol +16 Prog, La +3 Energy, Si copy/improv) with 2x–7x resonance!",
+      "advantageDesc": "Sarasvati permanently scales up your entire deck whenever Stress stays under control. Every note placed is 100% active, new unique notes pay +1 Energy & +1 Joy, and note #7 auto-fires immediately plus +10 Joy & +10 Reserve.",
+      "challengeDesc": "Not every hand card rolls a note (~60% chance), so sequence your plays intentionally. After the 7th-note burst fires, Stage Adrenaline drains -4 Energy & +2 Stress followed by 1 full cycle of Post-Concert Fatigue (-1 hand card, Rest Energy max +1). Stress 10 triggers Stage Fright (no notes added). Early Recital MUST finish by Day 12 Night.",
+      "studentAdvice": "Stack matching notes for massive 3.5x–7x spikes, or chase all 7 distinct notes for Perfect Scale! Keep enough Energy right before playing the 7th note, and prioritize finishing Early Recital before Day 12 Night ends."
     },
     "CHR-14": {
       "name": "Senja",
       "major": "B.A. Film & Television",
-      "faculty": "Faculty of Communication",
-      "traitName": "La Nostalgia",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "An enchanting film student who captures study moments in photo albums, seeking refuge in past memories."
+      "faculty": "Faculty of Communication (FIKOM)",
+      "traitName": "Memoire",
+      "positiveTrait": "Analog Camera (POTRET 5 Film Rolls / 3 Album Slots, glowing NOSTALGIA button to rewind to a captured snapshot + Rumination 4 phases), 100% High-Stress Penalty Immunity, Resilience (+1% Progress / +0.5% Understanding per phase, higher on repeats, max +80%), & Iceberg (+2 FLAT per Exhausted card).",
+      "negativeTrait": "4 Stress Vulnerabilities (+1 at Night if Joy <= 4, Sore/Malam +1 on stress gains, -1 on stress reducers, +1 with 3 tasks pinned), Rule of 85 locked, 5 cards banned, & 5 Negative Thought cards.",
+      "finalProjectSpawn": "16mm Short Film Thesis (Day 3 Pagi, Deadline Day 16 Malam, 300 Understanding / 250 Progress).",
+      "description": "A solitary Film student carrying an old analog camera who rewinds memories through film light whenever guilt threatens to swallow the semester.",
+      "extendedLore": "Senja is a solitary Film & Television student always clutching an analog camera loaded with 5 film rolls in the quiet corners of campus. To him, the lens is not merely coursework—it is his only way to freeze time before past regrets catch up. Whenever critical exhaustion strikes (Stress 10 x2 phases, Joy 0 x2 phases, or Stress 10 & Joy 0 together), glowing film light pulls him back to a preserved photograph at the cost of Rumination.",
+      "skillName": "Memoire",
+      "summary": "Analog Camera (5 film rolls, 3 Album slots, free SNAP action, glowing NOSTALGIA button during crisis states—Stress 10 x2, Joy 0 x2, or Stress 10 & Joy 0—to leap back + trigger 4-phase Rumination), complete High-Stress penalty immunity, Resilience (+1% Prog / +0.5% Und per phase, max +80%), Iceberg (+2 FLAT per Exhaust), 85% Rule locked, 5 banned cards, & 5 Negative Thought cards.",
+      "coreMechanicDesc": "Use SNAP freely to save Cycle, Phase, Hand, Stats, and Conditions into your 3-slot Album (snapping at 3/3 burns a roll). Whenever a photo is saved and a crisis state triggers (Stress 10 for 2 consecutive phases, Joy 0 for 2 consecutive phases, or Stress 10 & Joy 0 simultaneously), NOSTALGIA lights up: rewind to that photo (keeping tasks & course understanding) and enter 4-phase Rumination (5 cards, all played cards exhaust, 1 unique Negative Thought guaranteed per phase). Resilience grants +1% Progress (+0.5% Understanding) per phase (+1.5%/+2% on repeats, max +80%), while Iceberg adds +2 FLAT per Exhaust card!",
+      "advantageDesc": "Immune to every standard High-Stress penalty (card efficiency drop, grade cap, retrieval loss). Combining Nostalgia time-leaps, escalating Resilience from repeated phases, and unmultiplied Iceberg bonuses empowers Senja to conquer his massive 300-Understanding / 250-Progress 16mm Thesis.",
+      "challengeDesc": "Entering Night with Joy <= 4 adds +1 Stress; Afternoon/Night stress gains increase by +1; stress-reducing cards heal 1 less; pinning 3 tasks adds +1 Stress per phase. Rule of 85 is locked, 5 cards are banned (Task Chunking, Rule of 85, Feynman Technique, Interleaving Method, All-Nighter Cramming), and 5 Negative Thought cards threaten your run.",
+      "studentAdvice": "Snap golden states early (high Energy, low Stress, great hand)—never burn film on a full 3/3 Album! Keep <= 2 tasks pinned when resting low, leverage High-Stress immunity carefully, and manage Exhaust scaling to fuel Iceberg."
     },
     "CHR-15": {
       "name": "Karsa",
       "major": "B.A. Theatre Arts",
-      "faculty": "Faculty of Humanities",
+      "faculty": "Faculty of Humanities (FIB)",
       "traitName": "Seven Deadly Sins",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A charismatic, burly theatre actor exploring human complexity through seven dramatic masks of cardinal sins."
+      "positiveTrait": "Wears 7 Deadly Sins masks with radical effects (2x Progress/Understanding, 6-Card Hand, up to 3 Cards at once) and unlocks the penalty-free Finale Performance.",
+      "negativeTrait": "Every active mask carries harsh costs (2x Stress, Energy locked at 4, -45% Progress, or Energy drained to 0) until switched or cleared in Finale.",
+      "finalProjectSpawn": "Day 7 (Pagi) · Grand Monologue Staging (150 Target Progress, 100 Target Understanding).",
+      "description": "A charismatic theatre actor with booming stage presence who explores human nature through the masks of the seven deadly sins.",
+      "extendedLore": "Karsa is an undergraduate Theatre Arts actor known for extreme Method Acting—donning seven emotional masks to inhabit the darkest corners of human character onstage. Behind his explosive stage charisma and hearty corridor laugh lies a constant tug-of-war between raw impulse (Id), social control (Superego), and grounded realism (Ego).",
+      "skillName": "Seven Deadly Sins",
+      "summary": "Study cards can wear 1 of 7 Deadly Sins masks that radically alter the rules, while building Id, Superego, and Ego triggers the penalty-free Finale Performance.",
+      "coreMechanicDesc": "Each card in hand has a 21% chance (35% when its trigger condition is active) to bear one of the 7 Deadly Sins masks. Mask rules take priority over standard cards/debuffs and stay active until replaced. Masked plays add +2 Id, plain cards grant +1 Superego, and Rest or Lecture adds +1 Ego. Reaching 15 on the FP Counter (Superego + Id - Ego)unlocks Finale Performance: pick 1 penalty-free mask for 7 actions out of normal time and bank Progress/Understanding into the Performance Bar to burst onto all mandatory tasks!",
+      "advantageDesc": "Each mask unlocks an extreme spike: 2x Progress & +25% Understanding (Wrath), 2.2x early burst (Envy), 6 cards & max 4 Energy cost (Greed), 0-Energy & -1 Stress (Sloth), 3-card combos (Gluttony), or +25%/Joy +1 Joy (Lust)—and Finale removes every downside.",
+      "challengeDesc": "Outside Finale, every mask demands discipline: 2x Stress & +2 Energy (Wrath), no Redraw & >1 desk task penalty (Pride), locked Energy 4 & no Rest (Greed), -45% Progress (Sloth), Energy drain to 0 (Lust), or slowed gains above 75% (Envy). Emergency controls unlock if your hand has zero playable cards.",
+      "studentAdvice": "Match your active mask to your desk: push early tasks with Envy/Wrath, recover cheaply under Sloth, isolate 1 priority task with Pride, and balance Ego so Finale Performance lands right when you need a decisive burst."
     }
   },
   "tasks": {
@@ -2210,6 +2341,152 @@
     },
     "TSK-2409": {
       "name": "Thesis & Master Model: 1:100 Waterfront Heritage"
+    },
+    "TSK-1301": "Melodic Dictation & Interval Recognition",
+    "TSK-1302": "Prima Vista Sight-Reading Drill",
+    "TSK-1303": "Pop-Classical Solo Instrument Transcription",
+    "TSK-1304": "Melodic Motif & Cadence Sketches",
+    "TSK-1305": "Four-Part Chord Progression Analysis",
+    "TSK-1306": "Compound Meter & Syncopation Etude",
+    "TSK-1307": "Miniature String Quartet Arrangement",
+    "TSK-1308": "Chamber Orchestra Full Score Notation",
+    "TSK-1309": "Modal Scale Sensitivity Assessment",
+    "TSK-1310": "Wind Ensemble Tempo Synchronization",
+    "TSK-1311": "Mid-Semester Repertoire Dress Rehearsal",
+    "TSK-1312": "Baroque Three-Voice Fugue Composition",
+    "TSK-1313": "Stage Dynamics & Articulation Markings",
+    "TSK-1314": "Polyphonic A Cappella Intonation Practice",
+    "TSK-1315": "Woodwind Timbre & Color Study",
+    "TSK-1316": "Conducting & Cue Timing Simulation",
+    "TSK-1317": "Full Opening Overture Orchestration",
+    "TSK-1318": "Chromatic Modulation & Jazz Reharmonization",
+    "TSK-1319": "Music Composition Project (Early Recital)",
+    "TSK-1320": "Graduation Music Recital Performance",
+    "TSK-1401": "35mm Black-and-White Exposure Test",
+    "TSK-1402": "Opening Scene Storyboard Sketches",
+    "TSK-1403": "Three-Act Logline & Screenplay Premise",
+    "TSK-1404": "Foley & Room Tone Synchronization",
+    "TSK-1405": "Prime Lens & Depth of Field Calibration",
+    "TSK-1406": "Camera Blocking & Actor Eyeline Map",
+    "TSK-1407": "Conflict Scene Subtext Dialogue Analysis",
+    "TSK-1408": "J-Cut and L-Cut Pacing Assembly",
+    "TSK-1409": "35mm Black-and-White Exposure Test",
+    "TSK-1410": "Opening Scene Storyboard Sketches (Revision)",
+    "TSK-1411": "Midpoint Act Screenplay Draft",
+    "TSK-1412": "Foley & Room Tone Synchronization",
+    "TSK-1413": "Darkroom Negative Developing & Print",
+    "TSK-1414": "Climax Scene Shot List & Floor Plan",
+    "TSK-1415": "Conflict Scene Subtext Dialogue Analysis",
+    "TSK-1416": "Dialogue & Underscore Audio Mixing",
+    "TSK-1417": "Prime Lens & Depth of Field Calibration (Revision)",
+    "TSK-1418": "Camera Blocking & Actor Eyeline Map",
+    "TSK-1419": "Midpoint Act Screenplay Draft (Revision)",
+    "TSK-1420": "J-Cut and L-Cut Pacing Assembly (Improvisation)",
+    "TSK-1421": "Darkroom Negative Developing & Print",
+    "TSK-1422": "Rough Cut Evaluation & Scene Improvisation",
+    "TSK-1423": "Midpoint Act Screenplay Draft",
+    "TSK-1424": "Dialogue & Underscore Audio Mixing (Revision)",
+    "TSK-1425": "Contact Sheet Archive & Final Frame Curation",
+    "TSK-1426": "16mm Short Film Thesis: Twilight Memoir",
+    "TSK-1501": {
+      "title": "Street Emotion & Gesture Observation Journal",
+      "name": "Street Emotion & Gesture Observation Journal",
+      "course": "Acting & Method Acting"
+    },
+    "TSK-1502": {
+      "title": "Classical Script Act I Conflict Map",
+      "name": "Classical Script Act I Conflict Map",
+      "course": "Dramaturgy & Script Analysis"
+    },
+    "TSK-1503": {
+      "title": "Diaphragmatic Breathing & Hall Resonance Drill",
+      "name": "Diaphragmatic Breathing & Hall Resonance Drill",
+      "course": "Stage Voice & Physical Movement"
+    },
+    "TSK-1504": {
+      "title": "Three-Quarter Stage Blocking Sketch",
+      "name": "Three-Quarter Stage Blocking Sketch",
+      "course": "Contemporary Theatre Directing"
+    },
+    "TSK-1505": {
+      "title": "Affective Memory Study: Confrontation Scene",
+      "name": "Affective Memory Study: Confrontation Scene",
+      "course": "Acting & Method Acting"
+    },
+    "TSK-1506": {
+      "title": "Antagonist Subtext Dissection",
+      "name": "Antagonist Subtext Dissection",
+      "course": "Dramaturgy & Script Analysis"
+    },
+    "TSK-1507": {
+      "title": "Mask Expression & Posture Choreography",
+      "name": "Mask Expression & Posture Choreography",
+      "course": "Stage Voice & Physical Movement"
+    },
+    "TSK-1508": {
+      "title": "Stage Lighting Plot & Actor Focus Plan",
+      "name": "Stage Lighting Plot & Actor Focus Plan",
+      "course": "Contemporary Theatre Directing"
+    },
+    "TSK-1509": {
+      "title": "Seven Contrasting Temperaments Improvisation",
+      "name": "Seven Contrasting Temperaments Improvisation",
+      "course": "Acting & Method Acting"
+    },
+    "TSK-1510": {
+      "title": "Tragic Monologue Modern Adaptation",
+      "name": "Tragic Monologue Modern Adaptation",
+      "course": "Dramaturgy & Script Analysis"
+    },
+    "TSK-1511": {
+      "title": "Absurdist Script Rapid Articulation",
+      "name": "Absurdist Script Rapid Articulation",
+      "course": "Stage Voice & Physical Movement"
+    },
+    "TSK-1512": {
+      "title": "Directorial Notes on Tension Pacing",
+      "name": "Directorial Notes on Tension Pacing",
+      "course": "Contemporary Theatre Directing"
+    },
+    "TSK-1513": {
+      "title": "Bare-Stage Spatial Command Rehearsal",
+      "name": "Bare-Stage Spatial Command Rehearsal",
+      "course": "Acting & Method Acting"
+    },
+    "TSK-1514": {
+      "title": "20-Minute Monologue Stamina Drill",
+      "name": "20-Minute Monologue Stamina Drill",
+      "course": "Stage Voice & Physical Movement"
+    },
+    "TSK-1515": {
+      "title": "Three-Layer Climax Script Final Revision",
+      "name": "Three-Layer Climax Script Final Revision",
+      "course": "Dramaturgy & Script Analysis"
+    },
+    "TSK-1516": {
+      "title": "Mise-en-Scène & Audience Sightline Review",
+      "name": "Mise-en-Scène & Audience Sightline Review",
+      "course": "Contemporary Theatre Directing"
+    },
+    "TSK-1517": {
+      "title": "Auditorium Whisper & Vocal Projection Calibration",
+      "name": "Auditorium Whisper & Vocal Projection Calibration",
+      "course": "Stage Voice & Physical Movement"
+    },
+    "TSK-1518": {
+      "title": "Persona Reflection Essay: Between Actor and Self",
+      "name": "Persona Reflection Essay: Between Actor and Self",
+      "course": "Dramaturgy & Script Analysis"
+    },
+    "TSK-1519": {
+      "title": "Auditorium Full Dress Rehearsal Simulation",
+      "name": "Auditorium Full Dress Rehearsal Simulation",
+      "course": "Contemporary Theatre Directing"
+    },
+    "TSK-1520": {
+      "title": "Grand Monologue Staging",
+      "name": "Grand Monologue Staging",
+      "course": "Acting & Method Acting"
     }
   },
   "events": {
@@ -2376,52 +2653,52 @@
   },
   "endings": {
     "END_01": {
-      "title": "The Golden Graduate",
+      "title": "Becoming the Best Graduate",
       "description": "On commencement day, your name echoes across the auditorium with highest honors: Cum Laude. You take the stage with a brilliant transcript, a healthy body, and proud friends cheering loudly from the stands.",
       "conditionDescription": "\"You proved that reaching the highest academic peaks doesn't have to cost your sanity.\""
     },
     "END_02": {
-      "title": "The Hollow Achiever",
+      "title": "The Long-Awaited Graduation",
       "description": "The honors diploma rests in your trembling hands, but your gaze stares blankly at the auditorium floor. Your body aches from severe exhaustion, and you realize you have forgotten what it feels like to laugh from the heart.",
       "conditionDescription": "\"You conquered the academic summit, but paid for it with half of your soul.\""
     },
     "END_03": {
-      "title": "The Balanced Journey",
+      "title": "Reaching True Freedom",
       "description": "Your grades are solid and satisfying, even if you weren't top of the class. The night after your defense, you celebrate by eating instant noodles late into the night with your dorm mates, keeping each other whole.",
       "conditionDescription": "\"It's never about being flawless; it's about making it through with your heart intact.\""
     },
     "END_04": {
-      "title": "The Pragmatic Survivor",
+      "title": "A Simple Graduation",
       "description": "A degree is still a degree. You never chased teacher's pet accolades; for you, the victory was fulfilling your responsibilities on time without making your life miserable. You stroll comfortably out of the campus gates.",
       "conditionDescription": "\"The real world tests more than numbers on a page—it rewards your resilience to stand tall after the storm.\""
     },
     "END_05": {
-      "title": "The 85% Clutch",
+      "title": "Touching the Cliff's Edge",
       "description": "The digital clock struck 23:59 right as your trembling fingers slammed the submit button. Your thesis had rough edges throughout, but your courage to compromise and turn it in saved your entire future.",
       "conditionDescription": "\"Perfectionism kills time, but the courage to take a calculated shortcut saves your life.\""
     },
     "END_06": {
-      "title": "Barely Made It",
+      "title": "The Undefeated",
       "description": "Your graduation standing teeters right on the razor's edge of the university handbook. You know this semester was full of scars and sleepless nights, but one thing is certain: you refused to surrender until the last line was turned in.",
       "conditionDescription": "\"A conditional pass is still a pass. Step into your next chapter with a wiser, kinder tempo.\""
     },
     "END_07": {
-      "title": "The Total Burnout",
+      "title": "Unbearable Pressure",
       "description": "Late one night in your dimly lit dorm, your fingers freeze over the keyboard. Your chest tightens, vision blurs, and your body's survival instincts shut down consciousness. You wake up in the clinic with strict doctor orders for medical bedrest.",
       "conditionDescription": "\"Body and mind have non-negotiable breaking points. When you refuse to pause, your body will force you to stop.\""
     },
     "END_08": {
-      "title": "The Apathy Drop-Out",
+      "title": "A Numb Heart",
       "description": "The laptop screen glows with an untouched, empty document, but you stare back with zero emotion. Anxiety has dissolved into a hollow numbness. You snap the laptop shut and let the semester deadline pass by.",
       "conditionDescription": "\"Losing motivation and joy is far more perilous for a student than failing an exam.\""
     },
     "END_09": {
-      "title": "The Attendance Trap",
+      "title": "Repeating the Same Mistake",
       "description": "You open the student portal only to see your name stricken from the final exam roster with a glaring crimson 'F'. Your reasons for skipping class to grind coursework made sense to you, but campus bureaucracy has zero mercy for repeated absences.",
       "conditionDescription": "\"Showing up is the most fundamental contract of college life—one that intellect alone can never replace.\""
     },
     "END_10": {
-      "title": "The Unfinished Semester",
+      "title": "Inevitable Failure",
       "description": "The semester officially draws its curtains today, while your final project remains stranded as a half-finished draft. Your advisor shakes their head when you plead for an extension. You will have to retake the course next term.",
       "conditionDescription": "\"Procrastination never resolves work; the campus academic calendar will never pause for your readiness.\""
     }
@@ -2667,7 +2944,7 @@
       "desc": "Complete the semester achieving the distinguished graduation rank: Tier A.",
       "hint": "Sustain steady study momentum to secure a strong GPA and high task completion."
     },
-    "ACH_049": {
+    "ACH_060": {
       "name": "Thesis Defense Victor",
       "desc": "Complete the Final Project (Thesis) to 100% progress and submit it officially.",
       "hint": "Break the massive project into bite-sized milestones and push steadily to the finish line."
@@ -3167,7 +3444,7 @@
       "desc": "Play the Spaced Echo card across different chapters to review past course concepts along the forgetting curve.",
       "hint": "Spacing out retrieval over time makes learning slightly harder, but far more durable."
     },
-    "ACH_149": {
+    "ACH_160": {
       "name": "Desirable Difficulty Overcome",
       "desc": "Play Desirable Difficulty and successfully complete coursework without resorting to easy shortcuts.",
       "hint": "Easy learning leaves weak traces: embracing productive friction cements concepts deep in memory."

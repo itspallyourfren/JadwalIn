@@ -1,4 +1,5 @@
 // src/store/gameInit.ts - Run Initialization Helper
+import { EXPERT_CHARACTERS } from '../data/expertCharacters'
 import karakterJson from '../data/karakter.json'
 import type {
   ActiveRunState,
@@ -10,13 +11,17 @@ import { generateStarterDeck, shufflePile } from '../engine/deck'
 import { isNindyaScaleLocked } from '../engine/expertMechanics'
 import { createRng } from '../engine/rng'
 import { selectRunTaskPool } from '../engine/taskSpawn'
+import { SENJA_FILM_ROLLS_INIT } from '../data/constants'
 
 export const createInitialRunState = (
   characterId: CharacterId,
   seed: number = Date.now()
 ): ActiveRunState => {
   const rng = createRng(seed)
-  const char = (karakterJson as CharacterData[]).find((c) => c.id === characterId) ?? karakterJson[0]
+  const char =
+    (karakterJson as CharacterData[]).find((c) => c.id === characterId) ??
+    EXPERT_CHARACTERS.find((c) => c.id === characterId) ??
+    karakterJson[0]
 
   // Task Pool with Progressive Spawning
   const activeTasks = selectRunTaskPool(characterId, rng)
@@ -118,6 +123,57 @@ export const createInitialRunState = (
     // --- CHR-12 Pia ---
     piaActiveReaction: null,
     piaActiveChapter: 1,
+
+    // --- CHR-13 Seruni ---
+    seruniScoreSlots: [],
+    seruniHandNotes: [],
+    seruniIsScoreReady: false,
+    seruniOverchargeJoy: 0,
+    seruniPostConcertFatigueTurns: 0,
+    seruniScoreExplosionsCount: 0,
+    seruniNoteAddedSeq: 0,
+    seruniExplosionSeq: 0,
+    seruniLastExplosion: null,
+
+    // --- CHR-14 Senja ---
+    senjaFilmRollsLeft: characterId === 'CHR-14' ? SENJA_FILM_ROLLS_INIT : 0,
+    senjaAlbum: [],
+    senjaVisitedPhases: characterId === 'CHR-14' ? { '1-Pagi': 1 } : undefined,
+    senjaResilienceBonusPct: 0,
+    senjaIcebergStacks: 0,
+    senjaRuminationTurnsLeft: 0,
+    senjaRuminationSeenNegatives: [],
+    senjaMemoryTaggedActive: false,
+    senjaClaustrumActiveThisTurn: false,
+    senjaHelplessnessLockTurns: 0,
+    senjaHelplessnessForcedCardIdx: null,
+    senjaHelplessnessRuminationPending: false,
+    senjaFightBackPenaltyNextTurn: false,
+    senjaNextTurnSingleTechOnly: false,
+    senjaNextTurnNoTechCards: false,
+    senjaMemorabiliaLockedHand: null,
+    senjaTitledFlatOnlyTurns: 0,
+    senjaPermanentTitles: [],
+    senjaLastCaptureFlashSeq: 0,
+    senjaNostalgiaCutsceneSeq: 0,
+    senjaNostalgiaLeapCount: 0,
+
+    // --- CHR-15 Karsa ---
+    karsaActiveMask: null,
+    karsaPreviousMask: null,
+    karsaHandMasks: [],
+    karsaIdStacks: 0,
+    karsaEgoStacks: 0,
+    karsaSuperegoStacks: 0,
+    karsaFpTriggered: false,
+    karsaIsInFinale: false,
+    karsaFinaleTurnsLeft: 0,
+    karsaFinalePoolProgress: 0,
+    karsaFinalePoolUnderstanding: 0,
+    karsaPendingFinaleBeforeCycle: false,
+    karsaPendingChapterStory: null,
+    karsaJustSubmittedTask: false,
+    karsaJustRerolledHand: false,
 
     // --- Card V2 System ---
     pendingEffects: [],

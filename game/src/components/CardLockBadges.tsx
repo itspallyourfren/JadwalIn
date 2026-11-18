@@ -26,17 +26,22 @@ const getBadgeTheme = (kind: CardLockBadge['kind']): string => {
 export const CardLockBadges: React.FC<CardLockBadgesProps> = ({ run }) => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const locale = useSettingsStore((s) => s.locale);
-  const badges = getCardLockBadges(run);
+  const badges = getCardLockBadges(run).filter((b) => b.kind !== 'permanent');
 
   if (badges.length === 0) return null;
+
+  const MAX_VISIBLE_LOCK_BADGES = 4;
+  const visibleBadges = badges.slice(0, MAX_VISIBLE_LOCK_BADGES);
+  const overflowBadges = badges.slice(MAX_VISIBLE_LOCK_BADGES);
+  const isOverflowHovered = hoveredId === '__overflow__';
 
   return (
     <div
       id="tutorial-card-lock-badges"
       aria-label={t('topBar.cardLocksTitle', undefined, locale)}
-      className="flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)]/25 shadow-xs pointer-events-auto"
+      className="flex flex-nowrap items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--color-paper-cream)] border-2 border-[var(--color-coffee-roast)]/25 shadow-xs pointer-events-auto shrink-0"
     >
-      {badges.map((badge) => {
+      {visibleBadges.map((badge) => {
         const rawCard = getCardData(badge.techniqueId);
         const locCard = rawCard ? localizeTechnique(rawCard, locale) : undefined;
         const cardName = locCard?.name ?? rawCard?.name ?? '';
@@ -97,6 +102,36 @@ export const CardLockBadges: React.FC<CardLockBadgesProps> = ({ run }) => {
           </div>
         );
       })}
+      {overflowBadges.length > 0 && (
+        <div
+          className="relative flex items-center"
+          onMouseEnter={() => setHoveredId('__overflow__')}
+          onMouseLeave={() => setHoveredId(null)}
+        >
+          <span className="px-2.5 py-1.5 rounded-lg border-2 border-[var(--color-coffee-roast)]/50 bg-[#F5EFE6] text-[var(--color-coffee-roast)] text-xs font-black cursor-help tabular-nums">
+            +{overflowBadges.length}
+          </span>
+          {isOverflowHovered && (
+            <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-80 z-50 pointer-events-none">
+              <GlassPanel shape="cutBoth" tone="paper" className="shadow-xl" innerClassName="p-3.5 text-left space-y-2">
+                {overflowBadges.map((b) => {
+                  const rawCard = getCardData(b.techniqueId);
+                  const locCard = rawCard ? localizeTechnique(rawCard, locale) : undefined;
+                  const cName = locCard?.name ?? rawCard?.name ?? '';
+                  return (
+                    <div key={b.techniqueId} className="flex items-center justify-between gap-2 text-xs font-bold text-[var(--color-ink)]">
+                      <span className="truncate font-black">{cName}</span>
+                      <span className="shrink-0 px-2 py-0.5 rounded bg-[#FAF6EE] border border-[#D4C3A3] tabular-nums">
+                        {b.cyclesLeft !== null ? `${b.cyclesLeft}d` : '✕'}
+                      </span>
+                    </div>
+                  );
+                })}
+              </GlassPanel>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

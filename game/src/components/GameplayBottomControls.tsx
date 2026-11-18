@@ -15,6 +15,9 @@ export interface GameplayBottomControlsProps {
   isTimeBlocking: boolean;
   hasPlayableCard?: boolean;
   isRestDisabled?: boolean;
+  isRerollDisabled?: boolean;
+  rerollDisabledHint?: string;
+  restDisabledHint?: string;
   onReroll: () => void;
   onExecute: () => void;
   onCancelSelection: () => void;
@@ -30,12 +33,16 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
   isTimeBlocking: _isTimeBlocking,
   hasPlayableCard = true,
   isRestDisabled: isRestDisabledProp,
+  isRerollDisabled: isRerollDisabledProp,
+  rerollDisabledHint,
+  restDisabledHint,
   onReroll,
   onExecute,
   onCancelSelection,
   onToggleRest,
 }) => {
   const isRestDisabled = isRestDisabledProp ?? false;
+  const isRerollDisabled = (isRerollDisabledProp ?? false) || rerollsLeft <= 0;
   const locale = useSettingsStore((s) => s.locale);
   const localizedCard = selectedCard ? localizeTechnique(selectedCard, locale) : null;
   const canRest = !isRestDisabled;
@@ -51,16 +58,16 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
       {/* 1. REROLL (Circular Button) */}
       <div id="tutorial-reroll" className="flex flex-col items-center">
         <motion.button
-          whileHover={rerollsLeft > 0 ? { scale: 1.08 } : {}}
-          whileTap={rerollsLeft > 0 ? { scale: 0.94 } : {}}
-          disabled={rerollsLeft <= 0}
+          whileHover={!isRerollDisabled ? { scale: 1.08 } : {}}
+          whileTap={!isRerollDisabled ? { scale: 0.94 } : {}}
+          disabled={isRerollDisabled}
           onClick={onReroll}
           className={`w-21 h-21 rounded-full flex items-center justify-center transition-all select-none border-2 flat-sheen ${
-            rerollsLeft <= 0
+            isRerollDisabled
               ? 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 opacity-40 cursor-not-allowed text-[var(--color-ink-subtle)]'
               : 'bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-[var(--color-coffee-roast)] text-[var(--color-ink)] cursor-pointer'
           }`}
-          title={t('hud.rerollBtn', undefined, locale)}
+          title={rerollDisabledHint || t('hud.rerollBtn', undefined, locale)}
         >
           <RotateCcw size={30} className="text-[var(--color-coffee-roast)]" />
         </motion.button>
@@ -68,7 +75,9 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
           {t('hud.rerollBtn', undefined, locale)}
         </span>
         <span className="text-sm font-extrabold text-[var(--color-peanut-light)] leading-none mt-1">
-          {t('bottomControls.rerollQuota', { count: rerollsLeft }, locale)}
+          {isRerollDisabled && rerollDisabledHint
+            ? rerollDisabledHint
+            : t('bottomControls.rerollQuota', { count: rerollsLeft }, locale)}
         </span>
       </div>
 
@@ -198,7 +207,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
               ? 'bg-[var(--color-peanut-tan)] border-[var(--color-coffee-umber)] text-[var(--color-coffee-dark)] cursor-pointer'
               : 'bg-[var(--color-paper-cream)] hover:bg-[var(--color-paper-warm)] border-[var(--color-coffee-roast)] text-[var(--color-ink)] cursor-pointer'
           }`}
-          title={t('hud.quickRestBtn', undefined, locale)}
+          title={restDisabledHint || t('hud.quickRestBtn', undefined, locale)}
         >
           <Coffee
             size={30}
@@ -212,7 +221,11 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
         >
           {t('hud.quickRestBtn', undefined, locale)}
         </span>
-        <div className="h-[14px]" />
+        <div className="min-h-[14px] flex items-center justify-center mt-1">
+          {isRestDisabled && restDisabledHint && (
+            <span className="text-xs font-extrabold text-amber-200 leading-none">{restDisabledHint}</span>
+          )}
+        </div>
       </div>
     </div>
   );

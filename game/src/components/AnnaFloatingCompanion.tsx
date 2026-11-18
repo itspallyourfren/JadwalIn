@@ -22,7 +22,7 @@ import { soundManager } from './AudioPlayer';
 const renderHighlightedMessage = (text: string) => {
   // Regex mencari kata kunci stat & mekanik (multi-bahasa: id, en, en-slang, zh, ja, es-MX)
   const regex =
-    /(stres(?:mu)?|stress|estrés|压力|ストレス|joy(?:mu)?|ánimo|alegría|心情|喜悦|やる気|モチベ|energi(?:mu)?|energy|pila|batería|stamina|精力|体力|スタミナ|pemahaman(?:nya)?|understanding|comprensión|理解度|progres(?:nya)?|progress|tugas(?:mu)?|tasks?|tareas?|任务|进度|課題|進捗|beban mental(?:mu)?|mental burden|carga mental|心理负担|精神的負担|メンタル|aturan 85%|85% (?:clutch )?rule|regla del 85%|85%冲刺法则|85%交差大招|85%ルール|85%提出ルール|chapter|presensi|attendance|bolos|absence|faltas?|ausencia|旷课|欠席|サボっ?|rehat|istirahat|rest|descans[oar]?|pestañita|休息|摸鱼|息抜き|ひと休み|チル|pomodoro)/gi;
+    /(stres(?:mu)?|stress|estrés|压力|ストレス|joy(?:mu)?|ánimo|alegría|心情|喜悦|やる気|モチベ|energi(?:mu)?|energy|energia|energía|pila|batería|stamina|精力|体力|スタミナ|pemahaman(?:nya)?|understanding|comprensión|理解度|progres(?:nya)?|progress|tugas(?:mu)?|tasks?|tareas?|任务|进度|課題|進捗|beban mental(?:mu)?|mental burden|carga mental|心理负担|精神的負担|メンタル|aturan 85%|85% (?:clutch )?rule|regla del 85%|85%冲刺法则|85%交差大招|85%ルール|85%提出ルール|chapter|presensi|attendance|bolos|absence|faltas?|ausencia|旷课|欠席|サボっ?|rehat|istirahat|rest|descans[oar]?|pestañita|休息|摸鱼|息抜き|ひと休み|チル|pomodoro|potret|snap|fotografiar|拍照|撮影|album|アルバム|相册)/gi;
 
   const parts = text.split(regex);
 
@@ -167,6 +167,22 @@ const renderHighlightedMessage = (text: string) => {
         </span>
       );
     }
+    if (
+      lower === 'potret' ||
+      lower === 'snap' ||
+      lower === 'fotografiar' ||
+      lower === '拍照' ||
+      lower === '撮影' ||
+      lower === 'album' ||
+      lower === 'アルバム' ||
+      lower === '相册'
+    ) {
+      return (
+        <span key={i} className="text-[#C2410C] font-black underline decoration-[#C2410C]/40">
+          {part}
+        </span>
+      );
+    }
     return part;
   });
 };
@@ -212,6 +228,8 @@ export const AnnaFloatingCompanion: React.FC = () => {
     currentRun?.stats.energy,
     currentRun?.stats.joy,
     currentRun?.absenceCount,
+    currentRun?.senjaRuminationTurnsLeft,
+    currentRun?.senjaFilmRollsLeft,
     locale,
   ]);
 
@@ -230,8 +248,13 @@ export const AnnaFloatingCompanion: React.FC = () => {
     };
   }, []);
 
+  const topOffsetClass =
+    currentRun?.characterId === 'CHR-13' || currentRun?.characterId === 'CHR-14'
+      ? 'top-[306px]'
+      : 'top-[140px]';
+
   return (
-    <div className="absolute right-8 top-[140px] z-35 pointer-events-none select-none flex items-start gap-3.5">
+    <div className={`absolute right-8 ${topOffsetClass} z-35 pointer-events-none select-none flex items-start gap-3.5 transition-all duration-200`}>
       <AnimatePresence mode="wait">
         {currentSpeech && (
           <motion.div

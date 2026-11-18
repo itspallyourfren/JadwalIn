@@ -2,344 +2,532 @@
 import type { WartaLocaleContent } from './wartaTypes';
 
 export const WARTA_ZH: WartaLocaleContent = {
-  "shell": {
-    "buttonLabel": "公告",
-    "mastheadBadge": "开发者官方更新日志",
-    "mastheadLine": "Jadwal-In! 透明更新 · 第 2.5 版 · 全面平衡调整、8 个新校园事件与卡牌冷却徽章",
-    "title": "版本更新公告",
-    "activeVersionPill": "V2.5 已上线",
-    "prevPageTitle": "上一页",
-    "nextPageTitle": "下一页",
-    "closeTitle": "关闭公告",
-    "footerBadge": "开发日志",
-    "closeButton": "关闭公告"
+  shell: {
+    buttonLabel: '公告',
+    title: '版本更新公告',
+    versionTag: '2.6 版',
+    prevLabel: '上一页',
+    nextLabel: '下一页',
+    pageCounterTemplate: '第 {current} / {total} 页',
+    closeTitle: '关闭公告',
+    closeButton: '关闭公告',
   },
-  "tabs": [
+  tabs: [
     {
-      "id": "latest",
-      "pageLabel": "第 01 页",
-      "label": "V2.5 更新",
-      "sub": "平衡与 8 新事件",
-      "footerTip": "进度倍率仍完全不设上限！留意顶栏新增的卡牌冷却倒计时徽章，并体验 8 个全新校园事件。"
+      id: 'latest',
+      label: 'V2.6 更新',
+      sub: 'Karsa 与七宗罪面具',
     },
     {
-      "id": "cards",
-      "pageLabel": "第 02 页",
-      "label": "17 张卡牌调整",
-      "sub": "数值与机制说明",
-      "footerTip": "使用筛选器或搜索框查看每张卡牌的改前对比、改后数值及调整原因。"
+      id: 'systems',
+      label: '角色与规则',
+      sub: '其他角色、事件与平衡',
     },
     {
-      "id": "app",
-      "pageLabel": "第 03 页",
-      "label": "Jadwal-In 应用",
-      "sub": "app.jadwalin.xyz",
-      "footerTip": "欢迎访问 app.jadwalin.xyz 使用免费无广告的真实校园日程与任务助手。"
-    }
+      id: 'cards',
+      label: '卡牌调整',
+      sub: '新卡与数值说明',
+    },
+    {
+      id: 'app',
+      label: 'Jadwal-In 应用',
+      sub: 'app.jadwalin.xyz',
+    },
   ],
-  "latest": {
-    "badge": "最新版本 · V2.5",
-    "subtitle": "全面平衡重构、8 个新校园事件与卡牌冷却徽章",
-    "headline": "V2.5 重大平衡更新：17 张卡牌调优、10 种实验室反应均等化及 8 个新事件！",
-    "summary": "V2.5 在保留连击倍率无上限爽感的前提下完成全盘平衡：调整 17 张技巧卡、顶栏上线卡牌冷却倒计时徽章、通过 10,000 局模拟把 Pia 的 10 种化学反应调至同等 A 级强度、细化成绩区间并新增超百理解度加分，还加入 8 个机制丰富的全新校园事件！",
-    "pillarHeader": "V2.5 核心更新支柱",
-    "highlights": [
+  latest: {
+    subtitle: '2.6 版本重点更新',
+    headline: '欢迎新角色 Karsa、七宗罪面具与零惩罚「终幕演出」！',
+    summary:
+      '2.6 版本迎来戏剧艺术系专家角色 Karsa。在平衡本我、超我与自我的同时佩戴七宗罪面具改写手牌规则，并在舞台计数集满后开启不消耗天数的「终幕演出」。',
+    highlightsTitle: '本版本 3 大亮点',
+    highlights: [
       {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "卡牌",
-        "badgeBg": "bg-[#DCFCE7]",
-        "badgeText": "text-[#166534]",
-        "badgeBorder": "border-[#86EFAC]",
-        "title": "17 张卡牌平衡与无上限倍率",
-        "desc": "Rule of 85、Ivy Lee、生物黄金时间、塞因菲尔德、费曼等全面调优，倍率叠加继续保持零上限。"
+        tag: '新角色',
+        title: 'Karsa · 戏剧艺术系',
+        desc: '拥有 6 门课程（23 学分）、20 项专属任务，以及本我、超我与自我的舞台心理机制。',
       },
       {
-        "categoryKey": "UX",
-        "badgeLabel": "顶栏",
-        "badgeBg": "bg-[#DBEAFE]",
-        "badgeText": "text-[#1D4ED8]",
-        "badgeBorder": "border-[#93C5FD]",
-        "title": "卡牌冷却倒计时徽章",
-        "desc": "每张进入章节冷却、跨日锁定、延迟返手或永久耗尽的卡牌都会独立显示剩余天数，解锁即自动消失。"
+        tag: '核心玩法',
+        title: '七宗罪面具与终幕演出',
+        desc: '舞台计数集满后即可开启不消耗常规时间的「终幕演出」，彻底免除一切负面惩罚。',
       },
       {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "角色",
-        "badgeBg": "bg-[#FEF3C7]",
-        "badgeText": "text-[#B45309]",
-        "badgeBorder": "border-[#FCD34D]",
-        "title": "角色加强与 10 种化学反应均衡",
-        "desc": "Celyn 获双项加强、Sheva 心流延至 3 回合、Raden 社交休息权重翻倍，Pia 10 种反应经万局模拟均等达标。"
+        tag: '视觉与手机端',
+        title: '专属面具卡框与移动端优化',
+        desc: '带面具的卡牌会换上定制卡框并保留原画，手牌间距与界面也针对手机屏幕进行了优化。',
       },
-      {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "事件",
-        "badgeBg": "bg-[#F3E8FF]",
-        "badgeText": "text-[#6B21A8]",
-        "badgeBorder": "border-[#D8B4FE]",
-        "title": "8 个新校园事件与状态调优",
-        "desc": "包含截止期延长 4 阶段、理解度达标加分小测、50/50 导师适应，以及心流、宁静午后、任务僵局与休息池优化。"
-      }
     ],
-    "changesHeader": "V2.5 详细更新与平衡明细：",
-    "filterAllLabel": "全部",
-    "changes": [
+    detailsTitle: 'V2.6 新机制介绍',
+    details: [
       {
-        "title": "顶栏卡牌冷却倒计时徽章",
-        "categoryKey": "UX",
-        "categoryLabel": "界面",
-        "desc": "单卡单徽章展示剩余天数（永久耗尽显示 X），与状态栏清晰分离，解禁后立刻消失。"
+        title: '七宗罪面具（本我、超我与自我）',
+        tag: '手牌机制',
+        desc: '手牌中的学习卡有 21% 的几率（触发条件满足时提升至 35%）附带七宗罪面具。打出带面具的卡会增加 1 点本我，打出普通卡增加 1 点超我，休息或上课增加 1 点自我。已佩戴的面具会持续生效，直到被新面具替换。',
       },
       {
-        "title": "17 张技巧卡平衡与无上限叠加",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "卡牌",
-        "desc": "保留进度倍率自由叠加，全面优化 Rule of 85、Ivy Lee、Prime Time、All-Nighter、Ulysses、SQ3R 等数值。"
+        title: '脱离常规时间的「终幕演出」',
+        tag: '额外舞台回合',
+        desc: '当舞台计数达到上限时，次日切换将触发不消耗天数的「终幕演出」。你可以任选 1 副完全没有负面效果的面具出牌，把积累的进度和理解度集中注入所有必做任务。',
       },
       {
-        "title": "Spaced Echo 延迟返手修复",
-        "categoryKey": "FIX",
-        "categoryLabel": "修复",
-        "desc": "即使跳过清晨阶段，延迟返手卡牌仍会在满 2 天后准确回到手牌。"
+        title: '更清晰的桌面与图鉴展示',
+        tag: '界面与手机端',
+        desc: '卡牌图鉴中会完整展示 7 副动物面具插画。左上角面具计数与 5 张手牌的间距也已重新调整，在手机和笔记本电脑上都能轻松点击阅读。',
       },
-      {
-        "title": "角色平衡与 Celyn/Sheva/Raden 加强",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "角色",
-        "desc": "Celyn 高进度卡额外 +10% 理解且完稿论文 +0.05 绩点；Sheva 心流 3 回合；Raden 聚会休息出现率 x2；Fabian、Nirmala、Divan 微调。"
-      },
-      {
-        "title": "Pia 10 种化学反应万局模拟均等化",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "实验室",
-        "desc": "十种反应均控制在均值 ±10% 内：Le Chatelier 支持回落恢复，Hydroxide 仅限早晨 2 张，Fractional 保留夜晚锁定并强化收益。"
-      },
-      {
-        "title": "成绩分段细化与超百理解度加分",
-        "categoryKey": "UX",
-        "categoryLabel": "成绩",
-        "desc": "将 26-90 区间细分为 6 个平滑档位，理解度超出 100 的部分每 10 点额外奖励 +50 结算分。"
-      },
-      {
-        "title": "状态条件与心理负荷规则更新",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "状态",
-        "desc": "心流改为愉悦>=7且压力<=4（+5 进度）；宁静午后改 -3 压力/+4 夜进度且冷却 1 天；心理负荷 > 6 每点降 10% 进度（上限 -40%，Nindya 免疫）。"
-      },
-      {
-        "title": "休息池事件概率与数值优化",
-        "categoryKey": "UX",
-        "categoryLabel": "休息",
-        "desc": "小睡午间 +3 体力，深眠夜间 +1 愉悦，刷手机获 40% 概率 +1 愉悦（中），食困降至 -10% 进度（中）。"
-      },
-      {
-        "title": "新增 8 个互动校园事件",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "新事件",
-        "desc": "新增奖学金（每日-1压力）、整顿小组（+1理解/次）、随堂小测（>=50%额外奖励）、延长截稿（+4阶段）及 50/50 更换导师等事件。"
-      },
-      {
-        "title": "3 个旧校园事件 B 选项修复",
-        "categoryKey": "FIX",
-        "categoryLabel": "事件",
-        "desc": "修正图书馆排队、胃痛急诊与实习抉择中 B 选项的失衡数值。"
-      }
-    ]
-  },
-  "cards": {
-    "filterPrefix": "筛选:",
-    "filterLabels": {
-      "ALL": "全部",
-      "NEW": "新增",
-      "BUFF": "加强",
-      "ADJUST": "调整",
-      "REWORK": "重做"
-    },
-    "typeBadges": {
-      "NEW": "新卡牌",
-      "BUFF": "加强",
-      "ADJUST": "调整",
-      "REWORK": "重做"
-    },
-    "searchPlaceholder": "搜索卡牌名称（如 Rule of 85、Ivy Lee）...",
-    "emptyTemplate": "未找到包含“{query}”的卡牌调整记录。",
-    "paramPrefix": "改动项:",
-    "notes": [
-      {
-        "name": "Ivy Lee Method",
-        "type": "REWORK",
-        "param": "费用、清晨减耗与目标",
-        "before": "0体力 · +2愉悦 · -2压力 · 次日减半耗能 · 全体+10进度",
-        "after": "-2体力 · +1愉悦 · -1压力 · 次日-1体力 · 指定任务+6进度",
-        "reason": "防止零费用无限循环，同时将清晨增益集中到优先任务。"
-      },
-      {
-        "name": "Biological Prime Time",
-        "type": "REWORK",
-        "param": "次数限制与四时段校准",
-        "before": "0体力无限次使用",
-        "after": "每章限1次 · 极低概率 · 四时段按比例校准",
-        "reason": "保留零耗能全能特色，同时避免每轮免费白嫖。"
-      },
-      {
-        "name": "All-Nighter Cramming",
-        "type": "ADJUST",
-        "param": "常规作业与论文收益",
-        "before": "普通 +100 进度 · 论文(<85%) +40",
-        "after": "普通 +70 进度 · 论文(<85%) +30（每学期限1次）",
-        "reason": "保留救急翻盘定位，避免单卡直接秒杀大作业。"
-      },
-      {
-        "name": "Ulysses Pact",
-        "type": "ADJUST",
-        "param": "夜间进度倍率",
-        "before": "夜间全进度 x2.5",
-        "after": "夜间全进度 x2.0（维持无上限叠加）",
-        "reason": "保留无上限叠乘乐趣，同时微调夜间基础倍率。"
-      },
-      {
-        "name": "Rule of 85",
-        "type": "ADJUST",
-        "param": "卡牌更名与数值",
-        "before": "原名 The 85% Rule · +25 进度 · +3 压力",
-        "after": "更名 Rule of 85 · +22 进度 · +4 压力 · 每章1次",
-        "reason": "与 85% 提前交稿规则区分命名并平衡爆发效率。"
-      },
-      {
-        "name": "SQ3R Method",
-        "type": "ADJUST",
-        "param": "稀有度与进度",
-        "before": "中等稀有 · +18 基础进度",
-        "after": "低稀有 · +15 基础进度（+8 理解度不变）",
-        "reason": "平衡夜间双修效率与出现频率。"
-      },
-      {
-        "name": "Study Group",
-        "type": "ADJUST",
-        "param": "收益与摸鱼概率",
-        "before": "+7 理解 · +12 进度 · 20%/35% 闲聊",
-        "after": "+6 理解 · +10 进度 · 25%/40% 闲聊",
-        "reason": "平衡双线加成的收益，使单人学习卡更有竞争力。"
-      },
-      {
-        "name": "Rubber Duck Debugging",
-        "type": "ADJUST",
-        "param": "体力与压力代价",
-        "before": "-4 体力 · 0 压力 · 理解度 x2",
-        "after": "-5 体力 · +1 压力 · 理解度 x2",
-        "reason": "为理解度翻倍效果匹配更合理的资源消耗。"
-      },
-      {
-        "name": "Seinfeld Strategy",
-        "type": "BUFF",
-        "param": "耗能、愉悦与连击奖励",
-        "before": "-3 体力 · -2 愉悦 · +2 压力",
-        "after": "-2 体力 · 0 愉悦 · +1 压力 · 连续2次+2进度",
-        "reason": "取消愉悦惩罚，让每日坚持连击体验更流畅。"
-      },
-      {
-        "name": "Metode Feynman",
-        "type": "BUFF",
-        "param": "降低耗能与冷静奖励",
-        "before": "-6 体力",
-        "after": "-5 体力 · 压力<=3 时立即 +2 理解度",
-        "reason": "降低打出难度并奖励低压专注状态。"
-      },
-      {
-        "name": "Zeigarnik Effect",
-        "type": "BUFF",
-        "param": "破冰进度与减压",
-        "before": "+10 进度 · +4 压力",
-        "after": "+12 进度 · +3 压力",
-        "reason": "提升课程理解度较低时的开局推进效率。"
-      },
-      {
-        "name": "Task Chunking",
-        "type": "BUFF",
-        "param": "心情消耗减半",
-        "before": "拆分任务扣 -2 愉悦",
-        "after": "拆分任务扣 -1 愉悦",
-        "reason": "减轻拆解大任务时的心情负担。"
-      },
-      {
-        "name": "Leitner System",
-        "type": "BUFF",
-        "param": "1-3 格理解度提升",
-        "before": "+8/+13/+18 理解度",
-        "after": "+11/+16/+21 理解度",
-        "reason": "提高间隔记忆卡箱各阶段的长期回报。"
-      },
-      {
-        "name": "Blurting",
-        "type": "BUFF",
-        "param": "降低压力代价",
-        "before": "+4 压力",
-        "after": "+3 压力",
-        "reason": "减轻快速回忆对整体压力条的负担。"
-      },
-      {
-        "name": "Premortem",
-        "type": "BUFF",
-        "param": "减少愉悦消耗",
-        "before": "-4 愉悦",
-        "after": "-3 愉悦",
-        "reason": "让高风险控压策略更容易融入卡组。"
-      },
-      {
-        "name": "Side Hustle",
-        "type": "REWORK",
-        "param": "随机池与章节限制",
-        "before": "纯正面收益 + 极低概率直接保底 A-",
-        "after": "新增轻微 -1 愉悦结果 · 移除直接保底 A- · 每章限1次",
-        "reason": "消除极端保底方差，与其他专属卡保持每章1次节奏。"
-      },
-      {
-        "name": "Spaced Echo",
-        "type": "ADJUST",
-        "param": "延迟返手稳定性修复",
-        "before": "跳过清晨时偶发无法按期返手",
-        "after": "满 2 天必稳步返手并在顶栏冷却徽章准确倒数",
-        "reason": "修复延迟返手错漏并同步显示于卡牌冷却徽章。"
-      },
-      {
-        "name": "The 10-Minute Rule、Eat That Frog!、Interleaving、Leitner、Prime Time、Adapt、Revival 与 The Devil Himself",
-        "type": "ADJUST",
-        "param": "牌面描述精简（单句规范）",
-        "before": "基础文本中部分牌面保留了双句描述",
-        "after": "统一精简为不含公式的单一简明短句",
-        "reason": "提升牌面瞬间可读性，机制细节统一保留在右侧详情面板。"
-      }
-    ]
-  },
-  "app": {
-    "leftBadge": "现实效率工具",
-    "leftTag": "免费 · 无广告 · 本地存储",
-    "leftHeadline": "用 Jadwal-In 配套应用，把抗拖延策略带入现实校园生活！",
-    "leftSummary": "除了这款模拟游戏，我们还提供零广告、数据纯本地保存的网页端配套工具，帮你管理真实的课程表与作业截止日期。",
-    "features": [
-      {
-        "title": "01 · 课程表与死线日历",
-        "badge": "清晰有序",
-        "desc": "在一个简洁的每日视图中集中记录上课时间、教室与作业截止日期。"
-      },
-      {
-        "title": "02 · 防焦虑大任务拆解",
-        "badge": "告别卡壳",
-        "desc": "像游戏里的 Task Chunking 一样，把论文或大项目拆分成可执行的小步骤。"
-      },
-      {
-        "title": "03 · 轻量隐私与玩家共创",
-        "badge": "本地优先",
-        "desc": "在手机或电脑浏览器中流畅运行，无追踪无广告，并根据玩家反馈持续改进。"
-      }
     ],
-    "rightBadge": "官方配套应用",
-    "rightHeadline": "Jadwal-In 网页应用",
-    "rightSubheadline": "大学生时间管理配套助手",
-    "rightQuote": "“用同样的科学学习法，提前规划真实课程并稳步推进繁重作业。”",
-    "rightTipLabel": "透明承诺与访问方式",
-    "rightTipText": "100% 免费 · 无广告 · 打开浏览器即可直接使用，无需繁琐安装。",
-    "rightCta": "打开 JADWAL-IN 应用",
-    "rightUrlLabel": "app.jadwalin.xyz"
-  }
+  },
+  systems: {
+    headline: '其他角色、校园事件与规则更新',
+    summary:
+      '将其他角色、校园随机事件、休息变化与评分规则按主题分类整理，方便单独查阅。',
+    filterAllLabel: '全部主题',
+    categoryLabels: {
+      CHARACTER: '角色更新',
+      EVENT: '事件与休息',
+      RULE: '规则与评分',
+      FIX: '问题修复',
+    },
+    items: [
+      {
+        title: '专家角色：Senja（影视制作）',
+        categoryKey: 'CHARACTER',
+        categoryLabel: '角色更新',
+        desc: '携带胶片相机（5 卷胶卷、3 个相册槽位，危机时可点击「怀旧」回到过去并进入 4 回合反刍期）。免疫高压惩罚，拥有韧性被动、5 张禁用卡与 5 张消极思绪卡。',
+      },
+      {
+        title: '专家角色：Seruni（音乐系）',
+        categoryKey: 'CHARACTER',
+        categoryLabel: '角色更新',
+        desc: '拥有萨拉斯瓦蒂永久被动与无空音的 7 音阶乐谱。每次获得新音符都会 +1 体力与 +1 愉悦；集齐第 7 音时会按 7 到 1 的顺序连续爆发并强化音符效果，同时配备两阶段独奏任务。',
+      },
+      {
+        title: 'Celyn、Sheva、Raden 等角色平衡调整',
+        categoryKey: 'CHARACTER',
+        categoryLabel: '角色更新',
+        desc: 'Celyn 打出高进度卡额外获得 +10% 理解度且论文完稿 +0.05 绩点；Sheva 的心流持续 3 回合；Raden 聚会休息几率翻倍；Fabian、Nirmala 与 Divan 也进行了微调。',
+      },
+      {
+        title: 'Pia 的 10 种化学反应全面均等化',
+        categoryKey: 'CHARACTER',
+        categoryLabel: '角色更新',
+        desc: '经 10,000 次模拟验证，Pia 的 10 种实验室反应组合（包括可自动恢复的 Le Chatelier 及早晚限定规则）目前都稳定处于同一强度梯队。',
+      },
+      {
+        title: '新增 8 个互动校园事件',
+        categoryKey: 'EVENT',
+        categoryLabel: '事件与休息',
+        desc: '新增生病同学借笔记、校园断网、奖学金公告（每日减 1 压力）、混乱小组会议、随堂小测、延长截稿（+4 阶段）、求职讲座以及 50/50 更换导师。',
+      },
+      {
+        title: '快捷休息结果微调',
+        categoryKey: 'EVENT',
+        categoryLabel: '事件与休息',
+        desc: '午间小睡提供 +3 体力，夜间深眠提供 +1 愉悦，刷手机有 40% 几率获得 +1 愉悦，食困则减少 10% 进度。',
+      },
+      {
+        title: '3 个旧校园事件 B 选项修复',
+        categoryKey: 'EVENT',
+        categoryLabel: '事件与休息',
+        desc: '调整了图书馆抢座、胃痛警报与实习抉择的 B 选项代价，避免出现稳赚不赔或过于失衡的选择。',
+      },
+      {
+        title: '心流、宁静午后与心理负荷规则更新',
+        categoryKey: 'RULE',
+        categoryLabel: '规则与评分',
+        desc: '心流改为愉悦不少于 7 且压力不超过 4 时触发（+5 进度）。宁静午后提供 -3 压力与 +4 夜间进度并有 1 天冷却。心理负荷超过 6 时每点减少 10% 进度（最高 -40%，Nindya 免疫）。',
+      },
+      {
+        title: '更平滑的成绩分段与超百理解度加分',
+        categoryKey: 'RULE',
+        categoryLabel: '规则与评分',
+        desc: '将 26 至 90 的成绩区间细分为 6 个更平滑的档位，理解度超过 100 后每多 10 点额外奖励 +50 结算分。',
+      },
+      {
+        title: '顶栏锁定徽章与 Spaced Echo 修复',
+        categoryKey: 'FIX',
+        categoryLabel: '问题修复',
+        desc: '顶部状态栏为每张锁定中的卡牌单独显示剩余天数徽章。同时修复了 Spaced Echo，即使跳过早晨阶段，卡牌也会在满 2 天后准确回到手中。',
+      },
+    ],
+  },
+  cards: {
+    headline: '新卡牌与平衡性调整说明',
+    filterLabels: {
+      ALL: '全部',
+      NEW: '新卡牌',
+      BUFF: '加强',
+      ADJUST: '调整',
+      REWORK: '重做',
+    },
+    typeBadges: {
+      NEW: '新卡',
+      BUFF: '加强',
+      ADJUST: '调整',
+      REWORK: '重做',
+    },
+    searchPlaceholder: '搜索卡牌名称（如 Rule of 85、Ivy Lee）...',
+    emptyTemplate: '未找到与“{query}”相关的卡牌记录。',
+    beforeLabel: '调整前',
+    afterLabel: '调整后',
+    notes: [
+      {
+        name: 'Task Chunking',
+        type: 'ADJUST',
+        scope: '稀有度上调：普通 → 史诗',
+        before: '普通级 · 将1项任务拆分为3个子任务',
+        after: '史诗级 · 将1项任务拆分为3个子任务',
+        reason: '拆解任务的结构性收益过强，调整至史诗级。',
+      },
+      {
+        name: 'Interleaving Method',
+        type: 'ADJUST',
+        scope: '稀有度上调：稀有 → 史诗',
+        before: '稀有级 · 跨科切换递增理解与进度（4时段）',
+        after: '史诗级 · 跨科切换递增理解与进度（4时段）',
+        reason: '高上限连击引擎更契合史诗级定位。',
+      },
+      {
+        name: 'Temptation Bundling',
+        type: 'ADJUST',
+        scope: '稀有度上调：普通 → 稀有',
+        before: '普通级 · +3 愉悦、-2 压力、2时段免疫愉悦下降',
+        after: '稀有级 · +3 愉悦、-2 压力、2时段免疫愉悦下降',
+        reason: '避免前期过早频繁获得愉悦免疫效果。',
+      },
+      {
+        name: 'The Zeigarnik Effect',
+        type: 'ADJUST',
+        scope: '普通卡牌（任意时段）',
+        before: '课程理解度 < 30 时额外 +20 理解度',
+        after: '课程理解度 < 30 时额外 +12 理解度',
+        reason: '平缓学期初的过强爆发。',
+      },
+      {
+        name: 'Nature Break',
+        type: 'ADJUST',
+        scope: '普通卡牌（任意时段）',
+        before: '+1 体力、+3 愉悦、-3 压力（学习后 +4/-5）+ 1 免费重抽',
+        after: '+1 体力、+2 愉悦、-2 压力（学习后 +3/-3）+ 1 免费重抽',
+        reason: '避免普通级恢复卡压制史诗级恢复卡。',
+      },
+      {
+        name: 'Action Method Sprint',
+        type: 'ADJUST',
+        scope: '普通卡牌（任意时段）',
+        before: '体力 >= 8 时额外 +10 进度（总计 +21）',
+        after: '体力 >= 8 时额外 +6 进度（总计 +17）',
+        reason: '使收益符合普通级卡牌数值区间。',
+      },
+      {
+        name: 'The 10-Minute Rule',
+        type: 'ADJUST',
+        scope: '稀有卡牌（任意时段）',
+        before: '50% 概率（随机 +30 进度或 +25 理解度）',
+        after: '50% 概率（随机 +20 进度或 +18 理解度）',
+        reason: '降低 -2 体力卡的极端随机波动。',
+      },
+      {
+        name: 'Sleep Consolidation',
+        type: 'REWORK',
+        scope: '大师级卡牌（夜晚 · 每章1次）',
+        before: '+3 体力、+1 愉悦、-3 压力 · 仅清除睡眠不足 · 晨间理解度 6–18（压力>=8减半）',
+        after: '+5 体力、+3 愉悦、-5 压力 · 净化全部激活负面状态 · 头脑清晰（理解度与进度 +25%）· 晨间理解度 12–24 无惩罚',
+        reason: '确保大师级卡牌能够真正扭转劣势局面。',
+      },
+      {
+        name: 'Biological Prime Time',
+        type: 'REWORK',
+        scope: '大师级卡牌（任意时段 · 每章1次）',
+        before: '早/午随机目标固定值 · 傍晚 +4 体力/-3 压力 · 夜晚 -3 愉悦/-6 压力',
+        after: '早晨（+3愉悦、目标+15理解、+35%专注2时段）· 中午（+1体力、+18进度、+12理解）· 傍晚（+6体力、+2愉悦、-4压力）· 夜晚（+4体力、+2愉悦、-7压力、+8进度）',
+        reason: '让零消耗生物节律卡在各时段都具备强力辅助价值。',
+      },
+      {
+        name: 'Deliberate Practice',
+        type: 'BUFF',
+        scope: '大师级卡牌（任意时段 · 每学期1次）',
+        before: '需 60% 理解度 · -8 体力、-4 愉悦、+4 压力 · +22 理解、+10 进度',
+        after: '需 50% 理解度 · -7 体力、-3 愉悦、+3 压力 · +10 理解、+38 进度（协同 Office Hours +57 进度，老生历练 +15% 理解与进度）',
+        reason: '使其成为高理解度支撑下的真正终结技。',
+      },
+      {
+        name: 'Kanban Focus',
+        type: 'ADJUST',
+        scope: '史诗级卡牌（任意时段）',
+        before: '+13 基础进度 + (6 × 活跃任务数) 至全部任务',
+        after: '+10 基础进度 + (4 × 活跃任务数) 至全部任务',
+        reason: '保持多任务优势的同时不压制大师级卡牌。',
+      },
+      {
+        name: 'Mind Mapping',
+        type: 'ADJUST',
+        scope: '稀有度上调：普通 → 稀有',
+        before: '普通级 · +5 理解、+12 进度（3时段进度 +33%）',
+        after: '稀有级 · +4 理解、+10 进度（3时段进度 +33%）',
+        reason: '使其抽取概率与 3 时段强力增益匹配。',
+      },
+      {
+        name: 'Freewriting Sprint',
+        type: 'ADJUST',
+        scope: '稀有度上调：普通 → 稀有',
+        before: '普通级 · -4 体力、+1 愉悦、-2 压力、+14 进度',
+        after: '稀有级 · -4 体力、+1 愉悦、-2 压力、+14 进度',
+        reason: '高进度收益与减压效果更契合稀有级定位。',
+      },
+      {
+        name: 'Mask of Wrath',
+        type: 'NEW',
+        scope: 'Karsa 专属面具（压力满 10 时触发）',
+        after: '任务进度翻倍（+100%） · 压力增加翻倍且每张卡体力消耗 +2（终幕演出中无负面效果）',
+        reason: '让 Karsa 在承受最高压力时能够强行打出高风险、高回报的爆发。',
+      },
+      {
+        name: 'Mask of Pride',
+        type: 'NEW',
+        scope: 'Karsa 专属面具（提交任务后触发）',
+        after: '桌面只有 1 项任务时：+20 进度、+20 理解度并向抽屉溅射 15% · 禁止换牌，休息必出负面，桌面超过 1 项任务时 +3 压力',
+        reason: '鼓励玩家专注处理单一优先任务，惩罚同时堆积过多任务。',
+      },
+      {
+        name: 'Mask of Greed',
+        type: 'NEW',
+        scope: 'Karsa 专属面具（愉悦不少于 8 时触发）',
+        after: '手牌上限扩充至 5 张且理解度翻倍 · 禁止休息与换牌，且体力锁定为 4',
+        reason: '通过牺牲休息空间换取丰富的选牌余地与理解度爆发。',
+      },
+      {
+        name: 'Mask of Sloth',
+        type: 'NEW',
+        scope: 'Karsa 专属面具（体力不超过 3 时触发）',
+        after: '卡牌体力消耗降为 0，休息恢复体力与愉悦翻倍 · 获得的进度减少 60%',
+        reason: '在体力见底时充当安全阀，帮助 Karsa 顺利喘息回血。',
+      },
+      {
+        name: 'Mask of Gluttony',
+        type: 'NEW',
+        scope: 'Karsa 专属面具（换牌后触发）',
+        after: '打出 1 张卡即可同时执行最多 3 张卡 · 需同时承担手牌中叠加的体力消耗、最高压力与最差愉悦',
+        reason: '支持一回合三连动的高燃操作，同时合理结算叠加的手牌代价。',
+      },
+      {
+        name: 'Mask of Envy',
+        type: 'NEW',
+        scope: 'Karsa 专属面具（存在 0% 任务时触发）',
+        after: '进度在 0–25% 翻倍、26–50% 提升 50% · 51–75% 减半，超过 75% 后不再增加进度',
+        reason: '鼓励新任务快速起步，并考验玩家在收尾前适时切换面具。',
+      },
+      {
+        name: 'Mask of Lust',
+        type: 'NEW',
+        scope: 'Karsa 专属面具（所有任务均在桌面时触发）',
+        after: '每有 1 点愉悦提供 +25% 进度与 +25% 理解度（每张卡 +1 愉悦） · 出牌后剩余体力直接归零',
+        reason: '将高昂心情转化为惊人的产出爆发，代价是耗尽全部剩余体力。',
+      },
+      {
+        name: 'Memorabilia',
+        type: 'REWORK',
+        scope: 'Senja 专属消极思绪卡',
+        after: '普通状态：-3 愉悦并锁定手牌 2 阶段 · 反刍状态：赋予永久记忆标签（效果 3 倍，但若压力高于体力消耗则用后永久销毁）',
+        reason: '让负面记忆带有高能诅咒感：收益翻至 3 倍，但代价是卡牌用后焚毁。',
+      },
+      {
+        name: 'Claustrophobia',
+        type: 'NEW',
+        scope: 'Senja 专属消极思绪卡',
+        after: '普通状态：下阶段仅抽 1 张干净的学习卡 · 反刍状态：立即销毁手中所有学习卡与逻辑谬误卡',
+        reason: '模拟压抑焦躁时的视野收窄，同时也公平清理手牌中的谬误卡。',
+      },
+      {
+        name: 'Learned Helplessness',
+        type: 'NEW',
+        scope: 'Senja 专属消极思绪卡',
+        after: '普通状态：体力锁定为 3 持续 2 阶段 · 反刍状态：下阶段体力变为 10 并强制出 1 张卡（强行反抗会使体力归零）',
+        reason: '考验玩家是顺从低谷节奏，还是不顾体力透支强行反击。',
+      },
+      {
+        name: 'Avoidant',
+        type: 'ADJUST',
+        scope: 'Senja 专属消极思绪卡',
+        after: '普通状态：下阶段没有学习卡 · 反刍状态：将桌面任务退回抽屉、+2 压力，并使最多 2 项普通任务 -20 进度（不影响毕业论文）',
+        reason: '突出逃避日常任务的代价，同时保护毕业论文进度不被误伤。',
+      },
+      {
+        name: 'Titled',
+        type: 'NEW',
+        scope: 'Senja 专属消极思绪卡',
+        after: '普通状态：禁用卡牌特殊效果 2 阶段 · 反刍状态：随机附加 5 种永久负面标签之一',
+        reason: '体现 Senja 陷入反刍时过往负面评价带来的长期心理负担。',
+      },
+      {
+        name: 'Ivy Lee Method',
+        type: 'REWORK',
+        scope: '体力消耗、次日折扣与目标',
+        before: '消耗 0 体力 · +2 愉悦 · -2 压力 · 次日体力半价 · 全部任务 +10 进度',
+        after: '消耗 2 体力 · +1 愉悦 · -1 压力 · 次日体力消耗 -1 · 选定 1 项任务 +6 进度',
+        reason: '避免无限零消耗循环，让奖励集中服务于玩家最优先的任务。',
+      },
+      {
+        name: 'Biological Prime Time',
+        type: 'REWORK',
+        scope: '使用次数与四时段平衡',
+        before: '消耗 0 体力且整个学期不限使用次数',
+        after: '每章限用 1 次 · 出现概率极低 · 早中晚夜四时段收益重新平衡',
+        reason: '防止零费卡被无限刷取，同时保留生理节律的特色机制。',
+      },
+      {
+        name: 'All-Nighter Cramming',
+        type: 'ADJUST',
+        scope: '普通任务与毕业论文产出',
+        before: '普通任务 +100 进度 · 毕业论文（85% 以下）+40 进度',
+        after: '普通任务 +70 进度 · 毕业论文（85% 以下）+30 进度（仍为每学期限 1 次）',
+        reason: '保持这张急救牌的高强度，同时避免一键直接清完一整项任务。',
+      },
+      {
+        name: 'Ulysses Pact',
+        type: 'ADJUST',
+        scope: '夜晚进度倍率',
+        before: '夜晚所有进度乘以 2.5 倍（+150%）',
+        after: '夜晚所有进度乘以 2.0 倍（+100%）——依旧支持无上限叠加',
+        reason: '下调基础倍率以与其他卡牌对齐，同时保留自由叠加的爽感。',
+      },
+      {
+        name: 'Rule of 85',
+        type: 'ADJUST',
+        scope: '卡牌名称与基础数值',
+        before: '原名 The 85% Rule · +25 进度 · +3 压力',
+        after: '更名为 Rule of 85 · +22 进度 · +4 压力 · 每章限用 1 次',
+        reason: '避免与毕业论文 85% 提交规则混淆，并平衡其进度效率。',
+      },
+      {
+        name: 'SQ3R Method',
+        type: 'ADJUST',
+        scope: '稀有度与基础进度',
+        before: '出现概率中等 · 基础 +18 进度',
+        after: '出现概率较低 · 基础 +15 进度（+8 理解度不变）',
+        reason: '让这张夜间学习卡的数值与其稀有度更加匹配。',
+      },
+      {
+        name: 'Study Group',
+        type: 'ADJUST',
+        scope: '学习产出与闲聊概率',
+        before: '+7 理解度 · +12 进度 · 闲聊概率 20% / 35%',
+        after: '+6 理解度 · +10 进度 · 闲聊概率 25% / 40%',
+        reason: '平衡跨课程协同收益，避免全面压制单人学习卡。',
+      },
+      {
+        name: 'Rubber Duck Debugging',
+        type: 'ADJUST',
+        scope: '体力与压力消耗',
+        before: '消耗 4 体力 · 0 压力 · 理解度翻倍',
+        after: '消耗 5 体力 · +1 压力 · 理解度翻倍',
+        reason: '为理解度翻倍效果增加更合理的资源成本。',
+      },
+      {
+        name: 'Seinfeld Strategy',
+        type: 'BUFF',
+        scope: '消耗、愉悦与连击奖励',
+        before: '消耗 3 体力 · -2 愉悦 · +2 压力',
+        after: '消耗 2 体力 · 0 愉悦 · +1 压力 · 连续打出 2 次以上额外 +2 进度',
+        reason: '取消愉悦惩罚，让每日坚持打卡的玩法更顺手。',
+      },
+      {
+        name: 'Metode Feynman',
+        type: 'BUFF',
+        scope: '体力减免与冷静奖励',
+        before: '消耗 6 体力',
+        after: '消耗 5 体力 · 若压力不超过 3 则立即额外 +2 理解度',
+        reason: '降低使用门槛，并奖励保持冷静的思考状态。',
+      },
+      {
+        name: 'Zeigarnik Effect',
+        type: 'BUFF',
+        scope: '开局进度与压力',
+        before: '基础 +10 进度 · +4 压力',
+        after: '基础 +12 进度 · +3 压力',
+        reason: '在课程理解度较低时更有力地打破开局拖延僵局。',
+      },
+      {
+        name: 'Task Chunking',
+        type: 'BUFF',
+        scope: '心情负担减轻',
+        before: '拆分任务为 3 份时减少 2 点愉悦',
+        after: '拆分任务时仅减少 1 点愉悦',
+        reason: '降低愉悦消耗，让新手玩家更愿意使用拆解大任务的策略。',
+      },
+      {
+        name: 'Leitner System',
+        type: 'BUFF',
+        scope: '1 至 3 号盒理解度提升',
+        before: '基础 +8 理解度（1/2/3 号盒：+8、+13、+18）',
+        after: '基础 +9 理解度（1/2/3 号盒：+11、+16、+21）',
+        reason: '强化间隔重复在前三个阶段的早期收益。',
+      },
+      {
+        name: 'Blurting',
+        type: 'BUFF',
+        scope: '减轻压力',
+        before: '+4 压力',
+        after: '+3 压力',
+        reason: '缓解快速回忆练习带来的心理压力。',
+      },
+      {
+        name: 'Premortem',
+        type: 'BUFF',
+        scope: '心情代价降低',
+        before: '-4 愉悦',
+        after: '-3 愉悦',
+        reason: '降低高压力救援卡的愉悦门槛，使其更值得选择。',
+      },
+      {
+        name: 'Side Hustle',
+        type: 'REWORK',
+        scope: '随机结果与使用上限',
+        before: '全部为正面结果，且有极小概率直接代写拿 A-',
+        after: '可能随机到轻微的 -1 愉悦 · 移除代写 A- 效果 · 每章限用 1 次',
+        reason: '消除极端运气波动，并与其他专属卡保持一致的上限规则。',
+      },
+      {
+        name: 'Spaced Echo',
+        type: 'ADJUST',
+        scope: '延迟返手稳定性',
+        before: '跳过早晨阶段时偶尔无法准时回到手牌',
+        after: '即使跳过早晨阶段，也保证在整整 2 天后准确回到手中',
+        reason: '确保延迟返手的倒计时始终准确且可在顶栏追踪。',
+      },
+      {
+        name: '实体卡面文案精简',
+        type: 'ADJUST',
+        scope: '8 张技巧卡（10-Minute Rule、Eat That Frog!、Interleaving、Leitner、Prime Time、Adapt、Revival 与 The Devil Himself）',
+        after: '全部精简为不含数学公式的 1 句简明描述',
+        before: '部分卡牌正面包含两句较长的说明文字',
+        reason: '让玩家一眼就能看懂卡牌动作，详细数值统一放在详情面板中。',
+      },
+    ],
+  },
+  app: {
+    headline: '把抗拖延习惯带进真实的大学生活',
+    summary:
+      '除了这款模拟游戏，我们还提供免费、无广告的 Jadwal-In 网页助手，所有课表与任务数据均保存在你的本地设备中。',
+    features: [
+      {
+        title: '学分课表与每日日程',
+        desc: '在清爽的每日视图中记录上课时间、教室与作业截止日期。',
+      },
+      {
+        title: '大任务拆解防慌张',
+        desc: '像游戏里的 Task Chunking 一样把论文和大项目拆成小步，告别无从下手。',
+      },
+      {
+        title: '轻量运行与本地隐私',
+        desc: '直接在手机或电脑浏览器打开即可使用，无需注册账号，绝无追踪与广告。',
+      },
+    ],
+    cardTitle: 'Jadwal-In 网页应用',
+    cardSub: '大学生日程与任务管理助手',
+    quote:
+      '“用游戏中同样的学习策略，提前规划真实课程表并稳步推进每一项重要作业。”',
+    transparencyText: '100% 免费 · 无广告 · 打开浏览器即可直接使用，无需安装。',
+    ctaLabel: '打开 Jadwal-In 应用',
+    urlLabel: 'app.jadwalin.xyz',
+  },
 };

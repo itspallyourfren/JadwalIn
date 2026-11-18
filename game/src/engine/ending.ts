@@ -27,9 +27,10 @@ export const resolveEnding = (
     return 'END_08'
   }
 
-  // Cari status Tugas Akhir
-  const finalProject = state.activeTasks.find((t) => t.scale === 'Tugas Akhir')
-  const isFinalProjectDone = finalProject?.status === 'COMPLETED'
+  // Cari status Tugas Akhir (mendukung 2 TA berurutan seperti Seruni CHR-13)
+  const finalProjects = state.activeTasks.filter((t) => t.scale === 'Tugas Akhir')
+  const isFinalProjectDone =
+    finalProjects.length > 0 && finalProjects.every((t) => t.status === 'COMPLETED')
   const isCelyn = state.characterId === 'CHR-03'
 
   // TA tidak tuntas & tidak memenuhi syarat clutch submit (atau Celyn yang dilarang clutch submit)

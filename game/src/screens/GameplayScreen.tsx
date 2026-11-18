@@ -15,15 +15,28 @@ import { GameplayTopBar } from '../components/GameplayTopBar';
 import { AnnaFloatingCompanion } from '../components/AnnaFloatingCompanion';
 import { PinnedTasksDocket } from '../components/PinnedTasksDocket';
 import { LectureSlot } from '../components/LectureSlot';
+import { SeruniScoreTray } from '../components/SeruniScoreTray';
+import { SenjaCameraTray } from '../components/SenjaCameraTray';
+import { SenjaAlbumModal } from '../components/SenjaAlbumModal';
 import { TutorialGuide } from '../components/TutorialGuide';
 import type { TabType } from '../components/DeckViewerModal';
 import { getClosingPhaseCard } from '../data/closingPhaseCards';
-import { getFallacyCard } from '../data/fallacyCards';
+import { getFallacyCard, isFallacyCard } from '../data/fallacyCards';
+import { getSenjaNegativeThoughtCard, isSenjaNegativeThoughtCard } from '../data/senjaCards';
+import { resolveSenjaMemoryTagStatus } from '../engine/senjaMechanics';
+import { KARSA_MASK_ICONS } from '../data/assetMap';
+import {
+  KARSA_FINALE_ACADEMIC_VISUAL_CAP,
+  KARSA_FINALE_TURNS,
+  KARSA_FINALE_VITALITY_VISUAL_CAP,
+} from '../data/constants';
+import { KARSA_SINS_META } from '../data/karsaCards';
+import { canKarsaRest, canKarsaReroll } from '../engine/karsaMechanics';
 import teknikJson from '../data/teknik.json';
-import type { ActiveRunState, Phase, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
+import type { ActiveRunState, KarsaSinId, Phase, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
 import { calcMentalBurden, calcTensionMetrics, getChapter, getSkippedPhasesBetween, getTaskEffectiveRemainingBabak } from '../engine/formula';
 import { isTechniquePlayable, sanitizeDeckPiles } from '../engine/deck';
-import { calcEffectiveCardStats, checkIsPreviousActionStudy } from '../engine/technique';
+import { calcEffectiveCardEnergy, calcEffectiveCardStats, checkIsPreviousActionStudy } from '../engine/technique';
 import { t, tPhase, tCourse } from '../engine/i18n';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
@@ -49,6 +62,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const setSelectedTaskIdStore = useGameStore((s) => s.setSelectedTaskId);
   const turnInTask = useGameStore((s) => s.turnInTask);
   const submitClutchFinalProject = useGameStore((s) => s.submitClutchFinalProject);
+  const captureSenjaPhoto = useGameStore((s) => s.captureSenjaPhoto);
+  const triggerSenjaNostalgia = useGameStore((s) => s.triggerSenjaNostalgia);
 
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [isPauseOpen, setPauseOpen] = useState(false);
@@ -68,6 +83,81 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const [floatingItems, setFloatingItems] = useState<FloatingItem[]>([]);
   const [isLectureTransitioning, setIsLectureTransitioning] = useState(false);
   const [interludeMessage, setInterludeMessage] = useState<string | null>(null);
+  const [senjaAlbumModalMode, setSenjaAlbumModalMode] = useState<'view' | 'nostalgia' | null>(null);
+  const [showSenjaFlash, setShowSenjaFlash] = useState(false);
+  const [showSenjaRewindCutscene, setShowSenjaRewindCutscene] = useState(false);
+
+  const prevSenjaRunSeedRef = useRef<number | null>(null);
+  const prevSenjaFlashSeqRef = useRef<number>(run?.senjaLastCaptureFlashSeq ?? 0);
+  const prevSenjaCutsceneSeqRef = useRef<number>(run?.senjaNostalgiaCutsceneSeq ?? 0);
+  const prevKarsaIdRef = useRef<number>(run?.karsaIdStacks ?? 0);
+  const prevKarsaFinaleRef = useRef<boolean>(Boolean(run?.karsaIsInFinale));
+
+  useEffect(() => {
+    if (!run || run.characterId !== 'CHR-15') return;
+    if ((run.karsaIdStacks ?? 0) > prevKarsaIdRef.current) {
+      soundManager.playKarsaMaskSwitch();
+    }
+    prevKarsaIdRef.current = run.karsaIdStacks ?? 0;
+  }, [run?.characterId, run?.karsaIdStacks]);
+
+  const [showKarsaCurtainReset, setShowKarsaCurtainReset] = useState(false);
+
+  useEffect(() => {
+    if (!run || run.characterId !== 'CHR-15') return;
+    const isFin = Boolean(run.karsaIsInFinale);
+    if (isFin !== prevKarsaFinaleRef.current) {
+      soundManager.playKarsaFinaleBurst();
+      if (prevKarsaFinaleRef.current && !isFin) {
+        setShowKarsaCurtainReset(true);
+        const timer = window.setTimeout(() => setShowKarsaCurtainReset(false), 920);
+        prevKarsaFinaleRef.current = isFin;
+        return () => window.clearTimeout(timer);
+      }
+    }
+    prevKarsaFinaleRef.current = isFin;
+  }, [run?.characterId, run?.karsaIsInFinale]);
+
+  const [karsaMaskTriggerFx, setKarsaMaskTriggerFx] = useState<{ sin: KarsaSinId; key: number } | null>(null);
+
+  useEffect(() => {
+    if (!karsaMaskTriggerFx) return;
+    const timer = window.setTimeout(() => setKarsaMaskTriggerFx(null), 950);
+    return () => window.clearTimeout(timer);
+  }, [karsaMaskTriggerFx]);
+
+  useEffect(() => {
+    if (!run) return;
+    if (prevSenjaRunSeedRef.current !== run.seed) {
+      prevSenjaRunSeedRef.current = run.seed;
+      prevSenjaFlashSeqRef.current = run.senjaLastCaptureFlashSeq ?? 0;
+      prevSenjaCutsceneSeqRef.current = run.senjaNostalgiaCutsceneSeq ?? 0;
+      return;
+    }
+    const flashSeq = run.senjaLastCaptureFlashSeq ?? 0;
+    if (flashSeq > prevSenjaFlashSeqRef.current) {
+      prevSenjaFlashSeqRef.current = flashSeq;
+      setShowSenjaFlash(true);
+      const timer = window.setTimeout(() => setShowSenjaFlash(false), 360);
+      return () => window.clearTimeout(timer);
+    }
+  }, [run?.seed, run?.senjaLastCaptureFlashSeq]);
+
+  useEffect(() => {
+    if (!run) return;
+    const cutSeq = run.senjaNostalgiaCutsceneSeq ?? 0;
+    if (cutSeq > prevSenjaCutsceneSeqRef.current) {
+      prevSenjaCutsceneSeqRef.current = cutSeq;
+      setSelectedCardId(null);
+      setSelectedCardIndex(null);
+      setHoveredCardId(null);
+      setHoveredCardIndex(null);
+      setIsRestSelected(false);
+      setShowSenjaRewindCutscene(true);
+      const timer = window.setTimeout(() => setShowSenjaRewindCutscene(false), 2600);
+      return () => window.clearTimeout(timer);
+    }
+  }, [run?.senjaNostalgiaCutsceneSeq]);
 
   // Auto-dismiss interlude toast banner after 3.5 seconds
   useEffect(() => {
@@ -108,7 +198,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     if (!run?.hand) return false;
     const allTek = teknikJson as TechniqueData[];
     const allowed = isTutorialMode ? 'TEK_01' : null;
-    return run.hand.some((id) => {
+    return run.hand.some((id, idx) => {
       const c = allTek.find((t) => t.id === id) ?? getFallacyCard(id) ?? getClosingPhaseCard(id);
       const isFree =
         (id === 'TEK_32' && isStudyPrevAction) ||
@@ -121,7 +211,12 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         targetTaskScale: selectedTask?.scale,
         targetCourseUnderstanding,
       };
-      return c ? isTechniquePlayable(c, run.stats.energy, run.phase, hasTa, allowed, run.characterId, isFree, undefined, cardContext) : false;
+      const karsaMaskOverride =
+        run.characterId === 'CHR-15' && !run.karsaIsInFinale
+          ? (run.karsaHandMasks?.[idx] ?? null)
+          : null;
+      const effE = c ? calcEffectiveCardEnergy(c, run, run.selectedTaskId, isFree, karsaMaskOverride) : undefined;
+      return c ? isTechniquePlayable(c, run.stats.energy, run.phase, hasTa, allowed, run.characterId, isFree, effE, cardContext) : false;
     });
   }, [run, hasTa, isTutorialMode, isStudyPrevAction, hasAnyLowProgressTask]);
 
@@ -199,18 +294,20 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const isTargetTaskLowProgress = Boolean(targetTask && targetTask.targetProgress > 0 && targetTask.progress / targetTask.targetProgress < 0.25);
   const isTek31Free = targetTask ? isTargetTaskLowProgress : hasAnyLowProgressTask;
   const chapter = run ? getChapter(run.cycle) : 1;
-  const selectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? getFallacyCard(selectedCardId) ?? getClosingPhaseCard(selectedCardId) ?? null;
+  const selectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === selectedCardId) ?? getFallacyCard(selectedCardId) ?? getClosingPhaseCard(selectedCardId) ?? getSenjaNegativeThoughtCard(selectedCardId) ?? null;
   const isOverlayOpen = Boolean(
     isSidebarOpen || isPauseOpen || isDraftOpen || isThinningOpen ||
     isDeckOpen || isLogOpen || isTargetModalOpen || turnInTaskTarget ||
+    senjaAlbumModalMode !== null || showSenjaRewindCutscene ||
     run?.lectureActive || run?.pendingEventId || run?.pendingPinSwapTaskId ||
-    run?.pendingTaskArrival || run?.pendingOptionalTaskOffer || run?.pendingCompetitionContinue || run?.pendingEndgameChoice
+    run?.pendingTaskArrival || run?.pendingOptionalTaskOffer || run?.pendingCompetitionContinue ||
+    run?.pendingEndgameChoice || run?.modalQueue?.includes('KARSA_FINALE')
   );
   useEffect(() => { if (isOverlayOpen) setHoveredCardId(null); }, [isOverlayOpen]);
   const validHoveredCardId = !isOverlayOpen && hoveredCardId && run?.hand.includes(hoveredCardId) ? hoveredCardId : null;
   const validSelectedCardId = !isOverlayOpen && selectedCardId && run?.hand.includes(selectedCardId) ? selectedCardId : null;
   const inspectedCardId = validHoveredCardId ?? validSelectedCardId ?? (isTutorialMode && !isOverlayOpen ? 'TEK_01' : null);
-  const inspectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === inspectedCardId) ?? getFallacyCard(inspectedCardId) ?? getClosingPhaseCard(inspectedCardId) ?? null;
+  const inspectedCard = (teknikJson as TechniqueData[]).find((t) => t.id === inspectedCardId) ?? getFallacyCard(inspectedCardId) ?? getClosingPhaseCard(inspectedCardId) ?? getSenjaNegativeThoughtCard(inspectedCardId) ?? null;
 
   const handleSelectTask = useCallback((id: TaskId) => {
     soundManager.playSfx('click');
@@ -306,29 +403,41 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
     setHoveredCardId(null);
   }, []);
 
+  const isSenjaTitledActive =
+    run?.characterId === 'CHR-14' &&
+    (run?.senjaRuminationTurnsLeft ?? 0) === 0 &&
+    (run?.senjaTitledFlatOnlyTurns ?? 0) > 0;
+
   // Preview Task Objectives (Understanding & Progress) for PinnedTasksDocket
+  const selectedKarsaMaskOverride =
+    run?.characterId === 'CHR-15' && !run?.karsaIsInFinale && selectedCardIndex !== null && selectedCardIndex !== undefined
+      ? (run.karsaHandMasks?.[selectedCardIndex] ?? null)
+      : null;
+
   const previewTaskDeltas = useMemo(() => {
-    if (!selectedCard || !run) return { understanding: undefined, progress: undefined };
-    const isFree = (selectedCard.id === 'TEK_32' && isStudyPrevAction) ||
-      (selectedCard.id === 'TEK_31' && isTek31Free) ||
+    if (!selectedCard || !run || (run.characterId === 'CHR-15' && run.karsaIsInFinale)) {
+      return { understanding: undefined, progress: undefined };
+    }
+    const isFree = (!isSenjaTitledActive && selectedCard.id === 'TEK_32' && isStudyPrevAction) ||
+      (!isSenjaTitledActive && selectedCard.id === 'TEK_31' && isTek31Free) ||
       (run.characterId === 'CHR-09' && selectedCard.id === 'TEK_38') ||
       selectedCard.id === 'TEK_36';
-    const effective = calcEffectiveCardStats(selectedCard, run, run.selectedTaskId, isFree);
+    const effective = calcEffectiveCardStats(selectedCard, run, run.selectedTaskId, isFree, selectedKarsaMaskOverride, selectedCardIndex ?? undefined);
     return {
       understanding: effective.understanding > 0 ? effective.understanding : undefined,
       progress: effective.progress > 0 ? effective.progress : undefined,
     };
-  }, [selectedCard, run, isStudyPrevAction, isTek31Free]);
+  }, [selectedCard, run, isStudyPrevAction, isTek31Free, isSenjaTitledActive, selectedKarsaMaskOverride]);
   const previewDeltas = useMemo(() => {
     if (selectedCard) {
       if (selectedCard.id === 'TEK_38') return undefined;
       if (run) {
         const isFreeCard =
-          (selectedCard.id === 'TEK_32' && isStudyPrevAction) ||
-          (selectedCard.id === 'TEK_31' && isTek31Free) ||
+          (!isSenjaTitledActive && selectedCard.id === 'TEK_32' && isStudyPrevAction) ||
+          (!isSenjaTitledActive && selectedCard.id === 'TEK_31' && isTek31Free) ||
           (run.characterId === 'CHR-09' && selectedCard.id === 'TEK_38') ||
           selectedCard.id === 'TEK_36';
-        const effective = calcEffectiveCardStats(selectedCard, run, run.selectedTaskId, isFreeCard);
+        const effective = calcEffectiveCardStats(selectedCard, run, run.selectedTaskId, isFreeCard, selectedKarsaMaskOverride, selectedCardIndex ?? undefined);
         return {
           energy: effective.energy !== 0 ? effective.energy : undefined,
           joy: effective.joy !== 0 ? effective.joy : undefined,
@@ -348,12 +457,41 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       return { energy: Math.min(restEng, 10 - run.stats.energy), stress: -2 };
     }
     return undefined;
-  }, [selectedCard, isRestSelected, run, isStudyPrevAction, isTek31Free]);
+  }, [selectedCard, isRestSelected, run, isStudyPrevAction, isTek31Free, isSenjaTitledActive, selectedKarsaMaskOverride]);
+
+  const floatBatchSeqRef = useRef(0);
+  const floatTimeoutsRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    return () => {
+      floatTimeoutsRef.current.forEach((id) => window.clearTimeout(id));
+      floatTimeoutsRef.current = [];
+    };
+  }, []);
 
   const triggerFloatingNotification = useCallback((newItems: Omit<FloatingItem, 'id' | 'batchId'>[]) => {
-    const batchId = `b-${Date.now()}`;
-    const itemsWithId: FloatingItem[] = newItems.map((item, idx) => ({ ...item, id: `${batchId}-${idx}`, batchId }));
-    setFloatingItems((prev) => [...prev, ...itemsWithId]);
+    const immediate: Omit<FloatingItem, 'id' | 'batchId'>[] = [];
+    const staggered: Omit<FloatingItem, 'id' | 'batchId'>[] = [];
+    for (const item of newItems) {
+      if (typeof item.staggerMs === 'number' && item.staggerMs > 0) staggered.push(item);
+      else immediate.push(item);
+    }
+
+    if (immediate.length > 0) {
+      floatBatchSeqRef.current += 1;
+      const batchId = `b-${Date.now()}-${floatBatchSeqRef.current}`;
+      const itemsWithId: FloatingItem[] = immediate.map((item, idx) => ({ ...item, id: `${batchId}-${idx}`, batchId }));
+      setFloatingItems((prev) => [...prev, ...itemsWithId]);
+    }
+
+    for (const item of staggered) {
+      const timerId = window.setTimeout(() => {
+        floatBatchSeqRef.current += 1;
+        const batchId = `b-${Date.now()}-${floatBatchSeqRef.current}`;
+        setFloatingItems((prev) => [...prev, { ...item, id: `${batchId}-0`, batchId }]);
+      }, item.staggerMs);
+      floatTimeoutsRef.current.push(timerId);
+    }
   }, []);
 
   // Track phase advancement and notify when phases are skipped (e.g. sleep, cards, or Sudoku repair)
@@ -567,7 +705,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         return;
       }
 
+      const playedMask =
+        s.run?.characterId === 'CHR-15' && !s.run.karsaIsInFinale && s.selectedCardIndex !== null
+          ? (s.run.karsaHandMasks?.[s.selectedCardIndex] ?? null)
+          : null;
       executePlayCard(s.selectedCardId, s.run?.selectedTaskId ?? undefined, s.selectedCardIndex ?? undefined);
+      if (playedMask) {
+        soundManager.playSfx('levelup');
+        setKarsaMaskTriggerFx({ sin: playedMask, key: Date.now() });
+      }
       const updatedRun = useGameStore.getState().currentRun;
       const cardLog = updatedRun?.actionHistory?.find((l) => l.type === 'CARD' && l.techniqueId === s.selectedCardId);
       if (cardLog) {
@@ -747,15 +893,17 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
   const tabletopSrc = useMemo(() => {
     if (isPiaLabActive) return '/assets/bg/tabletop_pia_lab.webp';
+    if (run?.characterId === 'CHR-15' && run.karsaIsInFinale) return '/assets/bg/tabletop_karsa_finale.webp';
     if (run?.characterId === 'CHR-09' && (run.isTheCourt || (run.courtCards && run.courtCards.length > 0))) return '/assets/bg/tabletop_rendra_the_court.webp';
     if (run?.characterId === 'CHR-08' && run.isCodeBlue) return '/assets/bg/tabletop_mahika_code_blue.webp';
     if (run?.characterId === 'CHR-11' && run.isStudioCharrette) return '/assets/bg/tabletop_nindya_studio.webp';
     return '/assets/bg/tabletop_game.webp';
-  }, [isPiaLabActive, run?.characterId, run?.isTheCourt, run?.courtCards, run?.isCodeBlue, run?.isStudioCharrette]);
+  }, [isPiaLabActive, run?.characterId, run?.karsaIsInFinale, run?.isTheCourt, run?.courtCards, run?.isCodeBlue, run?.isStudioCharrette]);
 
   const phaseWatermarkText = useMemo(() => {
     if (!run) return '';
     if (isPiaLabActive) return locale === 'zh' ? '实验室' : locale === 'ja' ? '研究室' : locale === 'es-MX' ? 'LABORATORIO' : locale === 'id' ? 'LABORATORIUM' : 'LABORATORY';
+    if (run.characterId === 'CHR-15' && run.karsaIsInFinale) return 'FINALE PERFORMANCE';
     if (isCourtActive) return run.courtVariant ? run.courtVariant.replace(/_/g, ' ').toUpperCase() : 'THE COURT';
     if (run.characterId === 'CHR-08' && (run.isCodeBlue || run.activeConditions?.some((c) => c.key === 'code_blue'))) return 'CODE BLUE';
     if (run.characterId === 'CHR-11' && (run.isStudioCharrette || run.activeConditions?.some((c) => c.key === 'studio_charrette'))) return 'STUDIO CHARRETTE';
@@ -814,23 +962,139 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         </span>
       </div>
 
-      {/* 2. TopBar & Left Academic Docket */}
-      <GameplayTopBar
-        run={run} targetTask={targetTask} chapter={chapter} mentalBurden={mentalBurden}
-        isTutorialMode={isTutorialMode} previewDeltas={previewDeltas} onSelectTaskId={handleSelectTask}
-        onOpenSidebar={handleOpenSidebar} onOpenPause={handleOpenPause} onTurnInClick={handleTurnInClick}
-      />
+      {/* 2. TopBar & Left Academic Docket (Fade to opacity-0 during Karsa Final Performance for clean stage) */}
+      {(() => {
+        const isKarsaFinaleStage = Boolean(run.characterId === 'CHR-15' && run.karsaIsInFinale);
+        const academicTotal = (run.karsaFinalePoolProgress ?? 0) + (run.karsaFinalePoolUnderstanding ?? 0);
+        const vitalityTotal = run.karsaFinalePoolVitality ?? 0;
+        const academicPct = Math.min(100, Math.round((academicTotal / KARSA_FINALE_ACADEMIC_VISUAL_CAP) * 100));
+        const vitalityPct = Math.min(100, Math.round((vitalityTotal / KARSA_FINALE_VITALITY_VISUAL_CAP) * 100));
+        const activeSin = run.karsaActiveMask ?? null;
+        const activeSinMeta = activeSin ? KARSA_SINS_META[activeSin] : null;
+        const dominance = run.karsaFinaleDominance ?? 'id';
+        const finaleActionNum = KARSA_FINALE_TURNS + 1 - Math.max(1, run.karsaFinaleTurnsLeft ?? 1);
 
-      <PinnedTasksDocket
-        run={run} isTutorialMode={isTutorialMode}
-        previewUnderstandingDelta={previewTaskDeltas.understanding}
-        previewProgressDelta={previewTaskDeltas.progress}
-        onSelectTaskId={handleSelectTask}
-        onOpenSidebar={handleOpenSidebar} onTurnInClick={handleTurnInClick}
-      />
+        return (
+          <>
+            <div className={`transition-opacity duration-300 ${isKarsaFinaleStage ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+              <GameplayTopBar
+                run={run} targetTask={targetTask} chapter={chapter} mentalBurden={mentalBurden}
+                isTutorialMode={isTutorialMode} previewDeltas={previewDeltas} onSelectTaskId={handleSelectTask}
+                onOpenSidebar={handleOpenSidebar} onOpenPause={handleOpenPause} onTurnInClick={handleTurnInClick}
+              />
 
-      {/* 3. Anna Reactive Companion Bubble in Upper Right */}
-      {!isTutorialMode && <AnnaFloatingCompanion />}
+              <PinnedTasksDocket
+                run={run} isTutorialMode={isTutorialMode}
+                previewUnderstandingDelta={previewTaskDeltas.understanding}
+                previewProgressDelta={previewTaskDeltas.progress}
+                onSelectTaskId={handleSelectTask}
+                onOpenSidebar={handleOpenSidebar} onTurnInClick={handleTurnInClick}
+              />
+            </div>
+
+            {isKarsaFinaleStage && (
+              <div className="absolute top-[11%] left-1/2 -translate-x-1/2 z-30 w-[92vw] max-w-[820px] pointer-events-none select-none">
+                <div className="relative bg-[#190C08]/95 border-2 border-[#D97706] shadow-[0_8px_0_#0D0503] px-5 sm:px-7 py-4 sm:py-5 space-y-4">
+                  {/* Sharp Theatrical Corner Brackets */}
+                  <span className="absolute -top-1 -left-1 w-3.5 h-3.5 border-t-4 border-l-4 border-[#FDE68A]" />
+                  <span className="absolute -top-1 -right-1 w-3.5 h-3.5 border-t-4 border-r-4 border-[#FDE68A]" />
+                  <span className="absolute -bottom-1 -left-1 w-3.5 h-3.5 border-b-4 border-l-4 border-[#FDE68A]" />
+                  <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 border-b-4 border-r-4 border-[#FDE68A]" />
+
+                  <div className="flex items-center justify-between gap-3 flex-wrap border-b border-[#D97706]/40 pb-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      {activeSin && activeSinMeta && (
+                        <div
+                          className="w-12 h-12 sm:w-14 sm:h-14 border-2 flex items-center justify-center p-1 bg-[#29140E] shrink-0"
+                          style={{ borderColor: activeSinMeta.borderHex }}
+                        >
+                          <img
+                            src={KARSA_MASK_ICONS[activeSin]}
+                            alt={activeSinMeta.label}
+                            className="w-9 h-9 sm:w-11 sm:h-11 object-contain"
+                            draggable={false}
+                          />
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <div className="text-base sm:text-xl font-black text-[#FAF6EE] tracking-wide uppercase truncate">
+                          {t('karsa.finaleBanner', { turns: finaleActionNum }, locale)}
+                          {activeSinMeta ? ` · ${activeSinMeta.label}` : ''}
+                        </div>
+                        <div className="text-xs sm:text-sm font-bold text-[#FDE68A] tracking-wide">
+                          {t(`karsa.sin_${activeSin ?? 'wrath'}_pos`, undefined, locale)}
+                        </div>
+                      </div>
+                    </div>
+                    <span className="px-3 py-1 bg-[#2C160E] border border-[#D97706] text-xs sm:text-sm font-black uppercase tracking-wider text-[#FDE68A] shrink-0">
+                      {t(`karsa.dominance_${dominance}`, undefined, locale)}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between text-xs sm:text-sm font-black text-[#FAF6EE] tracking-wide">
+                        <span>{t('karsa.finaleAcademicBarLabel', undefined, locale)}</span>
+                        <span className={academicTotal > KARSA_FINALE_ACADEMIC_VISUAL_CAP ? 'text-[#FDE68A]' : 'text-[#6EE7B7]'}>
+                          {academicTotal} / {KARSA_FINALE_ACADEMIC_VISUAL_CAP}
+                          {academicTotal > KARSA_FINALE_ACADEMIC_VISUAL_CAP ? ' · OVERDRIVE!' : ''}
+                        </span>
+                      </div>
+                      <div className="w-full h-4 sm:h-5 bg-[#2B1710] border-2 border-[#8C6D53] overflow-hidden">
+                        <div
+                          className="h-full transition-all duration-300"
+                          style={{
+                            width: `${academicPct}%`,
+                            backgroundColor: academicTotal > KARSA_FINALE_ACADEMIC_VISUAL_CAP ? '#D97706' : '#10B981',
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between text-xs sm:text-sm font-black text-[#FAF6EE] tracking-wide">
+                        <span>{t('karsa.finaleVitalityBarLabel', undefined, locale)}</span>
+                        <span className={vitalityTotal > KARSA_FINALE_VITALITY_VISUAL_CAP ? 'text-[#FDE68A]' : 'text-[#7DD3FC]'}>
+                          {vitalityTotal} / {KARSA_FINALE_VITALITY_VISUAL_CAP}
+                          {vitalityTotal > KARSA_FINALE_VITALITY_VISUAL_CAP ? ' · OVERCHARGE!' : ''}
+                        </span>
+                      </div>
+                      <div className="w-full h-4 sm:h-5 bg-[#2B1710] border-2 border-[#8C6D53] overflow-hidden">
+                        <div
+                          className="h-full transition-all duration-300"
+                          style={{
+                            width: `${vitalityPct}%`,
+                            backgroundColor: vitalityTotal > KARSA_FINALE_VITALITY_VISUAL_CAP ? '#D97706' : '#0EA5E9',
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </>
+        );
+      })()}
+
+      {/* 3. Anna Reactive Companion Bubble & Seruni Right-Side Musical Staff / Senja Camera Tray */}
+      {run.characterId === 'CHR-13' && !isPiaLabActive && (
+        <div className="absolute right-6 top-[128px] z-40 pointer-events-none">
+          <SeruniScoreTray run={run} />
+        </div>
+      )}
+      {run.characterId === 'CHR-14' && !isPiaLabActive && (
+        <div className="absolute right-6 top-[128px] z-30">
+          <SenjaCameraTray
+            run={run}
+            disabled={isOverlayOpen}
+            onCapturePhoto={captureSenjaPhoto}
+            onOpenAlbum={() => setSenjaAlbumModalMode('view')}
+            onOpenNostalgia={() => setSenjaAlbumModalMode('nostalgia')}
+          />
+        </div>
+      )}
+      {!isTutorialMode && !(run.characterId === 'CHR-15' && run.karsaIsInFinale) && <AnnaFloatingCompanion />}
 
       {/* 4. Center Desk: Tabletop Study Space & Card Fan */}
       {!isPiaLabActive && (
@@ -845,7 +1109,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
             <CardFan
               hand={run.hand} selectedCardId={selectedCardId} hoveredCardId={hoveredCardId}
               selectedCardIndex={selectedCardIndex} hoveredCardIndex={hoveredCardIndex}
-              currentEnergy={run.stats.energy} currentPhase={run.phase} characterId={run.characterId} isCodeBlue={run.isCodeBlue}
+              currentEnergy={run.stats.energy} currentStress={run.stats.stress} currentPhase={run.phase} characterId={run.characterId} isCodeBlue={run.isCodeBlue}
+              seruniHandNotes={run.seruniHandNotes} seruniIsScoreReady={run.seruniIsScoreReady}
               isStudyPrevAction={isStudyPrevAction}
               isTargetTaskLowProgress={isTek31Free}
               allowedCardId={isTutorialMode ? (selectedCardId === 'TEK_01' ? null : 'TEK_01') : undefined}
@@ -857,13 +1122,31 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
           {/* Action Controls: Tactile Anime Game Controls (Circle Reroll, Hero Execute, Circle Rest) */}
           <div id="tutorial-quick-actions" className="z-20 w-full flex items-center justify-center">
-            <GameplayBottomControls
-              rerollsLeft={isCourtActive ? 0 : run.rerollsLeft} isTutorialMode={isTutorialMode}
-              selectedCard={selectedCard} selectedCardId={selectedCardId} isRestSelected={isRestSelected}
-              isTimeBlocking={Boolean(run.activeConditions?.some((c) => c.key === 'buff_time_blocking'))}
-              hasPlayableCard={hasPlayableCard} isRestDisabled={isCourtActive}
-              onReroll={handleReroll} onExecute={handleExecute} onCancelSelection={handleCancelSelection} onToggleRest={handleToggleRest}
-            />
+            {(() => {
+              const karsaRestGuard = canKarsaRest(run, hasPlayableCard);
+              const karsaRerollGuard = canKarsaReroll(run, hasPlayableCard);
+              const rerollHint =
+                !karsaRerollGuard.allowed
+                  ? (karsaRerollGuard.reason === 'pride'
+                      ? t('karsa.rerollBlockedPride', undefined, locale)
+                      : t('karsa.rerollBlockedGreed', undefined, locale))
+                  : undefined;
+              const restHint =
+                !karsaRestGuard.allowed ? t('karsa.restBlockedGreed', undefined, locale) : undefined;
+              return (
+                <GameplayBottomControls
+                  rerollsLeft={isCourtActive ? 0 : run.rerollsLeft} isTutorialMode={isTutorialMode}
+                  selectedCard={selectedCard} selectedCardId={selectedCardId} isRestSelected={isRestSelected}
+                  isTimeBlocking={Boolean(run.activeConditions?.some((c) => c.key === 'buff_time_blocking'))}
+                  hasPlayableCard={hasPlayableCard}
+                  isRestDisabled={isCourtActive || !karsaRestGuard.allowed}
+                  isRerollDisabled={isCourtActive || !karsaRerollGuard.allowed}
+                  rerollDisabledHint={rerollHint}
+                  restDisabledHint={restHint}
+                  onReroll={handleReroll} onExecute={handleExecute} onCancelSelection={handleCancelSelection} onToggleRest={handleToggleRest}
+                />
+              );
+            })()}
           </div>
         </div>
       )}
@@ -872,11 +1155,39 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       <div id="tutorial-card-inspector" className="absolute right-24 bottom-72 z-30 pointer-events-none">
         <AnimatePresence>
           {inspectedCard && (() => {
-            const isFree = (inspectedCard.id === 'TEK_32' && isStudyPrevAction) ||
-              (inspectedCard.id === 'TEK_31' && isTek31Free) ||
+            const isFree = (!isSenjaTitledActive && inspectedCard.id === 'TEK_32' && isStudyPrevAction) ||
+              (!isSenjaTitledActive && inspectedCard.id === 'TEK_31' && isTek31Free) ||
               (run.characterId === 'CHR-09' && inspectedCard.id === 'TEK_38') ||
               inspectedCard.id === 'TEK_36';
-            const effectiveStats = calcEffectiveCardStats(inspectedCard, run, run.selectedTaskId, isFree);
+            const activeIdx =
+              hoveredCardIndex !== null && hoveredCardIndex !== undefined
+                ? hoveredCardIndex
+                : selectedCardIndex;
+            const karsaInspectedMask =
+              run.characterId === 'CHR-15' && !run.karsaIsInFinale && activeIdx !== null && activeIdx !== undefined
+                ? (run.karsaHandMasks?.[activeIdx] ?? null)
+                : run.characterId === 'CHR-15' && run.karsaIsInFinale
+                ? (run.karsaActiveMask ?? null)
+                : null;
+            const effectiveStats = calcEffectiveCardStats(inspectedCard, run, run.selectedTaskId, isFree, karsaInspectedMask, activeIdx ?? undefined);
+            const seruniNote =
+              run.characterId === 'CHR-13' && activeIdx !== null && activeIdx !== undefined
+                ? (run.seruniHandNotes?.[activeIdx] ?? null)
+                : null;
+            const isRum = run.characterId === 'CHR-14' && (run.senjaRuminationTurnsLeft ?? 0) > 0;
+            const isTechInspected = !isFallacyCard(inspectedCard.id) && !isSenjaNegativeThoughtCard(inspectedCard.id);
+            const senjaMemoryStatus =
+              isRum && run.senjaMemoryTaggedActive && isTechInspected
+                ? resolveSenjaMemoryTagStatus(run.stats.stress, effectiveStats.energy)
+                : null;
+            const isSenjaForcedCard =
+              isRum &&
+              isTechInspected &&
+              activeIdx !== null &&
+              activeIdx !== undefined &&
+              run.senjaHelplessnessForcedCardIdx === activeIdx;
+            const isSenjaClaustrum =
+              isRum && Boolean(run.senjaClaustrumActiveThisTurn) && !isSenjaNegativeThoughtCard(inspectedCard.id);
             return (
               <CardInspectorPanel
                 key="active-inspected-card"
@@ -885,6 +1196,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
                 isFree={isFree}
                 effectiveEnergy={effectiveStats.energy}
                 effectiveStats={effectiveStats}
+                seruniNote={seruniNote}
+                seruniIsScoreReady={run.characterId === 'CHR-13' && Boolean(run.seruniIsScoreReady)}
+                isSenjaRumination={run.characterId === 'CHR-14' ? isRum : undefined}
+                isSenjaTitledActive={isSenjaTitledActive}
+                senjaMemoryStatus={senjaMemoryStatus}
+                isSenjaForcedCard={isSenjaForcedCard}
+                isSenjaClaustrum={isSenjaClaustrum}
+                karsaMask={karsaInspectedMask}
+                isKarsaFinale={Boolean(run.characterId === 'CHR-15' && run.karsaIsInFinale)}
               />
             );
           })()}
@@ -935,6 +1255,56 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         )}
       </AnimatePresence>
 
+      {/* CHR-15 Karsa Finale Exit Curtain Close-then-Open Transition */}
+      <AnimatePresence>
+        {showKarsaCurtainReset && (
+          <div className="fixed inset-0 z-[126] pointer-events-none overflow-hidden">
+            <motion.div
+              initial={{ x: '-100%' }}
+              animate={{ x: ['-100%', '0%', '0%', '-100%'] }}
+              transition={{ duration: 0.9, times: [0, 0.36, 0.52, 1], ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-y-0 left-0 w-1/2 bg-[#3F0B13] border-r-4 border-[#D97706]"
+            />
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: ['100%', '0%', '0%', '100%'] }}
+              transition={{ duration: 0.9, times: [0, 0.36, 0.52, 1], ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-y-0 right-0 w-1/2 bg-[#3F0B13] border-l-4 border-[#D97706]"
+            />
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* CHR-15 Karsa Masked Card Trigger FX: Flat Color Screen Flash + Low-Opacity Floating Mask PNG */}
+      <AnimatePresence>
+        {karsaMaskTriggerFx && (
+          <React.Fragment key={karsaMaskTriggerFx.key}>
+            <motion.div
+              initial={{ opacity: 0.28 }}
+              animate={{ opacity: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.55, ease: 'easeOut' }}
+              className="absolute inset-0 z-[114] pointer-events-none"
+              style={{ backgroundColor: KARSA_SINS_META[karsaMaskTriggerFx.sin].accentHex }}
+            />
+            <motion.div
+              initial={{ opacity: 0.42, scale: 0.72, y: 24 }}
+              animate={{ opacity: [0.42, 0.34, 0], scale: [0.72, 1.08, 1.24], y: [24, -18, -54] }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.92, ease: 'easeOut' }}
+              className="absolute inset-0 z-[115] flex items-center justify-center pointer-events-none select-none"
+            >
+              <img
+                src={KARSA_MASK_ICONS[karsaMaskTriggerFx.sin]}
+                alt={KARSA_SINS_META[karsaMaskTriggerFx.sin].label}
+                className="w-[480px] h-[480px] object-contain"
+                draggable={false}
+              />
+            </motion.div>
+          </React.Fragment>
+        )}
+      </AnimatePresence>
+
       {/* Floating Action Numbers & Status FX */}
       <FloatingNumbersFx
         items={floatingItems}
@@ -972,6 +1342,99 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         onConfirmClutchTurnIn={() => { submitClutchFinalProject(); setTurnInTaskTarget(null); }}
         onSetInterludeMessage={setInterludeMessage}
       />
+
+      {run.characterId === 'CHR-14' && (
+        <SenjaAlbumModal
+          isOpen={senjaAlbumModalMode !== null}
+          mode={senjaAlbumModalMode ?? 'view'}
+          album={run.senjaAlbum ?? []}
+          filmRollsLeft={run.senjaFilmRollsLeft ?? 0}
+          onClose={() => setSenjaAlbumModalMode(null)}
+          onSelectNostalgiaPhoto={(photoId) => {
+            setSenjaAlbumModalMode(null);
+            triggerSenjaNostalgia(photoId);
+          }}
+        />
+      )}
+
+      {/* White Camera Shutter Flash Overlay for Senja [POTRET] */}
+      <AnimatePresence>
+        {showSenjaFlash && (
+          <motion.div
+            initial={{ opacity: 0.96 }}
+            animate={{ opacity: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.34, ease: 'easeOut' }}
+            className="fixed inset-0 z-[140] bg-white pointer-events-none"
+          />
+        )}
+      </AnimatePresence>
+
+      {/* 35mm Film Rewind Cutscene for Senja [NOSTALGIA] */}
+      <AnimatePresence>
+        {showSenjaRewindCutscene && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
+            onClick={() => setShowSenjaRewindCutscene(false)}
+            className="fixed inset-0 z-[145] bg-white flex flex-col items-center justify-between p-8 text-center cursor-pointer select-none touch-manipulation"
+          >
+            {/* Top 35mm Film Perforation Strip */}
+            <div aria-hidden="true" className="w-full max-w-4xl h-4 bg-[#120A07] border border-[#5C3D24] rounded-md px-4 flex items-center justify-between">
+              {Array.from({ length: 16 }).map((_, i) => (
+                <span key={`cut-top-${i}`} className="w-4 h-2 rounded-xs bg-[#FAF6EE]/30" />
+              ))}
+            </div>
+
+            {/* Darkroom Film Bezel + Vintage Parchment Memory Gate */}
+            <motion.div
+              initial={{ scale: 0.92, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+              className="max-w-2xl w-full bg-[#241711] border-2 border-[#B45309] rounded-2xl p-2.5 shadow-2xl"
+            >
+              <div className="relative bg-[#FAF6EE] border-2 border-[#D97706] rounded-xl px-10 py-8 space-y-4 text-[#2C1810]">
+                {/* Viewfinder L-Brackets */}
+                <span aria-hidden="true" className="absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-[#B45309]" />
+                <span aria-hidden="true" className="absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-[#B45309]" />
+                <span aria-hidden="true" className="absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-[#B45309]" />
+                <span aria-hidden="true" className="absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-[#B45309]" />
+
+                <div className="flex items-center justify-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#241711] border-2 border-[#D97706] text-[#FDE68A] flex items-center justify-center senja-reel-spin">
+                    <span className="text-base font-black">✦</span>
+                  </div>
+                  <div className="px-4 py-1 rounded-lg bg-[#241711] border border-[#B45309] text-xs font-black uppercase tracking-[0.2em] text-[#FDE68A]">
+                    {t('senja.cutsceneTag', undefined, locale)}
+                  </div>
+                </div>
+
+                <h2 className="text-4xl font-black text-[#2C1810] tracking-tight leading-tight">
+                  {t('senja.cutsceneTitle', { cycle: run.cycle, phase: tPhase(run.phase, locale) }, locale)}
+                </h2>
+                <p className="text-base font-semibold text-[#5C3A21] leading-relaxed">
+                  {t('senja.cutsceneDesc', undefined, locale)}
+                </p>
+
+                <div className="pt-2 flex justify-center">
+                  <span className="px-5 py-2.5 rounded-xl bg-[#FEF3C7] border-2 border-[#B45309] text-sm font-black uppercase tracking-wider text-[#78350F] flat-sheen">
+                    {t('senja.cutsceneTapSkip', undefined, locale)}
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Bottom 35mm Film Perforation Strip */}
+            <div aria-hidden="true" className="w-full max-w-4xl h-4 bg-[#120A07] border border-[#5C3D24] rounded-md px-4 flex items-center justify-between">
+              {Array.from({ length: 16 }).map((_, i) => (
+                <span key={`cut-bot-${i}`} className="w-4 h-2 rounded-xs bg-[#FAF6EE]/30" />
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* 8. Interactive Tutorial Guide & 1-Cycle Sandbox Controller */}
       {isTutorialMode && (

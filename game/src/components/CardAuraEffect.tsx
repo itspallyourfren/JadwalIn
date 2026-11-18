@@ -8,6 +8,9 @@ export interface CardAuraEffectProps {
   isPlayed?: boolean;
   isPlayable?: boolean;
   layer?: 'back' | 'front';
+  senjaMemoryStatus?: 'POSITIVE_3X' | 'NEGATIVE_EXHAUST' | null;
+  isSenjaForcedCard?: boolean;
+  isSenjaClaustrum?: boolean;
 }
 
 interface AshEmber {
@@ -46,6 +49,18 @@ const RENDRA_ASH_EMBERS: AshEmber[] = [
   { left: '76%', top: '18%', size: 4, duration: '2.2s', delay: '-0.6s', driftX: '18px', driftY: '-65px', color: '#FB923C', glow: '#EA580C' },
 ];
 
+// 8 lightweight gloomy black, pale white, and faded yellow motes for Senja (NEG_01..NEG_05)
+const SENJA_GLOOM_MOTES: AshEmber[] = [
+  { left: '16%', top: '82%', size: 5, duration: '2.6s', delay: '-0.2s', driftX: '-22px', driftY: '-125px', color: '#09090B', glow: 'none' },
+  { left: '84%', top: '76%', size: 5, duration: '3.0s', delay: '-1.0s', driftX: '24px', driftY: '-135px', color: '#FAFAFA', glow: 'none' },
+  { left: '12%', top: '46%', size: 4, duration: '2.4s', delay: '-1.7s', driftX: '-26px', driftY: '-85px', color: '#EAD628', glow: 'none' },
+  { left: '88%', top: '42%', size: 5, duration: '2.7s', delay: '-0.6s', driftX: '26px', driftY: '-90px', color: '#18181B', glow: 'none' },
+  { left: '48%', top: '90%', size: 6, duration: '3.1s', delay: '-2.0s', driftX: '6px', driftY: '-150px', color: '#09090B', glow: 'none' },
+  { left: '26%', top: '22%', size: 4, duration: '2.3s', delay: '-1.4s', driftX: '-16px', driftY: '-70px', color: '#F4F4F5', glow: 'none' },
+  { left: '74%', top: '24%', size: 4, duration: '2.5s', delay: '-0.3s', driftX: '16px', driftY: '-75px', color: '#FACC15', glow: 'none' },
+  { left: '62%', top: '86%', size: 4, duration: '2.8s', delay: '-1.6s', driftX: '14px', driftY: '-130px', color: '#EAD628', glow: 'none' },
+];
+
 export const CardAuraEffect: React.FC<CardAuraEffectProps> = ({
   cardId,
   isHovered = false,
@@ -57,9 +72,16 @@ export const CardAuraEffect: React.FC<CardAuraEffectProps> = ({
   const isBhumiAdapt = cardId === 'TEK_36';
   const isMahikaRevival = cardId === 'TEK_37';
   const isFabianHustle = cardId === 'TEK_23';
+  const isSenjaNegative = typeof cardId === 'string' && cardId.startsWith('NEG_');
 
-  // Zero DOM overhead for regular cards
-  if (!isRendraDevil && !isBhumiAdapt && !isMahikaRevival && !isFabianHustle) {
+  // Zero DOM/GPU overhead for regular technique cards during Rumination (badges alone denote active effects)
+  if (
+    !isRendraDevil &&
+    !isBhumiAdapt &&
+    !isMahikaRevival &&
+    !isFabianHustle &&
+    !isSenjaNegative
+  ) {
     return null;
   }
 
@@ -238,6 +260,41 @@ export const CardAuraEffect: React.FC<CardAuraEffectProps> = ({
               filter: 'blur(14px)',
             }}
           />
+        </div>
+      );
+    }
+
+    // E. SENJA NEGATIVE THOUGHTS (NEG_01..NEG_05): Lightweight Darkroom Rim Aura + 8 Motes (Zero Blur)
+    if (isSenjaNegative) {
+      return (
+        <div
+          className="pointer-events-none absolute -inset-4 z-0 overflow-visible transition-transform duration-300"
+          aria-hidden="true"
+        >
+          <div
+            className={`senja-gloom-backlight absolute inset-1.5 rounded-3xl border-2 border-[#EAD628]/45 bg-[#09090B]/55 transition-transform duration-300 ${
+              isIntensified ? 'scale-103' : 'scale-100'
+            }`}
+          />
+          {SENJA_GLOOM_MOTES.map((mote, i) => (
+            <span
+              key={`senja-gloom-${i}`}
+              className="ember-radial absolute rounded-full pointer-events-none"
+              style={
+                {
+                  left: mote.left,
+                  top: mote.top,
+                  width: `${mote.size}px`,
+                  height: `${mote.size}px`,
+                  backgroundColor: mote.color,
+                  '--dur': mote.duration,
+                  '--delay': mote.delay,
+                  '--drift-x': mote.driftX,
+                  '--drift-y': mote.driftY,
+                } as React.CSSProperties
+              }
+            />
+          ))}
         </div>
       );
     }
@@ -492,6 +549,48 @@ export const CardAuraEffect: React.FC<CardAuraEffectProps> = ({
           >
             ★
           </div>
+        </div>
+      );
+    }
+
+    // D. SENJA NEGATIVE THOUGHTS (NEG_01..NEG_05): Lightweight Monochrome Bling-Bling (Zero drop-shadow / mix-blend)
+    if (isSenjaNegative) {
+      const blings = [
+        { top: '20%', left: '18%', size: 19, dark: false, dur: '2.0s', delay: '-0.2s' },
+        { top: '30%', left: '78%', size: 22, dark: true, dur: '2.4s', delay: '-1.1s' },
+        { top: '54%', left: '24%', size: 18, dark: true, dur: '2.2s', delay: '-0.7s' },
+        { top: '74%', left: '72%', size: 20, dark: false, dur: '2.3s', delay: '-1.6s' },
+      ];
+      return (
+        <div
+          className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-2xl"
+          aria-hidden="true"
+        >
+          <div className="cyan-sheen absolute -inset-full">
+            <div
+              className="w-1/4 mx-auto h-full -skew-x-25"
+              style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.14)',
+              }}
+            />
+          </div>
+          {blings.map((b, idx) => (
+            <div
+              key={`senja-bling-${idx}`}
+              className={`${b.dark ? 'senja-bling-dark text-[#09090B]' : 'senja-bling-light text-white'} absolute font-black`}
+              style={
+                {
+                  top: b.top,
+                  left: b.left,
+                  fontSize: `${b.size}px`,
+                  '--bling-dur': b.dur,
+                  '--bling-delay': b.delay,
+                } as React.CSSProperties
+              }
+            >
+              ✦
+            </div>
+          ))}
         </div>
       );
     }

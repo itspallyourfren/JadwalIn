@@ -1,5 +1,5 @@
 // src/data/constants.ts - Balancing Constants & Thresholds
-import type { CompetitionTier, Grade, Phase, TaskScale } from './types'
+import type { CompetitionTier, Grade, KarsaSinId, Phase, SenjaNegativeThoughtId, TaskScale, TechniqueId } from './types'
 
 export const TOTAL_CYCLES = 16
 export const CYCLES_PER_CHAPTER = 4
@@ -8,6 +8,10 @@ export const PHASES: readonly Phase[] = ['Pagi', 'Siang', 'Sore', 'Malam'] as co
 export const STAT_MIN = 0
 export const STAT_MAX = 10
 export const UNDERSTANDING_CAP = 120
+export const UNDERSTANDING_CAP_SERUNI = 250
+export const UNDERSTANDING_CAP_SENJA = 300
+export const SERUNI_TA_COURSE = 'Komposisi & Orkestrasi Modern'
+export const SENJA_TA_COURSE = 'Sinematografi & Tata Kamera Analog'
 
 export const STARTER_DECK_SIZE = 7
 export const HAND_SIZE = 3
@@ -164,17 +168,98 @@ export const NINDYA_STUDIO_HANGOVER_MIN_STRESS = 5
 export const PIA_CHAPTER_CYCLES: readonly number[] = [1, 5, 9, 13] as const
 export const PIA_REACTION_DURATION_CYCLES = 4
 
+// --- CHR-13 Seruni (Seni Musik) ---
+export const SERUNI_NOTES = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'] as const
+export const SERUNI_BASE_NOTES = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La'] as const
+export const SERUNI_SCORE_MAX_SLOTS = 7
+export const SERUNI_HAND_NOTE_CHANCE = 0.60
+export const SERUNI_DISCORDANT_CHANCE = 0
+export const SERUNI_OVERCHARGE_JOY_CAP = 10
+export const SERUNI_EXPLOSION_ADRENALIN_STRESS = 2
+export const SERUNI_EXPLOSION_ADRENALIN_ENERGY = -4
+export const SERUNI_EXPLOSION_JOY_BONUS = 10
+export const SERUNI_EXPLOSION_OVERCHARGE_BONUS = 10
+export const SERUNI_POST_CONCERT_FATIGUE_TURNS = 4
+export const SERUNI_POST_CONCERT_REST_ENERGY_CAP = 1
+export const SERUNI_GUGUP_PANGGUNG_STRESS = 10
+export const SERUNI_NADA_HANGUS_KEEP_COUNT = 3
+export const SERUNI_NADA_HANGUS_JOY_PENALTY = 5
+export const SERUNI_NADA_HANGUS_STRESS_PENALTY = 3
+export const SERUNI_LECTURE_DISPENSATION_UNDERSTANDING = 20
+export const SERUNI_TA1_DEADLINE_CYCLE = 12
+export const SERUNI_TA1_TASK_ID = 'TSK-1319'
+export const SERUNI_TA2_TASK_ID = 'TSK-1320'
+export const SERUNI_SARASVATI_NOTE_STACK = 1
+export const SERUNI_SARASVATI_EXPLOSION_STACK = 3
+export const SERUNI_SARASVATI_PER_STACK = 1
+
+export const SERUNI_NOTE_BASE_EFFECTS = {
+  Do: 14, // +14 Understanding (active course)
+  Re: 2, // +2 Joy
+  Mi: 2, // -2 Stress
+  Fa: 25, // 25% Splash Progress to other active tasks
+  Sol: 16, // +16 Progress (target task)
+  La: 3, // +3 Energy
+} as const
+
+export const SERUNI_PERFECT_SCALE_BONUS = {
+  joy: 6,
+  stress: -4,
+  allCoursesUnderstanding: 25,
+} as const
+
+export function getSeruniResonanceMultiplier(count: number): number {
+  if (count <= 0) return 0
+  if (count === 1) return 1.0
+  if (count === 2) return 2.0
+  if (count === 3) return 3.5
+  if (count === 4) return 5.0
+  return 7.0
+}
+
+// --- CHR-14 Senja (Film & Fotografi Analog) ---
+export const SENJA_TA_TASK_ID = 'TSK-1426'
+export const SENJA_FILM_ROLLS_INIT = 5
+export const SENJA_ALBUM_MAX_SLOTS = 3
+export const SENJA_RESILIENCE_BASE_PCT = 1
+export const SENJA_RESILIENCE_REPEAT_EXTRA_PCT = 0.5
+export const SENJA_RESILIENCE_MAX_PCT = 80
+export const SENJA_ICEBERG_FLAT_BONUS = 2
+export const SENJA_RUMINATION_TURNS = 4
+export const SENJA_NEGATIVE_THOUGHT_NORMAL_CHANCE = 0.20
+export const SENJA_MEMORABILIA_LOCK_TURNS = 2
+export const SENJA_HELPLESSNESS_LOCK_TURNS = 2
+export const SENJA_TITLED_NORMAL_TURNS = 2
+export const SENJA_LIFESPAN_BONUS_BABAK = 12
+export const SENJA_BANNED_CARDS: readonly TechniqueId[] = [
+  'TEK_02',
+  'TEK_06',
+  'TEK_15',
+  'TEK_19',
+  'TEK_24',
+] as const
+export const SENJA_NEGATIVE_THOUGHT_IDS: readonly SenjaNegativeThoughtId[] = [
+  'NEG_01',
+  'NEG_02',
+  'NEG_03',
+  'NEG_04',
+  'NEG_05',
+] as const
+
 // ============================================================================
 // SISTEM TUGAS V2 & FASE PENUTUP CONSTANTS (SPEC_SISTEM_TUGAS_V2)
 // ============================================================================
 
 export const SOFT_CAP_ACTIVE_MANDATORY_TASKS = 4
-export const EARLY_COMPLETION_PHASE_BONUS = 850
+export const EARLY_COMPLETION_PHASE_BONUS = 250
 export const EARLY_COMPLETION_UNDERSTANDING_PER_PHASE = 2
 export const CLOSING_PHASE_UNDERSTANDING_MULT = 0.7
 export const CLOSING_PHASE_ENERGY_COST_MULT = 0.5
 export const CLOSING_STUDY_TARGET_UNDERSTANDING = 120
 export const CLOSING_STUDY_COMPLETION_SCORE_BONUS = 500
+export const OPTIONAL_TASK_COMPLETION_SCORE_BONUS = 250
+export const CANONICAL_CURRICULUM_SCORE_CAP = 8000
+export const CANONICAL_ACTIVE_COURSES = 4
 export const HOMECOMING_SKIP_CYCLES = 2
 export const CLOSING_PHASE_LIFE_QUALITY_CARDS = ['TEK_59', 'TEK_60'] as const
 
@@ -209,5 +294,36 @@ export const COMPETITION_TARGETS: Record<CompetitionTier, { understanding: numbe
   Nasional: { understanding: 60, progress: 85 },
   Internasional: { understanding: 80, progress: 100 },
 }
+
+// --- CHR-15 Karsa (Seni Teater · Seven Deadly Sins) ---
+export const KARSA_MASK_BASE_CHANCE = 0.21
+export const KARSA_MASK_BOOSTED_CHANCE = 0.35
+export const KARSA_MASK_BOOST_WEIGHT = 3
+export const KARSA_FP_THRESHOLD = 60
+export const KARSA_EGO_FP_PENALTY = 0
+export const KARSA_FINALE_TURNS = 7
+export const KARSA_FINALE_ID_DOM_MULT = 1.8
+export const KARSA_FINALE_SUPEREGO_BONUS_PER_TURN = 8
+export const KARSA_FINALE_EGO_INITIAL_VITALITY = 8
+export const KARSA_FINALE_ACADEMIC_VISUAL_CAP = 100
+export const KARSA_FINALE_VITALITY_VISUAL_CAP = 15
+export const KARSA_GREED_ENERGY_LOCK = 4
+export const KARSA_GREED_HAND_SIZE = 5
+export const KARSA_SLOTH_PROGRESS_MULT = 0.55
+export const KARSA_LUST_PER_JOY_RATE = 0.25
+export const KARSA_PRIDE_FLAT_BONUS = 25
+export const KARSA_PRIDE_SOLO_SPLASH_RATE = 0.2
+export const KARSA_PRIDE_OVERLOAD_STRESS = 3
+export const KARSA_WRATH_ENERGY_PENALTY = 2
+export const KARSA_SINS_ORDER: readonly KarsaSinId[] = [
+  'wrath',
+  'pride',
+  'greed',
+  'sloth',
+  'gluttony',
+  'envy',
+  'lust',
+] as const
+
 
 

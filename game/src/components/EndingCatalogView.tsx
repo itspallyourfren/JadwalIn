@@ -93,7 +93,7 @@ export const EndingCatalogView: React.FC = () => {
 
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[#8C6D52]">
+                    <span className="text-sm font-bold text-[#8C6D52]">
                       Ending {parseInt(ending.id.replace('END_', ''), 10)}
                     </span>
                     <span
@@ -106,7 +106,7 @@ export const EndingCatalogView: React.FC = () => {
                       {ending.category === 'Victory' ? t('endingCatalog.passBadge', undefined, locale) : t('endingCatalog.failBadge', undefined, locale)}
                     </span>
                   </div>
-                  <h4 className="text-sm font-extrabold text-[#3D2614] truncate mt-0.5">
+                  <h4 className="text-base font-extrabold text-[#3D2614] truncate mt-0.5">
                     {isUnlocked ? locEnding.title : t('endingCatalog.lockedName', undefined, locale)}
                   </h4>
                 </div>
@@ -165,13 +165,13 @@ export const EndingCatalogView: React.FC = () => {
 
           {/* Requirements Card */}
           <div className="p-4 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] space-y-2.5">
-            <span className="text-xs font-black text-[#5C3D24] uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles size={14} />
+            <span className="text-sm font-black text-[#5C3D24] uppercase tracking-wider flex items-center gap-1.5">
+              <Sparkles size={15} />
               <span>{t('endingCatalog.reqTitle', undefined, locale)}</span>
             </span>
 
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="p-2 rounded-lg bg-[#F4EBE1] border border-[#D4C3A3] flex justify-between">
+            <div className="grid grid-cols-2 gap-2 text-sm">
+              <div className="p-2.5 rounded-lg bg-[#F4EBE1] border border-[#D4C3A3] flex justify-between">
                 <span className="text-[#8C6D52]">{t('endingCatalog.targetTa', undefined, locale)}</span>
                 <strong className="text-[#3D2614]">
                   {String(selectedEnding.finalProjectReq) === '1'
@@ -179,22 +179,22 @@ export const EndingCatalogView: React.FC = () => {
                     : String(selectedEnding.finalProjectReq)}
                 </strong>
               </div>
-              <div className="p-2 rounded-lg bg-[#F4EBE1] border border-[#D4C3A3] flex justify-between">
+              <div className="p-2.5 rounded-lg bg-[#F4EBE1] border border-[#D4C3A3] flex justify-between">
                 <span className="text-[#8C6D52]">{t('endingCatalog.targetGpa', undefined, locale)}</span>
                 <strong className="text-[#3D2614]">{selectedEnding.gpaReq}</strong>
               </div>
-              <div className="p-2 rounded-lg bg-[#F4EBE1] border border-[#D4C3A3] flex justify-between">
+              <div className="p-2.5 rounded-lg bg-[#F4EBE1] border border-[#D4C3A3] flex justify-between">
                 <span className="text-[#8C6D52]">{t('endingCatalog.targetJoy', undefined, locale)}</span>
                 <strong className="text-[#3D2614]">{selectedEnding.joyReq}</strong>
               </div>
-              <div className="p-2 rounded-lg bg-[#F4EBE1] border border-[#D4C3A3] flex justify-between">
+              <div className="p-2.5 rounded-lg bg-[#F4EBE1] border border-[#D4C3A3] flex justify-between">
                 <span className="text-[#8C6D52]">{t('endingCatalog.stressLimit', undefined, locale)}</span>
                 <strong className="text-[#3D2614]">{selectedEnding.stressReq}</strong>
               </div>
             </div>
 
             {selectedEnding.specialReq !== '-' && (
-              <div className="p-2.5 rounded-lg bg-[#FEF3C7] border border-[#FDE68A] text-xs text-[#92400E]">
+              <div className="p-3 rounded-lg bg-[#FEF3C7] border border-[#FDE68A] text-sm text-[#92400E]">
                 <strong className="text-[#92400E] mr-1.5 font-bold">{t('endingCatalog.specialReq', undefined, locale)}</strong>
                 {selectedEnding.specialReq}
               </div>
@@ -204,16 +204,16 @@ export const EndingCatalogView: React.FC = () => {
           {/* Epilogue Story (Unlocked vs Locked) */}
           {isSelectedUnlocked ? (
             <div className="space-y-3">
-              <div className="p-4 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] max-h-40 overflow-y-auto">
-                <span className="text-xs font-black text-[#8C6D52] uppercase tracking-wider block mb-1">
+              <div className="p-4 rounded-xl bg-[#FAF6EE] border border-[#D4C3A3] max-h-48 overflow-y-auto">
+                <span className="text-sm font-black text-[#8C6D52] uppercase tracking-wider block mb-1.5">
                   {t('endingCatalog.flashbackTitle', undefined, locale)}
                 </span>
-                <p className="text-sm text-[#3D2614] leading-relaxed font-medium italic">
+                <p className="text-base text-[#3D2614] leading-relaxed font-medium italic">
                   "{locSelectedEnding.epilogue}"
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#E0F2FE] border border-[#BAE6FD] text-xs text-[#075985]">
+              <div className="p-4 rounded-xl bg-[#E0F2FE] border border-[#BAE6FD] text-base leading-relaxed text-[#075985]">
                 <strong className="text-[#075985] mr-1.5 font-bold">{t('endingCatalog.reflectionTitle', undefined, locale)}</strong>
                 {locSelectedEnding.reflection}
               </div>
@@ -221,10 +221,10 @@ export const EndingCatalogView: React.FC = () => {
           ) : (
             <div className="p-8 rounded-xl bg-[#FAF6EE] border-2 border-dashed border-[#D4C3A3] text-center flex flex-col items-center justify-center gap-2">
               <Lock size={28} className="text-[#8C6D52] mb-1" />
-              <h5 className="text-sm font-bold text-[#3D2614]">
+              <h5 className="text-base font-bold text-[#3D2614]">
                 {t('endingCatalog.lockedDocTitle', undefined, locale)}
               </h5>
-              <p className="text-xs text-[#5C3D24] max-w-md">
+              <p className="text-sm text-[#5C3D24] max-w-md leading-relaxed">
                 {t('endingCatalog.lockedDocDesc', undefined, locale)}
               </p>
             </div>
@@ -232,7 +232,7 @@ export const EndingCatalogView: React.FC = () => {
         </div>
 
         {/* Footer Note */}
-        <div className="pt-3 border-t border-[#D4C3A3] flex items-center justify-between text-xs text-[#8C6D52] relative z-10">
+        <div className="pt-3 border-t border-[#D4C3A3] flex items-center justify-between text-sm text-[#8C6D52] relative z-10">
           <span className="flex items-center gap-1.5">
             <AlertCircle size={14} className="text-[#5C3D24]" />
             <span>{t('endingCatalog.footerAutoSaved', undefined, locale)}</span>

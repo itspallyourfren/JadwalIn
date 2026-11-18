@@ -49,7 +49,7 @@ export const CHARACTER_THEMES: Record<
   'CHR-10': { primary: '#06B6D4', badgeBg: 'bg-[#CFFAFE]', badgeText: 'text-[#0E7490]', photoBg: 'bg-[#ECFEFF]' },
   'CHR-11': { primary: '#2563EB', badgeBg: 'bg-[#DBEAFE]', badgeText: 'text-[#1E40AF]', photoBg: 'bg-[#EFF6FF]' },
   'CHR-12': { primary: '#9333EA', badgeBg: 'bg-[#F3E8FF]', badgeText: 'text-[#6B21A8]', photoBg: 'bg-[#FAF5FF]' },
-  'CHR-13': { primary: '#52525B', badgeBg: 'bg-[#F4F4F5]', badgeText: 'text-[#27272A]', photoBg: 'bg-[#FAFAFA]' },
+  'CHR-13': { primary: '#D97706', badgeBg: 'bg-[#FEF3C7]', badgeText: 'text-[#92400E]', photoBg: 'bg-[#FFFBEB]' },
   'CHR-14': { primary: '#EA580C', badgeBg: 'bg-[#FFEDD5]', badgeText: 'text-[#C2410C]', photoBg: 'bg-[#FFF7ED]' },
   'CHR-15': { primary: '#15803D', badgeBg: 'bg-[#DCFCE7]', badgeText: 'text-[#166534]', photoBg: 'bg-[#F0FDF4]' },
   // Varian Baru (Preview)
@@ -395,6 +395,167 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       ],
     },
   },
+  'CHR-13': {
+    characterId: 'CHR-13',
+    extendedLore:
+      'Seruni adalah mahasiswi Seni Musik yang hangat, ekspresif, dan melihat setiap langkah belajar layaknya menyusun melodi di atas garis partitur. ' +
+      'Baginya, belajar bukan sekadar mengejar angka, melainkan merangkai not Do hingga Si menjadi harmoni yang tepat saat hari pertunjukan tiba. ' +
+      'Di semester ini ia harus melewati dua panggung besar pada mata kuliah komposisi utama: Resital Awal sebelum tengah semester berakhir, lalu Konser Wisuda di puncak semester.',
+    laymanSkill: {
+      skillName: 'Magical Melody',
+      summary: 'Sekitar 60% kartu membawa not aktif (Do–Si) tanpa not kosong. Memainkan not memberi +1 stack pasif bawaan Sarasvati (+3 bonus saat aktivasi = 10 stack/siklus) yang menambah Pemahaman & Progres kartu secara permanen sesuai Stres! Not unik baru juga memberi +1 Energi & +1 Joy, dan not ke-7 memicu Ledakan Partitur (7→1) otomatis.',
+      coreMechanicTitle: 'CARA KERJA PASIF SARASVATI, PARTITUR 7 NADA & LEDAKAN 7→1',
+      coreMechanicDesc: 'Pasif Sarasvati: +1 stack tiap not masuk partitur & +3 stack saat Ledakan Partitur (1 siklus penuh = 10 stack), memberi +1 Pemahaman & +1 Progres permanen per stack pada kartu belajar (100% di Stres 0–3, 75% di Stres 4–6, 50% di Stres 7–9, 25% di Stres 10). Di meja, ~60% kartu membawa not; tiap not unik baru memberi +1 Energi & +1 Joy. Not ke-7 langsung mengaktifkan seluruh partitur dari ke-7 hingga ke-1 beruntun (Do +14 Pemahaman, Re +2 Joy, Mi -2 Stres, Fa 25% cipratan, Sol +16 Progres, La +3 Energi, Si salin/improvisasi) dengan resonansi 2x–7x!',
+      advantageTitle: 'KEUNGGULAN: SKALA PERMANEN SARASVATI, BEBAS NOT KOSONG & AKTIVASI INSTAN',
+      advantageDesc: 'Sarasvati terus bertumbuh permanen sepanjang semester, membuat kartu belajar kian bertenaga terutama saat Stres terjaga rendah. Setiap not yang masuk aktif 100% tanpa not kosong, not unik baru memberi +1 Energi & +1 Joy, not ke-7 langsung meledak tanpa tunggu giliran, plus +10 Joy & +10 Cadangan Joy.',
+      challengeTitle: 'TANTANGAN UTAMA: ADRENALIN PANGGUNG, LELAH & TUGAS BERANTAI',
+      challengeDesc: 'Tidak semua kartu di tangan selalu muncul dengan not (~60% peluang), sehingga perlu mengatur urutan main kartu. Setelah partitur ke-7 meledak, Seruni mengalami Adrenalin Panggung (Stres +2, Energi -4) dan Pasca-Konser Lelah selama 1 hari penuh (pilihan kartu -1, Energi istirahat maksimal +1). Jika Stres menyentuh 10 (Gugup Panggung), kartu tidak memunculkan not. Selain itu, Tugas Resital Awal (100 Pemahaman, 100 Progres) wajib tuntas sebelum akhir Hari 12 Malam untuk membuka Konser Wisuda (Total 250 Pemahaman / +150 tambahan = 100% Nilai A, 120 Progres + wajib 1x Ledakan Partitur).',
+      studentAdvice: 'Kumpulkan not seragam jika mengejar ledakan super di satu aspek, atau buru ketujuh not berbeda untuk bonus Tangga Nada Sempurna! Jaga agar Energi cukup sebelum memicu not ke-7 agar siap menghadapi Adrenalin Panggung. Selalu fokus menuntaskan Resital Awal sebelum Hari 12 Malam berakhir.',
+    },
+    specialReference: {
+      title: 'REFERENSI 7 NADA SOLMISASI & TABEL RESONANSI',
+      subtitle: 'Panduan Efek Not, Pengganda Harmoni & Improvisasi Si',
+      items: [
+        {
+          formula: 'Do · Re · Mi',
+          name: 'Do (+14 Pemahaman) · Re (+2 Joy) · Mi (-2 Stres)',
+          positiveEffect: 'Do mengisi Pemahaman matkul aktif; Re mengangkat suasana hati; Mi meredakan ketegangan sekaligus menjaga efektivitas Sarasvati.',
+          negativeEffect: '~60% kartu membawa not acak (sisanya kartu belajar biasa tanpa not).',
+        },
+        {
+          formula: 'Fa · Sol · La',
+          name: 'Fa (25% Ciprat) · Sol (+16 Progres) · La (+3 Energi)',
+          positiveEffect: 'Fa mencipratkan 25% progres ke semua tugas aktif lain di meja; Sol mengebut tugas aktif; La memulihkan stamina.',
+          negativeEffect: 'Stres 10 memicu Gugup Panggung: kartu teknik tidak menaruh not ke partitur.',
+        },
+        {
+          formula: 'Sarasvati & Resonansi',
+          name: 'Sarasvati (+1/Not · +3/Ledakan) & Resonansi 2x–7x',
+          positiveEffect: 'Tangga Nada Sempurna memberi 1x semua not + +6 Joy, -4 Stres, & +25 Pemahaman semua matkul; Sarasvati menambah +1 Paham & Progres/stack.',
+          negativeEffect: 'Efektivitas Sarasvati turun saat Stres naik (100%→75%→50%→25%); Pasca-Konser Lelah memotong tangan -1 & istirahat +1.',
+        },
+        {
+          formula: 'Wildcard Si',
+          name: '1 Si: Salin Acak · 2+ Si: Tabel Improvisasi Panggung',
+          positiveEffect: 'Hasil Improvisasi: Salin Biasa (55%), Nada Emas (15%, dihitung 2 not; 25% di 4+ Si), Nada Kembar (10%, menggandakan not), Solo Virtuoso (5%, salin not terbanyak +50%). 3 Si lempar 2x ambil terbaik!',
+          negativeEffect: 'Hati-hati Nada Fals (15% di 2 Si, lebih aman di 3 Si, 0% di 4+ Si): 0 efek dan memicu Stres +3!',
+        },
+      ],
+    },
+  },
+  'CHR-14': {
+    characterId: 'CHR-14',
+    extendedLore:
+      'Senja adalah mahasiswa S1 Film & Televisi (FIKOM) penyendiri yang selalu menenteng kamera analog berisi 5 gulungan film di sudut ruang kuliah. ' +
+      'Baginya, lensa kamera bukan sekadar tugas sinematografi, melainkan satu-satunya cara menahan detik sebelum rasa bersalah dari masa lalu kembali menyusulnya. ' +
+      'Saat tekanan semester memuncak dan pikirannya tersesat dalam ruminasi, Senja mampu memutar cahaya kenangan untuk melompat mundur ke momen yang pernah ia potret.',
+    laymanSkill: {
+      skillName: 'Memoire',
+      summary: 'Kamera Analog (5 Roll Film, Album 3 Slot, tombol POTRET & NOSTALGIA bercahaya saat kondisi krisis—Stres 10 2 babak, Joy 0 2 babak, atau Stres 10 & Joy 0—untuk memutar waktu ke foto Album + memicu Ruminasi 4 babak), kebal seluruh penalti Stres Tinggi, Resiliensi (+1% progres & +0.5% pemahaman per babak, maks +80%), Iceberg (+2 FLAT per kartu Exhaust), Aturan 85% terkunci, 5 kartu terlarang, serta ancaman 5 kartu Pikiran Negatif.',
+      coreMechanicTitle: 'CARA KERJA KAMERA ANALOG, RESILIENSI & RUMINASI',
+      coreMechanicDesc: 'Gunakan tombol POTRET (bebas biaya babak) untuk menyimpan kondisi saat ini ke Album (maks 3 foto dari 5 roll film; memotret saat Album 3/3 membakar 1 roll). Saat Album terisi dan kondisi krisis terpenuhi (Stres 10 2 babak berturut-turut, Joy 0 2 babak berturut-turut, atau Stres 10 & Joy 0 bersamaan), tombol NOSTALGIA bersinar: klik untuk memilih foto dan melompat kembali ke hari/babak/tangan/stat tersebut (tanpa mereset tugas & pemahaman) serta memicu Ruminasi 4 babak (tangan 5 kartu, setiap kartu yang dimainkan langsung Exhaust, dan 1 kartu Pikiran Negatif unik pasti muncul). Resiliensi memberi +1% Progres (+0.5% Pemahaman) per babak (+1.5%, +2%, dst. jika babak yang sama dilewati ulang, maks +80%), sementara Iceberg memberi +2 FLAT per kartu di Exhaust Pile!',
+      advantageTitle: 'KEUNGGULAN: PEMUTAR WAKTU MEMOIRE, KEBEBALAN STRES TINGGI & SKALA ICEBERG',
+      advantageDesc: 'Senja kebal 100% terhadap penurunan efisiensi kartu, penalti nilai, dan batas nilai akibat Stres Tinggi (8–10). Kombinasi Pemutar Waktu Nostalgia, lipat ganda Resiliensi dari waktu berulang, dan bonus stat flat Iceberg menjadikan Senja sangat tangguh menghadapi Tugas Akhir produksi film 16mm berkapasitas 300 Pemahaman & 250 Progres.',
+      challengeTitle: 'TANTANGAN UTAMA: KERENTANAN STRES, RUMINASI & 5 PIKIRAN NEGATIF',
+      challengeDesc: 'Masuk Malam dengan Joy 4 ke bawah memberi +1 Stres; seluruh kenaikan Stres di Sore/Malam bertambah +1; kartu peredam Stres berkurang 1 poin; dan menaruh 3 tugas di meja memberi +1 Stres tiap ganti babak. Selain itu, Aturan 85% terkunci, 5 kartu belajar terlarang (Task Chunking, Rule of 85, Feynman Technique, Interleaving Method, All-Nighter Cramming), dan 5 kartu Pikiran Negatif berpeluang muncul (20% normal, 100% saat Ruminasi) dengan efek parah bila dibiarkan.',
+      studentAdvice: 'Potret kondisi emasmu lebih awal (misal saat Energi tinggi, Stres rendah, atau memegang kartu bagus), jangan tunggu hingga Album penuh lalu membakar roll film! Manfaatkan kebebasan Stres Tinggi Senja untuk tetap produktif, kelola jumlah tugas di meja maksimal 2 agar bebas stres pasif, dan bersiaplah menghadapi Ruminasi setiap kali menekan tombol Nostalgia.',
+    },
+    specialReference: {
+      title: 'REFERENSI 5 KARTU PIKIRAN NEGATIF & GELAR MEMOIRE',
+      subtitle: 'Efek Normal (20% Kemunculan) vs Efek Ruminasi (100% Pasca-Nostalgia)',
+      items: [
+        {
+          formula: 'Pikiran 1 · 2',
+          name: 'Memorabilia & Claustrophobia',
+          positiveEffect: 'Memorabilia (Ruminasi): Memberi tag Memori ke seluruh kartu—semua kartu menjadi 3x lipat! Saat Stres <= Biaya Energi, menjadi Memori Positif 3x. Claustrophobia (Normal): Babak depan hanya 1 kartu teknik (bebas Fallacy/Pikiran Negatif).',
+          negativeEffect: 'Memorabilia (Normal): -3 Joy & mengunci tangan kartu 2 babak; (Ruminasi Memori saat Stres > Energi): terkutuk tetap 3x namun kartu ikut Exhaust! Claustrophobia (Ruminasi/Claustrum): seluruh kartu tangan (termasuk Kesesatan Logika) langsung masuk Exhaust!',
+        },
+        {
+          formula: 'Pikiran 3 · 4',
+          name: 'Learned Helplessness & Avoidant',
+          positiveEffect: 'Learned Helplessness (Ruminasi): Babak depan Energi langsung terisi penuh 10⚡ dan menunjuk 1 kartu wajib.',
+          negativeEffect: 'Helplessness (Normal): Energi dikunci 3 selama 2 babak; (Ruminasi): melawan kartu wajib membuat Energi drop ke 0 babak berikutnya. Avoidant (Normal): babak depan 0 kartu teknik; (Ruminasi): melepas semua tugas di meja, +2 Stres, & -20 Progres hingga 2 tugas biasa (selain Tugas Akhir)!',
+        },
+        {
+          formula: 'Pikiran 5 · Gelar',
+          name: 'Titled & 5 Gelar Permanen Anak',
+          positiveEffect: 'Normal: Mematikan efek khusus kartu teknik (hanya angka dasar statis) selama 2 babak tanpa memberi gelar permanen.',
+          negativeEffect: 'Ruminasi memberi 1 Gelar Permanen acak: Anak Nakal (-3 Pemahaman/kartu), Anak Jelek (-1 Joy saat Istirahat), Anak Kotor (-1 Energi saat Istirahat), Anak Tidak Berguna (-5 Progres/kartu), Anak Bodoh (Beban Mental min terkunci di 6).',
+        },
+      ],
+    },
+  },
+  'CHR-15': {
+    characterId: 'CHR-15',
+    extendedLore:
+      'Karsa adalah aktor S1 Seni Teater (FIB) yang dikenal dengan metode Method Acting ekstrem: ia memakai tujuh topeng emosional untuk menyelami seluruh spektrum sisi gelap watak manusia di atas panggung. ' +
+      'Di balik karisma panggungnya yang meledak-ledak dan tawanya yang lantang di koridor kampus, Karsa menyimpan dorongan impuls (Id), kontrol sosial (Superego), dan kewarasan realistis (Ego) yang saling tarik-menarik setiap hari.',
+    laymanSkill: {
+      skillName: 'Seven Deadly Sins',
+      summary: 'Kartu belajar berpeluang mengenakan 7 Topeng Dosa yang mengubah aturan permainan secara radikal, sembari mengumpulkan Id, Superego, dan Ego untuk memicu babak khusus Finale Performance bebas efek negatif.',
+      coreMechanicTitle: 'CARA KERJA 7 TOPENG DOSA & FINALE PERFORMANCE',
+      coreMechanicDesc: 'Setiap kartu belajar di tangan memiliki peluang 21% (naik menjadi 35% saat kondisi pemicunya terpenuhi) untuk memakai salah satu dari 7 Topeng Dosa. Efek topeng bersifat prioritas menimpa aturan kartu/beban biasa dan bertahan hingga ditimpa topeng lain (kartu bertopeng memberi +2 Id). Kartu biasa menambah +1 Superego, sedangkan Istirahat atau Kuliah menambah +1 Ego. Semua stack dijumlahkan (Id + Superego + Ego) tepat menuju 60 Stack Final Performance untuk membuka panggung bersih bebas efek negatif selama 7 aksi: isi Bar Akademik & Vitalitas tanpa batas, lalu meledak acak + Overcharge saat tirai turun! Dominasi stack saat masuk menentukan bonus khusus (Id: 1.8× Akademik, Superego: +8 Akademik/aksi & −2 Stres, Ego: +8 Vitalitas awal & −3 Stres).',
+      advantageTitle: 'KEUNGGULAN: LEDAKAN SINERGI TOPENG & BABAK DI LUAR WAKTU',
+      advantageDesc: 'Setiap topeng membuka jalur kekuatan ekstrem: 2x Progres & +25% Pemahaman (Wrath), 2.2x di awal tugas (Envy), 6 kartu & batas biaya 4 Energi (Greed), kartu gratis 0 Energi + -1 Stres (Sloth), eksekusi 3 kartu sekaligus (Gluttony), hingga +25%/Joy +1 Joy (Lust) dan bonus Finale Performance tanpa penalti sama sekali.',
+      challengeTitle: 'TANTANGAN UTAMA: HARGA TOPENG YANG EKSTREM',
+      challengeDesc: 'Semua topeng di luar Finale membawa konsekuensi berat: Stres 2x & biaya +2 Energi (Wrath), larangan Cari Ide Lain & penalti >1 tugas (Pride), Energi terkunci di 4 & larangan Istirahat (Greed), Progres -45% (Sloth), Energi langsung terkuras ke 0 (Lust), hingga Progres melambat di atas 75% (Envy). Jika tangan buntu tanpa kartu yang bisa dimainkan, kontrol darurat tetap terbuka.',
+      studentAdvice: 'Sesuaikan topeng aktif dengan situasi tugasmu: pakai Envy/Wrath saat mengejar awal progres, Sloth untuk pemulihan gratis saat Energi menipis, Pride saat hanya menaruh 1 tugas di meja, lalu jaga keseimbangan Ego agar Finale Performance meledak di saat paling menentukan.',
+    },
+    specialReference: {
+      title: 'REFERENSI MATRIKS 7 TOPENG DOSA & FINAL PERFORMANCE KARSA',
+      subtitle: 'Pemicu Kemunculan · Kekuatan (+) · Konsekuensi (-)',
+      items: [
+        {
+          formula: 'Target 60 Stack',
+          name: 'Final Performance',
+          positiveEffect: 'Total Stack Final Performance = Id (+2 bertopeng) + Superego (+1 polos) + Ego (+1 Istirahat/Kuliah). Tepat di 60 Stack Final Performance, panggung bersih terbuka 7 aksi di luar waktu normal: pilih 1 Topeng bebas penalti, isi Bar Akademik (Progres+Pemahaman) & Bar Vitalitas (Energi+Joy) tanpa batas, lalu meledak acak + Overcharge Energi & Joy!',
+          negativeEffect: 'Dominasi saat masuk memberi bonus khusus — Id: 1.80× output Akademik · Superego: +8 Akademik/aksi & −2 Stres · Ego: +8 Vitalitas awal & −3 Stres. Tugas di meja disembunyikan sementara hingga ledakan akhir.',
+        },
+        {
+          formula: 'Pemicu: Stres = 10',
+          name: 'Mask of Wrath',
+          positiveEffect: 'Progres tugas menjadi 2× lipat (+100%) dan perolehan Pemahaman +25%.',
+          negativeEffect: 'Seluruh kenaikan Stres berlipat 2× dan biaya Energi kartu bertambah +2.',
+        },
+        {
+          formula: 'Pemicu: Setelah Kumpul Tugas',
+          name: 'Mask of Pride',
+          positiveEffect: 'Jika tepat 1 tugas aktif di meja: +25 Progres, +25 Pemahaman, & 20% percikan ke tugas di laci.',
+          negativeEffect: 'Dilarang Cari Ide Lain (kecuali tangan buntu), Istirahat selalu negatif, & >1 tugas di meja memicu +3 Stres.',
+        },
+        {
+          formula: 'Pemicu: Joy ≥ 8',
+          name: 'Mask of Greed',
+          positiveEffect: 'Tangan melebar 5 kartu, Pemahaman 2× lipat, serta +1 Joy & −1 Stres tiap main kartu.',
+          negativeEffect: 'Energi terkunci tetap di angka 4 (kartu >4 Energi tak bisa dimainkan); dilarang Istirahat & Cari Ide Lain (kecuali tangan buntu atau Stres≥8 / Joy≤2).',
+        },
+        {
+          formula: 'Pemicu: Energi ≤ 3',
+          name: 'Mask of Sloth',
+          positiveEffect: 'Biaya Energi kartu jadi 0 (prioritas), −1 Stres tiap main kartu, & pemulihan Istirahat 2× lipat.',
+          negativeEffect: 'Seluruh perolehan Progres terpotong −45%.',
+        },
+        {
+          formula: 'Pemicu: Setelah Cari Ide Lain',
+          name: 'Mask of Gluttony',
+          positiveEffect: 'Memainkan 1 kartu langsung mengeksekusi efek hingga 3 kartu di tangan sekaligus.',
+          negativeEffect: 'Biaya Energi & Stres tertinggi serta Joy terburuk di tangan ikut diterapkan.',
+        },
+        {
+          formula: 'Pemicu: Ada Tugas 0%',
+          name: 'Mask of Envy',
+          positiveEffect: 'Progres 2.2× (0–25%), 1.6× (26–50%), & +10 Pemahaman saat progres ≤50%.',
+          negativeEffect: 'Progres merosot menjadi 0.6× (51–75%) dan 0.2× di atas 75%.',
+        },
+        {
+          formula: 'Pemicu: Semua Tugas di Meja',
+          name: 'Mask of Lust',
+          positiveEffect: 'Tiap poin Joy saat ini memberi +25% Progres & +25% Pemahaman, plus +1 Joy tiap main kartu.',
+          negativeEffect: 'Seluruh sisa Energi langsung terkuras menjadi 0 setelah bermain kartu.',
+        },
+      ],
+    },
+  },
   'CHR-22': {
     characterId: 'CHR-22',
     extendedLore:
@@ -668,6 +829,240 @@ export function getSpecialReference(
           name: "Le Chatelier's Dynamic Equilibrium",
           positiveEffect: isZh ? '进度 +15%、理解度 +15%，且每天早晨获得 +1 备用精力。' : isJa ? '進捗 +15%、理解度 +15%、毎朝予備エネルギー +1 を獲得。' : isEs ? '+15% Avance, +15% Entendimiento y +1 Reserva de Energía cada Mañana.' : '+15% Progress, +15% Understanding, and +1 Energy Reserve every Morning.',
           negativeEffect: isZh ? '压力敏感：若压力触碰 8 点则增益暂停，降至 8 以下时自动恢复。' : isJa ? '圧力過敏：ストレスが8以上で一時停止し、8未満へ下がると自動復帰。' : isEs ? 'Sensible a Presión: Si el estrés llega a 8 se pausa, y vuelve solo al bajar de 8.' : 'Pressure Sensitive: Buffs pause while Stress >= 8 and recover automatically once Stress drops below 8.',
+        },
+      ],
+    };
+  }
+
+  if (characterId === 'CHR-13') {
+    return {
+      title: isZh ? '七音阶乐谱与共鸣倍率参考' :
+             isJa ? '7音階楽譜・共鳴倍率リファレンス' :
+             isEs ? 'REFERENCIA DE 7 NOTAS Y RESONANCIA MUSICAL' :
+             '7 SOLFEGE NOTES & RESONANCE REFERENCE',
+      subtitle: isZh ? '音符基础效果、和声共鸣倍增与 Si 即兴矩阵' :
+                isJa ? '音符の基本効果・和声共鳴倍率・Si即興マトリクス' :
+                isEs ? 'Efectos base de notas, multiplicadores de armonía e improvisación de Si' :
+                'Note Base Effects, Harmony Multipliers & Si Improvisation Matrix',
+      items: [
+        {
+          formula: 'Do · Re · Mi',
+          name: isZh ? 'Do (+7理解) · Re (+1愉悦) · Mi (-1压力)' :
+                isJa ? 'Do (+7理解) · Re (+1やる気) · Mi (-1ストレス)' :
+                isEs ? 'Do (+7 Entend.) · Re (+1 Ánimo) · Mi (-1 Estrés)' :
+                'Do (+7 Understanding) · Re (+1 Joy) · Mi (-1 Stress)',
+          positiveEffect: isZh ? 'Do 提升当前课程理解度；Re 恢复心情；Mi 缓解压力。' :
+                          isJa ? 'Doは履修中の理解度を強化、Reはやる気を回復、Miはストレスを軽減します。' :
+                          isEs ? 'Do refuerza tu materia activa; Re eleva el ánimo; Mi calma la tensión.' :
+                          'Do boosts your active course Understanding; Re lifts Joy; Mi calms Stress.',
+          negativeEffect: isZh ? '每填入选音时有10%几率变成走音（无效且不参与共鸣）。' :
+                          isJa ? '音符が入るたび10%で外れ音（効果0・共鳴対象外）になるリスクがあります。' :
+                          isEs ? 'Cada nota tiene 10% de volverse desafinada (0 efecto y sin resonancia).' :
+                          'Each incoming note has a 10% chance to land Discordant (0 effect & no resonance).',
+        },
+        {
+          formula: 'Fa · Sol · La',
+          name: isZh ? 'Fa (15%溅射) · Sol (+8进度) · La (+2精力)' :
+                isJa ? 'Fa (15%波及) · Sol (+8進捗) · La (+2体力)' :
+                isEs ? 'Fa (15% Salpique) · Sol (+8 Avance) · La (+2 Pilas)' :
+                'Fa (15% Splash) · Sol (+8 Progress) · La (+2 Energy)',
+          positiveEffect: isZh ? 'Fa 向桌上其他进行中任务溅射15%进度；Sol 推进当前任务；La 回复精力。' :
+                          isJa ? 'Faは机の他課題へ進捗15%波及、Solは選択課題を推進、Laは体力を回復します。' :
+                          isEs ? 'Fa salpica 15% a otras tareas activas; Sol impulsa tu tarea; La recupera energía.' :
+                          'Fa splashes 15% progress to other desk tasks; Sol pushes target task; La restores Energy.',
+          negativeEffect: isZh ? '舞台怯场（压力达10）：技巧卡无法在手牌中生成新音符。' :
+                          isJa ? '舞台あがり症（ストレス10到達）：テクニックカードに音符が付与されなくなります。' :
+                          isEs ? 'Pánico Escénico (Estrés en 10): Las cartas no generan nuevas notas.' :
+                          'Stage Fright (Stress 10): Study cards stop carrying musical notes.',
+        },
+        {
+          formula: 'Resonance',
+          name: '1x · Duo 2x · Trio 3.5x · Quartet 5x · Quintet+ 7x',
+          positiveEffect: isZh ? '完美音阶（集齐Do~Si各1个）：额外获得 +5愉悦、-3压力、全课程 +15理解度！' :
+                          isJa ? '完璧な音階（Do〜Si全7種各1）：追加で +5やる気、-3ストレス、全科目 +15理解度！' :
+                          isEs ? 'Escala Perfecta (Do a Si sin repetir): Bono de +5 Ánimo, -3 Estrés y +15 Entendimiento global.' :
+                          'Perfect Scale (all 7 distinct notes Do–Si): Grants +5 Joy, -3 Stress, and +15 Understanding to ALL active courses.',
+          negativeEffect: isZh ? '演奏后疲惫（持续完整1天）：手牌上限 -1，且休息最多仅回复 +1 精力。' :
+                          isJa ? '演奏後の疲労（丸1日持続）：手札枚数 -1、休憩での体力回復上限が +1 に制限。' :
+                          isEs ? 'Fatiga Post-Concierto (1 día entero): -1 carta en mano y descanso topado en +1 energía.' :
+                          'Post-Concert Fatigue (1 full cycle): Hand size -1 and Rest Energy recovery capped at +1.',
+        },
+        {
+          formula: 'Wildcard Si',
+          name: isZh ? '1枚 Si：随机复制 · 2+枚 Si：舞台即兴表' :
+                isJa ? 'Si 1個：ランダム複製 · 2個以上：舞台即興テーブル' :
+                isEs ? '1 Si: Copia al azar · 2+ Si: Tabla de Improvisación' :
+                '1 Si: Random Copy · 2+ Si: Stage Improvisation Table',
+          positiveEffect: isZh ? '普通复制(55%)、黄金音符(15%/4+Si为25%，算作2枚)、双生音符(10%)、独奏大师(5%，复制最多音符+50%)；3枚Si享双骰优势！' :
+                          isJa ? '通常複製(55%)・黄金の音符(15%/4+Siで25%、2個扱い)・双子音符(10%)・名手ソロ(5%、最頻音+50%)。Si 3個時は有利2回振り！' :
+                          isEs ? 'Copia Normal (55%), Nota Dorada (15%/25% con 4+ Si, vale 2), Gemela (10%), Solo Virtuoso (5%, +50%); 3 Si tiran con ventaja!' :
+                          'Standard Copy (55%), Golden Note (15%/25% at 4+ Si, counts as 2), Twin Clone (10%), Solo Virtuoso (5%, most-common +50%); 3 Si rolls with advantage!',
+          negativeEffect: isZh ? '跑调失误（2枚Si 15%几率，4+枚Si降至0%）：无效果并增加 +3 压力。' :
+                          isJa ? '音外しミス（Si 2個時15%、4個以上で0%）：効果0＆ストレス +3。' :
+                          isEs ? 'Nota Falsa (15% con 2 Si, 0% con 4+ Si): 0 efecto y +3 de Estrés.' :
+                          'Off-Key Flub (15% at 2 Si, reduced at 3 Si, 0% at 4+ Si): 0 effect and +3 Stress.',
+        },
+      ],
+    };
+  }
+
+  if (characterId === 'CHR-14') {
+    return {
+      title: isZh ? '5 张消极思绪牌与追忆称号指南' :
+             isJa ? '5種のネガティブ思考カード＆追憶称号リファレンス' :
+             isEs ? 'REFERENCIA DE 5 PENSAMIENTOS NEGATIVOS Y TÍTULOS' :
+             '5 NEGATIVE THOUGHT CARDS & MEMOIRE TITLES REFERENCE',
+      subtitle: isZh ? '普通模式（20% 概率）vs 反刍模式（怀旧后 100% 出现）' :
+                isJa ? '通常モード（出現率20%） vs 反芻モード（ノスタルジア後100%）' :
+                isEs ? 'Efecto Normal (20% prob.) vs Rumiación (100% tras Nostalgia)' :
+                'Normal Effect (20% Spawn) vs Rumination Effect (100% Post-Nostalgia)',
+      items: [
+        {
+          formula: 'NEG 1 · 2',
+          name: 'Memorabilia & Claustrophobia',
+          positiveEffect: isZh ? 'Memorabilia（反刍）：赋予记忆标签——全卡效果一律 3 倍（压力<=消耗为纯净 3×）！Claustrophobia（普通）：下回合仅抽1张技巧卡（免疫谬误/消极思绪）。' :
+                          isJa ? 'Memorabilia（反芻）：全カードに記憶付与——効果一律3倍（ストレス<=体力なら通常3倍）！Claustrophobia（通常）：次フェーズ1枚のみ（謬誤・思考なし）。' :
+                          isEs ? 'Memorabilia (Rumiación): Da Memoria—¡todo efecto 3× (Positiva si Estrés<=Costo)! Claustrophobia (Normal): Próximo turno solo 1 carta limpia.' :
+                          'Memorabilia (Rumination): Grants Memory tag—all cards trigger 3× (Positive when Stress <= Energy Cost)! Claustrophobia (Normal): Next phase 1 clean study card only.',
+          negativeEffect: isZh ? 'Memorabilia（普通）：-3愉悦并锁死手牌2回合；（反刍压力>消耗）诅咒 3× 且直接消耗。Claustrophobia（反刍/幽闭）：手牌全部进入消耗堆！' :
+                          isJa ? 'Memorabilia（通常）：やる気-3＆手札2回固定；（反芻 ストレス>体力）呪い3倍のまま即消耗。Claustrophobia（反芻）：手札全消耗！' :
+                          isEs ? 'Memorabilia (Normal): -3 Ánimo y bloquea mano 2 fases; (Estrés>Costo) ¡Maldita: sigue 3× pero se agota! Claustrophobia (Rumiación): Toda tu mano se agota.' :
+                          'Memorabilia (Normal): -3 Joy & locks hand 2 phases; (Memory Stress > Cost) Cursed: still 3× then permanently exhausts! Claustrophobia (Rumination/Claustrum): Whole hand exhausts!',
+        },
+        {
+          formula: 'NEG 3 · 4',
+          name: 'Learned Helplessness & Avoidant',
+          positiveEffect: isZh ? 'Learned Helplessness（反刍）：下回合精力直接恢复至满值 10⚡，并随机指定 1 张强制出牌。' :
+                          isJa ? 'Learned Helplessness（反芻）：次フェーズ体力が満タン 10⚡ になり、強制カード1枚を指定。' :
+                          isEs ? 'Learned Helplessness (Rumiación): Sube tus Pilas a 10⚡ el próximo turno con 1 carta forzada.' :
+                          'Learned Helplessness (Rumination): Sets next phase Energy to 10⚡ and forces 1 chosen study card.',
+          negativeEffect: isZh ? 'Helplessness（普通）：精力锁在3点（2回合）；（反刍抗拒）：下回合精力归 0。Avoidant（普通）：下回合0技巧卡；（反刍）：桌面任务退回抽屉、+2 压力、至多 2 项常规任务倒退 -20 进度（不含毕设）！' :
+                          isJa ? 'Helplessness（通常）：体力3固定（2回）；（反芻拒否）：次ターン体力0。Avoidant（通常）：次ターン手札0枚；（反芻）：机上課題を引き出しへ戻し、ストレス+2、通常課題最大2件の進捗-20（卒論除外）！' :
+                          isEs ? 'Helplessness (Normal): Pilas fijas en 3 (2f); (Resiste Rumiación): Pilas a 0 luego. Avoidant (Normal): 0 cartas; (Rumiación): Devuelve tareas al cajón, +2 Estrés y -20 Avance hasta 2 tareas normales (sin tocar Tesis).' :
+                          'Helplessness (Normal): Energy locked at 3 (2p); (Fight-back): Energy drops to 0 after. Avoidant (Normal): 0 study cards; (Rumination): Unpins desk tasks, +2 Stress, & -20 Progress on up to 2 non-Final-Project tasks!',
+        },
+        {
+          formula: 'NEG 5 · Scars',
+          name: 'Titled & 5 Permanent Titles',
+          positiveEffect: isZh ? '普通效果：仅在 2 回合内关闭所有技巧卡特殊效果（仅保留基础面板），不施加永久称号。' :
+                          isJa ? '通常効果：2フェーズの間カード特殊効果を無効化（基礎数値のみ）し、永続称号は付与しません。' :
+                          isEs ? 'Normal: Desactiva efectos especiales por 2 fases (solo valores base) sin otorgar títulos permanentes.' :
+                          'Normal: Disables study card special effects (base flat numbers only) for 2 phases without adding permanent titles.',
+          negativeEffect: isZh ? '反刍永久烙印：坏孩子(-3理解度)、丑孩子(休息-1愉悦)、脏孩子(休息-1精力)、没用(-5进度)、笨孩子(心理负担最低锁6)。' :
+                          isJa ? '反芻永続称号：悪い子(理解度-3)、醜い子(休憩-1やる気)、汚れた子(休憩-1体力)、役立たず(進捗-5)、愚かな子(メンタル負荷最低6)。' :
+                          isEs ? 'Títulos Permanentes: Niño Malo (-3 Entend.), Feo (-1 Ánimo), Sucio (-1 Pilas), Inútil (-5 Av.), Tonto (Carga Mental mín. 6).' :
+                          'Rumination Scars: Naughty (-3 Und/card), Ugly (Rest -1 Joy), Dirty (Rest -1 Energy), Useless (-5 Prog/card), Stupid (Min Mental Burden 6).',
+        },
+      ],
+    };
+  }
+
+  if (characterId === 'CHR-15') {
+    return {
+      title: isZh ? '卡尔萨「七宗罪面具」全效果指南' :
+             isJa ? 'カルサ「七つの大罪マスク」全効果リファレンス' :
+             isEs ? 'MATRIZ DE LAS 7 MÁSCARAS DE KARSA' :
+             'KARSA 7 DEADLY SINS MASK MATRIX',
+      subtitle: isZh ? '触发条件 · 正面增益 (+) · 代价惩罚 (-)' :
+                isJa ? '出現トリガー · 強化効果 (+) · 代償ペナルティ (-)' :
+                isEs ? 'Disparador · Beneficio (+) · Penalización (-)' :
+                'Spawn Trigger · Positive Surge (+) · Trade-Off Penalty (-)',
+      items: [
+        {
+          formula: isZh ? '目标 60 层' : isJa ? '目標 60 スタック' : isEs ? 'Meta 60 Stacks' : 'Target 60 Stacks',
+          name: 'Final Performance',
+          positiveEffect: isZh ? 'Final Performance 总层数 = 本我(+2面具) + 超我(+1普通) + 自我(+1休息/上课)。达到 60 层立即开启 7 次脱离时间的洁净舞台：任选1面具免惩罚，无限蓄积学术条与活力条，落幕随机引爆并过载体力与愉悦！' :
+                          isJa ? 'Final Performance 合計スタック = エス(+2仮面) + 超自我(+1通常) + 自我(+1休憩/講義)。60 スタック到達で即座に時間外の 7 行動を開放：ペナルティ無しの仮面を1つ選び、学業・バイタリティバーを無制限に溜めてランダム放出＆オーバーチャージ！' :
+                          isEs ? 'Total de Stacks Final Performance = Ello (+2 máscara) + Superyó (+1 normal) + Yo (+1 Descanso/Clase). Al llegar a 60 Stacks abre 7 jugadas fuera del reloj: elige 1 máscara sin castigos, carga Barras Académica y Vitalidad sin límite, y detona al azar + Overcharge.' :
+                          'Total Final Performance Stacks = Id (+2 masked) + Superego (+1 plain) + Ego (+1 Rest/Lecture). At 60 Final Performance Stacks, opens a 7-action clean stage out of time: pick 1 penalty-free mask, fill uncapped Academic & Vitality Bars, then burst randomly + Overcharge Energy & Joy!',
+          negativeEffect: isZh ? '入场主导加成——本我：1.80×学术 · 超我：每次+8学术与-2压力 · 自我：初始+8活力与-3压力。演出期间任务暂时隐藏。' :
+                          isJa ? '突入時優勢ボーナス——エス：学業1.80× · 超自我：毎手+8学業＆ストレス-2 · 自我：初期バイタリティ+8＆ストレス-3。公演中は課題が一時非表示になります。' :
+                          isEs ? 'Bono de dominio — Ello: 1.80× Académico · Superyó: +8 Académico/jugada y −2 Estrés · Yo: +8 Vitalidad inicial y −3 Estrés. Tareas ocultas hasta el estallido.' :
+                          'Dominance bonuses — Id: 1.80× Academic output · Superego: +8 Academic/play & −2 Stress · Ego: +8 starting Vitality & −3 Stress. Desk tasks hide temporarily until the curtain burst.',
+        },
+        {
+          formula: isZh ? '触发：压力 = 10' : isJa ? '出現：ストレス = 10' : isEs ? 'Disparador: Estrés = 10' : 'Trigger: Stress = 10',
+          name: 'Mask of Wrath',
+          positiveEffect: isZh ? '任务进度收益翻倍（2×），且理解度 +25%。' :
+                          isJa ? '課題進捗の獲得量 2 倍＆理解度 +25%。' :
+                          isEs ? 'Progreso en tareas 2× (+100%) y Entendimiento +25%.' :
+                          'Task Progress doubled (2× / +100%) & Understanding +25%.',
+          negativeEffect: isZh ? '压力增加翻倍（2×），卡牌体力消耗 +2。' :
+                          isJa ? 'ストレス上昇量 2 倍＆カード体力コスト +2。' :
+                          isEs ? 'Estrés recibido 2× y costo de Pilas +2.' :
+                          'Stress gains doubled (2×) & card Energy cost +2.',
+        },
+        {
+          formula: isZh ? '触发：提交任务后' : isJa ? '出現：課題提出後' : isEs ? 'Disparador: Tras Entregar' : 'Trigger: After Turn-In',
+          name: 'Mask of Pride',
+          positiveEffect: isZh ? '桌面仅 1 项任务时：+25 进度、+25 理解度，并向抽屉任务溅射 20%。' :
+                          isJa ? '机に課題が 1 件だけの時：進捗 +25・理解度 +25・引き出し課題へ 20% 波及。' :
+                          isEs ? 'Con exactamente 1 tarea en escritorio: +25 Avance, +25 Entendimiento y 20% salpicadura al cajón.' :
+                          'With exactly 1 active desk task: +25 Progress, +25 Understanding & 20% splash to drawer tasks.',
+          negativeEffect: isZh ? '禁止换牌（无牌可出时除外），休息必负面，桌面 >1 任务时 +3 压力。' :
+                          isJa ? '引き直し禁止（手詰まり時除く）、休憩は常にネガティブ、机2件以上でストレス +3。' :
+                          isEs ? 'Bloquea Reroll (salvo mano bloqueada), descansos negativos y >1 tarea en mesa suma +3 Estrés.' :
+                          'Blocks Reroll (unless no playable cards), forces negative Rests, & >1 desk task adds +3 Stress.',
+        },
+        {
+          formula: isZh ? '触发：愉悦 ≥ 8' : isJa ? '出現：メンタル ≥ 8' : isEs ? 'Disparador: Ánimo ≥ 8' : 'Trigger: Joy ≥ 8',
+          name: 'Mask of Greed',
+          positiveEffect: isZh ? '手牌扩至 5 张、理解度 2×，且每次出牌 +1 愉悦、−1 压力。' :
+                          isJa ? '手札 5 枚・理解度 2 倍、プレイ毎メンタル +1＆ストレス −1。' :
+                          isEs ? 'Mano de 5 cartas, Entendimiento 2×, +1 Ánimo y −1 Estrés por jugada.' :
+                          '5-card hand size, 2× Understanding, plus +1 Joy & −1 Stress per card play.',
+          negativeEffect: isZh ? '体力锁定在 4（>4 消耗牌无法打出）；禁止休息与换牌（手牌无解或压力≥8/愉悦≤2时解锁）。' :
+                          isJa ? '体力は 4 に固定（コスト5以上は使用不可）；休憩・引き直し禁止（手詰まり・ストレス≥8・メンタル≤2で解除）。' :
+                          isEs ? 'Pilas fijas en 4 (cartas >4 no se pueden jugar); bloquea Descanso y Reroll (salvo mano bloqueada o Estrés≥8/Ánimo≤2).' :
+                          'Energy locks at 4 (>4 Energy cards cannot be played); blocks Rest & Reroll (unlocks if hand stuck or Stress≥8 / Joy≤2).',
+        },
+        {
+          formula: isZh ? '触发：体力 ≤ 3' : isJa ? '出現：体力 ≤ 3' : isEs ? 'Disparador: Pilas ≤ 3' : 'Trigger: Energy ≤ 3',
+          name: 'Mask of Sloth',
+          positiveEffect: isZh ? '出牌体力消耗优先归 0、每次出牌减 1 压力，且休息恢复翻倍（2×）。' :
+                          isJa ? 'カード体力消費を優先で 0 にし、出牌ごとストレス -1＆休憩回復 2 倍。' :
+                          isEs ? 'Cartas cuestan 0 Pilas (prioridad), −1 Estrés por jugada y descanso 2×.' :
+                          'Card Energy cost drops to 0 (priority), −1 Stress per play & Rest recovery 2×.',
+          negativeEffect: isZh ? '所有任务进度收益削减 −45%。' :
+                          isJa ? 'すべての課題進捗獲得量が −45% 減少。' :
+                          isEs ? 'Todo Avance de tarea se reduce −45%.' :
+                          'Progress gains reduced by −45%.',
+        },
+        {
+          formula: isZh ? '触发：换牌后' : isJa ? '出現：引き直し後' : isEs ? 'Disparador: Tras Reroll' : 'Trigger: After Reroll',
+          name: 'Mask of Gluttony',
+          positiveEffect: isZh ? '打出 1 张牌同时触发手牌中至多 3 张牌效果。' :
+                          isJa ? '1 枚出すと手札から最大 3 枚の同時効果が発動。' :
+                          isEs ? 'Jugar 1 carta activa efectos de hasta 3 cartas en mano.' :
+                          'Playing 1 card triggers effects of up to 3 cards in hand.',
+          negativeEffect: isZh ? '同时承担手牌最高体力消耗、最高压力与最差愉悦。' :
+                          isJa ? '手札内の最大コスト・最大ストレス・最低メンタルが適用される。' :
+                          isEs ? 'Aplica el mayor costo de Pilas, mayor Estrés y peor Ánimo de la mano.' :
+                          'Applies highest Energy cost, highest Stress & worst Joy in hand.',
+        },
+        {
+          formula: isZh ? '触发：存在 0% 任务' : isJa ? '出現：0%の課題がある' : isEs ? 'Disparador: Tarea en 0%' : 'Trigger: 0% Task',
+          name: 'Mask of Envy',
+          positiveEffect: isZh ? '0–25% 进度 2.2×、26–50% 1.6×，且 ≤50% 额外 +10 理解度。' :
+                          isJa ? '0〜25% で進捗 2.2 倍、26〜50% で 1.6 倍、50% 以下で理解度 +10。' :
+                          isEs ? 'Avance 2.2× (0–25%), 1.6× (26–50%) y +10 Entendimiento en ≤50%.' :
+                          '2.2× Progress at 0–25%, 1.6× at 26–50% & +10 Understanding at ≤50%.',
+          negativeEffect: isZh ? '51–75% 降至 0.6×，>75% 降至 0.2×。' :
+                          isJa ? '51〜75% で 0.6 倍、75% 超で 0.2 倍。' :
+                          isEs ? 'Baja a 0.6× en 51–75% y 0.2× sobre 75%.' :
+                          'Drops to 0.6× at 51–75% & 0.2× above 75%.',
+        },
+        {
+          formula: isZh ? '触发：全任务上桌' : isJa ? '出現：全課題が机上' : isEs ? 'Disparador: Todo en Mesa' : 'Trigger: All Pinned',
+          name: 'Mask of Lust',
+          positiveEffect: isZh ? '每点愉悦提供 +25% 进度与理解度，且每次出牌 +1 愉悦。' :
+                          isJa ? 'メンタル 1 点ごとに進捗・理解度 +25%＆プレイ毎メンタル +1。' :
+                          isEs ? '+25% Avance y Entendimiento por Ánimo y +1 Ánimo al jugar carta.' :
+                          '+25% Progress & Understanding per Joy + +1 Joy per card play.',
+          negativeEffect: isZh ? '出牌后剩余体力直接归零。' :
+                          isJa ? '行動後に残り体力が 0 になる。' :
+                          isEs ? 'Drena las Pilas restantes a 0 tras jugar carta.' :
+                          'Drains remaining Energy to 0 after card play.',
         },
       ],
     };

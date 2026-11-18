@@ -21,6 +21,7 @@ import { PiaReagentModal } from './PiaReagentModal'
 import { TechniqueChoiceModal } from './TechniqueChoiceModal'
 import { OptionalTaskArrivalModal } from './OptionalTaskArrivalModal'
 import { EndgameChoiceModal } from './EndgameChoiceModal'
+import { KarsaFinaleModal } from './KarsaFinaleModal'
 import { useGameStore } from '../store/useGameStore'
 
 type GameplayModalsProps = {
@@ -94,12 +95,17 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
     return isProgReady && isUndReady
   }) ?? null
   const isPiaLabActive = Boolean(run.characterId === 'CHR-12' && run.modalQueue?.includes('PIA_REAGENT'))
+  const isKarsaFinaleOpen = Boolean(run.characterId === 'CHR-15' && run.modalQueue?.includes('KARSA_FINALE'))
   const isStoryTransitioning = Boolean(
     run.activeStoryId && run.gameState === 'STATE_CHAPTER_TRANSITION'
   )
-  const isModalSuppressed = isPiaLabActive || isStoryTransitioning || Boolean(run.pendingEndgameChoice)
+  const isModalSuppressed = isPiaLabActive || isStoryTransitioning || Boolean(run.pendingEndgameChoice) || isKarsaFinaleOpen
   return (
     <>
+      <KarsaFinaleModal
+        isOpen={!isStoryTransitioning && isKarsaFinaleOpen}
+        onSelectMask={(sin) => useGameStore.getState().selectKarsaFinaleMask(sin)}
+      />
       <AcademicSidebar
         isOpen={isSidebarOpen}
         onClose={onCloseSidebar}
@@ -127,6 +133,8 @@ export const GameplayModals: React.FC<GameplayModalsProps> = ({
         hand={run.hand}
         discardPile={run.discardPile}
         exhaustPile={run.exhaustPile}
+        characterId={run.characterId}
+        isSenjaRumination={(run.senjaRuminationTurnsLeft ?? 0) > 0}
         initialTab={deckInitialTab}
         allowRealWorldCatalog={true}
       />

@@ -101,6 +101,60 @@ describe('Anna Companion Speech Evaluator', () => {
         expect(resChar?.title).not.toMatch(codeIdRegex);
         expect(resChar?.message).not.toMatch(codeIdRegex);
       }
+
+      // 4. Senja [POTRET] suggestion when Energi & Joy are high outside Rumination
+      const senjaGoodRun = createMockRun({
+        characterId: 'CHR-14',
+        cycle: 2,
+        phase: 'Pagi',
+        stats: { energy: 8, joy: 8, stress: 2 },
+        senjaFilmRollsLeft: 5,
+        senjaAlbum: [],
+        senjaRuminationTurnsLeft: 0,
+      });
+      const resPotret = evaluateAnnaCompanionSpeech(senjaGoodRun, null, new Set(), loc);
+      expect(resPotret).not.toBeNull();
+      expect(resPotret?.category).toBe('potret_tip');
+      expect(resPotret?.title).not.toMatch(codeIdRegex);
+      expect(resPotret?.message).not.toMatch(codeIdRegex);
     }
+
+    // Should NOT trigger Potret tip during Rumination, with 0 film, full 3/3 Album, or low Energy/Joy
+    expect(
+      evaluateAnnaCompanionSpeech(
+        createMockRun({
+          characterId: 'CHR-14',
+          stats: { energy: 8, joy: 8, stress: 2 },
+          senjaFilmRollsLeft: 5,
+          senjaAlbum: [],
+          senjaRuminationTurnsLeft: 3,
+        }),
+        null
+      )
+    ).toBeNull();
+    expect(
+      evaluateAnnaCompanionSpeech(
+        createMockRun({
+          characterId: 'CHR-14',
+          stats: { energy: 8, joy: 8, stress: 2 },
+          senjaFilmRollsLeft: 0,
+          senjaAlbum: [],
+          senjaRuminationTurnsLeft: 0,
+        }),
+        null
+      )
+    ).toBeNull();
+    expect(
+      evaluateAnnaCompanionSpeech(
+        createMockRun({
+          characterId: 'CHR-14',
+          stats: { energy: 5, joy: 8, stress: 2 },
+          senjaFilmRollsLeft: 4,
+          senjaAlbum: [],
+          senjaRuminationTurnsLeft: 0,
+        }),
+        null
+      )
+    ).toBeNull();
   });
 });

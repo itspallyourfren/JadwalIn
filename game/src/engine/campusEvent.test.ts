@@ -390,11 +390,11 @@ describe('Campus Event Engine v2.0', () => {
       }))
       useGameStore.getState().executePlayCard('TEK_33', task.id)
       const afterPlay = useGameStore.getState().currentRun!
-      // Sore TEK_33 gives +4 energy, -3 stress, 0 cost flat, understanding preserved
+      // Sore TEK_33 gives +6 energy, +2 joy, -4 stress, understanding preserved
       expect(afterPlay.courseUnderstanding[task.course]).toBe(2)
-      expect(afterPlay.stats.energy).toBe(8)
-      expect(afterPlay.stats.stress).toBe(3)
-      expect(afterPlay.actionHistory[0].description).toContain('+4⚡')
+      expect(afterPlay.stats.energy).toBe(10)
+      expect(afterPlay.stats.stress).toBe(2)
+      expect(afterPlay.actionHistory[0].description).toContain('+6⚡')
     })
 
     it('applies TEK_06 +25 base progress when task < 85% and drops to 1 at >= 85% even under evt_masa_pemulihan', () => {

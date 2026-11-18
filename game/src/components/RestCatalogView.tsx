@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Coffee, Zap, Smile, Flame, BookOpen, AlertCircle, Sparkles, Filter } from 'lucide-react';
 import istirahatJson from '../data/istirahat.json';
-import type { RestData, RestId, Rarity } from '../data/types';
+import type { RestData, RestId, Rarity, RestValence } from '../data/types';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, tRarity, localizeRest } from '../engine/i18n';
 
@@ -22,6 +22,17 @@ export const RestCatalogView: React.FC<RestCatalogViewProps> = () => {
 
   const rawActiveRest = allRests.find((r) => r.id === selectedRestId) ?? filteredRests[0] ?? allRests[0];
   const activeRest = localizeRest(rawActiveRest, locale);
+
+  const getValenceBadgeStyle = (valence?: RestValence) => {
+    switch (valence) {
+      case 'Positif':
+        return 'bg-[#D1FAE5] text-[#065F46] border-[#6EE7B7]';
+      case 'Negatif':
+        return 'bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]';
+      default:
+        return 'bg-[#F3F4F6] text-[#374151] border-[#D1D5DB]';
+    }
+  };
 
   const getRarityBadgeStyle = (rarity: Rarity) => {
     switch (rarity) {
@@ -138,9 +149,16 @@ export const RestCatalogView: React.FC<RestCatalogViewProps> = () => {
               >
                 <div>
                   <div className="flex items-center justify-between gap-1 mb-1.5">
-                    <span className="text-xs font-black px-2 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
-                      #{allRests.findIndex((r) => r.id === item.id) + 1}
-                    </span>
+                    <div className="flex items-center gap-1">
+                      <span className="text-xs font-black px-2 py-0.5 rounded bg-[#3D2614] text-[#FAF6EE]">
+                        #{allRests.findIndex((r) => r.id === item.id) + 1}
+                      </span>
+                      {rawItem.valence && (
+                        <span className={`text-xs font-black px-2 py-0.5 rounded-full border ${getValenceBadgeStyle(rawItem.valence)}`}>
+                          {t(`restOutcomeModal.valence${rawItem.valence}`, undefined, locale)}
+                        </span>
+                      )}
+                    </div>
                     <span className={`text-xs font-black px-2 py-0.5 rounded-full border ${getRarityBadgeStyle(rawItem.rarity)}`}>
                       {tRarity(rawItem.rarity, locale)}
                     </span>
@@ -197,7 +215,12 @@ export const RestCatalogView: React.FC<RestCatalogViewProps> = () => {
             <h3 className="font-black text-xl text-[#3D2614] leading-tight">
               {activeRest.name}
             </h3>
-            <div className="flex items-center gap-2 mt-2">
+            <div className="flex items-center gap-2 mt-2 flex-wrap">
+              {rawActiveRest.valence && (
+                <span className={`text-xs font-black px-2.5 py-0.5 rounded-full border ${getValenceBadgeStyle(rawActiveRest.valence)}`}>
+                  {t(`restOutcomeModal.valence${rawActiveRest.valence}`, undefined, locale)}
+                </span>
+              )}
               <span className={`text-xs font-black px-2.5 py-0.5 rounded-full border ${getRarityBadgeStyle(rawActiveRest.rarity)}`}>
                 ★ {getRarityWeightLabel(rawActiveRest.rarity)}
               </span>

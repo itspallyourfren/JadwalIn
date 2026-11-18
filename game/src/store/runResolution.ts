@@ -66,8 +66,11 @@ export const computeRunResolution = (
       }
       const und = Math.max(t.submittedUnderstanding ?? 0, run.courseUnderstanding[t.course] ?? 0)
       const isClutch = !!run.isClutchSubmitted && t.scale === 'Tugas Akhir'
-      const passiveTarget = passiveCourses.includes(t.course) ? t.targetUnderstanding : undefined
-      const grade = rollGrade(und, isClutch, run.stats.joy, run.stats.stress, rng, passiveTarget)
+      const passiveTarget =
+        t.targetUnderstanding > 120 || passiveCourses.includes(t.course)
+          ? t.targetUnderstanding
+          : undefined
+      const grade = rollGrade(und, isClutch, run.stats.joy, run.stats.stress, rng, passiveTarget, run.characterId)
       return { ...t, finalGrade: grade }
     }
     // Toleransi tugas tidak tuntas / expired / dropped (fokus progres, max C, E jika < 20%)
@@ -103,6 +106,9 @@ export const computeRunResolution = (
   const completedClosingStudyCount = run.activeTasks.filter(
     (t) => t.isCourseStudyTask && t.status === 'COMPLETED'
   ).length
+  const completedOptionalTasksCount = run.activeTasks.filter(
+    (t) => t.isOptionalTask && t.status === 'COMPLETED'
+  ).length
   const finalScore = calcFinalScore(
     gpa,
     gradedTasks,
@@ -113,7 +119,9 @@ export const computeRunResolution = (
     !!run.isClutchSubmitted,
     isVictory,
     earlyCompletionBonusPoints,
-    completedClosingStudyCount
+    completedClosingStudyCount,
+    run.characterId,
+    completedOptionalTasksCount
   )
 
   const maps15 = evaluateMaps15({ ...run, activeTasks: gradedTasks })

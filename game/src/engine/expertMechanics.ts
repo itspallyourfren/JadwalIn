@@ -17,11 +17,17 @@ import {
   RASHEED_AI_OUT_OF_CONTEXT_CHANCE, RASHEED_AI_PROGRESS_CAP_RATIO, RASHEED_AI_PROGRESS_MAX, RASHEED_AI_PROGRESS_MIN, RASHEED_AI_SPLASH_MAX, RASHEED_AI_SPLASH_MIN,
   RASHEED_AI_UNDERSTANDING_ACTIVE_MAX, RASHEED_AI_UNDERSTANDING_ACTIVE_MIN, RASHEED_AI_UNDERSTANDING_IDLE_MAX, RASHEED_AI_UNDERSTANDING_IDLE_MIN,
   RASHEED_SUDOKU_MAX_HINTS, RENDRA_COURT_CHANCE_PER_STACK, RENDRA_DEVIL_DISGUISE_CHANCE, RENDRA_DEVIL_REAL_CHANCE,
-  RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING, UNDERSTANDING_CAP, UNDERSTANDING_CAP_RENDRA, UNDERSTANDING_CAP_RASHEED,
+  RENDRA_EMPEROR_PROGRESS_PER_UNDERSTANDING, UNDERSTANDING_CAP, UNDERSTANDING_CAP_RENDRA, UNDERSTANDING_CAP_RASHEED, UNDERSTANDING_CAP_SERUNI,
 } from '../data/constants'
 import type { ActiveRunState, AdaptRollDetail, CharacterId, Phase, PlayerStats, TaskRunState, TechniqueId } from '../data/types'
 import { shufflePile } from './deck'
 import { calcMentalBurden, clampStat } from './formula'
+import { calcSeruniSarasvatiBonus } from './seruniMechanics'
+import {
+  calcSenjaCardStressDelta,
+  calcSenjaIcebergFlatBonus,
+} from './senjaMechanics'
+import { applyKarsaMaskAdjustments } from './karsaMechanics'
 
 // CHR-07 Bhumi (Adaptive Mind, Energize, Overwhelmed)
 
@@ -236,7 +242,13 @@ export const DEVIL_EFFECTS_SPEC: readonly DevilEffect[] = [
 ] as const
 
 export const getCourseUnderstandingCap = (characterId?: CharacterId | string): number =>
-  characterId === 'CHR-09' ? UNDERSTANDING_CAP_RENDRA : characterId === 'CHR-10' ? UNDERSTANDING_CAP_RASHEED : UNDERSTANDING_CAP
+  characterId === 'CHR-09'
+    ? UNDERSTANDING_CAP_RENDRA
+    : characterId === 'CHR-10'
+      ? UNDERSTANDING_CAP_RASHEED
+      : characterId === 'CHR-13'
+        ? UNDERSTANDING_CAP_SERUNI
+        : UNDERSTANDING_CAP
 
 export const clampCourseUnderstanding = (val: number, characterId?: CharacterId | string): number =>
   Math.max(0, Math.min(getCourseUnderstandingCap(characterId), val))
@@ -916,6 +928,16 @@ export type ExpertAdjustmentRun = Pick<
       | 'isOverwhelmed'
       | 'judgementCyclesLeft'
       | 'piaActiveReaction'
+      | 'seruniSarasvatiStacks'
+      | 'exhaustPile'
+      | 'senjaResilienceBonusPct'
+      | 'senjaIcebergStacks'
+      | 'senjaRuminationTurnsLeft'
+      | 'senjaMemoryTaggedActive'
+      | 'senjaTitledFlatOnlyTurns'
+      | 'senjaPermanentTitles'
+      | 'karsaActiveMask'
+      | 'karsaIsInFinale'
     >
   >
 
@@ -1030,6 +1052,65 @@ export const applyExpertTechniqueAdjustments = (
     }
   }
 
+  if (run.characterId === 'CHR-13') {
+    const sarasvati = calcSeruniSarasvatiBonus(run.seruniSarasvatiStacks ?? 0, curStats.stress)
+    if (sarasvati.perCardBonus > 0) {
+      if (res.extraUnderstanding > 0) res.extraUnderstanding += sarasvati.perCardBonus
+      if (res.progressGain > 0) res.progressGain += sarasvati.perCardBonus
+    }
+  }
+
+  if (run.characterId === 'CHR-14') {
+    // 1. Memorabilia Rumination "Memori" (BOTH Positif & Cursed Negatif give 3x) + 2. Pasif Resiliensi (additive on base: +100% rate Progress, +50% rate Understanding, capped at 80%)
+    const isMemoriActive = (run.senjaRuminationTurnsLeft ?? 0) > 0 && Boolean(run.senjaMemoryTaggedActive)
+    const resiliencePct = run.senjaResilienceBonusPct ?? 0
+
+    if (isMemoriActive) {
+      if (res.nextJoy > curStats.joy) {
+        res.nextJoy = clampStat(curStats.joy + (res.nextJoy - curStats.joy) * 3)
+      }
+      if (res.nextStress < curStats.stress) {
+        res.nextStress = clampStat(curStats.stress - (curStats.stress - res.nextStress) * 3)
+      }
+      if (res.energyCost > 0) {
+        res.energyCost *= 3
+      }
+    }
+
+    const memFactor = isMemoriActive ? 3 : 1
+    const resFactor = resiliencePct > 0 ? resiliencePct / 100 : 0
+    if (res.progressGain > 0 && (isMemoriActive || resFactor > 0)) {
+      res.progressGain = Math.round(res.progressGain * (memFactor + resFactor))
+    }
+    if (res.extraUnderstanding > 0 && (isMemoriActive || resFactor > 0)) {
+      res.extraUnderstanding = Math.round(res.extraUnderstanding * (memFactor + resFactor * 0.5))
+    }
+
+    // 3. Pasif Iceberg: +2 FLAT Pemahaman & Progres per kartu Exhaust (tidak dikali persentase)
+    const icebergStacks = Math.max(run.senjaIcebergStacks ?? 0, run.exhaustPile?.length ?? 0)
+    const icebergFlat = icebergStacks > 0 ? calcSenjaIcebergFlatBonus(Array.from({ length: icebergStacks }, () => 'TEK_01' as const)) : 0
+    if (icebergFlat > 0) {
+      if (res.progressGain > 0) res.progressGain += icebergFlat
+      if (res.extraUnderstanding > 0) res.extraUnderstanding += icebergFlat
+    }
+
+    // 4. Titled Ruminasi Gelar Permanen (Anak Nakal -3U, Anak Tidak Berguna -5P)
+    const titles = run.senjaPermanentTitles ?? []
+    if (titles.includes('anak_nakal') && res.extraUnderstanding > 0) {
+      res.extraUnderstanding = Math.max(0, res.extraUnderstanding - 3)
+    }
+    if (titles.includes('anak_tidak_berguna') && res.progressGain > 0) {
+      res.progressGain = Math.max(0, res.progressGain - 5)
+    }
+
+    // 5. Pasif Mudah Stres Senja (Sore/Malam +1 Stres & pereduksi Stres berkurang 1)
+    const rawStressDelta = res.nextStress - curStats.stress
+    if (rawStressDelta !== 0) {
+      const adjDelta = calcSenjaCardStressDelta(rawStressDelta, run.phase)
+      res.nextStress = clampStat(curStats.stress + adjDelta)
+    }
+  }
+
   if (run.characterId === 'CHR-22') {
     if (targetTask && (targetTask.scale === 'Besar' || targetTask.scale === 'Tugas Akhir')) {
       res.progressGain = Math.round(res.progressGain * 0.8)
@@ -1057,6 +1138,10 @@ export const applyExpertTechniqueAdjustments = (
     if (res.progressGain > 0) {
       res.progressGain += calcNindyaEasyUncollectedBonus(run.activeTasks ?? [])
     }
+  }
+
+  if (run.characterId === 'CHR-15') {
+    return applyKarsaMaskAdjustments(run, targetTask, res, options)
   }
 
   return res

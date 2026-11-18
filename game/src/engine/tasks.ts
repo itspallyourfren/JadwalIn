@@ -27,6 +27,7 @@ import type {
 } from '../data/types'
 import { calcSemesterRemainingBabak, getCourseUnderstandingCap } from './formula'
 import { calcPassiveCourseGrade } from './grade'
+import { calcHardDeadlineRemainingBabak } from './seruniMechanics'
 
 export { calcPassiveCourseGrade }
 
@@ -94,6 +95,14 @@ export function processMandatoryTaskRolls(
   for (const t of tasks) {
     if (t.status !== 'QUEUED' || t.isOptionalTask || t.isCourseStudyTask) continue
 
+    if (
+      t.scale === 'Tugas Akhir' &&
+      t.prerequisiteTaskIds?.some((pId) => tasks.find((pt) => pt.id === pId)?.status !== 'COMPLETED')
+    ) {
+      stillPending.push(t)
+      continue
+    }
+
     const { shouldAppear, isGuaranteed } = rollMandatoryTaskAppearance(
       t,
       currentCycle,
@@ -106,13 +115,18 @@ export function processMandatoryTaskRolls(
       continue
     }
 
-    // Soft cap 4 active mandatory tasks applies only to non-guaranteed rolls
-    if (!isGuaranteed && activeMandatoryCount >= SOFT_CAP_ACTIVE_MANDATORY_TASKS) {
+    // Soft cap 4 active mandatory tasks applies only to non-guaranteed rolls (Ch1 C1-2 Seruni capped lightly at 2)
+    if (
+      (t.characterId === 'CHR-13' && currentCycle <= 2 && activeMandatoryCount >= 2 && t.scale !== 'Tugas Akhir') ||
+      (!isGuaranteed && activeMandatoryCount >= (t.characterId === 'CHR-14' ? SOFT_CAP_ACTIVE_MANDATORY_TASKS + 1 : SOFT_CAP_ACTIVE_MANDATORY_TASKS))
+    ) {
       stillPending.push(t)
       continue
     }
 
-    const semBabak = calcSemesterRemainingBabak(currentCycle, currentPhase)
+    const semBabak = t.hardDeadlineCycle
+      ? calcHardDeadlineRemainingBabak(currentCycle, currentPhase, t.hardDeadlineCycle, t.hardDeadlinePhase ?? 'Malam')
+      : calcSemesterRemainingBabak(currentCycle, currentPhase)
     const appearedTask: TaskRunState = {
       ...t,
       status: 'ACTIVE',
@@ -120,8 +134,8 @@ export function processMandatoryTaskRolls(
       appearedAtCycle: currentCycle,
       appearedAtPhase: currentPhase,
       remainingBabak:
-        t.scale === 'Tugas Akhir' ? semBabak : Math.min(t.remainingBabak, semBabak),
-      lifespanBabak: t.scale === 'Tugas Akhir' ? semBabak : t.lifespanBabak,
+        t.scale === 'Tugas Akhir' || Boolean(t.hardDeadlineCycle) ? semBabak : Math.min(t.remainingBabak, semBabak),
+      lifespanBabak: t.scale === 'Tugas Akhir' || Boolean(t.hardDeadlineCycle) ? semBabak : t.lifespanBabak,
     }
 
     newlyAppeared.push(appearedTask)
@@ -146,7 +160,7 @@ export function checkAllMandatoryTasksCompleted(activeTasks: TaskRunState[]): bo
   if (mandatory.length === 0) return false
   const hasTa = mandatory.some((t) => t.scale === 'Tugas Akhir')
   const taCompleted =
-    !hasTa || mandatory.some((t) => t.scale === 'Tugas Akhir' && t.status === 'COMPLETED')
+    !hasTa || mandatory.every((t) => t.scale !== 'Tugas Akhir' || t.status === 'COMPLETED')
   const noneOpen = mandatory.every((t) => t.status !== 'ACTIVE' && t.status !== 'QUEUED')
   return taCompleted && noneOpen
 }

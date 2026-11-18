@@ -113,12 +113,16 @@ Tipe Evaluasi & Telemetri (`src/data/types.ts`):
 | `ARCHIVE_RECENT_LIMIT` | 15 | Kuota log arsip terbaru |
 | `ARCHIVE_PINNED_LIMIT` | 5 | Kuota run disematkan |
 | `HAND_SIZE_CAP` | 5 | Batas atas ukuran tangan kartu V2 |
+| `EARLY_COMPLETION_PHASE_BONUS` | 250 | Bonus skor per sisa babak saat selesai lebih awal |
+| `OPTIONAL_TASK_COMPLETION_SCORE_BONUS` | 250 | Bonus skor per tugas opsional tuntas |
+| `CANONICAL_CURRICULUM_SCORE_CAP` | 8000 | Skor kanonik ketuntasan 100% kurikulum tugas wajib |
+| `CANONICAL_ACTIVE_COURSES` | 4 | Jumlah mata kuliah aktif kanonik untuk normalisasi skor |
 
 Angka lain (peluang event, bobot grade, efek kartu) dibaca dari JSON sheet — **jangan diketik ulang**.
 
 ## 5. Fungsi Engine Kanonik (cek dulu sebelum membuat fungsi serupa)
 
-`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `canClutchSubmitTask` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `sanitizeDeckPiles` · `canThinTechnique` · `isCharacterExclusiveTechnique` · `getCardLockBadges` · `calcEffectiveCardStats` · `calcEffectiveCardEnergy` · `getStatColor` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `evaluateCourseGradesAndGpa` · `resolveEnding` · `evaluateMaps15` · `pruneArchiveRuns` · `toggleArchivePin` · `calcRunActionTiming` · `generateTelemetryCode` · `parseTrainingActivationCode` · `encodeRun1BackupCode` · `decodeRun1BackupCode` · `createRng` · `getNextEligibleArrivalTask` · `resolvePrologueStoryId` · `resolveChapterTransitionStoryId` · `synthesizePiaReagents` · `rollDevilEffect` · `isNindyaScaleLocked` · `calcRasheedSplashProgress` · `checkRasheedAiCrash` · `calcRasheedAiCappedProgress` · `clampCourseUnderstanding` · `isRasheedEventImmune` · `getSkippedPhasesBetween` · `resolveCardEffects` · `resolvePhaseHand` · `calcHandSize` · `getHandLock` · `isNonCyclingCard` · `calcHandFallacyModifiers` · `isFallacyCard` · `getFallacyCard` · `addFallacyToDeck` · `evaluateNightFallacyInflow` · `evaluateRuntimeAchievements` · `evaluateRunEndAchievements` · `reconcileRetroactiveAchievements`
+`clampStat` · `getChapter` · `calcMentalBurden` · `calcProgressPercent` · `canClutchSubmitTask` · `drawHand` · `rerollHand` · `reshuffleDiscard` · `sanitizeDeckPiles` · `canThinTechnique` · `isCharacterExclusiveTechnique` · `getCardLockBadges` · `calcEffectiveCardStats` · `calcEffectiveCardEnergy` · `getStatColor` · `applyTechnique` · `applyRest` · `rollCampusEvent` · `rollGrade` · `calcGpa` · `evaluateCourseGradesAndGpa` · `calcFinalScore` · `reconcileArchiveRunScore` · `resolveEnding` · `evaluateMaps15` · `pruneArchiveRuns` · `toggleArchivePin` · `calcRunActionTiming` · `generateTelemetryCode` · `parseTrainingActivationCode` · `encodeRun1BackupCode` · `decodeRun1BackupCode` · `createRng` · `getNextEligibleArrivalTask` · `resolvePrologueStoryId` · `resolveChapterTransitionStoryId` · `synthesizePiaReagents` · `rollDevilEffect` · `isNindyaScaleLocked` · `calcRasheedSplashProgress` · `checkRasheedAiCrash` · `calcRasheedAiCappedProgress` · `clampCourseUnderstanding` · `isRasheedEventImmune` · `getSkippedPhasesBetween` · `resolveCardEffects` · `resolvePhaseHand` · `calcHandSize` · `getHandLock` · `isNonCyclingCard` · `calcHandFallacyModifiers` · `isFallacyCard` · `getFallacyCard` · `addFallacyToDeck` · `evaluateNightFallacyInflow` · `evaluateRuntimeAchievements` · `evaluateRunEndAchievements` · `reconcileRetroactiveAchievements`
 
 **Nilai turunan tidak pernah disimpan di store**: `chapter`, `mentalBurden`, `gpa`, `progressPercent` → selalu dihitung lewat fungsi di atas.
 

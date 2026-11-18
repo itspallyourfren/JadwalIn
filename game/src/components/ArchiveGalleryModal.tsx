@@ -12,6 +12,7 @@ import {
   ScrollText,
   Eye,
   Sparkles,
+  Award,
 } from 'lucide-react';
 import { ModalBackdrop } from './ModalBackdrop';
 import { ArchiveRunDetailModal } from './ArchiveRunDetailModal';
@@ -22,9 +23,12 @@ import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, localizeEnding, localizeCharacter, localizeTechnique, tDuration } from '../engine/i18n';
 import charactersData from '../data/karakter.json';
+import { EXPERT_CHARACTERS } from '../data/expertCharacters';
 import endingsData from '../data/ending.json';
 import teknikJson from '../data/teknik.json';
 import { CLOSING_PHASE_CARDS } from '../data/closingPhaseCards';
+import { SENJA_NEGATIVE_THOUGHT_CARDS } from '../data/senjaCards';
+import { KARSA_SEVEN_SINS_CARDS } from '../data/karsaCards';
 import type { TechniqueData } from '../data/types';
 
 interface ArchiveGalleryModalProps {
@@ -42,8 +46,8 @@ const TIER_BADGES: Record<string, { bg: string; text: string; border: string }> 
   F: { bg: 'bg-[#FEE2E2]', text: 'text-[#991B1B]', border: 'border-[#FECACA]' },
 };
 
-const charMap: Record<string, { name: string; major: string }> = Object.fromEntries(
-  (charactersData as Array<{ id: string; name: string; major: string }>).map((c) => [c.id, c])
+const charMap: Record<string, { id: string; name: string; major: string }> = Object.fromEntries(
+  [...(charactersData as Array<{ id: string; name: string; major: string }>), ...EXPERT_CHARACTERS].map((c) => [c.id, c])
 );
 
 const endingMap: Record<string, { title: string; tierRank: string; category: string }> = Object.fromEntries(
@@ -51,7 +55,7 @@ const endingMap: Record<string, { title: string; tierRank: string; category: str
 );
 
 const teknikMap: Record<string, TechniqueData> = Object.fromEntries(
-  [...(teknikJson as TechniqueData[]), ...CLOSING_PHASE_CARDS].map((t) => [t.id, t])
+  [...(teknikJson as TechniqueData[]), ...CLOSING_PHASE_CARDS, ...SENJA_NEGATIVE_THOUGHT_CARDS, ...KARSA_SEVEN_SINS_CARDS].map((t) => [t.id, t])
 );
 
 export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
@@ -79,13 +83,19 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
   );
 
   const bestRunCount = useMemo(
-    () => normalizedRuns.filter((r) => r.isBestRun).length,
+    () => normalizedRuns.filter((r) => r.isBestRun || r.isPersonalBest).length,
     [normalizedRuns]
   );
 
   const filteredRuns = useMemo(() => {
     if (activeCategory === 'BEST') {
-      return normalizedRuns.filter((r) => r.isBestRun);
+      return normalizedRuns
+        .filter((r) => r.isBestRun || r.isPersonalBest)
+        .sort((a, b) => {
+          if (a.isBestRun && !b.isBestRun) return -1;
+          if (!a.isBestRun && b.isBestRun) return 1;
+          return b.finalScore - a.finalScore || b.finalGpa - a.finalGpa;
+        });
     }
     if (activeCategory === 'PINNED') {
       return normalizedRuns.filter((r) => r.isPinned);
@@ -166,7 +176,7 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
               {(
                 [
                   { id: 'ALL', label: `${locale === 'zh' ? '全部记录' : locale === 'ja' ? '全記録' : locale === 'es-MX' ? 'Todos Guardados' : locale === 'id' ? 'Semua Tersimpan' : 'All Runs'} (${completedRunsCount})` },
-                  { id: 'BEST', label: `Best Run (${bestRunCount}/1)` },
+                  { id: 'BEST', label: `Best Run (${bestRunCount})` },
                   { id: 'PINNED', label: `${locale === 'zh' ? '已置顶' : locale === 'ja' ? 'ピン留め' : locale === 'es-MX' ? 'Fijados' : locale === 'id' ? 'Disematkan' : 'Pinned'} (${pinnedRunsCount}/${ARCHIVE_PINNED_LIMIT})` },
                   { id: 'RECENT', label: locale === 'zh' ? `最近 ${ARCHIVE_RECENT_LIMIT} 条记录` : locale === 'ja' ? `直近 ${ARCHIVE_RECENT_LIMIT} 件のログ` : locale === 'es-MX' ? `Últimos ${ARCHIVE_RECENT_LIMIT}` : locale === 'id' ? `${ARCHIVE_RECENT_LIMIT} Log Terakhir` : `Recent ${ARCHIVE_RECENT_LIMIT}` },
                 ] as const
@@ -269,6 +279,8 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                     className={`p-4 rounded-2xl flex justify-between items-center text-sm transition-colors cursor-pointer border-2 ${
                       r.isBestRun
                         ? 'bg-[#FFFBEB] border-[#F59E0B] hover:border-[#B45309]'
+                        : r.isPersonalBest
+                        ? 'bg-[#ECFDF5] border-[#10B981] hover:border-[#059669]'
                         : r.isPinned
                         ? 'bg-[#F0F9FF] border-[#38BDF8] hover:border-[#0284C7]'
                         : 'bg-[#FAF6EE] border-[#D4C3A3] hover:border-[#8C6D53]'
@@ -281,6 +293,12 @@ export const ArchiveGalleryModal: React.FC<ArchiveGalleryModalProps> = ({
                           <span className="px-2.5 py-0.5 rounded-lg bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B] text-xs font-black uppercase flex items-center gap-1">
                             <Trophy size={13} />
                             <span>BEST RUN</span>
+                          </span>
+                        )}
+                        {r.isPersonalBest && (
+                          <span className="px-2.5 py-0.5 rounded-lg bg-[#D1FAE5] text-[#065F46] border border-[#10B981] text-xs font-black uppercase flex items-center gap-1">
+                            <Award size={13} />
+                            <span>{t('archiveDetail.personalBestBadge', undefined, locale)}</span>
                           </span>
                         )}
                         {r.isPinned && (

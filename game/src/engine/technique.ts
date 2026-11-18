@@ -8,6 +8,8 @@ import {
   MENTAL_BURDEN_THRESHOLD,
 } from '../data/constants'
 import { getFallacyCard, isFallacyCard } from '../data/fallacyCards'
+import { getKarsaSinCard } from '../data/karsaCards'
+import { getSenjaNegativeThoughtCard } from '../data/senjaCards'
 import teknikJson from '../data/teknik.json'
 import type { ActiveRunState, ConditionState, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types'
 import { applyEventTechniqueModifiers } from './campusEvent'
@@ -43,7 +45,9 @@ export const getTechniqueData = (id: TechniqueId): TechniqueData | undefined => 
   return (
     (teknikJson as TechniqueData[]).find((t) => t.id === id) ??
     getFallacyCard(id) ??
-    getClosingPhaseCard(id)
+    getClosingPhaseCard(id) ??
+    getSenjaNegativeThoughtCard(id) ??
+    getKarsaSinCard(id)
   )
 }
 
@@ -90,7 +94,7 @@ export const calculateTechniqueEffect = (
   // Multiplier calculation from active conditions & traits: Additive bonus stacking to prevent runaway spikes
   const hasBuff = (key: string) => run.activeConditions?.some((c) => c.key === key)
 
-  const baseMult = calcProgressMultiplier(curUnderstanding, run.stats.stress)
+  const baseMult = calcProgressMultiplier(curUnderstanding, run.stats.stress, run.characterId)
   let bonusMult = 0
 
   if (run.characterId === 'CHR-02' && run.phase === 'Malam') bonusMult += 0.5
@@ -101,6 +105,9 @@ export const calculateTechniqueEffect = (
   if (hasBuff('buff_mind_mapping')) bonusMult += 0.33
   if (hasBuff('buff_time_blocking')) bonusMult += 0.25
   if (hasBuff('buff_premortem')) bonusMult += 0.75
+  if (hasBuff('buff_sleep_clarity')) bonusMult += 0.25
+  if (hasBuff('buff_prime_focus')) bonusMult += 0.35
+  if (hasBuff('jam_terbang')) bonusMult += 0.15
   if (hasBuff('debuff_food_coma')) bonusMult -= 0.10
   if (hasBuff('exercise_snack_focus')) bonusMult += 0.10
   if (hasBuff('sleep_inertia')) bonusMult -= 0.30
@@ -108,7 +115,11 @@ export const calculateTechniqueEffect = (
   if (burden > MENTAL_BURDEN_THRESHOLD && run.characterId !== 'CHR-11') {
     bonusMult -= Math.min(MENTAL_BURDEN_PENALTY_CAP, (burden - MENTAL_BURDEN_THRESHOLD) * MENTAL_BURDEN_PENALTY_PER_POINT)
   }
-  if (techniqueId === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.0 // Ulysses Pact (+100% / 2x base)
+  const isSenjaTitledFlatOnly =
+    run.characterId === 'CHR-14' &&
+    (run.senjaRuminationTurnsLeft ?? 0) === 0 &&
+    (run.senjaTitledFlatOnlyTurns ?? 0) > 0
+  if (!isSenjaTitledFlatOnly && techniqueId === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.0 // Ulysses Pact (+100% / 2x base)
   if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0 // Adrenaline Rush (+100% / doubles base)
 
   const mult = Math.max(0.5, baseMult + bonusMult)
@@ -116,7 +127,7 @@ export const calculateTechniqueEffect = (
     targetTask?.scale === 'Tugas Akhir'
       ? (targetProgress > 0 && curProgress * 100 >= targetProgress * 85 ? 0 : 30)
       : 70
-  let progressGain = techniqueId === 'TEK_24' ? tek24Progress : Math.round(tek.progress * mult)
+  let progressGain = (!isSenjaTitledFlatOnly && techniqueId === 'TEK_24') ? tek24Progress : Math.round(tek.progress * mult)
   if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir' && techniqueId !== 'TEK_24') {
     progressGain = Math.round(progressGain * 0.95)
   }
@@ -161,7 +172,9 @@ export const calculateTechniqueEffect = (
   if (hasBuff('buff_premortem')) extraUnderstanding = Math.round(extraUnderstanding * 1.75)
   if (hasBuff('nsdr_alertness')) extraUnderstanding = Math.round(extraUnderstanding * 1.20)
   if (hasBuff('tahu_celah')) extraUnderstanding = Math.round(extraUnderstanding * 1.25)
-  if (hasBuff('jam_terbang')) extraUnderstanding = Math.round(extraUnderstanding * 1.10)
+  if (hasBuff('buff_sleep_clarity')) extraUnderstanding = Math.round(extraUnderstanding * 1.25)
+  if (hasBuff('buff_prime_focus')) extraUnderstanding = Math.round(extraUnderstanding * 1.35)
+  if (hasBuff('jam_terbang')) extraUnderstanding = Math.round(extraUnderstanding * 1.15)
 
   // Energy modification
   let energyCost = tek.energy
@@ -195,7 +208,7 @@ export const calculateTechniqueEffect = (
   if (hasBuff('buff_premortem')) nextStress = 9
 
   // Eisenhower flat progress bonus for actions that generate progress
-  if (hasBuff('buff_eisenhower') && progressGain > 0 && techniqueId !== 'TEK_24') {
+  if (hasBuff('buff_eisenhower') && progressGain > 0 && (isSenjaTitledFlatOnly || techniqueId !== 'TEK_24')) {
     progressGain += 8
   }
 
@@ -235,8 +248,8 @@ export const calculateTechniqueEffect = (
     }
   }
 
-  // Special Card Effects
-  switch (techniqueId) {
+  // Special Card Effects (disabled if Senja Titled Normal flat-only debuff is active)
+  if (!isSenjaTitledFlatOnly) switch (techniqueId) {
     case 'TEK_01': // Pomodoro: +0.15 * curUnderstanding (min 1)
       extraUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.15))
       break
@@ -272,8 +285,8 @@ export const calculateTechniqueEffect = (
         durationTurns: 2,
       })
       break
-    case 'TEK_04': // The Zeigarnik Effect: +20 if curUnderstanding < 30
-      if (curUnderstanding < 30) extraUnderstanding += 20
+    case 'TEK_04': // The Zeigarnik Effect: +12 if curUnderstanding < 30
+      if (curUnderstanding < 30) extraUnderstanding += 12
       break
     case 'TEK_05': { // Seinfeld Strategy: streak bonus = (streak * 2) for streak >= 2, no joy bonus
       const streakCond = run.activeConditions?.find((c) => c.key === 'seinfeld_streak')
@@ -292,7 +305,7 @@ export const calculateTechniqueEffect = (
       }
       break
     }
-    case 'TEK_08': // The 10-Minute Rule: Joy > 3 gives 50:50 RNG roll: +30 flat progress to random task on desk OR +25 understanding to random course
+    case 'TEK_08': // The 10-Minute Rule: Joy > 3 gives 50:50 RNG roll: +20 flat progress to random task on desk OR +18 understanding to random course
       if (run.stats.joy > 3) {
         if (rng() < 0.5) {
           const activeList = run.activeTasks.filter((t) => t.status === 'ACTIVE')
@@ -300,7 +313,7 @@ export const calculateTechniqueEffect = (
           const targetPool = deskTasks.length > 0 ? deskTasks : activeList
           const chosenTask = targetPool.length > 0 ? targetPool[Math.floor(rng() * targetPool.length)] : targetTask
           if (chosenTask) {
-            const bonusProg = 30
+            const bonusProg = 20
             if (chosenTask.id === targetTask?.id) {
               progressGain += bonusProg
             } else {
@@ -312,7 +325,7 @@ export const calculateTechniqueEffect = (
             ? Object.keys(run.courseUnderstanding)
             : [course]
           const chosenCourse = courseKeys[Math.floor(rng() * courseKeys.length)]
-          const bonusUnd = 25
+          const bonusUnd = 18
           if (chosenCourse === course) {
             extraUnderstanding += bonusUnd
           } else {
@@ -451,8 +464,8 @@ export const calculateTechniqueEffect = (
       }
       break
     }
-    case 'TEK_27': // Action Method Sprint: if energy >= 8 -> +10 bonus progress
-      if (run.stats.energy >= 8) progressGain += 10
+    case 'TEK_27': // Action Method Sprint: if energy >= 8 -> +6 bonus progress
+      if (run.stats.energy >= 8) progressGain += 6
       extraUnderstanding = 0
       break
     case 'TEK_28': // Ivy Lee Method: -1 energy discount and +6 progress to 1 chosen task on next morning
@@ -464,9 +477,9 @@ export const calculateTechniqueEffect = (
         newConditions.push({ key: 'buff_flow_state', name: 'Flow State (Stres Terkunci 2 Babak)', durationTurns: 3 })
       }
       break
-    case 'TEK_30': { // Kanban Focus: +N*6 progress to target and all active tasks where N = count of active tasks
+    case 'TEK_30': { // Kanban Focus: +N*4 progress to target and all active tasks where N = count of active tasks
       const activeCount = run.activeTasks.filter((t) => t.status === 'ACTIVE').length
-      const bonus = activeCount * 6
+      const bonus = activeCount * 4
       progressGain += bonus
       splashProgress = bonus
       break
@@ -487,61 +500,40 @@ export const calculateTechniqueEffect = (
       }
       break
     }
-    case 'TEK_33': { // Biological Prime Time: Flat 0 Cost, 1x per Chapter Adaptive Circadian Boost
+    case 'TEK_33': { // Biological Prime Time: 0 Cost, 1x per Chapter Adaptive Peak Boost
       energyCost = 0
       if (run.phase === 'Pagi') {
-        // Morning Clarity: +3 Joy, +10 Pemahaman ke matkul acak
+        // Morning Peak Focus: +3 Joy, +15 Pemahaman target matkul, & buff_prime_focus (+35% U & P for 2 phases)
         nextJoy = clampStat(run.stats.joy + 3)
         nextStress = run.stats.stress
-        extraUnderstanding = 0
+        extraUnderstanding = 15
         progressGain = 0
-        const courseKeys = Object.keys(run.courseUnderstanding).length > 0
-          ? Object.keys(run.courseUnderstanding)
-          : [course]
-        const pickedCourse = courseKeys[Math.floor(rng() * courseKeys.length)]
-        if (pickedCourse === course) {
-          extraUnderstanding = 10
-        } else {
-          splashCourse = { course: pickedCourse, amount: 10 }
-        }
+        newConditions.push({
+          key: 'buff_prime_focus',
+          name: 'Prime Focus (+35% Pemahaman & Progres 2 Babak)',
+          durationTurns: 2,
+        })
       } else if (run.phase === 'Siang') {
-        // Midday Execution: +10 Progres ke tugas acak, +12 Pemahaman ke matkul acak
+        // Midday Peak Output: +1 Energi, +18 Progres tugas target, +12 Pemahaman matkul target
+        energyCost = 1
         nextJoy = run.stats.joy
         nextStress = run.stats.stress
-        extraUnderstanding = 0
-        progressGain = 0
-        const activeList = run.activeTasks.filter((t) => t.status === 'ACTIVE' && t.progress < t.targetProgress)
-        const chosenTask = activeList.length > 0 ? activeList[Math.floor(rng() * activeList.length)] : targetTask
-        if (chosenTask) {
-          if (chosenTask.id === targetTask?.id) {
-            progressGain = 10
-          } else {
-            addOtherTaskBonus(chosenTask.id, 10)
-          }
-        }
-        const courseKeys = Object.keys(run.courseUnderstanding).length > 0
-          ? Object.keys(run.courseUnderstanding)
-          : [course]
-        const pickedCourse = courseKeys[Math.floor(rng() * courseKeys.length)]
-        if (pickedCourse === course) {
-          extraUnderstanding = 12
-        } else {
-          splashCourse = { course: pickedCourse, amount: 12 }
-        }
+        extraUnderstanding = 12
+        progressGain = 18
       } else if (run.phase === 'Sore') {
-        // Afternoon Unwind: +4 Energi, -3 Stres
-        energyCost = 4
-        nextJoy = run.stats.joy
-        nextStress = clampStat(run.stats.stress - 3)
+        // Afternoon Second Wind: +6 Energi, +2 Joy, -4 Stres
+        energyCost = 6
+        nextJoy = clampStat(run.stats.joy + 2)
+        nextStress = clampStat(run.stats.stress - 4)
         extraUnderstanding = 0
         progressGain = 0
       } else if (run.phase === 'Malam') {
-        // Night Recovery: -6 Stres, -3 Joy, +4 Energi
+        // Night Deep Recovery: +4 Energi, +2 Joy, -7 Stres, +8 Progres tugas target
         energyCost = 4
-        nextJoy = clampStat(run.stats.joy - 3)
-        nextStress = clampStat(run.stats.stress - 6)
+        nextJoy = clampStat(run.stats.joy + 2)
+        nextStress = clampStat(run.stats.stress - 7)
         extraUnderstanding = 0
-        progressGain = 0
+        progressGain = 8
       }
       break
     }
@@ -596,7 +588,7 @@ export const calculateTechniqueEffect = (
     progressGain = Math.max(progressGain, targetProgress - curProgress)
   }
   if (hasBuff('buff_flow_state') && nextStress > run.stats.stress) nextStress = run.stats.stress
-  if (hasBuff('buff_premortem') || techniqueId === 'TEK_14') nextStress = 9
+  if (hasBuff('buff_premortem') || (!isSenjaTitledFlatOnly && techniqueId === 'TEK_14')) nextStress = 9
 
   if (hasBuff('buff_blurting') && techniqueId !== 'TEK_30' && extraUnderstanding > 0) {
     splashProgress = Math.max(1, Math.round(extraUnderstanding * 4))

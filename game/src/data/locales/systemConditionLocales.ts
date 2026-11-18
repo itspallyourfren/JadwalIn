@@ -833,6 +833,37 @@ export function getSystemConditionText(
       return map[locale];
     }
 
+    case 'exhausted_cards_summary': {
+      const count = p.count ?? 1;
+      const map: Record<LocaleId, ConditionText> = {
+        id: {
+          title: `Catatan Hangus (${count} Kartu)`,
+          desc: `Sebanyak ${count} kartu belajar telah ter-exhaust permanen dan keluar dari deck selama sisa semester ini. Buka menu Kartu di sisi kanan untuk melihat kartu apa saja yang hangus.`,
+        },
+        en: {
+          title: `Exhausted Notes (${count} Cards)`,
+          desc: `${count} study cards have been permanently exhausted and removed from your deck for the rest of the semester. Open the Cards menu on the right to inspect which cards are exhausted.`,
+        },
+        'en-slang': {
+          title: `Burned Out Cards (${count})`,
+          desc: `${count} cards got permanently burned out from your deck this semester. Pop open the Cards menu on the right to see exactly which ones are gone.`,
+        },
+        zh: {
+          title: `已消耗卡牌（${count} 张）`,
+          desc: `已有 ${count} 张学习牌在本学期剩余时间里永久消耗并移出牌库。请打开右侧“卡牌”菜单查看具体有哪些卡牌已被消耗。`,
+        },
+        ja: {
+          title: `除外済みノート（${count} 枚）`,
+          desc: `${count} 枚の学習カードが今学期中ずっと永久除外され、山札から外れています。右側のカードメニューから除外されたカードを確認できます。`,
+        },
+        'es-MX': {
+          title: `Notas Agotadas (${count} Cartas)`,
+          desc: `${count} cartas de estudio se agotaron permanentemente y salieron de tu mazo por el resto del semestre. Abre el menú de Cartas a la derecha para ver cuáles se agotaron.`,
+        },
+      };
+      return map[locale];
+    }
+
     default:
       return null;
   }

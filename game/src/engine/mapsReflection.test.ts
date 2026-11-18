@@ -590,6 +590,68 @@ describe('evaluateMaps15 & Telemetry', () => {
     // Pinned old runs and Best Run remain
     expect(pruned.some((r) => r.runId === 'RUN-1')).toBe(true)
     expect(pruned.some((r) => r.runId === 'RUN-2')).toBe(true)
+    expect(best?.isPersonalBest).toBe(true)
+  })
+
+  it('preserves Personal Best per character (Opsi B) alongside Global Best Run (Opsi A) across >15 runs', () => {
+    const multiCharRuns: RunSummary[] = []
+    for (let i = 20; i >= 1; i--) {
+      multiCharRuns.push({
+        runId: `RADEN-${i}`,
+        characterId: 'CHR-01',
+        endingId: 'END_01',
+        finalGpa: 3.8,
+        finalScore: 15000 + i,
+        completedTasksCount: 10,
+        date: '17/11/2026',
+      })
+    }
+    // Older runs for Seruni (CHR-13) and Bhumi (CHR-07) at the tail of the list
+    multiCharRuns.push(
+      {
+        runId: 'SERUNI-BEST',
+        characterId: 'CHR-13',
+        endingId: 'END_01',
+        finalGpa: 3.9,
+        finalScore: 14800,
+        completedTasksCount: 8,
+        date: '15/11/2026',
+      },
+      {
+        runId: 'SERUNI-LOW',
+        characterId: 'CHR-13',
+        endingId: 'END_03',
+        finalGpa: 3.4,
+        finalScore: 11200,
+        completedTasksCount: 7,
+        date: '14/11/2026',
+      },
+      {
+        runId: 'BHUMI-GLOBAL-BEST',
+        characterId: 'CHR-07',
+        endingId: 'END_01',
+        finalGpa: 4.0,
+        finalScore: 19125,
+        completedTasksCount: 15,
+        date: '13/11/2026',
+      }
+    )
+
+    const pruned = pruneArchiveRuns(multiCharRuns)
+    const globalBest = pruned.find((r) => r.isBestRun)
+    expect(globalBest?.runId).toBe('BHUMI-GLOBAL-BEST')
+    expect(globalBest?.isPersonalBest).toBe(true)
+
+    const seruniBest = pruned.find((r) => r.runId === 'SERUNI-BEST')
+    expect(seruniBest?.isBestRun).toBe(false)
+    expect(seruniBest?.isPersonalBest).toBe(true)
+
+    const radenBest = pruned.find((r) => r.runId === 'RADEN-20')
+    expect(radenBest?.isBestRun).toBe(false)
+    expect(radenBest?.isPersonalBest).toBe(true)
+
+    // Lower older run for Seruni is evicted beyond recent 15 limit
+    expect(pruned.some((r) => r.runId === 'SERUNI-LOW')).toBe(false)
   })
 
   it('enforces max 5 pinned runs in toggleArchivePin and allows unpinning', () => {

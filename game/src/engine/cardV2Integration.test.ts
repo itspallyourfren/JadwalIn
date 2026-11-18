@@ -183,13 +183,14 @@ describe('Card V2 Integration & Comprehensive Mechanics (TEK_39 to TEK_58)', () 
       { key: 'taskFreeze', name: 'Task Freeze', durationTurns: 2 },
     ]
 
-    // TEK_39 removes sleepDebt
+    // TEK_39 Universal Purify removes both sleepDebt and taskFreeze
     const { nextRun: runAfterSleep } = applyTechniqueToRun(run, 'TEK_39', run.activeTasks[0].id)
     expect(runAfterSleep.activeConditions?.some((c) => c.key === 'sleepDebt')).toBe(false)
-    expect(runAfterSleep.activeConditions?.some((c) => c.key === 'taskFreeze')).toBe(true)
+    expect(runAfterSleep.activeConditions?.some((c) => c.key === 'taskFreeze')).toBe(false)
 
-    // TEK_53 removes remaining debuffs
-    const { nextRun: runAfterCompassion } = applyTechniqueToRun(runAfterSleep, 'TEK_53', runAfterSleep.activeTasks[0].id)
+    // TEK_53 also removes whitelisted debuffs independently
+    const runWithFreeze = { ...runAfterSleep, activeConditions: [{ key: 'taskFreeze', name: 'Task Freeze', durationTurns: 2 }] }
+    const { nextRun: runAfterCompassion } = applyTechniqueToRun(runWithFreeze, 'TEK_53', runWithFreeze.activeTasks[0].id)
     expect(runAfterCompassion.activeConditions?.some((c) => c.key === 'taskFreeze')).toBe(false)
   })
 
@@ -206,14 +207,14 @@ describe('Card V2 Integration & Comprehensive Mechanics (TEK_39 to TEK_58)', () 
     expect(isTechniquePlayable(tek56, 10, 'Sore', false, null, undefined, false, undefined, { targetTaskScale: 'Tugas Akhir' })).toBe(true)
   })
 
-  it('TEK_58 Deliberate Practice understanding requirement: blocked below 72 pt (60%), allowed at >= 72 pt', () => {
+  it('TEK_58 Deliberate Practice understanding requirement: blocked below 60 pt (50%), allowed at >= 60 pt', () => {
     const allTek = teknikJson as any[]
     const tek58 = allTek.find((t) => t.id === 'TEK_58')!
 
-    expect(isTechniquePlayable(tek58, 10, 'Pagi', false, null, undefined, false, undefined, { targetCourseUnderstanding: 60 })).toBe(false)
-    expect(getTechniqueDisabledReason(tek58, 10, 'Pagi', false, null, undefined, false, undefined, { targetCourseUnderstanding: 60 })).toBe('Wajib Pemahaman Matkul ≥ 60%')
+    expect(isTechniquePlayable(tek58, 10, 'Pagi', false, null, undefined, false, undefined, { targetCourseUnderstanding: 50 })).toBe(false)
+    expect(getTechniqueDisabledReason(tek58, 10, 'Pagi', false, null, undefined, false, undefined, { targetCourseUnderstanding: 50 })).toBe('Wajib Pemahaman Matkul ≥ 50%')
 
-    expect(isTechniquePlayable(tek58, 10, 'Pagi', false, null, undefined, false, undefined, { targetCourseUnderstanding: 72 })).toBe(true)
+    expect(isTechniquePlayable(tek58, 10, 'Pagi', false, null, undefined, false, undefined, { targetCourseUnderstanding: 60 })).toBe(true)
     expect(isTechniquePlayable(tek58, 10, 'Pagi', false, null, undefined, false, undefined, { targetCourseUnderstanding: 90 })).toBe(true)
   })
 
@@ -237,11 +238,11 @@ describe('Card V2 Integration & Comprehensive Mechanics (TEK_39 to TEK_58)', () 
     expect(eff52Zero.progress).toBe(21)
     expect(eff52Zero.status.progress).toBe('buff')
 
-    // TEK_58 Deliberate Practice: with recent Office Hours -> U 33, P 15
+    // TEK_58 Deliberate Practice: with recent Office Hours -> U 15, P 57
     run.recentOfficeHoursCycle = run.cycle
     const eff58OH = calcEffectiveCardStats(tek58, run, run.activeTasks[0].id)
-    expect(eff58OH.understanding).toBe(33)
-    expect(eff58OH.progress).toBe(15)
+    expect(eff58OH.understanding).toBe(15)
+    expect(eff58OH.progress).toBe(57)
 
     // Active buff: meja_bersih adds +3 progress and reduces 1 stress
     run.activeConditions = [{ key: 'meja_bersih', name: 'Meja Bersih', durationTurns: 3 }]
@@ -252,8 +253,8 @@ describe('Card V2 Integration & Comprehensive Mechanics (TEK_39 to TEK_58)', () 
   it('CARD_ASSETS & getCardAsset correctly map all 20 new cards (TEK_39 to TEK_58)', () => {
     for (let i = 39; i <= 58; i++) {
       const id = `TEK_${i}` as TechniqueId
-      expect(CARD_ASSETS[id]).toBe(`/assets/cards/illustrations/tek (${i}).jpg`)
-      expect(getCardAsset(id)).toBe(`/assets/cards/illustrations/tek (${i}).jpg`)
+      expect(CARD_ASSETS[id]).toBe(`/assets/cards/illustrations/tek (${i}).webp`)
+      expect(getCardAsset(id)).toBe(`/assets/cards/illustrations/tek (${i}).webp`)
     }
   })
 

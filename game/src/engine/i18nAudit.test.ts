@@ -11,6 +11,12 @@ import {
   formatActionLogEffect,
   localizeFloatingBadgeText,
   localizeRest,
+  localizeCharacter,
+  localizeTask,
+  localizeTechnique,
+  localizeRealWorldTechnique,
+  localizeEnding,
+  tCourse,
 } from './i18n';
 import { getCampusEventFeedback } from './campusEvent';
 import {
@@ -18,10 +24,14 @@ import {
   STATIC_CONDITION_LOCALES,
 } from '../data/locales/conditionLocales';
 import { getDynamicConditionText } from '../data/locales/dynamicConditionLocales';
+import { ACADEMIC_GUIDE_DATA } from '../data/locales/tutorialGuideData';
 import { getSpecialReference } from '../data/characterBriefingData';
+import { EXPERT_CHARACTERS } from '../data/expertCharacters';
+import { KARSA_REAL_WORLD_ENTRIES, KARSA_SEVEN_SINS_CARDS } from '../data/karsaCards';
+import endingJson from '../data/ending.json';
 import istirahatJson from '../data/istirahat.json';
 import teknikJson from '../data/teknik.json';
-import type { ActionLogEntry, CampusEventChoice, RestData } from '../data/types';
+import type { ActionLogEntry, CampusEventChoice, EndingData, RestData } from '../data/types';
 
 const ALL_LOCALES: LocaleId[] = ['id', 'en', 'en-slang', 'zh', 'ja', 'es-MX'];
 const NON_ID_LOCALES: Exclude<LocaleId, 'id'>[] = ['en', 'en-slang', 'zh', 'ja', 'es-MX'];
@@ -71,6 +81,9 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       'endgameChoice.earlyTitle',
       'endgameChoice.continueTitle',
       'endgameChoice.closingBanner',
+      'restOutcomeModal.valencePositif',
+      'restOutcomeModal.valenceNetral',
+      'restOutcomeModal.valenceNegatif',
     ] as const;
 
     for (const loc of ALL_LOCALES) {
@@ -205,6 +218,16 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       '🎓 Beasiswa Terdaftar: -1 Stres Harian',
       '⏳ Tenggat +4 Babak',
       '🎲 Adaptasi Sukses! (+8 Paham, +6 Progres, -2 Energi)',
+      '🌑 Pikiran Negatif Masuk: Memorabilia',
+      '🌑 Memori Terkutuk (3×): Pomodoro Technique Hangus (Exhaust)!',
+      '🔥 Kartu Keluar (Exhaust): Pomodoro Technique',
+      '🧠 Kartu Disimpan Sementara: Sleep Consolidation',
+      '✨ Kartu Kembali ke Dek: Sleep Consolidation',
+      '🌿 Kartu Masuk Tangan: Adapt',
+      '🌿 Kartu Keluar Tangan: Adapt',
+      '🔄 Cari Ide Lain: 3 Kartu Baru Ditarik',
+      '🚪 Avoidant (Ruminasi): Tugas Meja Terlepas & -20 Progres!',
+      '🚪 Avoidant: Tugas Meja Terlepas & -20 Progres (+2 Stres)',
     ];
     for (const loc of NON_ID_LOCALES) {
       for (const s of samples) {
@@ -250,6 +273,7 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       'Time Blocking: Efisiensi pemulihan istirahat berkurang 25% (75% normal)',
       'Doomscrolling: Efektivitas pemahaman belajar berkurang -20% selama 2 babak',
       'Hydroxide Flocculation: Pemulihan istirahat 2x lipat dan -3 Stres ekstra',
+      'Avoidant Ruminasi: Tugas meja dikembalikan ke laci, +2 Stres, & -20 Progres pada Uji Exposure',
     ];
     for (const loc of NON_ID_LOCALES) {
       for (const eff of effects) {
@@ -318,6 +342,26 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       expect(joined).toContain('15%');
       expect(joined).toContain('+7');
       expect(joined).not.toContain('+12');
+
+      const seruniRef = getSpecialReference('CHR-13', loc);
+      expect(seruniRef).toBeDefined();
+      expect(seruniRef!.items).toHaveLength(4);
+      expect(localizeFloatingBadgeText('🎵 Not Do masuk partitur (3/7)', loc).trim().length).toBeGreaterThan(0);
+      expect(localizeFloatingBadgeText('🎼 Dispensasi Kuliah: +20 Pemahaman (Komposisi & Orkestrasi Modern) tanpa biaya!', loc).trim().length).toBeGreaterThan(0);
+      if (loc !== 'id') {
+        expect(localizeFloatingBadgeText('🔥 Nada Hangus! 4 not terbakar (3/7), -5 Joy, +3 Stres', loc)).not.toContain('Nada Hangus');
+      }
+
+      const senjaRef = getSpecialReference('CHR-14', loc);
+      expect(senjaRef).toBeDefined();
+      expect(senjaRef!.items).toHaveLength(3);
+      expect(localizeFloatingBadgeText('📷 Potret Tersimpan: Hari 1 (Pagi) • Sisa Film 4/5', loc).trim().length).toBeGreaterThan(0);
+      expect(localizeFloatingBadgeText('🧊 Iceberg +1 (Total +3 Flat Paham & Progres)', loc).trim().length).toBeGreaterThan(0);
+      if (loc !== 'id') {
+        expect(getDynamicConditionText('senja_resilience', loc, { pct: 6 })?.title).toBeTruthy();
+        expect(localizeFloatingBadgeText('📦 Claustrum: Semua Kartu Tangan Akan Exhaust!', loc)).not.toContain('Akan Exhaust');
+        expect(formatActionLogEffect('Gelar Anak Jelek: Joy istirahat berkurang -1', loc)).not.toContain('Anak Jelek');
+      }
     }
 
     for (const tek of teknikJson as Array<{ id: string; description: string }>) {
@@ -354,5 +398,120 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       }
     }
     expect(missing).toEqual([]);
+  });
+
+  it('audits CHR-15 Karsa full 6-locale parity (badges, logs, rest, briefing, cards, tasks, courses, real-world)', () => {
+    const karsaBadges = [
+      '🎭 Topeng Wrath Aktif (+1 Id · 3)',
+      '⚖️ Kartu Polos (+1 Superego · 4)',
+      '🐺 Gluttony: 3 Kartu Aktif (2 Lain Aman ke Dek)',
+      '🦁 Pride Solo: +4 Progres ke 2 Tugas Laci',
+      '🕊️ Lust: Energi Terkuras (5→0⚡)',
+      '🎭 Bar Performa Finale: +20 Progres, +10 Paham',
+      '🎭 Bar Performa Finale: +15 Pemahaman',
+      '🔥 60/60 Stack Final Performance Siap!',
+      '🎭 Topeng Wrath Aktif (+2 Id · 2)',
+      '🎭 Bar Performa Finale: +12 Vitalitas',
+      '🎆 LEDAKAN FINALE: +85 Akademik & +16 Vitalitas!',
+      '🛡️ Hadir Kuliah (+1 Ego · 1)',
+      '🛡️ Istirahat (+1 Ego · 2)',
+      '🎆 LEDAKAN FINALE: +50 Progres & +40 Paham ke Tugas Wajib!',
+      '🎭 Efek Topeng Kembali Normal',
+      '🎭 FINALE PERFORMANCE DIMULAI! Pilih 1 Topeng Bebas Penalti',
+      '🎭 Topeng Finale: Wrath (Bebas Penalti!)',
+      '🔒 Topeng Greed melarang aksi Istirahat!',
+      '🔒 Topeng Pride melarang Cari Ide Lain!',
+      '🔒 Topeng Greed melarang Cari Ide Lain!',
+    ];
+
+    for (const loc of NON_ID_LOCALES) {
+      for (const b of karsaBadges) {
+        expect(localizeFloatingBadgeText(b, loc), `Badge not translated for ${loc}: ${b}`).not.toBe(b);
+      }
+      expect(formatActionLogEffect('Topeng Pride: Mengenakan topeng dosa (+1 Id)', loc)).not.toContain('Mengenakan');
+      expect(formatActionLogEffect('[Sloth]: Pemulihan Energi & Joy 2x lipat.', loc)).not.toContain('lipat');
+      expect(formatActionLogEffect('[Pride]: Topeng Kesombongan memicu istirahat negatif.', loc)).not.toContain('Kesombongan');
+      expect(formatActionLogEffect('🎭 Pementasan Monolog Agung: +25 Progres, +18 Pemahaman', loc)).not.toContain('Pemahaman');
+
+      const karsaLog: ActionLogEntry = {
+        id: 'act-karsa-test',
+        cycle: 8,
+        phase: 'Malam',
+        type: 'TASK',
+        title: 'Finale Performance: Ledakan Panggung Utama',
+        description: 'Bar Performa meledakkan +50 Progres & +40 Pemahaman ke seluruh tugas wajib!',
+      };
+      expect(formatActionLogTitle(karsaLog, loc)).not.toBe(karsaLog.title);
+      expect(formatActionLogDescription(karsaLog, loc)).not.toBe(karsaLog.description);
+
+      const karsaCharBase = EXPERT_CHARACTERS.find((c) => c.id === 'CHR-15')!;
+      const locChar = localizeCharacter(karsaCharBase, loc);
+      expect(locChar.positiveTrait).not.toBe('???');
+      expect(locChar.positiveTrait).not.toBe(karsaCharBase.positiveTrait);
+
+      const locTask = localizeTask({ id: 'TSK-1520', name: 'Pementasan Monolog Agung' }, loc);
+      expect(locTask.name).not.toBe('Pementasan Monolog Agung');
+      expect(tCourse('Seni Peran & Method Acting', loc)).not.toBe('Seni Peran & Method Acting');
+
+      for (const sinCard of KARSA_SEVEN_SINS_CARDS) {
+        const lSin = localizeTechnique(sinCard, loc);
+        expect(lSin.name).toBe(sinCard.name);
+        expect(lSin.description).not.toBe(sinCard.description);
+        expect(lSin.specialEffect).not.toBe(sinCard.specialEffect);
+      }
+
+      if (loc !== 'en-slang') {
+        for (const rw of KARSA_REAL_WORLD_ENTRIES) {
+          const lRw = localizeRealWorldTechnique(rw, loc);
+          expect(lRw.realDefinition).not.toBe(rw.realDefinition);
+        }
+      }
+    }
+
+    for (const loc of ALL_LOCALES) {
+      const karsaRef = getSpecialReference('CHR-15', loc);
+      expect(karsaRef).toBeDefined();
+      expect(karsaRef!.items).toHaveLength(8);
+    }
+
+    for (const sinCard of KARSA_SEVEN_SINS_CARDS) {
+      const sentences = sinCard.description.trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+      expect(sentences.length, `${sinCard.id} exceeds 1 sentence`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('audits all 20 rests (IST_01..IST_20) localization across all 6 locales', () => {
+    const rests = istirahatJson as RestData[];
+    expect(rests).toHaveLength(20);
+    for (const loc of NON_ID_LOCALES) {
+      for (const r of rests) {
+        const locR = localizeRest(r, loc);
+        expect(locR.name.trim().length, `${r.id} name empty in ${loc}`).toBeGreaterThan(0);
+        expect(locR.description, `${r.id} description not translated in ${loc}`).not.toBe(r.description);
+        expect(locR.specialEffect, `${r.id} specialEffect not translated in ${loc}`).not.toBe(r.specialEffect);
+      }
+      expect(localizeFloatingBadgeText('🏃 Fokus Olahraga (+10% Progres)', loc)).not.toBe('🏃 Fokus Olahraga (+10% Progres)');
+      expect(formatActionLogEffect('Olahraga Ringan: Aliran darah segar meningkatkan +10% Progres belajar babak berikutnya', loc)).not.toContain('Aliran darah');
+    }
+  });
+
+  it('audits all 10 ending titles across all 6 locales without parentheses and synced with guidebook', () => {
+    const endings = endingJson as EndingData[];
+    expect(endings).toHaveLength(10);
+    for (const ending of endings) {
+      const endingNum = parseInt(ending.id.replace('END_', ''), 10);
+      const guideLabel = `Ending ${endingNum}`;
+      for (const loc of ALL_LOCALES) {
+        const locEnding = localizeEnding(ending, loc);
+        expect(locEnding.title.trim().length, `${ending.id} title empty in ${loc}`).toBeGreaterThan(0);
+        expect(locEnding.title, `${ending.id} title has parentheses in ${loc}: ${locEnding.title}`).not.toMatch(/[()（）]/);
+        if (loc !== 'id') {
+          expect(locEnding.title, `${ending.id} title not localized in ${loc}`).not.toBe(ending.title);
+        }
+        const guideItem = ACADEMIC_GUIDE_DATA[loc].endings.items.find((i) => i.label === guideLabel);
+        expect(guideItem, `${guideLabel} missing in guidebook for ${loc}`).toBeDefined();
+        expect(guideItem!.title, `${guideLabel} title out of sync in guidebook (${loc})`).toBe(locEnding.title);
+      }
+    }
   });
 });

@@ -76,4 +76,44 @@ describe('StoryDialoguePlayer diagnostic & regressions', () => {
     expect(html).toContain('Narator')
     expect(html).toContain('Klik / Spasi untuk Lanjut')
   })
+
+  it('uses fellow students/NPCs and Narrator (never Senja speaking or appearing on screen) across all CHR-14 defeat epilogues', () => {
+    const defeatVariants = [
+      'STR_END_07_EPI_CHR14_A',
+      'STR_END_07_EPI_CHR14_B',
+      'STR_END_08_EPI_CHR14_A',
+      'STR_END_08_EPI_CHR14_B',
+      'STR_END_09_EPI_CHR14_A',
+      'STR_END_09_EPI_CHR14_B',
+      'STR_END_10_EPI_CHR14_A',
+      'STR_END_10_EPI_CHR14_B',
+    ] as const
+
+    for (const sid of defeatVariants) {
+      const lines = getStorySceneLines(sid, 'id')
+      expect(lines.length).toBeGreaterThanOrEqual(4)
+      expect(lines.some((l) => l.Nama_Pembicara.trim().toLowerCase() === 'senja')).toBe(false)
+      expect(lines.some((l) => l.Posisi_Sprite === 'Kiri' || l.Posisi_Sprite === 'Kanan')).toBe(true)
+      expect(lines[lines.length - 1].Nama_Pembicara).toBe('Narator')
+
+      const html = renderToString(
+        <StoryDialoguePlayer
+          storyId={sid}
+          characterId="CHR-14"
+          onComplete={vi.fn()}
+        />
+      )
+      expect(html).not.toContain('chr_14_senja_')
+    }
+
+    const burnA = renderToString(
+      <StoryDialoguePlayer
+        storyId="STR_END_07_EPI_CHR14_A"
+        characterId="CHR-14"
+        onComplete={vi.fn()}
+      />
+    )
+    expect(burnA).toContain('chr_04_fabian_')
+    expect(burnA).toContain('npc_mahasiswi.webp')
+  })
 })

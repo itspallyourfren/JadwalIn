@@ -2,344 +2,532 @@
 import type { WartaLocaleContent } from './wartaTypes';
 
 export const WARTA_EN: WartaLocaleContent = {
-  "shell": {
-    "buttonLabel": "Updates",
-    "mastheadBadge": "Official Developer Patch Notes",
-    "mastheadLine": "Jadwal-In! Transparent Changelog · Edition V2.5 · Full Balance Overhaul, 8 New Events & Card Timers",
-    "title": "Update Notes",
-    "activeVersionPill": "VERSION 2.5 ACTIVE",
-    "prevPageTitle": "Previous Page",
-    "nextPageTitle": "Next Page",
-    "closeTitle": "Close Update Notes",
-    "footerBadge": "DEV NOTE",
-    "closeButton": "Close Notes"
+  shell: {
+    buttonLabel: 'Updates',
+    title: 'Update Notes',
+    versionTag: 'Version 2.6',
+    prevLabel: 'Previous',
+    nextLabel: 'Next',
+    pageCounterTemplate: 'Page {current} of {total}',
+    closeTitle: 'Close Update Notes',
+    closeButton: 'Close Notes',
   },
-  "tabs": [
+  tabs: [
     {
-      "id": "latest",
-      "pageLabel": "P. 01",
-      "label": "Update V2.5",
-      "sub": "Balance & 8 Events",
-      "footerTip": "Multipliers stay uncapped! Watch the new top-bar Card Lock timers and explore 8 new Campus Events."
+      id: 'latest',
+      label: 'Update V2.6',
+      sub: 'Karsa & 7 Masks',
     },
     {
-      "id": "cards",
-      "pageLabel": "P. 02",
-      "label": "Card Tuning V2.5",
-      "sub": "17 Card Updates",
-      "footerTip": "Use the Buff, Adjust, or Rework filters and search box to inspect every card change and developer reason."
+      id: 'systems',
+      label: 'Characters & Systems',
+      sub: 'Heroes, Events & Rules',
     },
     {
-      "id": "app",
-      "pageLabel": "P. 03",
-      "label": "Jadwal-In App",
-      "sub": "app.jadwalin.xyz",
-      "footerTip": "Visit app.jadwalin.xyz for the real-world student task & schedule manager — free and ad-free."
-    }
+      id: 'cards',
+      label: 'Card Notes',
+      sub: 'New & Balanced Cards',
+    },
+    {
+      id: 'app',
+      label: 'Jadwal-In App',
+      sub: 'app.jadwalin.xyz',
+    },
   ],
-  "latest": {
-    "badge": "LATEST RELEASE · V2.5",
-    "subtitle": "Comprehensive Balance Pass, 8 New Campus Events & Card Lock Chips",
-    "headline": "Major V2.5 Balance Update: 17 Cards Tuned, Equalized Lab Reactions & 8 New Events!",
-    "summary": "Version 2.5 delivers a comprehensive balance overhaul while keeping combo multipliers completely uncapped: 17 cards rebalanced, dedicated Card Lock countdown badges in the top bar, all 10 Pia lab reactions balanced via 10,000 simulated runs, smoother grade bands with >100 over-cap score bonuses, and 8 new Campus Events!",
-    "pillarHeader": "V2.5 KEY RELEASE PILLARS",
-    "highlights": [
+  latest: {
+    subtitle: 'Major Release V2.6',
+    headline: 'Meet Karsa, the 7 Deadly Sins Masks & Finale Performance!',
+    summary:
+      'Version 2.6 introduces Theatre Arts student Karsa. Balance Id, Superego, and Ego with 7 Masks that reshape how your cards work—then take the spotlight in Finale Performance outside normal time with zero penalties.',
+    highlightsTitle: '3 Key Highlights in This Release',
+    highlights: [
       {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "Cards",
-        "badgeBg": "bg-[#DCFCE7]",
-        "badgeText": "text-[#166534]",
-        "badgeBorder": "border-[#86EFAC]",
-        "title": "17 Card Tweaks & Uncapped Multipliers",
-        "desc": "Rule of 85, Ivy Lee, Biological Prime Time, Seinfeld, Feynman, Leitner, and Side Hustle tuned while multipliers remain uncapped."
+        tag: 'New Character',
+        title: 'Karsa · Theatre Arts',
+        desc: 'Features 6 courses (23 credits), 20 custom tasks, and a Freudian Id, Superego, and Ego stage system.',
       },
       {
-        "categoryKey": "UX",
-        "badgeLabel": "Top Bar",
-        "badgeBg": "bg-[#DBEAFE]",
-        "badgeText": "text-[#1D4ED8]",
-        "badgeBorder": "border-[#93C5FD]",
-        "title": "Card Lock Countdown Badges",
-        "desc": "Each locked card (Chapter limit, cycle wait, delayed echo, or permanent use) displays its own chip with remaining days until return."
+        tag: 'Core Mechanic',
+        title: '7 Deadly Sins Masks & Finale Performance',
+        desc: 'Fill your stage counter to unlock bonus Finale turns outside the clock with every negative effect removed.',
       },
       {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "Characters",
-        "badgeBg": "bg-[#FEF3C7]",
-        "badgeText": "text-[#B45309]",
-        "badgeBorder": "border-[#FCD34D]",
-        "title": "Character Tuning & Equalized Lab Reactions",
-        "desc": "Pure buffs for Celyn, 3-turn Zone for Sheva, 2x Hangout odds for Raden, balanced Fabian/Nirmala/Divan, and 10 equal A-tier Pia reactions."
+        tag: 'Visuals & Mobile',
+        title: 'Custom Mask Frames & Mobile Polish',
+        desc: 'Masked cards wear unique frames while keeping original illustrations, paired with touch-friendly spacing on phones.',
       },
-      {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "Events",
-        "badgeBg": "bg-[#F3E8FF]",
-        "badgeText": "text-[#6B21A8]",
-        "badgeBorder": "border-[#D8B4FE]",
-        "title": "8 New Campus Events, Conditions & Rests",
-        "desc": "Deadline extensions (+4 phases), conditional quizzes (>=50% mastery), 50/50 advisor adaptation, plus updated The Zone, Calm Noon, and Rest outcomes."
-      }
     ],
-    "changesHeader": "V2.5 DETAILED CHANGELOG & REBALANCING:",
-    "filterAllLabel": "All",
-    "changes": [
+    detailsTitle: 'How V2.6 Features Work',
+    details: [
       {
-        "title": "Top-Bar Card Lock Countdown Chips",
-        "categoryKey": "UX",
-        "categoryLabel": "Top Bar",
-        "desc": "Shows 1 chip per locked card with remaining days (or permanent mark) separated cleanly from Condition icons, disappearing once unlocked."
+        title: 'The 7 Deadly Sins Masks (Id, Superego & Ego)',
+        tag: 'Hand Mechanics',
+        desc: 'Study cards in your hand have a 21% chance (35% when triggered) to carry one of 7 Masks. Playing a masked card grants +2 Id, plain cards grant +1 Superego, and Rest or Class grants +1 Ego. An equipped mask stays active until replaced.',
       },
       {
-        "title": "Uncapped Multipliers & 17 Card Adjustments",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Cards",
-        "desc": "Combo multipliers stay unlimited; rebalanced Rule of 85, Ivy Lee, Prime Time, All-Nighter, Ulysses Pact, SQ3R, Feynman, Seinfeld, Leitner, Blurting, Premortem, Rubber Duck, Study Group, Task Chunking, Zeigarnik, and Side Hustle."
+        title: 'Out-of-Time Finale Performance',
+        tag: 'Bonus Stage Act',
+        desc: 'When the stage counter reaches full capacity, the day transition triggers Finale Performance turns without spending any days. Pick any 1 Mask with zero downsides and store all Progress and Understanding to burst across your mandatory tasks.',
       },
       {
-        "title": "Spaced Echo Deferred Return Reliability Fix",
-        "categoryKey": "FIX",
-        "categoryLabel": "Bug Fix",
-        "desc": "Deferred cards now return cleanly after 2 full days even when the Morning phase was skipped."
+        title: 'Cleaner Desk HUD & Card Gallery',
+        tag: 'UI & Mobile',
+        desc: 'In the Card Gallery, all 7 Mask cards showcase full animal-mask art. Top-left mask counters and 5-card hand spacing are tuned for comfortable reading and tapping on both phones and laptops.',
       },
-      {
-        "title": "Character Buffs & Rebalances",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Characters",
-        "desc": "Celyn gains +10% Comprehension on >=10P plays & +0.05 GPA on Thesis completion; Sheva holds The Zone for 3 phases; Raden sees 2x Hangout weights; Fabian, Nirmala & Divan adjusted."
-      },
-      {
-        "title": "10 Equalized Chemistry Lab Reactions for Pia",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Lab Reactions",
-        "desc": "Verified across 10,000 seeded runs: all 10 reactions (including recoverable Le Chatelier, Morning-only Hydroxide cap, and locked-Night Fractional) sit evenly within ±10%."
-      },
-      {
-        "title": "Smoother Grade Bands & Over-Cap Score Bonus",
-        "categoryKey": "UX",
-        "categoryLabel": "Grading",
-        "desc": "Split 26-90 thresholds into 6 smoother bands and awarded +50 Final Score per 10 Comprehension above 100."
-      },
-      {
-        "title": "The Zone, Calm Noon, Task Freeze & Mental Burden",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Conditions",
-        "desc": "The Zone activates at Joy >= 7 & Stress <= 4 (+5 Progress); Calm Noon grants -3 Stress & +4 Night Progress with 1-day cooldown; Task Freeze scales Joy rest to 75% (min +2); Mental Burden > 6 cuts -10%/pt (cap -40%, Nindya immune)."
-      },
-      {
-        "title": "Quick Rest Outcome Balancing",
-        "categoryKey": "UX",
-        "categoryLabel": "Rest",
-        "desc": "Power Nap Noon (+3 Energy), Deep Sleep Night (+1 Joy), Doomscrolling (40% +1 Joy, Medium), and Food Coma (-10% Progress, Medium)."
-      },
-      {
-        "title": "8 New Interactive Campus Events",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Events",
-        "desc": "Includes Scholarship Applicant (-1 daily Stress), Commanding Respect (+1 Understanding/play), Pop Quiz (>=50% bonus), Deadline Extension (+4 phases), Career Webinar, and 50/50 Advisor Switch."
-      },
-      {
-        "title": "Legacy Campus Event Adjustments",
-        "categoryKey": "FIX",
-        "categoryLabel": "Events",
-        "desc": "Rebalanced choice B tradeoffs on Library War, Health Emergency, and Tech Internship events."
-      }
-    ]
-  },
-  "cards": {
-    "filterPrefix": "Filter:",
-    "filterLabels": {
-      "ALL": "All",
-      "NEW": "New",
-      "BUFF": "Buffs",
-      "ADJUST": "Adjustments",
-      "REWORK": "Reworks"
-    },
-    "typeBadges": {
-      "NEW": "NEW CARD",
-      "BUFF": "BUFF",
-      "ADJUST": "ADJUSTED",
-      "REWORK": "REWORK"
-    },
-    "searchPlaceholder": "Search card name (e.g. Rule of 85, Ivy Lee)...",
-    "emptyTemplate": "No card notes found matching \"{query}\".",
-    "paramPrefix": "Scope:",
-    "notes": [
-      {
-        "name": "Ivy Lee Method",
-        "type": "REWORK",
-        "param": "Cost, Morning Discount & Target",
-        "before": "0 E · +2 Joy · -2 Stress · -50% E tomorrow · +10P all tasks",
-        "after": "-2 E · +1 Joy · -1 Stress · -1 E tomorrow · +6P on chosen task",
-        "reason": "Prevents zero-cost loops while focusing the Morning bonus onto your priority assignment."
-      },
-      {
-        "name": "Biological Prime Time",
-        "type": "REWORK",
-        "param": "Usage Limit & 4-Phase Scaling",
-        "before": "0 Energy unlimited uses across semester",
-        "after": "1x per Chapter · Very Low rarity · Balanced Pagi/Siang/Sore/Malam scaling",
-        "reason": "Keeps its signature circadian versatility while preventing repeated free plays every cycle."
-      },
-      {
-        "name": "All-Nighter Cramming",
-        "type": "ADJUST",
-        "param": "Regular Task & Thesis Output",
-        "before": "Regular +100 Progress · Thesis (<85%) +40",
-        "after": "Regular +70 Progress · Thesis (<85%) +30 (still 1x/semester)",
-        "reason": "Keeps it as a clutch once-per-semester emergency finisher without trivializing big projects."
-      },
-      {
-        "name": "Ulysses Pact",
-        "type": "ADJUST",
-        "param": "Night Progress Multiplier",
-        "before": "All Night Progress x2.5 (+150%)",
-        "after": "All Night Progress x2.0 (+100%) — stacks uncapped",
-        "reason": "Preserves unlimited combo stacking while tuning the base Night multiplier in line with other options."
-      },
-      {
-        "name": "Rule of 85",
-        "type": "ADJUST",
-        "param": "Card Rename & Base Stats",
-        "before": "Named The 85% Rule · +25 Progress · +3 Stress",
-        "after": "Renamed Rule of 85 · +22 Progress · +4 Stress · 1x/Chapter",
-        "reason": "Separates the card name from the Thesis 85% submit rule and balances its burst output."
-      },
-      {
-        "name": "SQ3R Method",
-        "type": "ADJUST",
-        "param": "Rarity & Progress",
-        "before": "Medium rarity · +18 base Progress",
-        "after": "Low rarity · +15 base Progress (+8 Understanding kept)",
-        "reason": "Aligns strength and availability for late-night deep review."
-      },
-      {
-        "name": "Study Group",
-        "type": "ADJUST",
-        "param": "Output & Chatter Odds",
-        "before": "+7 Understanding · +12 Progress · 20%/35% chatter",
-        "after": "+6 Understanding · +10 Progress · 25%/40% chatter",
-        "reason": "Balances dual-course spillover so solo study cards remain competitive."
-      },
-      {
-        "name": "Rubber Duck Debugging",
-        "type": "ADJUST",
-        "param": "Energy & Stress Cost",
-        "before": "-4 Energy · 0 Stress · 2x Understanding",
-        "after": "-5 Energy · +1 Stress · 2x Understanding",
-        "reason": "Adds a fair cost to doubling all Understanding gains."
-      },
-      {
-        "name": "Seinfeld Strategy",
-        "type": "BUFF",
-        "param": "Cost, Joy & Streak Bonus",
-        "before": "-3 Energy · -2 Joy · +2 Stress",
-        "after": "-2 Energy · 0 Joy · +1 Stress · 2+ consecutive plays add +2 Progress",
-        "reason": "Removes the harsh Joy drain so daily consistency chains feel rewarding."
-      },
-      {
-        "name": "Metode Feynman",
-        "type": "BUFF",
-        "param": "Energy Cost & Calm Bonus",
-        "before": "-6 Energy",
-        "after": "-5 Energy · Instant +2 Understanding if Stress <= 3",
-        "reason": "Makes Feynman more affordable and rewards staying calm."
-      },
-      {
-        "name": "Zeigarnik Effect",
-        "type": "BUFF",
-        "param": "Starter Progress & Stress",
-        "before": "+10 base Progress · +4 Stress",
-        "after": "+12 base Progress · +3 Stress",
-        "reason": "Boosts early task-starter value when course mastery is still low."
-      },
-      {
-        "name": "Task Chunking",
-        "type": "BUFF",
-        "param": "Joy Penalty",
-        "before": "-2 Joy when splitting into 3 sub-tasks",
-        "after": "-1 Joy when splitting task",
-        "reason": "Lightens the mood cost so breaking big projects down feels smooth."
-      },
-      {
-        "name": "Leitner System",
-        "type": "BUFF",
-        "param": "Box 1-3 Understanding",
-        "before": "+8 base (+8/+13/+18 across Boxes)",
-        "after": "+9 base (+11/+16/+21 across Boxes)",
-        "reason": "Strengthens spaced repetition payoffs from Box 1 through Box 3."
-      },
-      {
-        "name": "Blurting",
-        "type": "BUFF",
-        "param": "Stress Impact",
-        "before": "+4 Stress",
-        "after": "+3 Stress",
-        "reason": "Eases mental strain on active-recall progress splashing."
-      },
-      {
-        "name": "Premortem",
-        "type": "BUFF",
-        "param": "Joy Cost",
-        "before": "-4 Joy",
-        "after": "-3 Joy",
-        "reason": "Lowers the Joy sacrifice for high-risk Stress-9 optimization."
-      },
-      {
-        "name": "Side Hustle",
-        "type": "REWORK",
-        "param": "Random Rolls & Chapter Cap",
-        "before": "All positive outcomes + rare auto A- grade",
-        "after": "Adds mild -1 Joy roll · Auto A- removed · 1x per Chapter",
-        "reason": "Replaces outlier auto-grade variance with a fair 1x/Chapter utility cadence."
-      },
-      {
-        "name": "Spaced Echo",
-        "type": "ADJUST",
-        "param": "Deferred Return Timing",
-        "before": "Could miss return if Morning phase was skipped",
-        "after": "Guaranteed return after 2 full days even if Morning is skipped",
-        "reason": "Fixes delayed return reliability and pairs with top-bar Card Lock timers."
-      },
-      {
-        "name": "The 10-Minute Rule, Eat That Frog!, Interleaving, Leitner, Prime Time, Adapt, Revival & The Devil Himself",
-        "type": "ADJUST",
-        "param": "Physical Card Copy (1-Sentence Rule)",
-        "before": "Indonesian base card text had 2 sentences on these 8 cards",
-        "after": "Trimmed to a single formula-free sentence across all cards",
-        "reason": "Keeps physical card faces instantly scannable while technical rules remain in the inspector."
-      }
-    ]
-  },
-  "app": {
-    "leftBadge": "REAL-WORLD UTILITY",
-    "leftTag": "FREE · NO ADS · LOCAL STORAGE",
-    "leftHeadline": "Bring Anti-Procrastination Habits to Real Life with the Jadwal-In App!",
-    "leftSummary": "Alongside this simulation game, we maintain an ad-free web companion that stores your data locally in your browser to help manage real class schedules and assignment deadlines.",
-    "features": [
-      {
-        "title": "01 · COURSE & DEADLINE CALENDAR",
-        "badge": "ORGANIZED",
-        "desc": "Track class times, lecture rooms, and assignment deadlines in one clean daily view."
-      },
-      {
-        "title": "02 · ANTI-PANIC TASK CHUNKING",
-        "badge": "NO OVERWHELM",
-        "desc": "Break theses or large projects into small, concrete steps just like Task Chunking in-game."
-      },
-      {
-        "title": "03 · LIGHTWEIGHT & OPEN TO FEEDBACK",
-        "badge": "LOCAL PRIVACY",
-        "desc": "Runs fast on mobile or desktop browsers with zero trackers, zero ads, and continuous updates from player feedback."
-      }
     ],
-    "rightBadge": "OFFICIAL COMPANION APP",
-    "rightHeadline": "Jadwal-In Web App",
-    "rightSubheadline": "Student Time-Management Companion",
-    "rightQuote": "“Manage your real classes and chip away at heavy assignments early using the same science-backed habits.”",
-    "rightTipLabel": "TRANSPARENCY & ACCESS",
-    "rightTipText": "100% Free · Zero Ads · Works directly in your browser with no heavy setup.",
-    "rightCta": "OPEN JADWAL-IN WEB APP",
-    "rightUrlLabel": "app.jadwalin.xyz"
-  }
+  },
+  systems: {
+    headline: 'Characters, Campus Events & Game Rules',
+    summary:
+      'Updates for other characters, interactive campus events, rest outcomes, and grading rules—organized cleanly by topic.',
+    filterAllLabel: 'All Topics',
+    categoryLabels: {
+      CHARACTER: 'Characters',
+      EVENT: 'Events & Rest',
+      RULE: 'Rules & Grades',
+      FIX: 'Fixes',
+    },
+    items: [
+      {
+        title: 'Expert Character: Senja (Film & Television)',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'Characters',
+        desc: 'Plays with an Analog Camera (5 Film Rolls, 3 Album slots, and a Nostalgia time-leap during crises that triggers 4-phase Rumination). Immune to High-Stress penalties, equipped with Resilience, 5 banned cards, and 5 Negative Thought cards.',
+      },
+      {
+        title: 'Expert Character: Seruni (Music & Composition)',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'Characters',
+        desc: 'Uses the permanent Sarasvati passive and a 7-slot Do-Si music score with no dead notes. Every new note grants +1 Energy and +1 Joy; filling the 7th note triggers a boosted 7-to-1 cascade and chained Recitals.',
+      },
+      {
+        title: 'Buffs for Celyn, Sheva, Raden & Regulars',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'Characters',
+        desc: 'Celyn gains +10% Understanding on high-progress cards and +0.05 GPA on Thesis completion. Sheva holds The Zone for 3 phases. Raden gets 2x Hangout frequency; Fabian, Nirmala, and Divan were also tuned.',
+      },
+      {
+        title: '10 Equalized Chemistry Lab Reactions for Pia',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'Characters',
+        desc: 'Verified across 10,000 runs: all 10 lab reactions (including recoverable Le Chatelier and Morning/Night rules) now perform evenly within A-tier balance.',
+      },
+      {
+        title: '8 New Interactive Campus Events',
+        categoryKey: 'EVENT',
+        categoryLabel: 'Events & Rest',
+        desc: 'Added 8 new dilemmas: Sick Friend Notes, Campus Wi-Fi Outage, Scholarship Announcement (-1 daily Stress), Chaotic Meeting, Pop Quiz, Deadline Extension (+4 phases), Career Webinar, and Advisor Switch.',
+      },
+      {
+        title: 'Quick Rest Outcome Balancing',
+        categoryKey: 'EVENT',
+        categoryLabel: 'Events & Rest',
+        desc: 'Power Nap at Noon grants +3 Energy, Deep Sleep at Night grants +1 Joy, Doomscrolling has a 40% chance for +1 Joy, and Food Coma reduces Progress by 10%.',
+      },
+      {
+        title: 'Choice B Fixes on 3 Legacy Events',
+        categoryKey: 'EVENT',
+        categoryLabel: 'Events & Rest',
+        desc: 'Adjusted Option B tradeoffs on Library War, Stomach Alarm, and Internship so no choice is always free or overly punishing.',
+      },
+      {
+        title: 'The Zone, Calm Noon & Mental Burden Updates',
+        categoryKey: 'RULE',
+        categoryLabel: 'Rules & Grades',
+        desc: 'The Zone activates at Joy 7+ and Stress 4 or lower (+5 Progress). Calm Noon gives -3 Stress and +4 Night Progress with a 1-day cooldown. Mental Burden above 6 cuts Progress by 10% per point (max -40%, Nindya immune).',
+      },
+      {
+        title: 'Smoother Grade Bands & Over-100 Score Bonus',
+        categoryKey: 'RULE',
+        categoryLabel: 'Rules & Grades',
+        desc: 'Split the 26–90 grade range into 6 smoother tiers and added +50 Final Score for every +10 Understanding above 100.',
+      },
+      {
+        title: 'Top-Bar Card Lock Badges & Spaced Echo Fix',
+        categoryKey: 'FIX',
+        categoryLabel: 'Fixes',
+        desc: 'Shows 1 clear chip per locked card with remaining days until unlock. Fixed Spaced Echo so deferred cards always return after 2 full days even if Morning was skipped.',
+      },
+    ],
+  },
+  cards: {
+    headline: 'New Cards & Balance Changes',
+    filterLabels: {
+      ALL: 'All',
+      NEW: 'New Cards',
+      BUFF: 'Buffed',
+      ADJUST: 'Adjusted',
+      REWORK: 'Reworked',
+    },
+    typeBadges: {
+      NEW: 'NEW',
+      BUFF: 'BUFFED',
+      ADJUST: 'ADJUSTED',
+      REWORK: 'REWORKED',
+    },
+    searchPlaceholder: 'Search card name (e.g. Rule of 85, Ivy Lee)...',
+    emptyTemplate: 'No card notes found for "{query}".',
+    beforeLabel: 'Before',
+    afterLabel: 'After',
+    notes: [
+      {
+        name: 'Task Chunking',
+        type: 'ADJUST',
+        scope: 'Tier Raised: Common → Epic',
+        before: 'Common Tier · Splits 1 task into 3 sub-tasks',
+        after: 'Epic Tier · Splits 1 task into 3 sub-tasks',
+        reason: 'Structural task splitting is too game-warping to appear frequently in Common.',
+      },
+      {
+        name: 'Interleaving Method',
+        type: 'ADJUST',
+        scope: 'Tier Raised: Rare → Epic',
+        before: 'Rare Tier · +15 Understanding & +10 Progress per course switch (4 phases)',
+        after: 'Epic Tier · +15 Understanding & +10 Progress per course switch (4 phases)',
+        reason: 'Cross-course combo scaling belongs in the Epic tier.',
+      },
+      {
+        name: 'Temptation Bundling',
+        type: 'ADJUST',
+        scope: 'Tier Raised: Common → Rare',
+        before: 'Common Tier · +3 Joy, -2 Stress, 2-phase Joy immunity',
+        after: 'Rare Tier · +3 Joy, -2 Stress, 2-phase Joy immunity',
+        reason: 'Keeps Joy-loss immunity from appearing too easily in early drafts.',
+      },
+      {
+        name: 'The Zeigarnik Effect',
+        type: 'ADJUST',
+        scope: 'Common Card (Anytime)',
+        before: '+20 bonus Understanding when course Understanding < 30',
+        after: '+12 bonus Understanding when course Understanding < 30',
+        reason: 'Tones down early-semester spikes when all courses start below 30.',
+      },
+      {
+        name: 'Nature Break',
+        type: 'ADJUST',
+        scope: 'Common Card (Anytime)',
+        before: '+1 Energy, +3 Joy, -3 Stress (+4 Joy, -5 Stress after study) + 1 free Reroll',
+        after: '+1 Energy, +2 Joy, -2 Stress (+3 Joy, -3 Stress after study) + 1 free Reroll',
+        reason: 'Keeps Common recovery from outperforming Epic recovery cards.',
+      },
+      {
+        name: 'Action Method Sprint',
+        type: 'ADJUST',
+        scope: 'Common Card (Anytime)',
+        before: '+10 Progress bonus when Energy >= 8 (+21 total)',
+        after: '+6 Progress bonus when Energy >= 8 (+17 total)',
+        reason: 'Aligns payoff with the Common card budget.',
+      },
+      {
+        name: 'The 10-Minute Rule',
+        type: 'ADJUST',
+        scope: 'Rare Card (Anytime)',
+        before: '50% chance (+30 random Progress OR +25 random Understanding)',
+        after: '50% chance (+20 random Progress OR +18 random Understanding)',
+        reason: 'Smooths out extreme RNG swings on a -2 Energy card.',
+      },
+      {
+        name: 'Sleep Consolidation',
+        type: 'REWORK',
+        scope: 'Masterwork Card (Night · 1x/Chapter)',
+        before: '+3 Energy, +1 Joy, -3 Stress · clears Sleep Debt only · morning Understanding 6–18 (halved if Stress >= 8)',
+        after: '+5 Energy, +3 Joy, -5 Stress · purifies all active negative conditions · Clear Mind (+25% Understanding & Progress) · morning Understanding 12–24 with no stress penalty',
+        reason: 'Ensures this Masterwork card acts as a true comeback reset from critical runs.',
+      },
+      {
+        name: 'Biological Prime Time',
+        type: 'REWORK',
+        scope: 'Masterwork Card (Anytime · 1x/Chapter)',
+        before: 'Random flat targets in Morning/Afternoon · Evening +4 Energy/-3 Stress · Night -3 Joy/-6 Stress',
+        after: 'Morning (+3 Joy, +15 target Understanding, +35% U/P for 2 phases) · Afternoon (+1 Energy, +18 Progress, +12 Understanding) · Evening (+6 Energy, +2 Joy, -4 Stress) · Night (+4 Energy, +2 Joy, -7 Stress, +8 Progress)',
+        reason: 'Turns circadian rhythm into a high-impact 0-Energy support card across every phase.',
+      },
+      {
+        name: 'Deliberate Practice',
+        type: 'BUFF',
+        scope: 'Masterwork Card (Anytime · 1x/Semester)',
+        before: '60% Understanding req · -8 Energy, -4 Joy, +4 Stress · +22 Understanding, +10 Progress (Experience +10% Understanding)',
+        after: '50% Understanding req · -7 Energy, -3 Joy, +3 Stress · +10 Understanding, +38 Progress (+57 Progress with Office Hours, Experience +15% U/P)',
+        reason: 'Positions Deliberate Practice as an elite understanding-backed finisher.',
+      },
+      {
+        name: 'Kanban Focus',
+        type: 'ADJUST',
+        scope: 'Epic Card (Anytime)',
+        before: '+13 base Progress + (6 × active tasks) to all active tasks',
+        after: '+10 base Progress + (4 × active tasks) to all active tasks',
+        reason: 'Keeps multi-tasking strong without overshadowing Masterwork cards.',
+      },
+      {
+        name: 'Mind Mapping',
+        type: 'ADJUST',
+        scope: 'Tier Raised: Common → Rare',
+        before: 'Common Tier · +5 Understanding, +12 Progress (+33% Progress for 3 phases)',
+        after: 'Rare Tier · +4 Understanding, +10 Progress (+33% Progress for 3 phases)',
+        reason: 'Aligns draft rarity with its strong 3-phase Progress multiplier.',
+      },
+      {
+        name: 'Freewriting Sprint',
+        type: 'ADJUST',
+        scope: 'Tier Raised: Common → Rare',
+        before: 'Common Tier · -4 Energy, +1 Joy, -2 Stress, +14 Progress',
+        after: 'Rare Tier · -4 Energy, +1 Joy, -2 Stress, +14 Progress',
+        reason: 'High progress efficiency and stress relief fit the Rare tier better.',
+      },
+      {
+        name: 'Mask of Wrath',
+        type: 'NEW',
+        scope: 'Karsa Exclusive Mask (Triggers at 10 Stress)',
+        after: '2x Task Progress (+100%) · 2x Stress gain and +2 Energy cost per card (downside removed in Finale)',
+        reason: 'Delivers a high-risk burst when Karsa pushes through peak pressure.',
+      },
+      {
+        name: 'Mask of Pride',
+        type: 'NEW',
+        scope: 'Karsa Exclusive Mask (Triggers after task turn-in)',
+        after: 'With exactly 1 task on desk: +20 Progress, +20 Understanding, and 15% splash to drawer · No Reroll, negative Rest, and >1 task adds +3 Stress',
+        reason: 'Rewards laser focus on a single priority while punishing a cluttered desk.',
+      },
+      {
+        name: 'Mask of Greed',
+        type: 'NEW',
+        scope: 'Karsa Exclusive Mask (Triggers at Joy 8+)',
+        after: 'Hand size expands to 5 cards and 2x Understanding · No Rest, no Reroll, and Energy locked at 4',
+        reason: 'Grants abundant card choices and concept mastery at the cost of recovery.',
+      },
+      {
+        name: 'Mask of Sloth',
+        type: 'NEW',
+        scope: 'Karsa Exclusive Mask (Triggers at Energy 3 or less)',
+        after: 'Card Energy cost becomes 0 and Rest Energy/Joy recovery is doubled · Progress gain cut by 60%',
+        reason: 'Acts as a safety valve when stamina runs low so Karsa can recover safely.',
+      },
+      {
+        name: 'Mask of Gluttony',
+        type: 'NEW',
+        scope: 'Karsa Exclusive Mask (Triggers after Reroll)',
+        after: 'Playing 1 card executes up to 3 cards at once · Combined Energy cost, highest Stress, and worst Joy in hand apply',
+        reason: 'Enables dramatic three-card combos while charging the combined hand cost.',
+      },
+      {
+        name: 'Mask of Envy',
+        type: 'NEW',
+        scope: 'Karsa Exclusive Mask (Triggers when a task is at 0%)',
+        after: '2x Progress (0–25%) and +50% (26–50%) · Drops to 0.5x (51–75%) and 0 above 75%',
+        reason: 'Encourages fast openings on fresh tasks and challenges players to swap masks before finishing.',
+      },
+      {
+        name: 'Mask of Lust',
+        type: 'NEW',
+        scope: 'Karsa Exclusive Mask (Triggers when all tasks are on desk)',
+        after: '+25% Progress and +25% Understanding (+1 Joy per card) for each Joy point · Drains remaining Energy to 0 after playing',
+        reason: 'Converts high morale into massive output at the cost of spending all remaining Energy.',
+      },
+      {
+        name: 'Memorabilia',
+        type: 'REWORK',
+        scope: 'Senja Negative Thought Card',
+        after: 'Normal: -3 Joy and hand lock for 2 phases · Rumination: permanent Memory tag (3x effect, but if Stress exceeds Energy cost the card burns permanently after play)',
+        reason: 'Makes negative memories feel like high-powered curses that burn away once spent.',
+      },
+      {
+        name: 'Claustrophobia',
+        type: 'NEW',
+        scope: 'Senja Negative Thought Card',
+        after: 'Normal: next phase draws only 1 clean study card · Rumination: immediately burns all study and Fallacy cards in hand',
+        reason: 'Simulates narrowing focus while fairly clearing Fallacy clutter from hand.',
+      },
+      {
+        name: 'Learned Helplessness',
+        type: 'NEW',
+        scope: 'Senja Negative Thought Card',
+        after: 'Normal: Energy locked at 3 for 2 phases · Rumination: next phase grants 10 Energy with 1 forced card (fighting back sets Energy to 0)',
+        reason: 'Tests whether players accept passive limits or push back at a steep stamina cost.',
+      },
+      {
+        name: 'Avoidant',
+        type: 'ADJUST',
+        scope: 'Senja Negative Thought Card',
+        after: 'Normal: 0 study cards next phase · Rumination: returns desk tasks to drawer, +2 Stress, and -20 Progress on up to 2 regular tasks (never touches Final Project)',
+        reason: 'Sharpens avoidance setbacks on daily tasks while keeping Final Project progress fair.',
+      },
+      {
+        name: 'Titled',
+        type: 'NEW',
+        scope: 'Senja Negative Thought Card',
+        after: 'Normal: disables special card effects for 2 phases · Rumination: applies 1 of 5 permanent negative labels',
+        reason: 'Reflects lingering past stigma as a lasting penalty when Senja spirals into rumination.',
+      },
+      {
+        name: 'Ivy Lee Method',
+        type: 'REWORK',
+        scope: 'Energy Cost, Morning Discount & Target',
+        before: '0 Energy · +2 Joy · -2 Stress · next day 50% Energy discount · +10 Progress to all tasks',
+        after: '2 Energy · +1 Joy · -1 Stress · next day -1 Energy cost · +6 Progress to 1 chosen task',
+        reason: 'Prevents infinite zero-cost loops and focuses the bonus on your top-priority task.',
+      },
+      {
+        name: 'Biological Prime Time',
+        type: 'REWORK',
+        scope: 'Usage Limit & 4-Phase Balance',
+        before: '0 Energy with unlimited uses all semester',
+        after: '1 use per Chapter · Very Low rarity · Balanced output across Morning, Noon, Afternoon, and Night',
+        reason: 'Prevents zero-cost spam while keeping its signature circadian rhythm identity.',
+      },
+      {
+        name: 'All-Nighter Cramming',
+        type: 'ADJUST',
+        scope: 'Regular Task & Thesis Output',
+        before: 'Regular Task +100 Progress · Final Project (<85%) +40 Progress',
+        after: 'Regular Task +70 Progress · Final Project (<85%) +30 Progress (still once per semester)',
+        reason: 'Keeps this emergency card strong without instantly completing an entire task.',
+      },
+      {
+        name: 'Ulysses Pact',
+        type: 'ADJUST',
+        scope: 'Night Progress Multiplier',
+        before: 'All Night Progress multiplied by 2.5x (+150%)',
+        after: 'All Night Progress multiplied by 2.0x (+100%) — still stacks with no upper cap',
+        reason: 'Brings the base multiplier in line with other cards without capping combos.',
+      },
+      {
+        name: 'Rule of 85',
+        type: 'ADJUST',
+        scope: 'Card Name & Base Stats',
+        before: 'Named The 85% Rule · +25 Progress · +3 Stress',
+        after: 'Renamed to Rule of 85 · +22 Progress · +4 Stress · Once per Chapter',
+        reason: 'Avoids confusion with the 85% Final Project turn-in rule and balances its efficiency.',
+      },
+      {
+        name: 'SQ3R Method',
+        type: 'ADJUST',
+        scope: 'Rarity & Base Progress',
+        before: 'Medium rarity · +18 base Progress',
+        after: 'Low rarity · +15 base Progress (+8 Understanding unchanged)',
+        reason: 'Aligns this Night study card’s output with its rarity tier.',
+      },
+      {
+        name: 'Study Group',
+        type: 'ADJUST',
+        scope: 'Output & Chat Chance',
+        before: '+7 Understanding · +12 Progress · Chat chance 20% / 35%',
+        after: '+6 Understanding · +10 Progress · Chat chance 25% / 40%',
+        reason: 'Balances multi-course output so it does not overshadow solo study cards.',
+      },
+      {
+        name: 'Rubber Duck Debugging',
+        type: 'ADJUST',
+        scope: 'Energy & Stress Cost',
+        before: '4 Energy · 0 Stress · 2x Understanding',
+        after: '5 Energy · +1 Stress · 2x Understanding',
+        reason: 'Adds a fair cost for doubling Understanding gains.',
+      },
+      {
+        name: 'Seinfeld Strategy',
+        type: 'BUFF',
+        scope: 'Cost, Joy & Streak Bonus',
+        before: '3 Energy · -2 Joy · +2 Stress',
+        after: '2 Energy · 0 Joy · +1 Stress · Playing 2+ times in a row grants +2 extra Progress',
+        reason: 'Removes the Joy penalty so daily consistency strategies feel rewarding.',
+      },
+      {
+        name: 'Metode Feynman',
+        type: 'BUFF',
+        scope: 'Energy Efficiency & Calm Bonus',
+        before: '6 Energy cost',
+        after: '5 Energy cost · Instant +2 Understanding if Stress is 3 or lower',
+        reason: 'Makes Feynman more affordable while rewarding calm focus.',
+      },
+      {
+        name: 'Zeigarnik Effect',
+        type: 'BUFF',
+        scope: 'Opening Progress & Stress',
+        before: '+10 base Progress · +4 Stress',
+        after: '+12 base Progress · +3 Stress',
+        reason: 'Helps break initial procrastination when course Understanding is still low.',
+      },
+      {
+        name: 'Task Chunking',
+        type: 'BUFF',
+        scope: 'Mood Cost',
+        before: '-2 Joy when splitting a task into 3 parts',
+        after: '-1 Joy when splitting a task',
+        reason: 'Reduces the Joy penalty so breaking down big tasks feels lighter for new players.',
+      },
+      {
+        name: 'Leitner System',
+        type: 'BUFF',
+        scope: 'Boxes 1–3 Understanding',
+        before: '+8 base Understanding (Boxes 1/2/3: +8, +13, +18)',
+        after: '+9 base Understanding (Boxes 1/2/3: +11, +16, +21)',
+        reason: 'Boosts early spaced-repetition rewards across the first three boxes.',
+      },
+      {
+        name: 'Blurting',
+        type: 'BUFF',
+        scope: 'Stress Reduction',
+        before: '+4 Stress',
+        after: '+3 Stress',
+        reason: 'Eases mental strain from rapid-recall practice.',
+      },
+      {
+        name: 'Premortem',
+        type: 'BUFF',
+        scope: 'Mood Cost',
+        before: '-4 Joy',
+        after: '-3 Joy',
+        reason: 'Makes this high-Stress safety card easier to pick when needed.',
+      },
+      {
+        name: 'Side Hustle',
+        type: 'REWORK',
+        scope: 'Random Outcomes & Usage Limit',
+        before: 'All positive outcomes plus a rare A- boost',
+        after: 'Can roll a mild -1 Joy · Instant A- boost removed · Once per Chapter',
+        reason: 'Removes extreme instant-grade luck and aligns usage with other exclusive cards.',
+      },
+      {
+        name: 'Spaced Echo',
+        type: 'ADJUST',
+        scope: 'Deferred Return Reliability',
+        before: 'Could miss its return if Morning phase was skipped',
+        after: 'Guaranteed to return after 2 full days even if Morning is skipped',
+        reason: 'Ensures deferred card timers stay accurate and visible in the top bar.',
+      },
+      {
+        name: 'Physical Card Copy Polish',
+        type: 'ADJUST',
+        scope: '8 Technique Cards (10-Minute Rule, Eat That Frog!, Interleaving, Leitner, Prime Time, Adapt, Revival & The Devil Himself)',
+        before: 'Some cards carried two long sentences on the card face',
+        after: 'Tightened to 1 clean, formula-free sentence on the physical card',
+        reason: 'Keeps cards effortless to scan at a glance while detailed numbers live in the Inspector.',
+      },
+    ],
+  },
+  app: {
+    headline: 'Bring Anti-Procrastination Habits Into Real Life',
+    summary:
+      'Alongside this game, we built a free, ad-free companion web app that stores all your schedules and tasks locally on your device.',
+    features: [
+      {
+        title: 'Credit Calendar & Class Schedule',
+        desc: 'Track class hours, rooms, and assignment deadlines in one clean daily view.',
+      },
+      {
+        title: 'Panic-Free Task Breakdown',
+        desc: 'Split theses or big projects into bite-sized steps just like Task Chunking so you never feel stuck.',
+      },
+      {
+        title: 'Lightweight & Local Privacy',
+        desc: 'Runs smoothly in any phone or laptop browser with no mandatory account, no trackers, and no ads.',
+      },
+    ],
+    cardTitle: 'Jadwal-In Web App',
+    cardSub: 'Student Time & Task Manager',
+    quote:
+      '“Manage your real classes and chip away at heavy deadlines early using the exact same study principles from the game.”',
+    transparencyText: '100% Free · Zero Ads · Opens straight in your browser with no setup.',
+    ctaLabel: 'Open Jadwal-In App',
+    urlLabel: 'app.jadwalin.xyz',
+  },
 };

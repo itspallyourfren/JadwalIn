@@ -12,6 +12,7 @@ export interface FloatingItem {
   type: 'gain' | 'loss' | 'stress' | 'progress' | 'info';
   x?: number;
   y?: number;
+  staggerMs?: number;
 }
 
 export interface FloatingNumbersFxProps {
@@ -85,6 +86,28 @@ function getBadgeConfig(item: FloatingItem) {
     };
   }
 
+  // 0d. Pergerakan Kartu Masuk / Keluar (Pikiran Negatif / Exhaust / Simpan / Kembali / Reroll)
+  if (
+    text.includes('Pikiran Negatif') ||
+    text.includes('Negative Thought') ||
+    text.includes('Dark Thought') ||
+    text.includes('Pensamiento Negativo') ||
+    text.includes('ネガティブ思考') ||
+    text.includes('消极思绪') ||
+    text.includes('Exhaust') ||
+    text.includes('Hangus') ||
+    text.includes('Burnt') ||
+    text.includes('Agotada') ||
+    text.includes('消耗')
+  ) {
+    return {
+      bg: 'bg-[#FEF2F2]',
+      border: 'border-[#F87171]',
+      text: 'text-[#991B1B]',
+      icon: <AlertTriangle size={14} className="text-[#DC2626] shrink-0" />,
+    };
+  }
+
   // 1. Progres Tugas (🟣 Pink Magenta: Solid Pastel Paper + Deep Plum Ink)
   if (
     text.includes('Progres') ||
@@ -126,7 +149,7 @@ function getBadgeConfig(item: FloatingItem) {
     text.includes('Estrés') ||
     item.type === 'stress'
   ) {
-    const isRelief = text.startsWith('-');
+    const isRelief = text.startsWith('-') || /:\s*-\d+\s*(Stres|Stress|压力|ストレス|Estrés)/i.test(text);
     if (isRelief) {
       return {
         bg: 'bg-[#F0FDF4]',

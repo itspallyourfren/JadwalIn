@@ -1,11 +1,13 @@
 // src/engine/deck.ts - Deterministic Deck Cycle & Card Mechanics
 import { CYCLES_PER_CHAPTER, DRAFT_OPTION_COUNT, HAND_SIZE, PER_CHAPTER_COOLDOWN_CARDS, STARTER_DECK_SIZE } from '../data/constants'
 import { isFallacyCard } from '../data/fallacyCards'
+import { isSenjaNegativeThoughtCard } from '../data/senjaCards'
 import teknikJson from '../data/teknik.json'
 import type { ActiveRunState, CardLockBadge, CardTier, CharacterId, Phase, Rarity, TaskScale, TechniqueData, TechniqueId } from '../data/types'
 import type { LocaleId } from '../data/locales/types'
 import { getChapter } from './formula'
 import { getActiveLocale, tPhase } from './i18n'
+import { isSenjaBannedCard } from './senjaMechanics'
 
 export const CARD_TIER_MAP: Record<Rarity, CardTier> = {
   Tinggi: 'Biasa',
@@ -91,7 +93,8 @@ export const generateStarterDeck = (
   const pool = allCards.filter(
     (t) =>
       !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) &&
-      (characterId !== 'CHR-11' || t.id !== 'TEK_02')
+      (characterId !== 'CHR-11' || t.id !== 'TEK_02') &&
+      (characterId !== 'CHR-14' || !isSenjaBannedCard(t.id))
   )
 
   const chosen: TechniqueId[] = []
@@ -145,7 +148,8 @@ export const generateDraftOptions = (
     (t) =>
       !EXCLUSIVE_TECHNIQUE_IDS.includes(t.id) &&
       !existingDeck.includes(t.id) &&
-      (characterId !== 'CHR-11' || t.id !== 'TEK_02')
+      (characterId !== 'CHR-11' || t.id !== 'TEK_02') &&
+      (characterId !== 'CHR-14' || !isSenjaBannedCard(t.id))
   )
 
   const selected: TechniqueData[] = []
@@ -221,10 +225,11 @@ export const isTechniquePlayable = (
   effectiveEnergy?: number,
   context?: PlayableContext
 ): boolean => {
-  if (card.isPlayable === false || isFallacyCard(card.id)) return false
+  if (card.isPlayable === false || isFallacyCard(card.id) || isSenjaNegativeThoughtCard(card.id)) return false
   if (characterId === 'CHR-11' && card.id === 'TEK_02') return false
+  if (characterId === 'CHR-14' && isSenjaBannedCard(card.id)) return false
   if (card.id === 'TEK_56' && context?.targetTaskScale === 'Kecil') return false
-  if (card.id === 'TEK_58' && context?.targetCourseUnderstanding !== undefined && context.targetCourseUnderstanding < 72) return false
+  if (card.id === 'TEK_58' && context?.targetCourseUnderstanding !== undefined && context.targetCourseUnderstanding < 60) return false
   const isCardAllowed = allowedCardId === undefined || allowedCardId === null || card.id === allowedCardId
   const isTimeMatch = card.timeRequirement === 'Bebas' || card.timeRequirement === phase
   const reqEnergy = getTechniqueRequiredEnergy(card, phase, isFree, effectiveEnergy)
@@ -243,6 +248,13 @@ export const getTechniqueDisabledReason = (
   context?: PlayableContext,
   locale: LocaleId = getActiveLocale()
 ): string | null => {
+  if (isSenjaNegativeThoughtCard(card.id)) {
+    if (locale === 'id') return 'Pikiran Negatif (Tidak Dapat Dimainkan)'
+    if (locale === 'zh') return '消极思绪（无法打出）'
+    if (locale === 'ja') return 'ネガティブ思考（プレイ不可）'
+    if (locale === 'es-MX') return 'Pensamiento Negativo (Injugable)'
+    return 'Negative Thought (Unplayable)'
+  }
   if (card.isPlayable === false || isFallacyCard(card.id)) {
     if (locale === 'id') return 'Kesesatan Logika (Tidak Dapat Dimainkan)'
     if (locale === 'zh') return '逻辑谬误（无法打出）'
@@ -266,13 +278,13 @@ export const getTechniqueDisabledReason = (
     if (locale === 'en-slang') return 'Needs Mid, Big, or Final Project'
     return 'Requires Medium, Large, or Final Project'
   }
-  if (card.id === 'TEK_58' && context?.targetCourseUnderstanding !== undefined && context.targetCourseUnderstanding < 72) {
-    if (locale === 'id') return 'Wajib Pemahaman Matkul ≥ 60%'
-    if (locale === 'zh') return '要求课程理解度 ≥ 60%'
-    if (locale === 'ja') return '講義理解度 ≥ 60% 必要'
-    if (locale === 'es-MX') return 'Requiere Comprensión del Curso ≥ 60%'
-    if (locale === 'en-slang') return 'Need Subject Understanding ≥ 60%'
-    return 'Requires Course Understanding ≥ 60%'
+  if (card.id === 'TEK_58' && context?.targetCourseUnderstanding !== undefined && context.targetCourseUnderstanding < 60) {
+    if (locale === 'id') return 'Wajib Pemahaman Matkul ≥ 50%'
+    if (locale === 'zh') return '要求课程理解度 ≥ 50%'
+    if (locale === 'ja') return '講義理解度 ≥ 50% 必要'
+    if (locale === 'es-MX') return 'Requiere Comprensión del Curso ≥ 50%'
+    if (locale === 'en-slang') return 'Need Subject Understanding ≥ 50%'
+    return 'Requires Course Understanding ≥ 50%'
   }
   if (allowedCardId !== undefined && allowedCardId !== null && card.id !== allowedCardId) {
     if (locale === 'id') return 'Terkunci Tutorial'
@@ -378,7 +390,7 @@ export const rerollHand = (
 }
 
 export const isNonCyclingCard = (cardId: TechniqueId | string): boolean => {
-  return ['TEK_36', 'TEK_37', 'TEK_39', 'TEK_54', 'TEK_58'].includes(cardId as string)
+  return ['TEK_36', 'TEK_37', 'TEK_39', 'TEK_54', 'TEK_58'].includes(cardId as string) || isSenjaNegativeThoughtCard(cardId)
 }
 
 export const resolveCardPlayed = (
@@ -436,8 +448,13 @@ export const sanitizeDeckPiles = (
 ): SanitizedPilesResult => {
   const isRendraCourt = characterId === 'CHR-09' && isCourtActive
 
-  const poolCards = Array.from(new Set([...(deck || []), ...(drawPile || []), ...(discardPile || []), ...(hand || [])]))
-  const cleanDeck = Array.from(new Set(deck && deck.length > 0 ? deck : poolCards))
+  const poolCards = Array.from(
+    new Set([...(deck || []), ...(drawPile || []), ...(discardPile || []), ...(hand || [])])
+  ).filter((c) => !isSenjaNegativeThoughtCard(c))
+  const rawDeckSource = (deck && deck.length > 0 ? deck : poolCards).filter(
+    (c) => !isSenjaNegativeThoughtCard(c) && (characterId !== 'CHR-14' || !isSenjaBannedCard(c))
+  )
+  const cleanDeck = Array.from(new Set(rawDeckSource))
 
   const cleanHand: TechniqueId[] = []
   const handSet = new Set<TechniqueId>()

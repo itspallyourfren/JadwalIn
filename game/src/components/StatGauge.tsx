@@ -9,6 +9,7 @@ interface StatGaugeProps {
   label: string;
   value: number;
   max?: number;
+  reserve?: number;
   type: StatType;
   delta?: number;
   dangerBadge?: string;
@@ -49,40 +50,62 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
   label,
   value,
   max = 10,
+  reserve = 0,
   type,
   delta,
   dangerBadge,
 }) => {
   const cfg = STAT_CONFIG[type];
-  const clamped = Math.max(0, Math.min(max, value));
-  const isOverloaded = value > max;
+  const safeReserve = Math.max(0, reserve);
+  const displayValue = value + safeReserve;
+  const clamped = Math.max(0, Math.min(max, displayValue));
+  const isDangerOverloaded = type === 'burden' && value > max;
+  const isPositiveOvercharged = type !== 'burden' && (safeReserve > 0 || value > max);
   const Icon = cfg.icon;
 
   // Projected value with delta
-  const projectedVal = delta !== undefined ? Math.max(0, Math.min(max, value + delta)) : null;
+  const projectedVal = delta !== undefined ? Math.max(0, Math.min(max, displayValue + delta)) : null;
 
   return (
     <div className="flex flex-col gap-1.5 px-2 select-none">
       {/* Label, Icon, and Numbers */}
       <div className="flex items-center justify-between gap-3 text-base">
         <span className="flex items-center gap-1.5 font-black tracking-wider uppercase text-[var(--color-ink)]">
-          <Icon size={19} className={isOverloaded ? 'text-rose-600' : cfg.textColor} />
+          <Icon
+            size={19}
+            className={
+              isDangerOverloaded
+                ? 'text-rose-600'
+                : isPositiveOvercharged
+                ? 'text-[#6D28D9]'
+                : cfg.textColor
+            }
+          />
           <span>{label}</span>
         </span>
         <div className="flex items-baseline gap-1">
           <span
             className={`text-xl font-black leading-none ${
-              isOverloaded ? 'text-rose-600' : cfg.textColor
+              isDangerOverloaded
+                ? 'text-rose-600'
+                : isPositiveOvercharged
+                ? 'text-[#6D28D9]'
+                : cfg.textColor
             }`}
           >
-            {value}
+            {displayValue}
           </span>
           <span className="text-base text-[var(--color-ink-muted)] font-extrabold">
-            /{max}
+            {`/${max}`}
           </span>
-          {isOverloaded && (
+          {isDangerOverloaded && (
             <span className="text-xs font-black text-rose-700 bg-rose-100 border border-rose-400 px-1.5 py-0.5 rounded leading-none">
               OVER
+            </span>
+          )}
+          {!isDangerOverloaded && safeReserve > 0 && (
+            <span className="text-xs font-black text-[#5B21B6] bg-[#F5F3FF] border border-[#8B5CF6] px-1.5 py-0.5 rounded leading-none">
+              {`+${safeReserve}`}
             </span>
           )}
           {delta !== undefined && delta !== 0 && (
@@ -117,13 +140,16 @@ export const StatGauge: React.FC<StatGaugeProps> = ({
           return (
             <div
               key={i}
+              style={isPositiveOvercharged && isCurrentlyFilled ? ({ '--seg-idx': i } as React.CSSProperties) : undefined}
               className={`h-3.5 flex-1 rounded-[3px] transition-all duration-150 ${
-                isOverloaded
+                isDangerOverloaded
                   ? 'bg-rose-600'
                   : isProjectedLoss
                   ? cfg.ghostLoss
                   : isProjectedGain
                   ? cfg.ghostGain
+                  : isPositiveOvercharged && isCurrentlyFilled
+                  ? 'stat-chromatic-segment'
                   : isCurrentlyFilled
                   ? cfg.color
                   : 'bg-[var(--color-paper-card)] border border-[var(--color-coffee-roast)]/20'

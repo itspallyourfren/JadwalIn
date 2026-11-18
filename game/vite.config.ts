@@ -75,8 +75,11 @@ export default defineConfig({
             }
             return 'vendor-core'
           }
-          if (id.includes('storyDialogue.json')) {
+          if (id.includes('storyDialogue.json') || id.includes('storyDialogueExpert.json')) {
             return 'game-story'
+          }
+          if (id.includes('src/data/locales/warta_') || id.includes('src/data/locales/guidebook_')) {
+            return 'game-locales-bulletin'
           }
           if (id.includes('src/data/locales/data_') || id.includes('src/data/locales/real_world_')) {
             return 'game-locales-data'
@@ -84,7 +87,11 @@ export default defineConfig({
           if (
             id.includes('src/data/locales/ui_') ||
             id.includes('src/data/locales/conditionLocales') ||
-            id.includes('src/data/locales/dynamicConditionLocales')
+            id.includes('src/data/locales/dynamicConditionLocales') ||
+            id.includes('src/data/locales/expertConditionLocales') ||
+            id.includes('src/data/locales/systemConditionLocales') ||
+            id.includes('src/data/locales/optionalTaskLocales') ||
+            id.includes('src/data/locales/achievementCategories')
           ) {
             return 'game-locales-ui'
           }

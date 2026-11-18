@@ -67,13 +67,13 @@ describe('V2 Balance & WYSIWYG Parity (RED-GREEN)', () => {
     const resCelah = calculateTechniqueEffect(runCelah, 'TEK_01', taskId, rng)
     expect(resCelah.extraUnderstanding).toBe(Math.round(baseUnd * 1.25) + pomodoroBonus)
 
-    // 6. jam_terbang: *1.10 understanding
+    // 6. jam_terbang: *1.15 understanding
     const runJam = {
       ...baseRun,
       activeConditions: [{ key: 'jam_terbang', name: 'Jam Terbang', durationTurns: 2 }],
     }
     const resJam = calculateTechniqueEffect(runJam, 'TEK_01', taskId, rng)
-    expect(resJam.extraUnderstanding).toBe(Math.round(baseUnd * 1.1) + pomodoroBonus)
+    expect(resJam.extraUnderstanding).toBe(Math.round(baseUnd * 1.15) + pomodoroBonus)
   })
 
   it('applies TEK_46 Error Log pendingHandMods.understandingMult (1.5x) in both preview and execution', () => {
@@ -156,7 +156,7 @@ describe('V2 Balance & WYSIWYG Parity (RED-GREEN)', () => {
       const course = task.course
       const run = {
         ...baseRun,
-        stats: { energy: tekId === 'TEK_58' ? 10 : 6, joy: 5, stress: 5 },
+        stats: { energy: tekId === 'TEK_39' ? 4 : tekId === 'TEK_58' ? 10 : 6, joy: 5, stress: 5 },
         activeTasks: [task],
         courseUnderstanding: { ...baseRun.courseUnderstanding, [course]: 72 },
         recentOfficeHoursCycle: baseRun.cycle,
@@ -235,7 +235,7 @@ describe('V2 Balance & WYSIWYG Parity (RED-GREEN)', () => {
         judgementCyclesLeft: sc.judgementCyclesLeft ?? base.judgementCyclesLeft,
         isStudioCharrette: sc.isStudioCharrette ?? base.isStudioCharrette,
         stats: {
-          energy: sc.card === 'TEK_24' ? 10 : sc.card === 'TEK_33' ? 5 : 8,
+          energy: sc.card === 'TEK_24' ? 10 : sc.card === 'TEK_33' ? 4 : 8,
           joy: sc.card === 'TEK_24' ? 9 : 6,
           stress: sc.stress ?? (sc.card === 'TEK_33' ? 7 : 3),
         },

@@ -375,6 +375,15 @@ export function localizeFloatingBadgeTextImpl(
       'es-MX': '⚡ Alerta NSDR (Entendimiento ×1.2)',
     });
   }
+  if (text.includes('Fokus Olahraga (+10% Progres)')) {
+    return pick(locale, {
+      en: '🏃 Exercise Focus (+10% Progress)',
+      'en-slang': '🏃 Workout Pump (+10% Grind)',
+      zh: '🏃 运动专注（进度 +10%）',
+      ja: '🏃 運動集中（進捗 +10%）',
+      'es-MX': '🏃 Enfoque de Ejercicio (+10% Avance)',
+    });
+  }
   if (text.includes('Fokus Olahraga')) {
     return pick(locale, {
       en: '🏃 Exercise Focus (+1 Hand Card & +10% Progress)',
@@ -1243,6 +1252,224 @@ export function localizeFloatingBadgeTextImpl(
 
   if (text.includes('Mindfulness: Stres Berlebih Dikonversi') || text.includes('Mindfulness: Stres Diredam')) {
     return pick(locale, {
+      en: '🧘 Mindfulness: Stress Surges Converted!',
+      'en-slang': '🧘 Mindfulness: Panic Converted!',
+      zh: '🧘 正念转化：高压转为精力与愉悦！',
+      ja: '🧘 マインドフルネス：過剰ストレスを変換！',
+      'es-MX': '🧘 Mindfulness: ¡Estrés Convertido!',
+    });
+  }
+
+  // Seruni (CHR-13 Magical Melody) Floating Badges
+  const joyShieldMatch = text.match(/Cadangan Joy menahan -(\d+)\s*Joy/i);
+  if (joyShieldMatch) {
+    const amt = joyShieldMatch[1];
+    return pick(locale, {
+      en: `🛡️ Joy Reserve absorbed -${amt} Joy`,
+      'en-slang': `🛡️ Vibe Shield tanked -${amt} Vibe`,
+      zh: `🛡️ 备用愉悦护盾抵消了 -${amt} 愉悦扣除`,
+      ja: `🛡️ 予備やる気シールドが -${amt} 減少を肩代わり`,
+      'es-MX': `🛡️ Reserva de Ánimo absorbió -${amt} Ánimo`,
+    });
+  }
+  if (text.includes('TANGGA NADA SEMPURNA')) {
+    return pick(locale, {
+      en: '🎼 PERFECT SCALE! 7-Note Harmony Explosion!',
+      'en-slang': '🎼 PERFECT SCALE! 7-Note Symphony Drop!',
+      zh: '🎼 完美音阶！七音和声大爆发！',
+      ja: '🎼 完璧な音階！7音ハーモニー爆発！',
+      'es-MX': '🎼 ¡ESCALA PERFECTA! ¡Armonía de 7 Notas!',
+    });
+  }
+  if (text.includes('LEDAKAN PARTITUR! Konser 7 Nada Meledak')) {
+    return pick(locale, {
+      en: '🎼 SCORE EXPLOSION! 7-Note Concert Unleashed!',
+      'en-slang': '🎼 SYMPHONY DROP! 7-Note Banger Unleashed!',
+      zh: '🎼 乐谱爆发！7 音音乐会全面奏响！',
+      ja: '🎼 演奏バースト！7音コンサート炸裂！',
+      'es-MX': '🎼 ¡EXPLOSIÓN DE PARTITURA! ¡Concierto de 7 Notas!',
+    });
+  }
+  const seruniSolMatch = text.match(/Ledakan Sol:\s*\+(\d+)\s*Progres/i);
+  if (seruniSolMatch) {
+    const amt = seruniSolMatch[1];
+    return pick(locale, {
+      en: `🎵 Sol Resonance: +${amt} Progress`,
+      'en-slang': `🎵 Sol Hit: +${amt} Grind`,
+      zh: `🎵 Sol 共鸣：+${amt} 任务进度`,
+      ja: `🎵 ソの共鳴：進捗 +${amt}`,
+      'es-MX': `🎵 Resonancia Sol: +${amt} Avance`,
+    });
+  }
+  const seruniDoMatch = text.match(/Ledakan Do:\s*\+(\d+)\s*Pemahaman/i);
+  if (seruniDoMatch) {
+    const amt = seruniDoMatch[1];
+    return pick(locale, {
+      en: `🎵 Do Resonance: +${amt} Understanding`,
+      'en-slang': `🎵 Do Hit: +${amt} Brain Juice`,
+      zh: `🎵 Do 共鸣：+${amt} 理解度`,
+      ja: `🎵 ドの共鳴：理解度 +${amt}`,
+      'es-MX': `🎵 Resonancia Do: +${amt} Entendimiento`,
+    });
+  }
+  const seruniFaMatch = text.match(/Ledakan Fa:\s*\+(\d+)%\s*Ciprat Progres/i);
+  if (seruniFaMatch) {
+    const pct = seruniFaMatch[1];
+    return pick(locale, {
+      en: `🎵 Fa Resonance: +${pct}% Progress Splash`,
+      'en-slang': `🎵 Fa Splash: +${pct}% Task Progress`,
+      zh: `🎵 Fa 共鸣：+${pct}% 进度飞溅`,
+      ja: `🎵 ファの共鳴：進捗 +${pct}% 波及`,
+      'es-MX': `🎵 Resonancia Fa: +${pct}% Salpique de Avance`,
+    });
+  }
+  if (text.includes('Adrenalin Panggung:')) {
+    return pick(locale, {
+      en: '✨ Stage Adrenaline: +10 Joy, +10 Reserve, -4⚡, +2⚠️',
+      'en-slang': '✨ Stage Rush: +10 Vibe, +10 Shield, -4⚡, +2⚠️',
+      zh: '✨ 舞台肾上腺素：+10 愉悦、+10 备用愉悦、-4⚡、+2⚠️',
+      ja: '✨ 舞台アドレナリン：やる気 +10・予備 +10・体力 -4・ストレス +2',
+      'es-MX': '✨ Adrenalina Escénica: +10 Ánimo, +10 Reserva, -4⚡, +2⚠️',
+    });
+  }
+  const seruniFalsStepMatch = text.match(/#(\d+)\s+Si:\s*Nada Fals\s*\(\+3 Stres\)/i);
+  if (seruniFalsStepMatch) {
+    const slotNum = seruniFalsStepMatch[1];
+    return pick(locale, {
+      en: `💢 #${slotNum} Si: Off-Key (+3 Stress)`,
+      'en-slang': `💢 #${slotNum} Si: Sour Roll (+3 Panic)`,
+      zh: `💢 #${slotNum} Si：走音 (+3 压力)`,
+      ja: `💢 #${slotNum} Si：音外し (+3 ストレス)`,
+      'es-MX': `💢 #${slotNum} Si: Nota Falsa (+3 Estrés)`,
+    });
+  }
+  const seruniCascadeMatch = text.match(
+    /^🎵\s*#(\d+)\s+([^:]+?):\s*([+-]?\d+%?)\s+(Pemahaman|Ciprat Progres|Progres|Energi|Joy|Stres)(.*)$/i
+  );
+  if (seruniCascadeMatch) {
+    const [, slotNum, noteLabel, val, kind, suffix] = seruniCascadeMatch;
+    const labelMap: Record<string, Record<Exclude<ActionLogLocale, 'id'>, string>> = {
+      Pemahaman: { en: 'Understanding', 'en-slang': 'Brain Juice', zh: '理解度', ja: '理解度', 'es-MX': 'Entendimiento' },
+      'Ciprat Progres': { en: 'Splash Progress', 'en-slang': 'Splash Grind', zh: '溅射进度', ja: '波及進捗', 'es-MX': 'Salpique Avance' },
+      Progres: { en: 'Progress', 'en-slang': 'Grind', zh: '进度', ja: '進捗', 'es-MX': 'Avance' },
+      Energi: { en: 'Energy', 'en-slang': 'Stamina', zh: '体力', ja: '体力', 'es-MX': 'Pilas' },
+      Joy: { en: 'Joy', 'en-slang': 'Vibe', zh: '愉悦', ja: 'やる気', 'es-MX': 'Ánimo' },
+      Stres: { en: 'Stress', 'en-slang': 'Panic', zh: '压力', ja: 'ストレス', 'es-MX': 'Estrés' },
+    };
+    const localizedKind = labelMap[kind]?.[locale] ?? kind;
+    return `🎵 #${slotNum} ${noteLabel}: ${val} ${localizedKind}${suffix}`;
+  }
+  const seruniResonateMatch = text.match(/^🎵\s*#(\d+)\s+(.+?)\s+beresonansi$/i);
+  if (seruniResonateMatch) {
+    const [, slotNum, noteLabel] = seruniResonateMatch;
+    return pick(locale, {
+      en: `🎵 #${slotNum} ${noteLabel} resonated`,
+      'en-slang': `🎵 #${slotNum} ${noteLabel} chimed in`,
+      zh: `🎵 #${slotNum} ${noteLabel} 产生共鸣`,
+      ja: `🎵 #${slotNum} ${noteLabel} が共鳴`,
+      'es-MX': `🎵 #${slotNum} ${noteLabel} resonó`,
+    });
+  }
+  const sarasvatiStackMatch = text.match(/Sarasvati\s*\+(\d+)\s*Stack\s*\(Total:\s*(\d+)\)/i);
+  if (sarasvatiStackMatch) {
+    const [, add, tot] = sarasvatiStackMatch;
+    return pick(locale, {
+      en: `🪷 Sarasvati +${add} Stacks (Total: ${tot})`,
+      'en-slang': `🪷 Sarasvati +${add} Stacks (Total: ${tot})`,
+      zh: `🪷 萨拉斯瓦蒂 +${add} 层（总计 ${tot} 层）`,
+      ja: `🪷 サラスヴァティ +${add} 層（計 ${tot} 層）`,
+      'es-MX': `🪷 Sarasvati +${add} Cargas (Total: ${tot})`,
+    });
+  }
+  const seruniNewNoteMatch = text.match(/Nada Baru\s*\((\w+)\):\s*\+1⚡\s*&\s*\+1 Joy/i);
+  if (seruniNewNoteMatch) {
+    const note = seruniNewNoteMatch[1];
+    return pick(locale, {
+      en: `🎵 New Score Note (${note}): +1⚡ & +1 Joy!`,
+      'en-slang': `🎵 Fresh Note (${note}): +1⚡ & +1 Vibe!`,
+      zh: `🎵 新音符奖励 (${note})：+1⚡ & +1 愉悦！`,
+      ja: `🎵 新音符ボーナス (${note})：体力 +1 & やる気 +1！`,
+      'es-MX': `🎵 ¡Nueva Nota (${note}): +1⚡ y +1 Ánimo!`,
+    });
+  }
+  const seruniFreeLecMatch = text.match(/Kuliah Gratis\s*\(Partitur 7\/7\):\s*\+(\d+)\s*Pemahaman\s*\((.+?)\),\s*0 Biaya/i);
+  if (seruniFreeLecMatch) {
+    const [, amt, courseRaw] = seruniFreeLecMatch;
+    const course = ctx.tCourse(courseRaw.trim(), locale);
+    return pick(locale, {
+      en: `🎼 Free Lecture (7/7 Score): +${amt} Understanding (${course}), 0 Cost!`,
+      'en-slang': `🎼 Free Class Pass (7/7 Score): +${amt} Brain Juice (${course}), 0 Cost!`,
+      zh: `🎼 免费旁听公假（7/7 乐谱）：+${amt} 理解度（${course}），零消耗！`,
+      ja: `🎼 公欠パス（楽譜 7/7）：+${amt} 理解度（${course}・消費ゼロ！）`,
+      'es-MX': `🎼 Clase Gratis (Partitura 7/7): +${amt} Entendimiento (${course}), ¡Costo 0!`,
+    });
+  }
+  const seruniNoteIn = text.match(/Not\s+(\w+)\s+masuk partitur\s+\((\d+\/7)\)/i);
+  if (seruniNoteIn) {
+    const [, note, frac] = seruniNoteIn;
+    const hasSara = text.includes('Sarasvati');
+    return pick(locale, {
+      en: `🎵 Note ${note} added (${frac})${hasSara ? ' · 🪷 +1 Sarasvati' : ''}`,
+      'en-slang': `🎵 Note ${note} stacked (${frac})${hasSara ? ' · 🪷 +1 Sarasvati' : ''}`,
+      zh: `🎵 音符 ${note} 入谱 (${frac})${hasSara ? ' · 🪷 +1 萨拉斯瓦蒂' : ''}`,
+      ja: `🎵 音符「${note}」追加 (${frac})${hasSara ? ' · 🪷 +1 サラスヴァティ' : ''}`,
+      'es-MX': `🎵 Nota ${note} añadida (${frac})${hasSara ? ' · 🪷 +1 Sarasvati' : ''}`,
+    });
+  }
+  const seruniDiscordMatch = text.match(/Nada Sumbang!\s*Slot\s*(\d+\/7)/i);
+  if (seruniDiscordMatch) {
+    const frac = seruniDiscordMatch[1];
+    return pick(locale, {
+      en: `💢 Off-Key Flub! Slot ${frac} landed muted (0 effect)`,
+      'en-slang': `💢 Sour Note! Slot ${frac} whiffed (0 effect)`,
+      zh: `💢 走音失误！槽位 ${frac} 无效 (0 效果)`,
+      ja: `💢 外れ音！スロット ${frac} は不発 (効果0)`,
+      'es-MX': `💢 ¡Nota Desafinada! Ranura ${frac} sin efecto`,
+    });
+  }
+  if (text.includes('Partitur 7/7 Penuh! Siap Tampil')) {
+    return pick(locale, {
+      en: '✨ Score 7/7 Full! Next Phase Unlocks Score Explosion!',
+      'en-slang': '✨ Staff 7/7 Stacked! Drop Next Card for Explosion!',
+      zh: '✨ 乐谱 7/7 集齐！下回合可触发演奏大爆发！',
+      ja: '✨ 楽譜 7/7 到達！次フェーズで演奏バースト可能！',
+      'es-MX': '✨ ¡Partitura 7/7 Llena! ¡Lista para Explotar!',
+    });
+  }
+  if (text.includes('Gugup Panggung (Stres 10)')) {
+    return pick(locale, {
+      en: '😰 Stage Fright (Stress 10): Cards won’t drop notes!',
+      'en-slang': '😰 Stage Freeze (Panic 10): Zero notes dropping!',
+      zh: '😰 舞台怯场（压力 10）：卡牌无法生成音符！',
+      ja: '😰 舞台あがり症（ストレス10）：音符が生まれません！',
+      'es-MX': '😰 Pánico Escénico (Estrés 10): ¡Las cartas no dan notas!',
+    });
+  }
+  const dispAlertMatch = text.match(/Dispensasi Kuliah:\s*\+(\d+)\s*Pemahaman\s*\((.+?)\)\s*tanpa biaya/i);
+  if (dispAlertMatch) {
+    const [, amt, courseRaw] = dispAlertMatch;
+    const course = ctx.tCourse(courseRaw.trim(), locale);
+    return pick(locale, {
+      en: `🎼 Lecture Dispensation: +${amt} Understanding (${course}, 0 Cost!)`,
+      'en-slang': `🎼 Free Class Pass: +${amt} Brain Juice (${course}, 0 Cost!)`,
+      zh: `🎼 演出公假免修：+${amt} 理解度（${course}，零消耗！）`,
+      ja: `🎼 リサイタル公欠免除：+${amt} 理解度（${course}・消費ゼロ！）`,
+      'es-MX': `🎼 Dispensa de Clase: +${amt} Entendimiento (${course}, ¡Costo 0!)`,
+    });
+  }
+  const burnAlertMatch = text.match(/Nada Hangus!\s*4 not terbakar\s*\((\d+\/7)\)/i);
+  if (burnAlertMatch) {
+    const frac = burnAlertMatch[1];
+    return pick(locale, {
+      en: `🔥 Burned Notes! 4 notes scorched (${frac}), -5 Joy, +3 Stress`,
+      'en-slang': `🔥 Whiffed Encore! 4 notes burned (${frac}), -5 Vibe, +3 Panic`,
+      zh: `🔥 音符烧毁！4 个音符失效 (${frac})，-5 愉悦，+3 压力`,
+      ja: `🔥 音符焼損！4個焼失 (${frac})・やる気 -5・ストレス +3`,
+      'es-MX': `🔥 ¡Notas Quemadas! 4 ardieron (${frac}), -5 Ánimo, +3 Estrés`,
+    });
+  }
+  if (text.includes('Mindfulness: Stres Berlebih Dikonversi') || text.includes('Mindfulness: Stres Diredam')) {
+    return pick(locale, {
       en: '🧘 Mindfulness: Excess Stress Converted!',
       'en-slang': '🧘 Mindfulness: Excess Panic Converted!',
       zh: '🧘 正念：过量压力已转化！',
@@ -1306,6 +1533,544 @@ export function localizeFloatingBadgeTextImpl(
     });
   }
 
+  // Senja (CHR-14 Memoire) Floating Badges
+  if (text.includes('Roll Film Habis')) {
+    return pick(locale, {
+      en: '📷 Out of Film Rolls (0/5)',
+      'en-slang': '📷 Film Spool Empty (0/5)',
+      zh: '📷 胶卷已用尽 (0/5)',
+      ja: '📷 フィルム切れ (0/5)',
+      'es-MX': '📷 Sin Rollos de Película (0/5)',
+    });
+  }
+  const hangusMatch = text.match(/Film Hangus!.*Sisa Film\s*(\d+\/5)/i);
+  if (hangusMatch) {
+    const rolls = hangusMatch[1];
+    return pick(locale, {
+      en: `🎞️ Film Burned! Album Full (3/3) • Film Left ${rolls}`,
+      'en-slang': `🎞️ Film Scorched! Album Full (3/3) • Left ${rolls}`,
+      zh: `🎞️ 底片烧毁！相册已满 (3/3) • 剩余胶卷 ${rolls}`,
+      ja: `🎞️ フィルム焼損！アルバム満杯 (3/3) • 残り ${rolls}`,
+      'es-MX': `🎞️ ¡Película Quemada! Álbum Lleno (3/3) • Rollos ${rolls}`,
+    });
+  }
+  const potretMatch = text.match(/Potret Tersimpan:\s*Hari\s*(\d+)\s*\(([^)]+)\)\s*•\s*Sisa Film\s*(\d+\/5)/i);
+  if (potretMatch) {
+    const [, day, phRaw, rolls] = potretMatch;
+    const rawPh = phRaw.trim();
+    const ph =
+      rawPh === 'Pagi'
+        ? pick(locale, { en: 'Morning', 'en-slang': 'Morning', zh: '早晨', ja: '朝', 'es-MX': 'Mañana' })
+        : rawPh === 'Siang'
+        ? pick(locale, { en: 'Noon', 'en-slang': 'Noon', zh: '中午', ja: '昼', 'es-MX': 'Mediodía' })
+        : rawPh === 'Sore'
+        ? pick(locale, { en: 'Afternoon', 'en-slang': 'Afternoon', zh: '傍晚', ja: '夕方', 'es-MX': 'Tarde' })
+        : pick(locale, { en: 'Night', 'en-slang': 'Night', zh: '夜晚', ja: '夜', 'es-MX': 'Noche' });
+    return pick(locale, {
+      en: `📷 Photo Saved: Day ${day} (${ph}) • Film ${rolls}`,
+      'en-slang': `📷 Shot Locked: Day ${day} (${ph}) • Film ${rolls}`,
+      zh: `📷 照片已定格：第 ${day} 天 (${ph}) • 胶卷 ${rolls}`,
+      ja: `📷 撮影完了：${day}日目 (${ph}) • 残り ${rolls}`,
+      'es-MX': `📷 Foto Guardada: Día ${day} (${ph}) • Rollos ${rolls}`,
+    });
+  }
+  if (text.includes('Semua Kartu Ditandai Memori')) {
+    return pick(locale, {
+      en: '📸 Memorabilia (Rumination): All Cards Tagged Memory!',
+      'en-slang': '📸 Memorabilia (Rumination): Memory Tag on Deck!',
+      zh: '📸 纪念物（反刍）：全手牌附带「记忆」标签！',
+      ja: '📸 Memorabilia（反芻）：全カードに「記憶」付与！',
+      'es-MX': '📸 Memorabilia (Rumiación): ¡Cartas con Etiqueta Memoria!',
+    });
+  }
+  if (text.includes('Memorabilia: -3 Joy & Tangan Dikunci 2 Babak')) {
+    return pick(locale, {
+      en: '📸 Memorabilia: -3 Joy & Hand Locked 2 Phases',
+      'en-slang': '📸 Memorabilia: -3 Vibe & Hand Frozen 2 Phases',
+      zh: '📸 纪念物：-3 愉悦且手牌锁定 2 回合',
+      ja: '📸 Memorabilia：やる気 -3＆手札 2 フェーズ固定',
+      'es-MX': '📸 Memorabilia: -3 Ánimo y Mano Bloqueada 2 Fases',
+    });
+  }
+  if (text.includes('Claustrum: Semua Kartu Tangan Akan Exhaust')) {
+    return pick(locale, {
+      en: '📦 Claustrum: Whole Hand Will Exhaust!',
+      'en-slang': '📦 Claustrum: Whole Hand About to Burn!',
+      zh: '📦 幽闭空间：手牌即将全部消耗！',
+      ja: '📦 Claustrum：手札がすべて消耗されます！',
+      'es-MX': '📦 Claustrum: ¡Toda la Mano Irá a Agotadas!',
+    });
+  }
+  if (text.includes('Claustrophobia: Babak Depan Hanya 1 Kartu Teknik')) {
+    return pick(locale, {
+      en: '📦 Claustrophobia: Next Phase 1 Technique Card Only',
+      'en-slang': '📦 Claustrophobia: Only 1 Card Next Phase',
+      zh: '📦 幽闭恐惧：下回合仅抽 1 张技巧卡',
+      ja: '📦 Claustrophobia：次フェーズは勉強カード1枚のみ',
+      'es-MX': '📦 Claustrophobia: Solo 1 Carta Técnica Próxima Fase',
+    });
+  }
+  if (text.includes('Helplessness (Ruminasi): Paksaan Kartu Babak Depan')) {
+    return pick(locale, {
+      en: '⛓️ Helplessness (Rumination): Forced Play Next Phase!',
+      'en-slang': '⛓️ Helplessness (Rumination): Forced Card Incoming!',
+      zh: '⛓️ 习得性无助（反刍）：下回合强制出牌！',
+      ja: '⛓️ Helplessness（反芻）：次フェーズ強制カード発生！',
+      'es-MX': '⛓️ Helplessness (Rumiación): ¡Carta Forzada Próxima Fase!',
+    });
+  }
+  if (text.includes('Energi 10 & 1 Kartu Wajib Terpilih')) {
+    return pick(locale, {
+      en: '⛓️ Helplessness: Energy 10 & 1 Card Marked Mandatory!',
+      'en-slang': '⛓️ Helplessness: 10 Stamina & 1 Must-Play Card!',
+      zh: '⛓️ 无助：精力回满 10 且 1 张牌设为强制必出！',
+      ja: '⛓️ 無力感：体力 10 ＆強制使用カード 1 枚指定！',
+      'es-MX': '⛓️ Helplessness: ¡Pilas 10 y 1 Carta Obligatoria!',
+    });
+  }
+  if (text.includes('Energi Terkunci di 3')) {
+    return pick(locale, {
+      en: '⛓️ Learned Helplessness: Energy Locked at 3 (2 Phases)',
+      'en-slang': '⛓️ Learned Helplessness: Stamina Stuck at 3 (2p)',
+      zh: '⛓️ 习得性无助：精力锁定在 3（持续 2 回合）',
+      ja: '⛓️ Learned Helplessness：体力 3 に固定（2フェーズ）',
+      'es-MX': '⛓️ Learned Helplessness: Pilas Fijas en 3 (2 Fases)',
+    });
+  }
+  const avRumDrawMatch = text.match(/Avoidant \(Ruminasi\): Tugas Meja Terlepas & -(\d+) Progres/i);
+  if (text.includes('Avoidant (Ruminasi): 2 Tugas Akan Otomatis Di-Drop') || avRumDrawMatch) {
+    const loss = avRumDrawMatch?.[1] ?? '20';
+    return pick(locale, {
+      en: `🚪 Avoidant (Rumination): Desk Cleared & -${loss} Progress!`,
+      'en-slang': `🚪 Avoidant (Rumination): Desk Wiped & -${loss} Grind!`,
+      zh: `🚪 回避（反刍）：桌面任务清空且倒退 -${loss} 进度！`,
+      ja: `🚪 Avoidant（反芻）：机上の課題解除＆進捗 -${loss}！`,
+      'es-MX': `🚪 Avoidant (Rumiación): ¡Escritorio Limpio y -${loss} Avance!`,
+    });
+  }
+  if (text.includes('Avoidant: Babak Depan Tanpa Kartu Teknik')) {
+    return pick(locale, {
+      en: '🚪 Avoidant: Next Phase Zero Technique Cards',
+      'en-slang': '🚪 Avoidant: Zero Study Cards Next Phase',
+      zh: '🚪 回避：下回合无技巧卡可抽',
+      ja: '🚪 Avoidant：次フェーズ手札 0 枚',
+      'es-MX': '🚪 Avoidant: Próxima Fase Sin Cartas Técnicas',
+    });
+  }
+  const avDeskMatch = text.match(/Avoidant: Tugas Meja Terlepas & -(\d+) Progres/i);
+  if (avDeskMatch) {
+    const loss = avDeskMatch[1];
+    return pick(locale, {
+      en: `🚪 Avoidant: Desk Unpinned & -${loss} Progress (+2 Stress)`,
+      'en-slang': `🚪 Avoidant: Desk Bounced & -${loss} Grind (+2 Panic)`,
+      zh: `🚪 回避反应：桌面任务退回且 -${loss} 进度（+2 压力）`,
+      ja: `🚪 回避反応：机の課題解除＆進捗 -${loss}（+2 ストレス）`,
+      'es-MX': `🚪 Avoidant: Tareas al Cajón y -${loss} Avance (+2 Estrés)`,
+    });
+  }
+  const avDropMatch = text.match(/Avoidant:\s*(\d+)\s*Tugas Terlepas Otomatis/i);
+  if (avDropMatch) {
+    const cnt = avDropMatch[1];
+    return pick(locale, {
+      en: `🚪 Avoidant: ${cnt} Tasks Dropped Automatically!`,
+      'en-slang': `🚪 Avoidant: ${cnt} Tasks Dropped Cold!`,
+      zh: `🚪 回避防御：${cnt} 项任务自动脱手！`,
+      ja: `🚪 回避反応：課題 ${cnt} 件が自動放棄！`,
+      'es-MX': `🚪 Avoidant: ¡${cnt} Tareas Soltadas Automáticamente!`,
+    });
+  }
+  if (text.includes('Stempel Gelar Negatif Mengintai')) {
+    return pick(locale, {
+      en: '🏷️ Titled (Rumination): A Permanent Scar Looms!',
+      'en-slang': '🏷️ Titled (Rumination): Permanent Label Incoming!',
+      zh: '🏷️ 贴标签（反刍）：永久负面称号正在逼近！',
+      ja: '🏷️ Titled（反芻）：永続レッテルが迫っています！',
+      'es-MX': '🏷️ Titled (Rumiación): ¡Un Título Permanente Acecha!',
+    });
+  }
+  if (text.includes('Titled: Efek Khusus Kartu Mati 2 Babak')) {
+    return pick(locale, {
+      en: '🏷️ Titled: Special Card Effects Disabled 2 Phases',
+      'en-slang': '🏷️ Titled: Vanilla Card Stats Only (2 Phases)',
+      zh: '🏷️ 贴标签：技巧卡特殊效果失效 2 回合',
+      ja: '🏷️ Titled：2フェーズ間カード特殊効果無効',
+      'es-MX': '🏷️ Titled: Efectos Especiales Apagados 2 Fases',
+    });
+  }
+  if (text.includes('Gelar Permanen:')) {
+    const lbl = text.replace(/^.*Gelar Permanen:\s*/i, '').trim();
+    return pick(locale, {
+      en: `🏷️ Permanent Title: ${lbl}`,
+      'en-slang': `🏷️ Permanent Label: ${lbl}`,
+      zh: `🏷️ 获得永久称号：${lbl}`,
+      ja: `🏷️ 永続称号付与：${lbl}`,
+      'es-MX': `🏷️ Título Permanente: ${lbl}`,
+    });
+  }
+  if (text.includes('Melawan Paksaan! Babak Depan Energi Menjadi 0')) {
+    return pick(locale, {
+      en: '⚡ Fought Coercion! Next Phase Energy Drops to 0',
+      'en-slang': '⚡ Rebelled! Stamina Crashes to 0 Next Phase',
+      zh: '⚡ 反抗强制出牌！下回合精力降为 0',
+      ja: '⚡ 強制に反発！次フェーズ体力 0 に低下',
+      'es-MX': '⚡ ¡Desafiaste la Fuerza! Pilas a 0 Próxima Fase',
+    });
+  }
+  if (text.includes('Efek Fight-Back: Energi Drop ke 0')) {
+    return pick(locale, {
+      en: '⚡ Fight-Back Triggered: Energy Dropped to 0!',
+      'en-slang': '⚡ Fight-Back Hit: Stamina Wiped to 0!',
+      zh: '⚡ 反噬惩罚生效：精力归 0！',
+      ja: '⚡ 反動ペナルティ発動：体力 0！',
+      'es-MX': '⚡ ¡Contragolpe: Pilas Cayeron a 0!',
+    });
+  }
+  const icebergMatch = text.match(/Iceberg\s*\+(\d+)\s*\(Total\s*\+(\d+)\s*Flat Paham & Progres\)/i);
+  if (icebergMatch) {
+    const [, add, tot] = icebergMatch;
+    return pick(locale, {
+      en: `🧊 Iceberg +${add} (Total +${tot} Flat Und & Prog)`,
+      'en-slang': `🧊 Iceberg +${add} (Total +${tot} Flat Boost)`,
+      zh: `🧊 冰山 +${add}（总计固定 +${tot} 理解与进度）`,
+      ja: `🧊 氷山 +${add}（合計固定 +${tot} 理解度＆進捗）`,
+      'es-MX': `🧊 Iceberg +${add} (Total +${tot} Fijo Ent. y Av.)`,
+    });
+  }
+  if (text.includes('Nostalgia Aktif!') || text.includes('Kembali ke')) {
+    return pick(locale, {
+      en: '✨ Nostalgia Time-Leap Activated! Rumination 4 Phases',
+      'en-slang': '✨ Nostalgia Rewind! Entering 4-Phase Rumination',
+      zh: '✨ 怀旧光影激活！回溯记忆并开启 4 回合反刍',
+      ja: '✨ ノスタルジア発動！記憶へ跳躍し反芻4フェーズ開始',
+      'es-MX': '✨ ¡Nostalgia Activada! Regreso al Pasado y Rumiación 4 Fases',
+    });
+  }
+  if (text.includes('Melamun Malam Sepi')) {
+    return pick(locale, {
+      en: '🌧️ Lonely Night Reverie (Joy ≤ 4): +1 Stress',
+      'en-slang': '🌧️ Lonely Night Blues (Vibe ≤ 4): +1 Panic',
+      zh: '🌧️ 深夜寂寥发呆（愉悦 ≤ 4）：+1 压力',
+      ja: '🌧️ 孤独な夜更け（やる気 ≤ 4）：+1 ストレス',
+      'es-MX': '🌧️ Noche Solitaria (Ánimo ≤ 4): +1 Estrés',
+    });
+  }
+  if (text.includes('Tekanan 3 Tugas di Meja')) {
+    return pick(locale, {
+      en: '🌧️ Desk Overload (3 Active Tasks): +1 Stress',
+      'en-slang': '🌧️ Crowded Desk (3 Tasks Pinned): +1 Panic',
+      zh: '🌧️ 桌面 3 项任务重压：+1 压力',
+      ja: '🌧️ 机の課題3件の重圧：+1 ストレス',
+      'es-MX': '🌧️ Presión de 3 Tareas en Mesa: +1 Estrés',
+    });
+  }
+  if (text.includes('Memori Negatif: Kartu Langsung Exhaust')) {
+    return pick(locale, {
+      en: '🌑 Negative Memory: Card Exhausted Permanently!',
+      'en-slang': '🌑 Dark Memory: Card Burnt to Exhaust!',
+      zh: '🌑 负面记忆：卡牌直接永久消耗！',
+      ja: '🌑 ネガティブ記憶：カードが即座に消耗！',
+      'es-MX': '🌑 Memoria Negativa: ¡Carta Agotada al Instante!',
+    });
+  }
+  const memNegNameMatch = text.match(/Memori (?:Negatif|Terkutuk)(?:\s*\(3×\))?:\s*(.+?)\s+Hangus \(Exhaust\)/i);
+  if (memNegNameMatch) {
+    const cName = memNegNameMatch[1].trim();
+    return pick(locale, {
+      en: `🌑 Cursed Memory (3×): ${cName} Exhausted!`,
+      'en-slang': `🌑 Cursed Memory (3×): ${cName} Burnt to Exhaust!`,
+      zh: `🌑 诅咒记忆（3×）：${cName} 爆发后消耗！`,
+      ja: `🌑 呪いの記憶（3×）：${cName} が永久消耗！`,
+      'es-MX': `🌑 Memoria Maldita (3×): ¡${cName} Agotada!`,
+    });
+  }
+  const negEntryMatch = text.match(/Pikiran Negatif Masuk:\s*(.+)$/i);
+  if (negEntryMatch) {
+    const cName = negEntryMatch[1].trim();
+    return pick(locale, {
+      en: `🌑 Negative Thought Entered: ${cName}`,
+      'en-slang': `🌑 Dark Thought Slipped In: ${cName}`,
+      zh: `🌑 消极思绪侵入：${cName}`,
+      ja: `🌑 ネガティブ思考侵入：${cName}`,
+      'es-MX': `🌑 Pensamiento Negativo Entró: ${cName}`,
+    });
+  }
+  const exhaustCardMatch = text.match(/Kartu Keluar \(Exhaust\):\s*(.+)$/i);
+  if (exhaustCardMatch) {
+    const cName = exhaustCardMatch[1].trim();
+    return pick(locale, {
+      en: `🔥 Card Exhausted: ${cName}`,
+      'en-slang': `🔥 Card Burned: ${cName}`,
+      zh: `🔥 卡牌消耗移出：${cName}`,
+      ja: `🔥 カード消耗（除外）：${cName}`,
+      'es-MX': `🔥 Carta Agotada: ${cName}`,
+    });
+  }
+  const storedCardMatch = text.match(/Kartu Disimpan Sementara:\s*(.+)$/i);
+  if (storedCardMatch) {
+    const cName = storedCardMatch[1].trim();
+    return pick(locale, {
+      en: `🧠 Stored Until Next Chapter: ${cName}`,
+      'en-slang': `🧠 Parked Until Next Chapter: ${cName}`,
+      zh: `🧠 暂存至下章节：${cName}`,
+      ja: `🧠 次章まで一時保管：${cName}`,
+      'es-MX': `🧠 Guardada Hasta el Próximo Capítulo: ${cName}`,
+    });
+  }
+  const returnDeckMatch = text.match(/Kartu Kembali ke Dek:\s*(.+)$/i);
+  if (returnDeckMatch) {
+    const cName = returnDeckMatch[1].trim();
+    return pick(locale, {
+      en: `✨ Card Returned to Deck: ${cName}`,
+      'en-slang': `✨ Card Back in Deck: ${cName}`,
+      zh: `✨ 卡牌回归卡组：${cName}`,
+      ja: `✨ デッキに復帰：${cName}`,
+      'es-MX': `✨ Carta Regresó al Mazo: ${cName}`,
+    });
+  }
+  const handEnterMatch = text.match(/Kartu Masuk Tangan:\s*(.+)$/i);
+  if (handEnterMatch) {
+    const cName = handEnterMatch[1].trim();
+    return pick(locale, {
+      en: `🃏 Added to Hand: ${cName}`,
+      'en-slang': `🃏 Dropped into Hand: ${cName}`,
+      zh: `🃏 卡牌加入手牌：${cName}`,
+      ja: `🃏 手札に追加：${cName}`,
+      'es-MX': `🃏 Añadida a tu Mano: ${cName}`,
+    });
+  }
+  const handLeaveMatch = text.match(/Kartu Keluar Tangan:\s*(.+)$/i);
+  if (handLeaveMatch) {
+    const cName = handLeaveMatch[1].trim();
+    return pick(locale, {
+      en: `🌿 Left Hand: ${cName}`,
+      'en-slang': `🌿 Cleared from Hand: ${cName}`,
+      zh: `🌿 移出手牌：${cName}`,
+      ja: `🌿 手札から消費：${cName}`,
+      'es-MX': `🌿 Salió de tu Mano: ${cName}`,
+    });
+  }
+  const rerollDrawnMatch = text.match(/Cari Ide Lain:\s*(\d+)\s*Kartu Baru Ditarik/i);
+  if (rerollDrawnMatch) {
+    const cnt = rerollDrawnMatch[1];
+    return pick(locale, {
+      en: `🔄 Reroll: ${cnt} New Cards Drawn`,
+      'en-slang': `🔄 Reroll: Swapped ${cnt} Fresh Cards`,
+      zh: `🔄 更换思路：抽取 ${cnt} 张新卡`,
+      ja: `🔄 引き直し：新カード ${cnt} 枚ドロー`,
+      'es-MX': `🔄 Reemplazo: ${cnt} Cartas Nuevas Robadas`,
+    });
+  }
+  const clCardsMatch = text.match(/Claustrum:\s*(\d+)\s*Kartu Langsung Exhaust/i);
+  if (clCardsMatch) {
+    const cnt = clCardsMatch[1];
+    return pick(locale, {
+      en: `📦 Claustrum: ${cnt} Hand Cards Exhausted!`,
+      'en-slang': `📦 Claustrum: ${cnt} Cards Burnt to Exhaust!`,
+      zh: `📦 幽闭空间：${cnt} 张手牌直接消耗！`,
+      ja: `📦 Claustrum：手札 ${cnt} 枚が即座に消耗！`,
+      'es-MX': `📦 Claustrum: ¡${cnt} Cartas Agotadas!`,
+    });
+  }
+
+  // Karsa (CHR-15 Seven Deadly Sins & Finale Performance) Floating Badges
+  const karsaMaskOnMatch = text.match(/Topeng\s+(\w+)\s+Aktif\s*\(\+(\d+)\s*Id\s*·\s*(\d+)\)/i);
+  if (karsaMaskOnMatch) {
+    const [, sin, addAmt, idVal] = karsaMaskOnMatch;
+    return pick(locale, {
+      en: `🎭 ${sin} Mask Active (+${addAmt} Id · ${idVal})`,
+      'en-slang': `🎭 ${sin} Mask On (+${addAmt} Id · ${idVal})`,
+      zh: `🎭 ${sin} 面具激活（+${addAmt} 本我 · ${idVal}）`,
+      ja: `🎭 ${sin} の仮面発動（+${addAmt} エス · ${idVal}）`,
+      'es-MX': `🎭 Máscara ${sin} Activa (+${addAmt} Ello · ${idVal})`,
+    });
+  }
+  const karsaPolosMatch = text.match(/Kartu Polos\s*\(\+1 Superego\s*·\s*(\d+)\)/i);
+  if (karsaPolosMatch) {
+    const val = karsaPolosMatch[1];
+    return pick(locale, {
+      en: `⚖️ Unmarked Card (+1 Superego · ${val})`,
+      'en-slang': `⚖️ Clean Card (+1 Superego · ${val})`,
+      zh: `⚖️ 无面具牌（+1 超我 · ${val}）`,
+      ja: `⚖️ 素のカード（+1 超自我 · ${val}）`,
+      'es-MX': `⚖️ Carta Limpia (+1 Superyó · ${val})`,
+    });
+  }
+  const karsaGlutBadgeMatch = text.match(/Gluttony:\s*(\d+)\s*Kartu Aktif/i);
+  if (karsaGlutBadgeMatch) {
+    const cnt = karsaGlutBadgeMatch[1];
+    return pick(locale, {
+      en: `🐺 Gluttony: ${cnt} Cards Fired (2 Returned Safely)`,
+      'en-slang': `🐺 Gluttony: ${cnt} Cards Fired (2 Safe to Deck)`,
+      zh: `🐺 Gluttony：同时触发 ${cnt} 张牌（2 张安全归堆）`,
+      ja: `🐺 Gluttony：${cnt} 枚同時発動（2枚は山札へ）`,
+      'es-MX': `🐺 Gluttony: ${cnt} Cartas Activas (2 al Mazo)`,
+    });
+  }
+  const karsaPrideBadgeMatch = text.match(/Pride Solo:\s*\+(\d+)\s*Progres ke\s*(\d+)\s*Tugas Laci/i);
+  if (karsaPrideBadgeMatch) {
+    const [, amt, cnt] = karsaPrideBadgeMatch;
+    return pick(locale, {
+      en: `🦁 Pride Solo: +${amt} Progress to ${cnt} Drawer Task(s)`,
+      'en-slang': `🦁 Pride Solo: +${amt} Grind to ${cnt} Drawer Quest(s)`,
+      zh: `🦁 Pride 独尊：抽屉 ${cnt} 项任务获得 +${amt} 进度`,
+      ja: `🦁 Pride ソロ：引き出し課題 ${cnt} 件へ進捗 +${amt}`,
+      'es-MX': `🦁 Pride Solitario: +${amt} Avance a ${cnt} Tarea(s) de Cajón`,
+    });
+  }
+  const karsaLustDrainMatch = text.match(/Lust:\s*Energi Terkuras\s*\((\d+)\s*→\s*0/i);
+  if (karsaLustDrainMatch) {
+    const prevE = karsaLustDrainMatch[1];
+    return pick(locale, {
+      en: `🕊️ Lust: Energy Drained (${prevE}→0⚡)`,
+      'en-slang': `🕊️ Lust: Stamina Wiped (${prevE}→0⚡)`,
+      zh: `🕊️ Lust：体力耗尽（${prevE}→0⚡）`,
+      ja: `🕊️ Lust：体力全損（${prevE}→0⚡）`,
+      'es-MX': `🕊️ Lust: Pilas Agotadas (${prevE}→0⚡)`,
+    });
+  }
+  const karsaPoolCardMatch = text.match(/Bar Performa Finale:\s*\+(\d+)\s*Progres,\s*\+(\d+)\s*Paham/i);
+  if (karsaPoolCardMatch) {
+    const [, gp, gu] = karsaPoolCardMatch;
+    return pick(locale, {
+      en: `🎭 Finale Bar: +${gp} Progress, +${gu} Understanding`,
+      'en-slang': `🎭 Finale Bar: +${gp} Grind, +${gu} Brain Juice`,
+      zh: `🎭 终幕能量条：+${gp} 进度，+${gu} 理解度`,
+      ja: `🎭 フィナーレバー：進捗 +${gp}、理解度 +${gu}`,
+      'es-MX': `🎭 Barra Finale: +${gp} Avance, +${gu} Entendimiento`,
+    });
+  }
+  const karsaPoolLecMatch = text.match(/Bar Performa Finale:\s*\+(\d+)\s*Pemahaman/i);
+  if (karsaPoolLecMatch) {
+    const gu = karsaPoolLecMatch[1];
+    return pick(locale, {
+      en: `🎭 Finale Bar: +${gu} Understanding`,
+      'en-slang': `🎭 Finale Bar: +${gu} Brain Juice`,
+      zh: `🎭 终幕能量条：+${gu} 理解度`,
+      ja: `🎭 フィナーレバー：理解度 +${gu}`,
+      'es-MX': `🎭 Barra Finale: +${gu} Entendimiento`,
+    });
+  }
+  const karsaPoolVitMatch = text.match(/Bar Performa Finale:\s*\+(\d+)\s*Vitalitas/i);
+  if (karsaPoolVitMatch) {
+    const gv = karsaPoolVitMatch[1];
+    return pick(locale, {
+      en: `🎭 Final Performance Bar: +${gv} Vitality`,
+      'en-slang': `🎭 Final Performance Bar: +${gv} Vitality`,
+      zh: `🎭 终幕能量条：+${gv} 活力`,
+      ja: `🎭 フィナーレバー：バイタリティ +${gv}`,
+      'es-MX': `🎭 Barra Final: +${gv} Vitalidad`,
+    });
+  }
+  if (text.includes('60/60 Stack Final Performance Siap!')) {
+    return pick(locale, {
+      en: '🔥 60/60 Final Performance Stacks Ready!',
+      'en-slang': '🔥 60/60 Final Performance Stacks Locked In!',
+      zh: '🔥 60/60 层 Final Performance 已就绪！',
+      ja: '🔥 60/60 スタック Final Performance 準備完了！',
+      'es-MX': '🔥 ¡60/60 Stacks de Final Performance listos!',
+    });
+  }
+  const karsaEgoLecMatch = text.match(/Hadir Kuliah\s*\(\+1 Ego\s*·\s*(\d+)\)/i);
+  if (karsaEgoLecMatch) {
+    const val = karsaEgoLecMatch[1];
+    return pick(locale, {
+      en: `🛡️ Attended Class (+1 Ego · ${val})`,
+      'en-slang': `🛡️ Class Checked (+1 Ego · ${val})`,
+      zh: `🛡️ 按时上课（+1 自我 · ${val}）`,
+      ja: `🛡️ 講義出席（+1 自我 · ${val}）`,
+      'es-MX': `🛡️ Asistió a Clase (+1 Yo · ${val})`,
+    });
+  }
+  const karsaEgoRestMatch = text.match(/Istirahat\s*\(\+1 Ego\s*·\s*(\d+)\)/i);
+  if (karsaEgoRestMatch) {
+    const val = karsaEgoRestMatch[1];
+    return pick(locale, {
+      en: `🛡️ Rested (+1 Ego · ${val})`,
+      'en-slang': `🛡️ Chilled Out (+1 Ego · ${val})`,
+      zh: `🛡️ 休息调整（+1 自我 · ${val}）`,
+      ja: `🛡️ 休憩（+1 自我 · ${val}）`,
+      'es-MX': `🛡️ Descansó (+1 Yo · ${val})`,
+    });
+  }
+  const karsaBurstVitMatch = text.match(/LEDAKAN FINALE:\s*\+(\d+)\s*Akademik\s*&\s*\+(\d+)\s*Vitalitas/i);
+  if (karsaBurstVitMatch) {
+    const [, ap, vp] = karsaBurstVitMatch;
+    return pick(locale, {
+      en: `🎆 FINAL BURST: +${ap} Academic & +${vp} Vitality!`,
+      'en-slang': `🎆 FINAL BURST: +${ap} Academic & +${vp} Vitality!`,
+      zh: `🎆 终幕引爆：+${ap} 学术 & +${vp} 活力！`,
+      ja: `🎆 フィナーレ炸裂：学業 +${ap} & バイタリティ +${vp}！`,
+      'es-MX': `🎆 EXPLOSIÓN FINAL: +${ap} Académico & +${vp} Vitalidad!`,
+    });
+  }
+  const karsaBurstBadgeMatch = text.match(/LEDAKAN FINALE:\s*\+(\d+)\s*Progres\s*&\s*\+(\d+)\s*Paham/i);
+  if (karsaBurstBadgeMatch) {
+    const [, bp, bu] = karsaBurstBadgeMatch;
+    return pick(locale, {
+      en: `🎆 FINALE BURST: +${bp} Progress & +${bu} Understanding to Required Tasks!`,
+      'en-slang': `🎆 FINALE BLAST: +${bp} Grind & +${bu} Brain Juice to Required Quests!`,
+      zh: `🎆 终幕大爆发：向必做任务注入 +${bp} 进度与 +${bu} 理解度！`,
+      ja: `🎆 フィナーレ大解放：必須課題へ進捗 +${bp} ＆理解度 +${bu}！`,
+      'es-MX': `🎆 ESTALLIDO FINALE: +${bp} Avance y +${bu} Entendimiento a Tareas Obligatorias`,
+    });
+  }
+  if (text.includes('Efek Topeng Kembali Normal')) {
+    return pick(locale, {
+      en: '🎭 Mask Effects Returned to Normal',
+      'en-slang': '🎭 Mask Penalties Are Back On',
+      zh: '🎭 面具负面代价已恢复生效',
+      ja: '🎭 仮面の効果が通常状態に戻った',
+      'es-MX': '🎭 Los Efectos de Máscara Volvieron a la Normalidad',
+    });
+  }
+  if (text.includes('FINALE PERFORMANCE DIMULAI')) {
+    return pick(locale, {
+      en: '🎭 FINALE PERFORMANCE BEGINS! Pick 1 Penalty-Free Mask',
+      'en-slang': '🎭 FINALE PERFORMANCE LIVE! Pick 1 Downside-Free Mask',
+      zh: '🎭 终幕演出开幕！任选 1 副无惩罚面具',
+      ja: '🎭 フィナーレ公演開幕！ペナルティ無しの仮面を1つ選択',
+      'es-MX': '🎭 ¡FINALE PERFORMANCE INICIA! Elige 1 Máscara sin Castigos',
+    });
+  }
+  const karsaFinaleMaskBadge = text.match(/Topeng Finale:\s*(\w+)\s*\(Bebas Penalti!\)/i);
+  if (karsaFinaleMaskBadge) {
+    const sin = karsaFinaleMaskBadge[1];
+    return pick(locale, {
+      en: `🎭 Finale Mask: ${sin} (Penalty-Free!)`,
+      'en-slang': `🎭 Finale Mask: ${sin} (Zero Downsides!)`,
+      zh: `🎭 终幕面具：${sin}（豁免惩罚！）`,
+      ja: `🎭 フィナーレ仮面：${sin}（ペナルティ無し！）`,
+      'es-MX': `🎭 Máscara Finale: ${sin} (¡Sin Castigos!)`,
+    });
+  }
+  if (text.includes('Topeng Greed melarang aksi Istirahat')) {
+    return pick(locale, {
+      en: '🔒 Greed Mask forbids Resting!',
+      'en-slang': '🔒 Greed Mask bans Chilling out!',
+      zh: '🔒 Greed 面具禁止休息！',
+      ja: '🔒 Greed の仮面により休憩は禁止されています！',
+      'es-MX': '🔒 ¡La Máscara Greed prohíbe Descansar!',
+    });
+  }
+  if (text.includes('Topeng Pride melarang Cari Ide Lain')) {
+    return pick(locale, {
+      en: '🔒 Pride Mask forbids Redrawing Ideas!',
+      'en-slang': '🔒 Pride Mask blocks Fresh Draws!',
+      zh: '🔒 Pride 面具禁止换牌重抽！',
+      ja: '🔒 Pride の仮面により引き直し禁止！',
+      'es-MX': '🔒 ¡La Máscara Pride prohíbe Cambiar Cartas!',
+    });
+  }
+  if (text.includes('Topeng Greed melarang Cari Ide Lain')) {
+    return pick(locale, {
+      en: '🔒 Greed Mask forbids Redrawing Ideas!',
+      'en-slang': '🔒 Greed Mask blocks Fresh Draws!',
+      zh: '🔒 Greed 面具禁止换牌重抽！',
+      ja: '🔒 Greed の仮面により引き直し禁止！',
+      'es-MX': '🔒 ¡La Máscara Greed prohíbe Cambiar Cartas!',
+    });
+  }
+
   return text;
 }
 
@@ -1322,6 +2087,16 @@ export function formatActionLogTitleImpl(
       item.title.replace(/^(Hadir Kuliah|Kuliah|Bolos Kuliah|Bolos Paksa.*?):\s*/i, '').trim();
     const isBolos = item.title.toLowerCase().includes('bolos');
     const translatedCourse = ctx.tCourse(rawCourse, locale);
+    if (item.title.startsWith('Dispensasi Resital:') || item.title.startsWith('Kuliah Gratis:')) {
+      const course = ctx.tCourse(item.title.replace(/^(Dispensasi Resital|Kuliah Gratis):\s*/i, '').trim(), locale);
+      return pick(locale, {
+        en: `Free Lecture Pass (7/7): ${course}`,
+        'en-slang': `VIP Free Class (7/7): ${course}`,
+        zh: `免费演出公假 (7/7)：${course}`,
+        ja: `公演公欠パス (7/7)：${course}`,
+        'es-MX': `Clase Gratis (7/7): ${course}`,
+      });
+    }
     if (isBolos) {
       return pick(locale, {
         en: `Missed Lecture: ${translatedCourse}`,
@@ -1547,6 +2322,24 @@ export function formatActionLogTitleImpl(
         'es-MX': `Competencia Finalizada (${tier}): ${name}`,
       });
     }
+    if (item.title.includes('Nada Hangus')) {
+      return pick(locale, {
+        en: 'Burned Notes! Score 7/7 Skipped',
+        'en-slang': 'Scorched Notes! Missed 7/7 Encore',
+        zh: '音符烧毁！错过 7/7 演奏时机',
+        ja: '音符焼損！7/7 演奏タイミング逸失',
+        'es-MX': '¡Notas Quemadas! Se saltó Partitura 7/7',
+      });
+    }
+    if (item.title.includes('Gagal Resital Awal')) {
+      return pick(locale, {
+        en: 'Failed Early Recital (Day 12 Deadline)',
+        'en-slang': 'Missed Early Recital (Day 12 Cutoff)',
+        zh: '初期独奏逾期未完成（第 12 天截止）',
+        ja: '初期リサイタル未達（12日目締切）',
+        'es-MX': 'Recital Inicial Fallido (Plazo Día 12)',
+      });
+    }
     const rawTask = item.title.replace(/^Tugas Masuk:\s*/i, '').trim();
     const locTask = findLocalizedTaskName(rawTask, locale, ctx);
     return pick(locale, {
@@ -1635,6 +2428,16 @@ export function formatActionLogTitleImpl(
     }
   }
 
+  if (item.title.startsWith('Finale Performance: Ledakan Panggung Utama')) {
+    return pick(locale, {
+      en: 'Finale Performance: Main Stage Burst',
+      'en-slang': 'Finale Performance: Main Stage Mega Burst',
+      zh: '终幕演出：主舞台高能爆发',
+      ja: 'フィナーレ公演：メインステージ大解放',
+      'es-MX': 'Finale Performance: Estallido de Escenario Principal',
+    });
+  }
+
   return item.title;
 }
 
@@ -1655,6 +2458,15 @@ export function formatActionLogDescriptionImpl(
     const stress = item.deltaStats?.stress ?? 1;
     const isBolos = item.title.toLowerCase().includes('bolos');
 
+    if (item.title.startsWith('Dispensasi Resital:') || item.title.startsWith('Kuliah Gratis:')) {
+      return pick(locale, {
+        en: `7/7 score granted free lecture attendance for ${course} (+${points} Understanding, 0 Energy/Stress, 7/7 score preserved).`,
+        'en-slang': `7/7 score hooked you up with a free class pass for ${course} (+${points} Brain Juice, 0 cost, 7/7 score kept).`,
+        zh: `7/7 乐谱触发「${course}」免费演出公假（+${points} 理解度，0 体力/压力消耗，7/7 乐谱完整保留）。`,
+        ja: `楽譜 7/7 により「${course}」を無料で出席（理解度 +${points}、消費ゼロ、7/7 楽譜維持）。`,
+        'es-MX': `Partitura 7/7 activó clase gratis en ${course} (+${points} Entendimiento, 0 Pilas/Estrés, partitura intacta).`,
+      });
+    }
     if (isBolos) {
       return pick(locale, {
         en: `Skipped ${course} lecture (Absence recorded)`,
@@ -1805,6 +2617,20 @@ export function formatActionLogDescriptionImpl(
         zh: `收到课程正式作业：${course}（规模：${scale}）`,
         ja: `公式課題を受領：${course}（規模：${scale}）`,
         'es-MX': `Nueva tarea recibida de ${course} (Escala: ${scale})`,
+      });
+    }
+    // Karsa Finale Performance burst log description
+    const karsaFinaleBurstDescMatch = item.description.match(
+      /^Bar Performa meledakkan\s*\+(\d+)\s*Progres\s*&\s*\+(\d+)\s*Pemahaman ke seluruh tugas wajib!/i
+    );
+    if (karsaFinaleBurstDescMatch) {
+      const [, bp, bu] = karsaFinaleBurstDescMatch;
+      return pick(locale, {
+        en: `Performance Bar exploded +${bp} Progress & +${bu} Understanding across every mandatory task!`,
+        'en-slang': `Finale Hype Meter blasted +${bp} Grind & +${bu} Brain Juice into all required tasks!`,
+        zh: `终幕能量条向所有必做任务爆发注入了 +${bp} 进度与 +${bu} 理解度！`,
+        ja: `フィナーレ公演バーがすべての必須課題へ進捗 +${bp} ＆ 理解度 +${bu} を一斉解放！`,
+        'es-MX': `¡La Barra de Finale detonó +${bp} Avance y +${bu} Entendimiento en todas tus tareas obligatorias!`,
       });
     }
     return item.description;
@@ -2098,6 +2924,13 @@ const REST_EFFECT_TRANSLATIONS: Array<[string, Record<Exclude<ActionLogLocale, '
     ja: '生産的先延ばし：部屋の片付けで体力をすべて使い切った',
     'es-MX': 'Procrastinación Productiva: Pilas agotadas limpiando el cuarto',
   }],
+  ['Olahraga Ringan: Aliran darah segar', {
+    en: 'Light Campus Jog: Fresh circulation boosts next phase study Progress by +10%',
+    'en-slang': 'Light Campus Jog: Fresh blood flow buffs next phase study Grind by +10%',
+    zh: '校园轻松慢跑：舒活筋骨使下阶段学习进度效率提升 +10%',
+    ja: '学内ライトジョギング：血行促進により次フェーズの課題進捗効率 +10%',
+    'es-MX': 'Trote Ligero por el Campus: Mejor circulación sube +10% tu Avance en la siguiente fase',
+  }],
   ['Tidur Cukup: Terhindar', {
     en: 'Enough Sleep: Avoided All-Nighter penalty at Night',
     'en-slang': 'Enough Sleep: Dodged the All-Nighter penalty at Night',
@@ -2188,6 +3021,20 @@ const REST_EFFECT_TRANSLATIONS: Array<[string, Record<Exclude<ActionLogLocale, '
     zh: '免除缺勤惩罚：跳过期间的课程不计入缺勤',
     ja: '欠席ペナルティ免除：スキップ中の講義は欠席扱いになりません',
     'es-MX': 'Sin Penalización por Faltas: Las clases saltadas no cuentan como inasistencias',
+  }],
+  ['[Sloth]: Pemulihan Energi & Joy 2x lipat.', {
+    en: '[Sloth]: Rest Energy & Joy recovery doubled (2x).',
+    'en-slang': '[Sloth]: Chill Stamina & Vibe recovery doubled (2x).',
+    zh: '【Sloth】：休息恢复的体力与愉悦翻倍（2x）。',
+    ja: '【Sloth】：休憩による体力・メンタル回復量が2倍。',
+    'es-MX': '[Sloth]: Recuperación de Pilas y Ánimo al descansar duplicada (2x).',
+  }],
+  ['[Pride]: Topeng Kesombongan memicu istirahat negatif.', {
+    en: '[Pride]: Pride Mask forces a negative Rest outcome.',
+    'en-slang': '[Pride]: Pride Mask tanks your Rest into a bad outcome.',
+    zh: '【Pride】：傲慢面具强制将本次休息转为负面结果。',
+    ja: '【Pride】：傲慢の仮面によりネガティブな休憩結果が発生。',
+    'es-MX': '[Pride]: La Máscara Pride fuerza un descanso negativo.',
   }],
 ];
 
@@ -2638,6 +3485,265 @@ export function formatActionLogEffectImpl(
       ja: `📐 レジリエント・ビルダー：未提出課題から +${amt} 進捗`,
       'es-MX': `📐 Constructora Resiliente: +${amt} Avance por tareas pendientes`,
     });
+  }
+
+  if (eff.includes('[Seruni Pasca-Konser]')) {
+    return pick(locale, {
+      en: '🎵 Post-Concert Fatigue: Rest Energy recovery capped at +1',
+      'en-slang': '🎵 Post-Concert Drain: Rest Stamina heal capped at +1',
+      zh: '🎵 演奏后疲惫：休息体力回复上限锁为 +1',
+      ja: '🎵 演奏後の疲労：休憩体力回復の上限 +1',
+      'es-MX': '🎵 Fatiga Post-Concierto: Energía al descansar topada en +1',
+    });
+  }
+  if (eff.includes('Ledakan Partitur')) {
+    return pick(locale, {
+      en: '🎼 Score Explosion Unleashed! All 7 notes resonated simultaneously.',
+      'en-slang': '🎼 Symphony Dropped! All 7 notes blasted at once.',
+      zh: '🎼 乐谱爆发已触发！7 枚音符同时产生共鸣效果。',
+      ja: '🎼 演奏バースト発動！7つの音符が同時に共鳴しました。',
+      'es-MX': '🎼 ¡Explosión de Partitura detonada! Las 7 notas resonaron a la vez.',
+    });
+  }
+  if (eff.includes('Dispensasi Kuliah Aktif') || eff.includes('Dispensasi Partitur 7/7')) {
+    return pick(locale, {
+      en: '🎼 Lecture Dispensation (7/7 Score): Free class (0 Energy, 0 Stress) & 7/7 score preserved!',
+      'en-slang': '🎼 VIP Class Pass (7/7 Score): 0 Stamina, 0 Panic & 7/7 score kept ready!',
+      zh: '🎼 免费演出公假（7/7 乐谱）：零消耗出勤且 7/7 乐谱依然就绪！',
+      ja: '🎼 楽譜 7/7 特典：無料で講義出席＆7/7 楽譜そのまま温存！',
+      'es-MX': '🎼 Dispensa 7/7: ¡Clase gratis (0 Pilas, 0 Estrés) y tu partitura sigue intacta!',
+    });
+  }
+  const novaEffectMatch = eff.match(/Nada Baru\s*\((\w+)\):\s*\+1⚡\s*&\s*\+1 Joy/i);
+  if (novaEffectMatch) {
+    const note = novaEffectMatch[1];
+    return pick(locale, {
+      en: `🎵 New Unique Note (${note}): +1⚡ & +1 Joy (Score)`,
+      'en-slang': `🎵 Fresh Unique Note (${note}): +1⚡ & +1 Vibe (Staff)`,
+      zh: `🎵 首次奏响新音符 (${note})：+1⚡ & +1 愉悦（乐谱）`,
+      ja: `🎵 楽譜初音符ボーナス (${note})：体力 +1 & やる気 +1`,
+      'es-MX': `🎵 Nueva Nota Única (${note}): +1⚡ y +1 Ánimo (Partitura)`,
+    });
+  }
+  if (eff.includes('Nada Hangus:')) {
+    return pick(locale, {
+      en: '🔥 Burned Notes: 4 score notes lost from skipping 7/7 performance',
+      'en-slang': '🔥 Scorched Notes: 4 staff notes burned from skipping encore',
+      zh: '🔥 音符烧毁：未演奏 7/7 导致 4 个音符损毁',
+      ja: '🔥 音符焼損：7/7 演奏見送りにより 4 個焼失',
+      'es-MX': '🔥 Notas Quemadas: Se perdieron 4 notas por saltar 7/7',
+    });
+  }
+  const saraEffMatch = eff.match(/Pasif Sarasvati:\s*\+(\d+)\s*Stack\s*\(Total\s*(\d+)\s*Stack\)/i);
+  if (saraEffMatch) {
+    const [, add, tot] = saraEffMatch;
+    return pick(locale, {
+      en: `🪷 Sarasvati Passive: +${add} Stacks (Total ${tot} Stacks)`,
+      'en-slang': `🪷 Sarasvati Passive: +${add} Stacks (Total ${tot} Stacks)`,
+      zh: `🪷 萨拉斯瓦蒂天赋：+${add} 层（累计 ${tot} 层）`,
+      ja: `🪷 サラスヴァティ強化：+${add} 層（計 ${tot} 層）`,
+      'es-MX': `🪷 Pasiva Sarasvati: +${add} Cargas (Total ${tot})`,
+    });
+  }
+  const not7AutoMatch = eff.match(/Not ke-7\s*\((\w+)\)/i);
+  if (not7AutoMatch) {
+    const note = not7AutoMatch[1];
+    return pick(locale, {
+      en: `🎵 7th Note (${note}) completed score — 7→1 Explosion triggered immediately!`,
+      'en-slang': `🎵 7th Note (${note}) capped the staff — 7→1 Symphony blasted immediately!`,
+      zh: `🎵 第 7 枚音符 (${note}) 填满乐谱 — 7→1 连环爆发立即触发！`,
+      ja: `🎵 7音符目 (${note}) で楽譜完成 — 7→1 演奏バースト即時発動！`,
+      'es-MX': `🎵 7.ª Nota (${note}) completó la partitura — ¡Explosión 7→1 instantánea!`,
+    });
+  }
+  if (eff.includes('Pasca-Konser Lelah')) {
+    return pick(locale, {
+      en: '🎵 Post-Concert Fatigue (4 Phases): Hand -1 card & Rest Energy cap +1',
+      'en-slang': '🎵 Post-Concert Drain (4 Phases): Hand -1 & Rest Energy cap +1',
+      zh: '🎵 演奏后疲惫（4回合）：手牌 -1 张且休息回复体力上限 +1',
+      ja: '🎵 演奏後の疲労（4フェーズ）：手札 -1＆休憩体力回復上限 +1',
+      'es-MX': '🎵 Fatiga Post-Concierto (4 Fases): Mano -1 carta y descanso máx +1 Pilas',
+    });
+  }
+
+  // Senja (CHR-14 Memoire) Action Log Effects
+  if (eff.includes('Fight-Back Learned Helplessness')) {
+    return pick(locale, {
+      en: '⚡ Fight-Back Triggered: Next phase Energy drops to 0',
+      'en-slang': '⚡ Rebelled Against Coercion: Next phase Stamina hits 0',
+      zh: '⚡ 反抗无力感强制出牌：下回合精力降为 0',
+      ja: '⚡ 学習性無力感への反発：次フェーズの体力が 0 に低下',
+      'es-MX': '⚡ Contragolpe (Indefensión): Tus Pilas caen a 0 la próxima fase',
+    });
+  }
+  if (eff.includes('Memori Negatif (Terkutuk 3×):') || eff.includes('Memori Negatif:')) {
+    return pick(locale, {
+      en: '🌑 Cursed Memory (3×): Card gained 3× multipliers then exhausted permanently',
+      'en-slang': '🌑 Cursed Memory (3×): Card procced 3× then burned straight to Exhaust',
+      zh: '🌑 诅咒记忆（3×）：压力 > 消耗，该牌触发 3 倍后已永久消耗',
+      ja: '🌑 呪いの記憶（3×）：3倍効果発動後、即座に永久消耗',
+      'es-MX': '🌑 Memoria Maldita (3×): Carta multiplicó x3 y se agotó al instante',
+    });
+  }
+  if (eff.includes('Ruminasi Memori: Kartu yang dimainkan langsung Exhaust')) {
+    return pick(locale, {
+      en: '🎞️ Rumination: Played card sent permanently to Exhaust',
+      'en-slang': '🎞️ Rumination Spiral: Played card burned to Exhaust',
+      zh: '🎞️ 反刍期间：打出的卡牌直接永久消耗',
+      ja: '🎞️ 反芻効果：使用カードが消耗札へ送られました',
+      'es-MX': '🎞️ Rumiación: Carta jugada enviada a Agotadas permanentemente',
+    });
+  }
+  const clEffMatch = eff.match(/Claustrum Ruminasi:\s*(\d+)\s*kartu di tangan langsung Exhaust(?:\s*\(([^)]+)\))?/i);
+  if (clEffMatch) {
+    const cnt = clEffMatch[1];
+    const names = clEffMatch[2] ? ` (${clEffMatch[2]})` : '';
+    return pick(locale, {
+      en: `📦 Claustrum (Rumination): ${cnt} hand cards exhausted${names}`,
+      'en-slang': `📦 Claustrum: ${cnt} hand cards burned to Exhaust${names}`,
+      zh: `📦 幽闭空间（反刍）：手牌 ${cnt} 张直接消耗${names}`,
+      ja: `📦 Claustrum（反芻）：手札 ${cnt} 枚が即座に消耗${names}`,
+      'es-MX': `📦 Claustrum (Rumiación): ${cnt} cartas de la mano agotadas${names}`,
+    });
+  }
+  if (eff.startsWith('Avoidant Ruminasi:')) {
+    if (eff.includes('Tugas meja dikembalikan ke laci')) {
+      const avEffLossMatch = eff.match(/-(\d+)\s*Progres/i);
+      const lossAmt = avEffLossMatch?.[1] ?? '20';
+      const targetPart = eff.includes('pada ') ? eff.split('pada ').slice(1).join('pada ').trim() : '';
+      const suffix = targetPart ? ` (${targetPart})` : '';
+      return pick(locale, {
+        en: `🚪 Avoidant (Rumination): Desk unpinned, +2 Stress, & -${lossAmt} Progress${suffix}`,
+        'en-slang': `🚪 Avoidant (Rumination): Desk wiped, +2 Panic, & -${lossAmt} Grind${suffix}`,
+        zh: `🚪 回避（反刍）：桌面任务退回抽屉、+2 压力、-${lossAmt} 进度${suffix}`,
+        ja: `🚪 Avoidant（反芻）：机上の課題解除・+2 ストレス・進捗 -${lossAmt}${suffix}`,
+        'es-MX': `🚪 Avoidant (Rumiación): Tareas al cajón, +2 Estrés y -${lossAmt} Avance${suffix}`,
+      });
+    }
+    const names = eff.replace(/^Avoidant Ruminasi:\s*Melepas\s*/i, '');
+    return pick(locale, {
+      en: `🚪 Avoidant (Rumination): Dropped tasks — ${names}`,
+      'en-slang': `🚪 Avoidant (Rumination): Auto-dropped — ${names}`,
+      zh: `🚪 回避（反刍）：自动放弃任务 — ${names}`,
+      ja: `🚪 Avoidant（反芻）：課題を自動破棄 — ${names}`,
+      'es-MX': `🚪 Avoidant (Rumiación): Tareas soltadas — ${names}`,
+    });
+  }
+  if (eff.startsWith('Titled Ruminasi')) {
+    return pick(locale, {
+      en: eff.replace('Titled Ruminasi', '🏷️ Titled Scar'),
+      'en-slang': eff.replace('Titled Ruminasi', '🏷️ Permanent Label'),
+      zh: eff.replace('Titled Ruminasi', '🏷️ 永久称号烙印'),
+      ja: eff.replace('Titled Ruminasi', '🏷️ 永続レッテル刻印'),
+      'es-MX': eff.replace('Titled Ruminasi', '🏷️ Título Permanente'),
+    });
+  }
+  if (eff.includes('Gelar Anak Jelek')) {
+    return pick(locale, {
+      en: '🏷️ Title Scar (Ugly Child): Rest Joy -1',
+      'en-slang': '🏷️ Label Scar (Ugly Kid): Rest Vibe -1',
+      zh: '🏷️ 称号烙印（丑孩子）：休息愉悦 -1',
+      ja: '🏷️ 称号デバフ（醜い子）：休憩やる気 -1',
+      'es-MX': '🏷️ Título (Niño Feo): Ánimo al descansar -1',
+    });
+  }
+  if (eff.includes('Gelar Anak Kotor')) {
+    return pick(locale, {
+      en: '🏷️ Title Scar (Dirty Child): Rest Energy -1',
+      'en-slang': '🏷️ Label Scar (Filthy Kid): Rest Stamina -1',
+      zh: '🏷️ 称号烙印（脏孩子）：休息精力 -1',
+      ja: '🏷️ 称号デバフ（汚れた子）：休憩体力 -1',
+      'es-MX': '🏷️ Título (Niño Sucio): Pilas al descansar -1',
+    });
+  }
+  const iceEffMatch = eff.match(/Iceberg:\s*Total\s*\+(\d+)\s*Flat Pemahaman & Progres\s*\((\d+)\s*kartu Exhaust\)/i);
+  if (iceEffMatch) {
+    const [, tot, cnt] = iceEffMatch;
+    return pick(locale, {
+      en: `🧊 Iceberg: +${tot} Flat Understanding & Progress (${cnt} Exhausted)`,
+      'en-slang': `🧊 Iceberg: +${tot} Flat Brain Juice & Grind (${cnt} Burnt)`,
+      zh: `🧊 冰山：+${tot} 固定理解与进度（共 ${cnt} 张消耗）`,
+      ja: `🧊 氷山：固定 +${tot} 理解度＆進捗（消耗札 ${cnt} 枚）`,
+      'es-MX': `🧊 Iceberg: +${tot} Fijo de Entendimiento y Avance (${cnt} Agotadas)`,
+    });
+  }
+
+  // Karsa (CHR-15 Seven Deadly Sins & Finale) Action Log Effects
+  const karsaMaskEffMatch = eff.match(/^Topeng\s+(\w+):\s*Mengenakan topeng dosa\s*\(\+1 Id\)/i);
+  if (karsaMaskEffMatch) {
+    const sin = karsaMaskEffMatch[1];
+    return pick(locale, {
+      en: `Mask ${sin}: Donned Deadly Sin mask (+1 Id)`,
+      'en-slang': `Mask ${sin}: Slipped on Sin mask (+1 Id)`,
+      zh: `${sin} 面具：戴上七宗罪面具（本我 +1）`,
+      ja: `${sin} の仮面：大罪の仮面を装着（エス +1）`,
+      'es-MX': `Máscara ${sin}: Máscara equipada (+1 Ello)`,
+    });
+  }
+  const karsaGluttonyEffMatch = eff.match(/^Gluttony:\s*(\d+)\s*kartu dieksekusi serentak/i);
+  if (karsaGluttonyEffMatch) {
+    const cnt = karsaGluttonyEffMatch[1];
+    return pick(locale, {
+      en: `Gluttony: ${cnt} cards executed simultaneously; 2 companion cards safely returned to draw pile`,
+      'en-slang': `Gluttony: ${cnt} cards fired together; 2 wingman cards shuffled safely back to draw pile`,
+      zh: `Gluttony：同时触发 ${cnt} 张牌；其余 2 张安全返回抽牌堆`,
+      ja: `Gluttony：${cnt} 枚のカードを同時発動；他2枚は安全に山札へ戻った`,
+      'es-MX': `Gluttony: ${cnt} cartas activadas a la vez; 2 cartas compañeras volvieron seguras al mazo`,
+    });
+  }
+  const karsaPrideSplashMatch = eff.match(/^Topeng Pride:\s*\+(\d+)\s*Progres memercik ke\s*(\d+)\s*tugas di laci/i);
+  if (karsaPrideSplashMatch) {
+    const [, amt, cnt] = karsaPrideSplashMatch;
+    return pick(locale, {
+      en: `Pride Mask: +${amt} Progress splashed to ${cnt} drawer task(s)`,
+      'en-slang': `Pride Mask: +${amt} Grind splashed into ${cnt} drawer task(s)`,
+      zh: `Pride 面具：向抽屉中的 ${cnt} 项任务溅射了 +${amt} 进度`,
+      ja: `Pride の仮面：引き出しの課題 ${cnt} 件へ進捗 +${amt} が波及`,
+      'es-MX': `Máscara Pride: +${amt} de Avance salpicó a ${cnt} tarea(s) del cajón`,
+    });
+  }
+  if (eff.includes('Topeng Lust: Seluruh sisa Energi langsung terkuras ke 0')) {
+    return pick(locale, {
+      en: 'Lust Mask: All remaining Energy instantly drained to 0',
+      'en-slang': 'Lust Mask: Remaining Stamina wiped straight to 0',
+      zh: 'Lust 面具：剩余所有体力立即清零',
+      ja: 'Lust の仮面：残存体力がすべて即座に 0 に消耗',
+      'es-MX': 'Máscara Lust: Todas las Pilas restantes se agotaron a 0',
+    });
+  }
+  const karsaGreedEffMatch = eff.match(/^Topeng Greed:\s*Energi terkunci tetap di\s*(\d+)/i);
+  if (karsaGreedEffMatch) {
+    const lockVal = karsaGreedEffMatch[1];
+    return pick(locale, {
+      en: `Greed Mask: Energy locked strictly at ${lockVal}`,
+      'en-slang': `Greed Mask: Stamina welded strictly at ${lockVal}`,
+      zh: `Greed 面具：体力值被严格锁定在 ${lockVal}`,
+      ja: `Greed の仮面：体力が ${lockVal} に完全固定`,
+      'es-MX': `Máscara Greed: Pilas bloqueadas exactamente en ${lockVal}`,
+    });
+  }
+  const karsaBarEffMatch = eff.match(
+    /^Bar Performa Finale:\s*Menampung\s*\+(\d+)\s*Progres\s*&\s*\+(\d+)\s*Pemahaman\s*\(Total:\s*(\d+)P\s*\/\s*(\d+)U\)/i
+  );
+  if (karsaBarEffMatch) {
+    const [, gp, gu, tp, tu] = karsaBarEffMatch;
+    return pick(locale, {
+      en: `Finale Performance Bar: Charged +${gp} Progress & +${gu} Understanding (Total: ${tp}P / ${tu}U)`,
+      'en-slang': `Finale Hype Meter: Banked +${gp} Grind & +${gu} Brain Juice (Total: ${tp}P / ${tu}U)`,
+      zh: `终幕能量条：充能 +${gp} 进度 & +${gu} 理解度（累计：${tp}P / ${tu}U）`,
+      ja: `フィナーレ公演バー：進捗 +${gp} ＆ 理解度 +${gu} を蓄積（合計：${tp}P / ${tu}U）`,
+      'es-MX': `Barra de Finale: Cargó +${gp} Avance y +${gu} Entendimiento (Total: ${tp}P / ${tu}U)`,
+    });
+  }
+  const karsaBurstTaskEffMatch = eff.match(
+    /^🎭\s*(.+?):\s*\+(\d+)\s*Progres,\s*\+(\d+)\s*Pemahaman$/i
+  );
+  if (karsaBurstTaskEffMatch) {
+    const [, rawTaskName, pGain, uGain] = karsaBurstTaskEffMatch;
+    const locTask = findLocalizedTaskName(rawTaskName.trim(), locale, ctx);
+    const pLabel = ctx.t('common.progress', undefined, locale);
+    const uLabel = ctx.t('common.understanding', undefined, locale);
+    return `🎭 ${locTask}: +${pGain} ${pLabel}, +${uGain} ${uLabel}`;
   }
 
   return eff

@@ -1,7 +1,8 @@
-import { LIFESPAN_BABAK_BY_SCALE } from '../data/constants'
+import { LIFESPAN_BABAK_BY_SCALE, SENJA_LIFESPAN_BONUS_BABAK } from '../data/constants'
 import tugasJson from '../data/tugas_karakter.json'
 import type { CharacterId, RawTaskData, TaskRunState, TaskScale } from '../data/types'
-import { calcSemesterRemainingBabak } from './formula'
+import { calcSemesterRemainingBabak, calcStageBoundDeadline } from './formula'
+import { calcHardDeadlineRemainingBabak } from './seruniMechanics'
 
 
 export const selectRunTaskPool = (
@@ -10,22 +11,28 @@ export const selectRunTaskPool = (
 ): TaskRunState[] => {
   const rawList = (tugasJson as RawTaskData[]).filter((t) => t.characterId === characterId)
 
-  // 1. Closed Single-Draw Pool untuk Tugas Akhir (Anti-Double TA)
+  // 1. Closed Single-Draw Pool untuk Tugas Akhir (Anti-Double TA, kecuali karakter TA berantai CHR-13)
   const taCandidates = rawList.filter((t) => t.scale === 'Tugas Akhir')
-  const rTa = rng()
-  let chosenTa: RawTaskData
-  if (rTa < 0.65) {
-    chosenTa = taCandidates.find((t) => t.probability === 'Pool TA (Pasti)') ?? taCandidates[0]
-  } else if (rTa < 0.90) {
-    chosenTa =
-      taCandidates.find((t) => t.probability === 'Pool TA (Sedang)') ??
-      taCandidates[1] ??
-      taCandidates[0]
+  let chosenTas: RawTaskData[] = []
+  if (characterId === 'CHR-13') {
+    chosenTas = [...taCandidates].sort((a, b) => a.spawnRange.minCycle - b.spawnRange.minCycle)
   } else {
-    chosenTa =
-      taCandidates.find((t) => t.probability === 'Pool TA (Kecil)') ??
-      taCandidates[2] ??
-      taCandidates[0]
+    const rTa = rng()
+    let chosenTa: RawTaskData
+    if (rTa < 0.65) {
+      chosenTa = taCandidates.find((t) => t.probability === 'Pool TA (Pasti)') ?? taCandidates[0]
+    } else if (rTa < 0.90) {
+      chosenTa =
+        taCandidates.find((t) => t.probability === 'Pool TA (Sedang)') ??
+        taCandidates[1] ??
+        taCandidates[0]
+    } else {
+      chosenTa =
+        taCandidates.find((t) => t.probability === 'Pool TA (Kecil)') ??
+        taCandidates[2] ??
+        taCandidates[0]
+    }
+    if (chosenTa) chosenTas = [chosenTa]
   }
 
   // 2. Undi Tugas Reguler
@@ -68,13 +75,15 @@ export const selectRunTaskPool = (
     }
   }
 
-  collectPrereqs(chosenTa)
+  for (const ta of chosenTas) {
+    collectPrereqs(ta)
+  }
   for (const task of chosenRegular) {
     collectPrereqs(task)
   }
 
   for (const pId of requiredPrereqIds) {
-    if (!chosenRegular.some((t) => t.id === pId)) {
+    if (!chosenRegular.some((t) => t.id === pId) && !chosenTas.some((t) => t.id === pId)) {
       const pTask = rawList.find((t) => t.id === pId)
       if (pTask) {
         chosenRegular.push(pTask)
@@ -107,17 +116,59 @@ export const selectRunTaskPool = (
   fillQuota('Sedang', 1)
   fillQuota('Besar', 1)
 
+  const capSeruniRegularTasks = (pool: RawTaskData[], maxRegular: number): RawTaskData[] => {
+    if (pool.length <= maxRegular) return pool
+    const chrono = [...pool].sort((a, b) => a.spawnRange.minCycle - b.spawnRange.minCycle)
+    const picked: RawTaskData[] = []
+    const pickedIds = new Set<string>()
+    const add = (t: RawTaskData | undefined) => {
+      if (t && !pickedIds.has(t.id) && picked.length < maxRegular) {
+        picked.push(t)
+        pickedIds.add(t.id)
+      }
+    }
+    // 1. Starter task + scale balance (min 1 Kecil, 1 Sedang, 1 Besar)
+    add(chrono[0])
+    add(chrono.find((t) => t.scale === 'Besar' && !pickedIds.has(t.id)))
+    add(chrono.find((t) => t.scale === 'Sedang' && !pickedIds.has(t.id)))
+    // 2. Represent every course where possible
+    const seenCourses = new Set(picked.map((t) => t.course))
+    for (const t of chrono) {
+      if (picked.length >= maxRegular) break
+      if (!seenCourses.has(t.course)) {
+        add(t)
+        seenCourses.add(t.course)
+      }
+    }
+    // 3. Fill remaining evenly across timeline
+    const rest = chrono.filter((t) => !pickedIds.has(t.id))
+    const need = maxRegular - picked.length
+    if (need > 0 && rest.length > 0) {
+      const step = rest.length / need
+      for (let i = 0; i < need; i++) {
+        add(rest[Math.min(rest.length - 1, Math.floor(i * step))])
+      }
+    }
+    return picked.sort((a, b) => a.spawnRange.minCycle - b.spawnRange.minCycle)
+  }
+
   const isEasyVariant = characterId === 'CHR-22' || characterId === 'CHR-23' || characterId === 'CHR-24'
-  const cappedRegular = isEasyVariant ? chosenRegular.slice(0, 6) : chosenRegular
+  const cappedRegular =
+    characterId === 'CHR-13'
+      ? capSeruniRegularTasks(chosenRegular, 6)
+      : isEasyVariant
+      ? chosenRegular.slice(0, 6)
+      : chosenRegular
 
   // 4. Inisialisasi Starter Active Tasks (Hanya tugas yang mulai di Cycle 1)
   const sortedCandidates = [...cappedRegular]
     .filter((t) => t.scale === 'Kecil' || t.scale === 'Sedang')
     .sort((a, b) => a.spawnRange.minCycle - b.spawnRange.minCycle)
 
+  const maxStarters = characterId === 'CHR-13' ? 1 : characterId === 'CHR-14' ? 2 : 3
   const activeStarterIds = new Set<string>()
   for (const t of sortedCandidates) {
-    if (t.spawnRange.minCycle <= 1 && activeStarterIds.size < 3) {
+    if (t.spawnRange.minCycle <= 1 && activeStarterIds.size < maxStarters) {
       activeStarterIds.add(t.id)
     }
   }
@@ -128,11 +179,43 @@ export const selectRunTaskPool = (
 
   const activeStarters = cappedRegular.filter((t) => activeStarterIds.has(t.id))
   const queuedRegular = cappedRegular.filter((t) => !activeStarterIds.has(t.id))
-  const allRunTasks = [...activeStarters, ...queuedRegular, chosenTa]
+  const allRunTasks = [...activeStarters, ...queuedRegular, ...chosenTas]
 
-  return allRunTasks.map((t) => {
+  return allRunTasks.map((t, idx) => {
     const isStarter = activeStarterIds.has(t.id)
-    const lifespan = LIFESPAN_BABAK_BY_SCALE[t.scale] ?? 16
+    const baseLifespan = LIFESPAN_BABAK_BY_SCALE[t.scale] ?? 16
+    const lifespan =
+      characterId === 'CHR-14' && t.scale !== 'Tugas Akhir'
+        ? baseLifespan + SENJA_LIFESPAN_BONUS_BABAK
+        : baseLifespan
+
+    let hardDeadlineCycle = t.hardDeadlineCycle
+    let hardDeadlinePhase = t.hardDeadlinePhase
+    let initialRemaining = lifespan
+    let initialLifespan = lifespan
+
+    if (characterId === 'CHR-14') {
+      if (t.scale === 'Tugas Akhir') {
+        hardDeadlineCycle = 16
+        hardDeadlinePhase = 'Malam'
+        initialRemaining = calcHardDeadlineRemainingBabak(1, 'Pagi', 16, 'Malam')
+        initialLifespan = initialRemaining
+      } else {
+        const dl = calcStageBoundDeadline(
+          Math.max(1, t.spawnRange.minCycle),
+          'Pagi',
+          lifespan,
+          t.appearanceWindow?.endCycle ?? t.spawnRange.maxCycle,
+          t.appearanceWindow?.endPhase ?? 'Malam',
+          idx % 4
+        )
+        hardDeadlineCycle = dl.deadlineCycle
+        hardDeadlinePhase = dl.deadlinePhase
+        initialRemaining = calcHardDeadlineRemainingBabak(1, 'Pagi', hardDeadlineCycle, hardDeadlinePhase)
+        initialLifespan = initialRemaining
+      }
+    }
+
     return {
       id: t.id,
       characterId,
@@ -143,8 +226,8 @@ export const selectRunTaskPool = (
       targetUnderstanding: t.targetUnderstanding,
       targetProgress: t.targetProgress,
       progress: 0,
-      lifespanBabak: lifespan,
-      remainingBabak: lifespan,
+      lifespanBabak: initialLifespan,
+      remainingBabak: initialRemaining,
       status: isStarter ? 'ACTIVE' : 'QUEUED',
       hasAppeared: isStarter,
       appearedAtCycle: isStarter ? 1 : undefined,
@@ -154,6 +237,10 @@ export const selectRunTaskPool = (
       probability: t.probability,
       prerequisiteTaskIds: t.prerequisiteTaskIds,
       isAiCompatible: t.isAiCompatible,
+      hardDeadlineCycle,
+      hardDeadlinePhase,
+      requiresScoreExplosion: t.requiresScoreExplosion,
+      isScoreExplosionMet: t.requiresScoreExplosion ? false : undefined,
     }
   })
 }
@@ -167,7 +254,7 @@ export const updateTaskSpawns = (
 
   const isTaActive = tasks.some((t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE')
   const totalActive = tasks.filter((t) => t.status === 'ACTIVE').length
-  const shouldThrottle = isTaActive && totalActive >= 3
+  const shouldThrottle = (isTaActive && totalActive >= 3) || (_characterId === 'CHR-13' && cycle <= 2 && totalActive >= 2)
 
   let activeNonTa = tasks.filter((t) => t.status === 'ACTIVE' && t.scale !== 'Tugas Akhir').length
 
@@ -183,9 +270,15 @@ export const updateTaskSpawns = (
   return tasks.map((t) => {
     if (t.status !== 'QUEUED') return t
 
-    // Spawn TA when its schedule arrives
+    // Spawn TA when its schedule arrives (dan prasyarat TA sebelumnya tuntas)
     if (t.scale === 'Tugas Akhir' && cycle >= t.spawnRange.minCycle) {
-      const semBabak = calcSemesterRemainingBabak(cycle, 'Pagi')
+      const prereqsMet = !t.prerequisiteTaskIds?.some(
+        (pId) => tasks.find((pt) => pt.id === pId)?.status !== 'COMPLETED'
+      )
+      if (!prereqsMet) return t
+      const semBabak = t.hardDeadlineCycle
+        ? calcHardDeadlineRemainingBabak(cycle, 'Pagi', t.hardDeadlineCycle, t.hardDeadlinePhase ?? 'Malam')
+        : calcSemesterRemainingBabak(cycle, 'Pagi')
       return { ...t, status: 'ACTIVE', remainingBabak: semBabak, lifespanBabak: semBabak }
     }
 
@@ -196,13 +289,16 @@ export const updateTaskSpawns = (
     const isPasti = t.probability === 'Pasti'
     if (cycle >= t.spawnRange.minCycle && (isPasti || cycle <= t.spawnRange.maxCycle)) {
       const semBabak = calcSemesterRemainingBabak(cycle, 'Pagi')
+      const stageRemaining = t.hardDeadlineCycle
+        ? calcHardDeadlineRemainingBabak(cycle, 'Pagi', t.hardDeadlineCycle, t.hardDeadlinePhase ?? 'Malam')
+        : Math.min(t.remainingBabak, semBabak)
       if (t.scale === 'Besar' && cycle >= 5 && activeNonTa < 4) {
         activeNonTa++
-        return { ...t, status: 'ACTIVE', remainingBabak: Math.min(t.remainingBabak, semBabak) }
+        return { ...t, status: 'ACTIVE', remainingBabak: stageRemaining, ...(t.hardDeadlineCycle ? { lifespanBabak: stageRemaining } : {}) }
       }
       if ((t.scale === 'Kecil' || t.scale === 'Sedang') && (isPrereq ? activeNonTa < 4 : activeNonTa < 3)) {
         activeNonTa++
-        return { ...t, status: 'ACTIVE', remainingBabak: Math.min(t.remainingBabak, semBabak) }
+        return { ...t, status: 'ACTIVE', remainingBabak: stageRemaining, ...(t.hardDeadlineCycle ? { lifespanBabak: stageRemaining } : {}) }
       }
     }
 
@@ -221,9 +317,18 @@ export const getNextEligibleArrivalTask = (
   const semBabak = calcSemesterRemainingBabak(cycle, 'Pagi')
 
   // Cek Pemicu Tugas Akhir
-  const targetTa = tasks.find((t) => t.scale === 'Tugas Akhir' && t.status === 'QUEUED')
-  if (targetTa && cycle >= targetTa.spawnRange.minCycle) {
-    return { ...targetTa, remainingBabak: semBabak, lifespanBabak: semBabak }
+  const targetTa = tasks.find((t) => {
+    if (t.scale !== 'Tugas Akhir' || t.status !== 'QUEUED') return false
+    if (cycle < t.spawnRange.minCycle) return false
+    return !t.prerequisiteTaskIds?.some(
+      (pId) => tasks.find((pt) => pt.id === pId)?.status !== 'COMPLETED'
+    )
+  })
+  if (targetTa) {
+    const taBabak = targetTa.hardDeadlineCycle
+      ? calcHardDeadlineRemainingBabak(cycle, 'Pagi', targetTa.hardDeadlineCycle, targetTa.hardDeadlinePhase ?? 'Malam')
+      : semBabak
+    return { ...targetTa, remainingBabak: taBabak, lifespanBabak: taBabak }
   }
 
   const isTaActive = tasks.some((t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE')
@@ -304,5 +409,8 @@ export const getNextEligibleArrivalTask = (
   })
 
   const chosen = candidates[0]
-  return { ...chosen, remainingBabak: Math.min(chosen.remainingBabak, semBabak) }
+  const chosenRemaining = chosen.hardDeadlineCycle
+    ? calcHardDeadlineRemainingBabak(cycle, 'Pagi', chosen.hardDeadlineCycle, chosen.hardDeadlinePhase ?? 'Malam')
+    : Math.min(chosen.remainingBabak, semBabak)
+  return { ...chosen, remainingBabak: chosenRemaining }
 }

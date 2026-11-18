@@ -42,10 +42,10 @@
     "Senja": "Senja",
     "Karsa": "Karsa",
     "Mahasiswa Sekelas": "Classmate",
-    "Dosen Sinematografi": "Cinematography Prof",
+    "Dosen Sinematografi": "Film Prof",
     "Teman Kelas": "Classmate",
     "Teman Sekelas": "Classmate",
-    "Mahasiswa Lain": "Another Student"
+    "Mahasiswa Lain": "Random Student"
   },
   "scenes": {
     "STR_PRO_01": [
@@ -9507,15 +9507,15 @@
     "STR_PRO_14_A": [
       {
         "speaker": "Narrator",
-        "text": "Corner hallway on the second floor is dead quiet. Senja stands there hugging his old analog camera, staring blankly at the wall clock."
+        "text": "The second-floor hallway corner is dead quiet. Senja hugs his old 35mm camera, zoning out at the wall clock hands."
       },
       {
         "speaker": "Senja",
-        "text": "Another new semester starting again. Guess I'm supposed to feel hyped like everyone else, but honestly I'm just scared of messing everything up the same way again."
+        "text": "Another semester just kicked off. I'm supposed to feel hyped like everyone else, yet all I feel is dread about screwing up the exact same way again."
       },
       {
         "speaker": "Classmate",
-        "text": "Yo, Senja! Ready for cinematography class? Wait, why are you looking so pale—everything okay?"
+        "text": "Yo, Senja! Ready for film class? Bro, you look pale as a ghost—you good?"
       },
       {
         "speaker": "Senja",
@@ -9523,13 +9523,13 @@
       },
       {
         "speaker": "Narrator",
-        "text": "Senja doesn't say a word. He just looks down, turns around, and quietly walks away from everyone."
+        "text": "Senja doesn't say a word. He drops his eyes, spins on his heel, and slips away from the crowd."
       }
     ],
     "STR_PRO_14_B": [
       {
         "speaker": "Senja",
-        "text": "These five rolls of film are the only way I can hang onto time. If I screw up today, maybe I can rewind and fix it before my future completely wrecks itself."
+        "text": "These five film rolls are my only way to freeze time. If I mess up today, maybe I can rewind and patch things up before my whole future crashes."
       },
       {
         "speaker": "Senja",
@@ -9537,23 +9537,23 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"It's always the same thing...\") Senja lets out a barely audible sigh, eyes burning even though he literally can't cry anymore."
+        "text": "(\"It's always the exact same...\") Senja lets out a whisper-thin sigh, eyes burning dry with zero tears left."
       }
     ],
     "STR_CH1_14_PROD_A": [
       {
         "speaker": "Narrator",
-        "text": "Senja knocks out the first four days with really solid scores. Still, his face stays completely flat, not even half a smile."
+        "text": "Senja sweeps the first four days with top-tier grades. Still, his face stays blank—zero smile in sight."
       },
       {
         "speaker": "Senja",
-        "text": "Okay, everything this week got turned in on time. Still doesn't feel good enough though—I definitely missed some flaw that's gonna tank my grades later."
+        "text": "Yeah, everything got turned in on time. Still doesn't feel good enough though—I bet some hidden flaw's gonna tank my GPA later."
       }
     ],
     "STR_CH1_14_PROD_B": [
       {
-        "speaker": "Cinematography Prof",
-        "text": "Your short film edit is super clean, Senja. You've been grinding hard this week. Any questions before we wrap?"
+        "speaker": "Film Prof",
+        "text": "Your short film edit is super tight, Senja. Killer work this week. Got any questions before we dismiss?"
       },
       {
         "speaker": "Senja",
@@ -9565,17 +9565,17 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"No, thanks. I gotta go.\") Without even waiting for an answer, Senja packs up and walks straight out of the room."
+        "text": "(\"No thanks. Gotta bounce.\") Without waiting for a response, Senja zips his bag and dips right out of the room."
       }
     ],
     "STR_CH1_14_SANT_A": [
       {
         "speaker": "Narrator",
-        "text": "Back garden on campus is pretty peaceful. Week one's workload isn't crazy yet, though Senja still sits alone on the bench furthest in the corner."
+        "text": "Campus courtyard's chill and shady. Week one load isn't crazy yet, yet Senja claims the farthest bench solo."
       },
       {
         "speaker": "Senja",
-        "text": "People say I look pretty chill today. Truth is, I'm just trying to calm my own racing heart so those awful memories don't come back."
+        "text": "Folks say I look chill today. Honestly, I'm just trying to calm my racing pulse so those ugly memories stay buried."
       }
     ],
     "STR_CH1_14_SANT_B": [
@@ -9585,23 +9585,23 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"It's a little cold today, but whatever, I'm fine.\") Even though he says he's fine, his eyes stay empty, stuck staring at the past."
+        "text": "(\"Little chilly today, all good.\") Even calling it fine, his eyes stay hollow, staring straight into yesterday's ghosts."
       }
     ],
     "STR_CH1_14_STAB_A": [
       {
         "speaker": "Narrator",
-        "text": "Week one ends at a steady pace. Senja gets his basic work done without talking to a single soul."
+        "text": "Week one closes out steady. Senja ticks off the essentials without speaking a word to anyone."
       },
       {
         "speaker": "Senja",
-        "text": "Four days gone. Didn't make any huge screw-ups today, still got this heavy anxiety about the next few weeks hanging over my head though."
+        "text": "Four days down. Didn't blow anything up today, yet worry about the next few weeks keeps looming in my head."
       }
     ],
     "STR_CH1_14_STAB_B": [
       {
         "speaker": "Classmate",
-        "text": "Sen, week one is over! You sure you're good sitting alone in the corner all the time? Wanna come grab food with us?"
+        "text": "Yo Sen, week one's wrapped. You good camping in the corner solo all the time? Wanna grab lunch with the crew?"
       },
       {
         "speaker": "Senja",
@@ -9609,17 +9609,17 @@
       },
       {
         "speaker": "Narrator",
-        "text": "Senja just gives a quiet little shake of his head, gets up from his chair, and heads off toward the stairwell."
+        "text": "Senja gives a tiny silent head shake, gets up, and heads straight for the stairwell."
       }
     ],
     "STR_CH1_14_KEWA_A": [
       {
         "speaker": "Narrator",
-        "text": "Piling assignments slam into Senja's head at the end of week one. His mind feels crushed by nonstop guilt."
+        "text": "Stacked deadlines slam Senja hard at the end of week one. His head throbs under non-stop guilt."
       },
       {
         "speaker": "Senja",
-        "text": "I always mess up my own schedule. Every time I try to fix things, it somehow gets even worse. Why can't I just be normal like everyone else?"
+        "text": "I always fumble my own schedule. Every time I try fixing things, it blows up worse. Why can't I just function like normal people?"
       }
     ],
     "STR_CH1_14_KEWA_B": [
@@ -9629,17 +9629,17 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"I screwed up again... I'm really sorry.\") Nobody's even in the room to hear him apologize, and his dry eyes still can't shed a tear."
+        "text": "(\"Blew it again... I'm so sorry.\") Nobody's even in the room to hear him say sorry, and zero tears fall from his dry eyes."
       }
     ],
     "STR_CH2_14_PROD_A": [
       {
         "speaker": "Narrator",
-        "text": "Hitting mid-semester and all of Senja's production files are turned in way early. Still, the fear of failing won't leave his head."
+        "text": "Hitting mid-semester, Senja turns in his production files way ahead of deadline. Still, ghosts of failure keep stalking his head."
       },
       {
         "speaker": "Senja",
-        "text": "Maybe it looks smooth right now. Still, I know one tiny slip later could wreck everything I worked so hard for today."
+        "text": "Sure, looks clean on paper right now. Still, one tiny slip later could wreck everything I scraped together today."
       }
     ],
     "STR_CH2_14_PROD_B": [
@@ -9649,23 +9649,23 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"Everything's fine, I guess.\") Even he doesn't sound like he believes what he just said."
+        "text": "(\"All good, I guess.\") Even he doesn't look sold on the words leaving his own mouth."
       }
     ],
     "STR_CH2_14_SANT_A": [
       {
         "speaker": "Narrator",
-        "text": "During a light gap between classes, Senja hides out in the darkroom. The chemical smell actually calms him down more than being around people on campus."
+        "text": "During a quiet gap in classes, Senja camps inside the photo darkroom. Developer fluid smells safer than noisy campus crowds."
       },
       {
         "speaker": "Senja",
-        "text": "Nobody in here asks why I'm always quiet. I can look back at the past on these film negatives, wishing I could fix just a little bit more."
+        "text": "Nobody asks why I'm quiet in here. I get to stare at old film negatives and wish I could patch the past up just a bit more."
       }
     ],
     "STR_CH2_14_SANT_B": [
       {
         "speaker": "Classmate",
-        "text": "Sen! Crazy running into you here. Taking it easy? Wait, why are you always by yourself—what's up with you lately?"
+        "text": "Sen! Crazy running into you here. Chilling? Why've you been ghosting solo lately—what's up with you?"
       },
       {
         "speaker": "Senja",
@@ -9677,17 +9677,17 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"Forget it.\") Senja walks straight out without even glancing back."
+        "text": "(\"Drop it.\") Senja walks out without looking back once."
       }
     ],
     "STR_CH2_14_STAB_A": [
       {
         "speaker": "Narrator",
-        "text": "Half the semester gone. Senja keeps walking in silence, carrying his dread about tomorrow all on his own."
+        "text": "Semester's halfway gone. Senja trudges on quietly, carrying tomorrow's dread solo."
       },
       {
         "speaker": "Senja",
-        "text": "Eight days down. Trying to keep the present together as neatly as I can so I don't wreck my future, even though I still feel empty inside."
+        "text": "Eight days down. Trying hard to patch up the present so my future won't implode later, even though inside feels empty."
       }
     ],
     "STR_CH2_14_STAB_B": [
@@ -9697,17 +9697,17 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"Time flies way too fast, and I'm still scared all the time.\") His voice is super quiet, loaded with anxiety he keeps bottled up."
+        "text": "(\"Time flies way too fast, and I'm still scared.\") His voice comes out soft, weighed down by buried panic."
       }
     ],
     "STR_CH2_14_KEWA_A": [
       {
         "speaker": "Narrator",
-        "text": "Mid-semester stress digs up all of Senja's worst memories. He's sitting on his dorm floor staring at nothing."
+        "text": "Midterm crush hits Senja's worst flashbacks. He slumps onto his dorm floor, staring into blank space."
       },
       {
         "speaker": "Senja",
-        "text": "All those terrible memories are flooding back. I tried rewinding time to fix things, so why won't this tight feeling in my chest go away? I really don't belong here."
+        "text": "All the dark flashbacks are back again. I tried rewinding time to fix stuff, so why won't my chest loosen up? I don't even belong here."
       }
     ],
     "STR_CH2_14_KEWA_B": [
@@ -9717,17 +9717,17 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"I can't take this anymore... nothing ever changes.\") He wants to cry just to let the pressure out, but his eyes are still completely dry."
+        "text": "(\"Can't do this anymore... nothing changes.\") He wants to bawl and let the pressure out, yet his eyes stay bone dry."
       }
     ],
     "STR_CH3_14_PROD_A": [
       {
         "speaker": "Narrator",
-        "text": "Heading into finals week and Senja's documentary project is basically done. Objectively, his work clears the bar by miles."
+        "text": "Heading into the home stretch, Senja's film project is almost spotless. By every metric, he's crushing the rubric."
       },
       {
         "speaker": "Senja",
-        "text": "Re-edited every scene like ten times already. Still, deep down it feels full of embarrassing mistakes."
+        "text": "I recut every scene a dozen times. Still, back of my head screams this whole film's packed with embarrassing mistakes."
       }
     ],
     "STR_CH3_14_PROD_B": [
@@ -9737,17 +9737,17 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"I'm scared I'm gonna ruin everything right at the end.\") Even with victory right in front of him, the fear of failing won't let go."
+        "text": "(\"Scared I'll choke right at the finish line.\") Even with a win right in front of him, fear of blowing it won't back off."
       }
     ],
     "STR_CH3_14_SANT_A": [
       {
         "speaker": "Narrator",
-        "text": "Day twelve ends with a pretty light schedule. Senja sits on the building roof watching the sunset fade."
+        "text": "Day twelve winds down pretty chill. Senja sits on the faculty roof watching the late sky slowly fade."
       },
       {
         "speaker": "Senja",
-        "text": "The sky's all orange, just like my name. Wish time could freeze here for a second, before finals week hits with brand new anxiety."
+        "text": "Sky's glowing twilight orange, kinda like my name. Wish time'd hit pause right here before finals week drops new panic."
       }
     ],
     "STR_CH3_14_SANT_B": [
@@ -9757,23 +9757,23 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"We'll see tomorrow. For now, it's chill.\") He speaks quietly, trying to make peace with himself even if just for a second."
+        "text": "(\"We'll deal tomorrow. Right now, it's chill.\") He murmurs gently, snatching a tiny truce with himself."
       }
     ],
     "STR_CH3_14_STAB_A": [
       {
         "speaker": "Narrator",
-        "text": "Only four days left till the semester ends. Senja walks into the final stretch with a cold, closed-off calm."
+        "text": "Four days left on the clock. Senja steps into finals stretch locked behind cold, quiet focus."
       },
       {
         "speaker": "Senja",
-        "text": "Tried as hard as I could to fix every little thing right now. Whatever happens next, I can only take it quietly."
+        "text": "Gave it everything I got fixing every detail right now. Whatever hits later, I'll just take it quietly."
       }
     ],
     "STR_CH3_14_STAB_B": [
       {
-        "speaker": "Another Student",
-        "text": "Senja, is your final film ready? You look completely wiped—why not tell us if you need help?"
+        "speaker": "Random Student",
+        "text": "Yo Senja, thesis cut ready yet? You look dead tired—why not hit us up if you need a hand?"
       },
       {
         "speaker": "Senja",
@@ -9785,17 +9785,17 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"Thanks anyway.\") Senja heads off down the empty hallway, back into his own isolated world."
+        "text": "(\"Thanks anyway.\") Senja slips down the empty hall back into his own headspace."
       }
     ],
     "STR_CH3_14_KEWA_A": [
       {
         "speaker": "Narrator",
-        "text": "Entering finals week and Senja's dread about the future boils over. Every time he tries to redo his steps, the weight in his head just gets heavier."
+        "text": "Hitting final week, Senja's future panic overflows. Every time he rewinds his steps, the weight in his head hits twice as hard."
       },
       {
         "speaker": "Senja",
-        "text": "Why does everything always loop back to the worst possible spot? I snapped my best moments, rewound to fix them, and still ruined everything anyway."
+        "text": "Why does everything keep crashing to rock bottom? I snapped my best shots, leaped back to fix stuff, and somehow I still trash everything."
       }
     ],
     "STR_CH3_14_KEWA_B": [
@@ -9805,17 +9805,17 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"I don't know what to do anymore. Forgive me.\") His face stays totally blank with no tears, like his sadness passed the crying stage a long time ago."
+        "text": "(\"I don't know what to do anymore. Forgive me.\") His face stays blank and dry—like grief moved way past crying."
       }
     ],
     "STR_END_01_EPI_CHR14_A": [
       {
         "speaker": "Narrator",
-        "text": "Senja's final film wins the top prize and gets him the highest honors in the whole cohort. The entire hall bursts into applause."
+        "text": "Senja's thesis short sweeps top prize and lands #1 GPA in the cohort. The whole screening hall erupts in applause."
       },
       {
         "speaker": "Senja",
-        "text": "Thanks for the grade. Honestly though, I don't feel like I deserve praise this big—I was just so scared of failing that I forced myself to redo everything."
+        "text": "Thanks for the grade. Real talk though, I don't feel worthy of this hype—I just panicked over failing and forced myself through endless loops."
       }
     ],
     "STR_END_01_EPI_CHR14_B": [
@@ -9825,17 +9825,17 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"It's over... At least I didn't ruin everything.\") Senja turns around quietly and slips out of the hall before anyone can crowd him."
+        "text": "(\"It's done... At least I didn't trash everything.\") Senja quietly slips out the back before the crowd swarms him."
       }
     ],
     "STR_END_02_EPI_CHR14_A": [
       {
         "speaker": "Narrator",
-        "text": "Senja's final grades are right at the top, yet nobody's sitting next to him when graduation results drop."
+        "text": "Senja clears the semester with killer grades, yet nobody sits next to him as the honors roll gets read."
       },
       {
         "speaker": "Senja",
-        "text": "Got the grades I needed to keep my future safe. Still, this room feels freezing cold and I'm just as lonely as always."
+        "text": "Secured the grades to keep my future safe. Funny how this room still feels ice cold and I'm still solo as always."
       }
     ],
     "STR_END_02_EPI_CHR14_B": [
@@ -9845,17 +9845,17 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"I'm alone, like always. It's fine though.\") He puts his camera in his bag and disappears past the campus gate."
+        "text": "(\"Solo, like always. All good though.\") He tucks his camera back in his bag and disappears past the main gate."
       }
     ],
     "STR_END_03_EPI_CHR14_A": [
       {
         "speaker": "Narrator",
-        "text": "Semester wraps up with decent, balanced results. Senja makes it through without wrecking himself too badly."
+        "text": "Semester wraps cleanly with balanced grades. Senja clears the term without tearing himself apart."
       },
       {
         "speaker": "Senja",
-        "text": "Maybe not everything was perfect, and the future's still kind of scary. Still, for the first time, I feel like I can breathe a little easier."
+        "text": "Okay, not everything went 100% spotless, and tomorrow's still kinda spooky. Still, for once it feels easier to breathe."
       }
     ],
     "STR_END_03_EPI_CHR14_B": [
@@ -9865,17 +9865,17 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"This is good enough for me. Thanks.\") For a split second, the tension in his shoulders actually drops a little."
+        "text": "(\"Good enough for me. Thanks.\") For a split second, the knots in his shoulders actually drop."
       }
     ],
     "STR_END_04_EPI_CHR14_A": [
       {
         "speaker": "Narrator",
-        "text": "Senja clears the semester on time with average grades and standard revision notes."
+        "text": "Senja squeezes past the finish line with mid grades and a stack of advisor notes."
       },
       {
         "speaker": "Senja",
-        "text": "My grades are just mid. Should've done way better earlier. Sorry I could only hold on this far."
+        "text": "Grades are strictly mid. Should've pushed harder yesterday. Sorry I could only hold out this far."
       }
     ],
     "STR_END_04_EPI_CHR14_B": [
@@ -9885,17 +9885,17 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"At least I got past this stage.\") He folds the transcript neatly and walks out without saying another word."
+        "text": "(\"At least I scraped past this stage.\") He folds the slip cleanly and dips without another syllable."
       }
     ],
     "STR_END_05_EPI_CHR14_A": [
       {
         "speaker": "Narrator",
-        "text": "In the final minutes before the portal closed, Senja threw in an eighty-five percent film draft and barely squeezed through."
+        "text": "With seconds left on the clock, Senja hits send on his 85%-done cut—and squeezes by."
       },
       {
         "speaker": "Senja",
-        "text": "Almost wrecked my whole future by doubting myself and redoing the exact same scene. That was so sloppy of me—pure luck it went through in time."
+        "text": "Almost torched my whole future looping the same scene over and over. So careless—thank goodness the upload made it."
       }
     ],
     "STR_END_05_EPI_CHR14_B": [
@@ -9905,17 +9905,17 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"I was so freaking scared. Never again.\") Once he confirms the upload went through, he bolts out immediately."
+        "text": "(\"I was scared out of my mind. Never doing that again.\") Once the upload confirms, he bolts out fast."
       }
     ],
     "STR_END_06_EPI_CHR14_A": [
       {
         "speaker": "Narrator",
-        "text": "Senja scrapes by on the thinnest margin possible with tons of revision notes from the panel."
+        "text": "Senja barely scrapes through on the razor's edge with heaps of examiner corrections."
       },
       {
         "speaker": "Senja",
-        "text": "This score just proves how flawed I am. Even if they passed me, I know I still failed my own expectations."
+        "text": "This proves how many holes I've got. Technically passed, sure, yet I know I failed my own bar."
       }
     ],
     "STR_END_06_EPI_CHR14_B": [
@@ -9925,87 +9925,167 @@
       },
       {
         "speaker": "Narrator",
-        "text": "(\"I'm sorry for being so weak.\") He whispers softly to his reflection in the window, grabs his bag, and walks out toward the empty bus stop."
+        "text": "(\"Sorry for being this weak.\") He slings his bag and heads out to the deserted bus stop."
       }
     ],
     "STR_END_07_EPI_CHR14_A": [
       {
         "speaker": "Narrator",
-        "text": "Dread about the future and total exhaustion finally crash Senja's body in the editing room. He's forced onto full medical leave and has to drop this semester."
+        "text": "That morning, the FIKOM editing hall hummed with low whispers. The corner desk stood empty, leaving only Senja’s old film cam sitting cold."
       },
       {
-        "speaker": "Senja",
-        "text": "In the end, I still failed. Even after rewinding time again and again, I just destroyed myself right here in the present. Can't even cry anymore... just completely empty."
+        "speaker": "Fabian",
+        "text": "Bro, just heard from his dorm housemates... turns out Senja’s gone as of last night. Dude was literally still editing alone past midnight."
+      },
+      {
+        "speaker": "Sarah (Bestie)",
+        "text": "Wait, no way, Fab?! Is that rumor even true? Gives me chills... saw him on the stairs yesterday looking pale as hell, said hey and he just stared down and dipped."
+      },
+      {
+        "speaker": "Fabian",
+        "text": "All that thesis pressure plus looping his work endlessly crushed him. Nobody ever figured he’d actually check out of everything like that last night."
+      },
+      {
+        "speaker": "Narrator",
+        "text": "The red desk LED kept blinking slowly in the corner, lighting up one last roll of film that’s never getting developed."
       }
     ],
     "STR_END_07_EPI_CHR14_B": [
       {
-        "speaker": "Senja",
-        "text": "Je veux juste dormir. Laissez-moi tranquille."
+        "speaker": "Celyn",
+        "text": "Yo, did you check the batch group chat? That Film major with the vintage camera... word is he was gone by dawn."
+      },
+      {
+        "speaker": "Classmate",
+        "text": "Wait, Senja? For real, is that true? His window light stayed on till 5 AM every night—everyone just thought he was dead tired from revisions."
+      },
+      {
+        "speaker": "Celyn",
+        "text": "They said when people checked this morning, he’d shut the door for good last night after hitting his wall this term. Freaky how quiet he kept everything..."
       },
       {
         "speaker": "Narrator",
-        "text": "(\"I just wanna sleep. Leave me alone.\") He stares blankly at the clinic ceiling, rolls over to face the wall, and shuts the whole world out."
+        "text": "A small black-bordered notice went up on the faculty board right next to retake exam dates. Senja’s hurried footsteps are never echoing down that hall again, ever."
       }
     ],
     "STR_END_08_EPI_CHR14_A": [
       {
         "speaker": "Narrator",
-        "text": "Emptiness swallows whatever motivation Senja had left. Without saying goodbye to a single person, he hands in his withdrawal papers."
+        "text": "A forwarded screenshot shot through student group chats before lunch, killing the noise around the corner of the campus canteen."
       },
       {
-        "speaker": "Senja",
-        "text": "No point trying to fix something that was broken from day one. My future's way too dark to keep fighting for. Better if I just stop here."
+        "speaker": "Maya (Friend)",
+        "text": "Yo, look at this chat. That Film kid who always sat in the back corner... Senja, right? Folks say he was gone this morning at his dorm."
+      },
+      {
+        "speaker": "Dimas (Homie)",
+        "text": "Wait, for real? Is that rumor legit? So creepy... no wonder we didn’t see him around class for two weeks. Last time I saw him, his eyes were totally empty."
+      },
+      {
+        "speaker": "Maya (Friend)",
+        "text": "Heard all he left on the desk was a crumpled dropout slip and blank photo prints. Dude really decided to be done with everything."
+      },
+      {
+        "speaker": "Narrator",
+        "text": "That back-corner desk stayed empty for the rest of the term, quiet proof of someone who slipped away long before anyone noticed."
       }
     ],
     "STR_END_08_EPI_CHR14_B": [
       {
-        "speaker": "Senja",
-        "text": "Ça ne sert à rien. Adieu."
+        "speaker": "Nirmala",
+        "text": "Raden, did you see the Comm department update this morning? That guy who filed his withdrawal papers yesterday... they’re saying he’s gone since last night."
+      },
+      {
+        "speaker": "Raden",
+        "text": "Senja from Film, right? Damn... I saw him dragging his feet past the front gate yesterday afternoon. Had zero clue that was the last time we’d see him."
+      },
+      {
+        "speaker": "Nirmala",
+        "text": "His dorm buddies said nobody caught how dark things had gotten. Room went dead silent all night, and by dawn nobody got there in time."
       },
       {
         "speaker": "Narrator",
-        "text": "(\"There's no point. Goodbye.\") Senja sets his withdrawal form and student ID on the desk, then walks straight out the campus gate without looking back."
+        "text": "Evening wind pushed dry leaves across the main gate. Nobody could pinpoint the exact moment Senja’s light went dark for good."
       }
     ],
     "STR_END_09_EPI_CHR14_A": [
       {
         "speaker": "Narrator",
-        "text": "Because he locked himself in his room way too often and skipped mandatory classes, Senja gets expelled for blowing past the attendance limit."
+        "text": "In front of the exam roster board, two students froze over a name slashed out in red ink right beside a sudden memorial flyer."
       },
       {
-        "speaker": "Senja",
-        "text": "This is completely on me. I was too scared to face people in class, and now I lost my right to even be here. Figures it'd end like this. I'm ending everything tonight."
+        "speaker": "Sarah (Bestie)",
+        "text": "Check out this attendance sheet... Senja got dropped yesterday for skipping too many classes. Then that same night, word broke that he’s gone."
+      },
+      {
+        "speaker": "Classmate",
+        "text": "Freaks me out, man... is that actually true? Dorm folks say his door was locked from the inside since the expulsion letter landed—zero sound until morning."
+      },
+      {
+        "speaker": "Sarah (Bestie)",
+        "text": "Yeah, the batch rep confirmed it. Dude seemed terrified to face anyone—once he got kicked out, he went straight for that final exit."
+      },
+      {
+        "speaker": "Narrator",
+        "text": "Behind blackout curtains in that locked boarding room, a film-less camera sits stiff and silent. Not another sound ever leaves that room again."
       }
     ],
     "STR_END_09_EPI_CHR14_B": [
       {
-        "speaker": "Senja",
-        "text": "C'est entièrement ma faute."
+        "speaker": "Dimas (Homie)",
+        "text": "Van, that corner room upstairs that always smelled like film chemicals is being cleared out—word is the guy there was gone last night."
+      },
+      {
+        "speaker": "Divan",
+        "text": "Huh? Senja’s room, that FIKOM shut-in? Seriously? Swear I just ran into him the other day."
+      },
+      {
+        "speaker": "Dimas (Homie)",
+        "text": "Yeah... right after getting dropped for absences, he locked himself in tight. Landlady noticed at dawn when the lights stayed dead and nobody answered at all."
       },
       {
         "speaker": "Narrator",
-        "text": "(\"It's all my fault.\") No excuses, no tears. Slowly, every sound fades from Senja's room. The lights go dark, just the cold night wind outside. Not a single sound ever comes out of that room again, forever."
+        "text": "Cold night air faded with sunrise, leaving that corner room empty for good."
       }
     ],
     "STR_END_10_EPI_CHR14_A": [
       {
         "speaker": "Narrator",
-        "text": "The semester deadline closes shut, while Senja's final project film rolls sit unfinished on his desk."
+        "text": "Thesis cutoff day at FIKOM felt like a funeral. Senja’s 16mm short film slot sat totally empty on the submission portal."
       },
       {
-        "speaker": "Senja",
-        "text": "Too late. Not even this camera can take me back anymore to save this semester. I always fail at protecting my own future. I'm ending everything tonight."
+        "speaker": "Fabian",
+        "text": "Shev, I’m shaking... went over to his dorm last night to drop his drive off, and the caretaker had already pried the door open. Senja was already gone."
+      },
+      {
+        "speaker": "Sheva",
+        "text": "Oh no... all because his short film didn’t make the final cutoff yesterday? His desk still had unfinished edit checklists scribbled all over it."
+      },
+      {
+        "speaker": "Fabian",
+        "text": "Yeah. He left his camera sitting there with the lens cap clicked shut and a short note. Dude genuinely felt his whole life was over after blowing this semester."
+      },
+      {
+        "speaker": "Narrator",
+        "text": "New batches kept moving forward while one student’s name stayed frozen in archive files that’ll never see graduation day."
       }
     ],
     "STR_END_10_EPI_CHR14_B": [
       {
-        "speaker": "Senja",
-        "text": "Tout est gâché... Encore une fois."
+        "speaker": "Sarah (Bestie)",
+        "text": "Yo, hear the campus tea about that senior who kept flopping his thesis and repeating terms? Folks say he’s gone now."
+      },
+      {
+        "speaker": "Maya (Friend)",
+        "text": "Wait, seriously? Is that info even true? Spooky as hell... campus board blew up last night saying after the portal locked, he shut himself in and vanished."
+      },
+      {
+        "speaker": "Sarah (Bestie)",
+        "text": "Yeah, Film students are already posting black-and-white photos on their stories. Rough as hell... nobody knew how dark his head got when everything broke."
       },
       {
         "speaker": "Narrator",
-        "text": "(\"Everything's ruined... Once again.\") Night falls dead silent over the room. Not a single sound ever comes out of that room again, forever."
+        "text": "Night settled dead silent over the empty quad. Back on an archive shelf, Senja’s short film reels will never roll on a single screen, ever."
       }
     ],
     "STR_PRO_15_A": [

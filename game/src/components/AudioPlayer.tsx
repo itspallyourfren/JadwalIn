@@ -1,6 +1,7 @@
 // src/components/AudioPlayer.tsx - UI SFX (Zen Pack) & Diegetic Ambience Player
 import React, { useEffect, useRef } from 'react'
 import { createUISFX, type CueName, type PackName, type UISFXPlayer, type PlayingSFX } from 'uisfx'
+import type { SeruniNoteType } from '../data/types'
 import { useSettingsStore } from '../store/useSettingsStore'
 
 export type SoundEffectType =
@@ -251,6 +252,195 @@ class SoundManager {
     gain.connect(this.ctx.destination)
     osc.start(time)
     osc.stop(time + duration + 0.02)
+  }
+
+  private ensureAudioContext(): AudioContext | null {
+    if (typeof window === 'undefined') return null
+    const settings = useSettingsStore.getState()
+    if (settings.isMuted) return null
+    const netVol = Math.max(0, Math.min(1, settings.masterVolume * settings.sfxVolume))
+    if (netVol <= 0) return null
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioCtx) return null
+    if (!this.ctx) {
+      this.ctx = new AudioCtx()
+    }
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {})
+    }
+    return this.ctx
+  }
+
+  private playHarpPluck(ctx: AudioContext, freq: number, startTime: number, volume: number, duration: number) {
+    const osc1 = ctx.createOscillator()
+    const osc2 = ctx.createOscillator()
+    const osc3 = ctx.createOscillator()
+    const filter = ctx.createBiquadFilter()
+    const gain = ctx.createGain()
+    const harmonicGain = ctx.createGain()
+    const choirGain = ctx.createGain()
+
+    // Graceful concert harp / warm grand piano blend: pure sine fundamental + soft octave shimmer + chorus warmth through low-pass felt-envelope filter
+    osc1.type = 'sine'
+    osc1.frequency.setValueAtTime(freq, startTime)
+    osc2.type = 'triangle'
+    osc2.frequency.setValueAtTime(freq * 2, startTime)
+    osc3.type = 'sine'
+    osc3.frequency.setValueAtTime(freq * 1.0025, startTime)
+
+    filter.type = 'lowpass'
+    filter.Q.setValueAtTime(0.7, startTime)
+    filter.frequency.setValueAtTime(Math.min(4600, freq * 4.5), startTime)
+    filter.frequency.exponentialRampToValueAtTime(Math.max(380, freq * 1.65), startTime + Math.min(0.32, duration * 0.4))
+
+    gain.gain.setValueAtTime(0.0001, startTime)
+    gain.gain.linearRampToValueAtTime(Math.min(0.45, volume), startTime + 0.016)
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.001, volume * 0.32), startTime + duration * 0.36)
+    gain.gain.exponentialRampToValueAtTime(0.0005, startTime + duration)
+
+    harmonicGain.gain.setValueAtTime(0.15, startTime)
+    harmonicGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 0.45)
+
+    choirGain.gain.setValueAtTime(0.22, startTime)
+    choirGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 0.75)
+
+    osc1.connect(filter)
+    osc2.connect(harmonicGain)
+    osc3.connect(choirGain)
+    harmonicGain.connect(filter)
+    choirGain.connect(filter)
+    filter.connect(gain)
+    gain.connect(ctx.destination)
+
+    osc1.start(startTime)
+    osc2.start(startTime)
+    osc3.start(startTime)
+    osc1.stop(startTime + duration + 0.05)
+    osc2.stop(startTime + duration + 0.05)
+    osc3.stop(startTime + duration + 0.05)
+  }
+
+  playSeruniNote(note: SeruniNoteType, isDiscordant = false) {
+    const ctx = this.ensureAudioContext()
+    if (!ctx) return
+    const settings = useSettingsStore.getState()
+    const netVol = Math.max(0, Math.min(1, settings.masterVolume * settings.sfxVolume))
+    const freqMap: Record<SeruniNoteType, number> = {
+      Do: 261.63,
+      Re: 293.66,
+      Mi: 329.63,
+      Fa: 349.23,
+      Sol: 392.0,
+      La: 440.0,
+      Si: 493.88,
+    }
+    const baseFreq = freqMap[note] ?? 329.63
+    const now = ctx.currentTime
+    if (isDiscordant) {
+      this.playHarpPluck(ctx, baseFreq * 0.944, now, netVol * 0.20, 0.42)
+      return
+    }
+    this.playHarpPluck(ctx, baseFreq, now, netVol * 0.28, 0.95)
+  }
+
+  playSeruniExplosion(isPerfectScale = false, triggeredNotes?: SeruniNoteType[]) {
+    const ctx = this.ensureAudioContext()
+    if (!ctx) return
+    const settings = useSettingsStore.getState()
+    const netVol = Math.max(0, Math.min(1, settings.masterVolume * settings.sfxVolume))
+    const now = ctx.currentTime
+    const freqMap: Record<SeruniNoteType, number> = {
+      Do: 261.63,
+      Re: 293.66,
+      Mi: 329.63,
+      Fa: 349.23,
+      Sol: 392.0,
+      La: 440.0,
+      Si: 493.88,
+    }
+    // Cascade audio strictly 7th note down to 1st note in graceful sequence
+    const freqs = triggeredNotes && triggeredNotes.length > 0
+      ? [...triggeredNotes].reverse().map((n) => freqMap[n] ?? 329.63)
+      : [493.88, 440.0, 392.0, 349.23, 329.63, 293.66, 261.63]
+    freqs.forEach((f, idx) => {
+      this.playHarpPluck(ctx, f, now + idx * 0.13, netVol * 0.21, 1.15)
+    })
+    if (isPerfectScale) {
+      const endOffset = freqs.length * 0.13 + 0.05
+      this.playHarpPluck(ctx, 523.25, now + endOffset, netVol * 0.16, 1.35)
+    }
+  }
+
+  playCameraShutter() {
+    const ctx = this.ensureAudioContext()
+    if (!ctx) return
+    const settings = useSettingsStore.getState()
+    const netVol = Math.max(0, Math.min(1, settings.masterVolume * settings.sfxVolume))
+    const now = ctx.currentTime
+
+    // Two-stage mechanical leaf shutter transient (white noise burst + crisp snap)
+    const triggerClick = (offset: number, dur: number, cutoff: number, amp: number) => {
+      const len = Math.max(64, Math.floor(ctx.sampleRate * dur))
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate)
+      const data = buf.getChannelData(0)
+      for (let i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp((-i / len) * 6)
+      }
+      const src = ctx.createBufferSource()
+      src.buffer = buf
+      const filter = ctx.createBiquadFilter()
+      filter.type = 'bandpass'
+      filter.frequency.setValueAtTime(cutoff, now + offset)
+      filter.Q.setValueAtTime(1.4, now + offset)
+      const gain = ctx.createGain()
+      gain.gain.setValueAtTime(Math.max(0.01, netVol * amp), now + offset)
+      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + dur)
+      src.connect(filter)
+      filter.connect(gain)
+      gain.connect(ctx.destination)
+      src.start(now + offset)
+    }
+
+    triggerClick(0, 0.032, 2400, 0.55)
+    triggerClick(0.055, 0.045, 3200, 0.42)
+  }
+
+  playNostalgiaChime() {
+    const ctx = this.ensureAudioContext()
+    if (!ctx) return
+    const settings = useSettingsStore.getState()
+    const netVol = Math.max(0, Math.min(1, settings.masterVolume * settings.sfxVolume))
+    const now = ctx.currentTime
+    const freqs = [261.63, 329.63, 392.0, 493.88, 587.33]
+    freqs.forEach((f, idx) => {
+      this.playHarpPluck(ctx, f, now + idx * 0.09, netVol * 0.18, 1.45)
+    })
+  }
+
+  playKarsaMaskSwitch() {
+    const ctx = this.ensureAudioContext()
+    if (!ctx) return
+    const settings = useSettingsStore.getState()
+    const netVol = Math.max(0, Math.min(1, settings.masterVolume * settings.sfxVolume))
+    const now = ctx.currentTime
+    // Dramatic wooden theatre mask clack + dark chord
+    this.playHarpPluck(ctx, 196.0, now, netVol * 0.24, 0.55)
+    this.playHarpPluck(ctx, 293.66, now + 0.04, netVol * 0.2, 0.65)
+    this.playHarpPluck(ctx, 440.0, now + 0.09, netVol * 0.18, 0.8)
+  }
+
+  playKarsaFinaleBurst() {
+    const ctx = this.ensureAudioContext()
+    if (!ctx) return
+    const settings = useSettingsStore.getState()
+    const netVol = Math.max(0, Math.min(1, settings.masterVolume * settings.sfxVolume))
+    const now = ctx.currentTime
+    const fanfare = [261.63, 329.63, 392.0, 523.25, 659.25]
+    fanfare.forEach((f, idx) => {
+      this.playHarpPluck(ctx, f, now + idx * 0.08, netVol * 0.24, 1.35)
+    })
   }
 
   updateMusic(screen: 'menu' | 'game' | 'ending', volume: number, isMuted: boolean, isFocusDucking: boolean) {

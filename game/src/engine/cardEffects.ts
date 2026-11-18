@@ -13,6 +13,8 @@ import { clampStat, clampCourseUnderstanding } from './formula'
 import { createRng } from './rng'
 import { getClosingPhaseCard } from '../data/closingPhaseCards'
 import { getFallacyCard } from '../data/fallacyCards'
+import { getKarsaSinCard } from '../data/karsaCards'
+import { getSenjaNegativeThoughtCard } from '../data/senjaCards'
 import teknikJson from '../data/teknik.json'
 
 const allTechniques = teknikJson as TechniqueData[]
@@ -21,7 +23,13 @@ const techniqueMap = new Map<TechniqueId, TechniqueData>(
 )
 
 export function getCardData(id: TechniqueId | string): TechniqueData | undefined {
-  return techniqueMap.get(id as TechniqueId) ?? getFallacyCard(id) ?? getClosingPhaseCard(id)
+  return (
+    techniqueMap.get(id as TechniqueId) ??
+    getFallacyCard(id) ??
+    getClosingPhaseCard(id) ??
+    getSenjaNegativeThoughtCard(id) ??
+    getKarsaSinCard(id)
+  )
 }
 
 export interface CardEffectOutcome {
@@ -62,8 +70,8 @@ export function rollRetrieval(
 
   // Modifier: +1% per 10% course understanding (max +10%)
   const poolBonus = Math.min(0.1, Math.floor(poolPercent / 10) * 0.01)
-  // Penalty if Stress >= 8: -15%
-  const stressPenalty = run.stats.stress >= 8 ? 0.15 : 0
+  // Penalty if Stress >= 8: -15% (Senja CHR-14 immune)
+  const stressPenalty = run.characterId !== 'CHR-14' && run.stats.stress >= 8 ? 0.15 : 0
 
   const finalChance = Math.max(0.05, Math.min(0.98, baseChance + poolBonus - stressPenalty))
   const currentFailStreak = run.riskFailStreak ?? 0
@@ -233,18 +241,29 @@ export function resolveCardEffects(
     // 🟣 TEK_39 Sleep Consolidation
     case 'TEK_39': {
       // Immediate stats
-      deltaE = 3
-      deltaJ = 1
-      deltaS = -3
+      deltaE = 5
+      deltaJ = 3
+      deltaS = -5
 
-      // Remove Sleep Debt condition if active & grant Pikiran Jernih (Beban Mental = 1 for 4 phases / 1 full cycle)
+      // Universal Purify: remove active negative conditions & grant Pikiran Jernih (Beban Mental = 1 & +25% U/P for 4 phases)
+      const purifiableDebuffs = new Set([
+        'sleepDebt',
+        'highStress',
+        'taskFreeze',
+        'chronicBurnout',
+        'absencePanic',
+        'sleep_inertia',
+      ])
       const nextConditions = [
         ...(nextRun.activeConditions || []).filter(
-          (c) => c.key !== 'sleepDebt' && c.key !== 'buff_sleep_clarity'
+          (c) =>
+            !purifiableDebuffs.has(c.key) &&
+            !c.key.startsWith('debuff_') &&
+            c.key !== 'buff_sleep_clarity'
         ),
         {
           key: 'buff_sleep_clarity',
-          name: 'Pikiran Jernih (Beban Mental Terkunci = 1)',
+          name: 'Pikiran Jernih (Beban Mental = 1, +25% Pemahaman & Progres)',
           durationTurns: 4,
         },
       ]
@@ -255,8 +274,7 @@ export function resolveCardEffects(
         ? currentLtm
         : [...currentLtm, 'TEK_39' as TechniqueId]
 
-      // Delayed effect: next cycle Pagi
-      const isHighStressSleep = run.stats.stress >= 8
+      // Delayed effect: next cycle Pagi (no high-stress penalty for Paripurna rescue)
       const pendingEffects = [...(nextRun.pendingEffects || [])]
       pendingEffects.push({
         id: `delayed-${Date.now()}-TEK_39`,
@@ -267,7 +285,7 @@ export function resolveCardEffects(
         createdAtCycle: run.cycle,
         createdAtPhase: run.phase,
         payload: {
-          isHighStressSleep,
+          isHighStressSleep: false,
           studyActionsToday: run.studyActionsToday ?? 0,
           targetCourse: run.lastStudiedCourse ?? courseName ?? null,
         },
@@ -280,8 +298,9 @@ export function resolveCardEffects(
         pendingEffects,
         sleepDebtNights: 0,
       }
-      cardAlerts.push({ text: '🌙 Konsolidasi Tidur Terjadwal', type: 'info' })
-      logMessage = `Sleep Consolidation: Mengistirahatkan pikiran. Kartu disimpan di Memori Jangka Panjang hingga akhir Bab.`
+      cardAlerts.push({ text: '🌙 Konsolidasi Tidur & Pembersihan Beban Terjadwal', type: 'info' })
+      cardAlerts.push({ text: `🧠 Kartu Disimpan Sementara: ${card?.name ?? 'Sleep Consolidation'}`, type: 'info' })
+      logMessage = `Sleep Consolidation: Membersihkan seluruh beban pikiran, memulihkan energi, dan menyimpan kartu di Memori Jangka Panjang hingga akhir Bab.`
       break
     }
 
@@ -354,11 +373,11 @@ export function resolveCardEffects(
       const wasStudy = lastAction?.type === 'CARD'
 
       if (wasStudy) {
-        deltaJ = 4
-        deltaS = -5
-      } else {
         deltaJ = 3
         deltaS = -3
+      } else {
+        deltaJ = 2
+        deltaS = -2
       }
       deltaE = 1
 
@@ -728,6 +747,7 @@ export function resolveCardEffects(
           ? currentExhaust
           : [...currentExhaust, 'TEK_54']
         cardAlerts.push({ text: '👑 Spaced Echo Tuntas: +5 Penguasaan Materi', type: 'gain' })
+        cardAlerts.push({ text: `🔥 Kartu Keluar (Exhaust): ${card?.name ?? 'Spaced Echo'}`, type: 'info' })
         logMessage = `Spaced Echo: Pengulangan ke-3 selesai! Kartu hangus permanen dan memberikan +5 Penguasaan Materi.`
       } else {
         const nextStage = currentStage + 1
@@ -855,9 +875,9 @@ export function resolveCardEffects(
 
     // 🟣 TEK_58 Deliberate Practice
     case 'TEK_58': {
-      deltaE = -8
-      deltaJ = -4
-      deltaS = 4
+      deltaE = -7
+      deltaJ = -3
+      deltaS = 3
 
       const hasRecentOfficeHours =
         run.recentOfficeHoursCycle !== undefined &&
@@ -865,24 +885,24 @@ export function resolveCardEffects(
         Math.abs(run.cycle - run.recentOfficeHoursCycle) <= 1
 
       if (hasRecentOfficeHours) {
-        deltaU = 33 // 22 * 1.5
-        deltaP = 15 // 10 * 1.5
+        deltaU = 15 // 10 * 1.5
+        deltaP = 57 // 38 * 1.5
         const nextConditions = [
           ...(nextRun.activeConditions || []).filter((c) => c.key !== 'jam_terbang'),
           {
             key: 'jam_terbang',
-            name: 'Jam Terbang (+10% Pemahaman hingga akhir semester)',
+            name: 'Jam Terbang (+15% Pemahaman & Progres hingga akhir semester)',
             durationTurns: -1,
           },
         ]
         nextRun.activeConditions = nextConditions
         cardAlerts.push({ text: '🔥 Sinergi Konsultasi Dosen: Jam Terbang Aktif!', type: 'gain' })
-        logMessage = `Deliberate Practice Sempurna! Sinergi Konsultasi Dosen melipatgandakan hasil (U +33, P +15) dan membuka Jam Terbang!`
+        logMessage = `Deliberate Practice Sempurna! Sinergi Konsultasi Dosen melipatgandakan hasil (U +15, P +57) dan membuka Jam Terbang!`
       } else {
-        deltaU = 22
-        deltaP = 10
+        deltaU = 10
+        deltaP = 38
         cardAlerts.push({ text: '💪 Latihan Terarah di Batas Kemampuan', type: 'gain' })
-        logMessage = `Deliberate Practice: Latihan terarah di batas kemampuan memberikan +22 Pemahaman dan +10 Progres.`
+        logMessage = `Deliberate Practice: Latihan terarah di batas kemampuan memberikan +10 Pemahaman dan +38 Progres.`
       }
 
       // Exhaust permanent
@@ -890,6 +910,7 @@ export function resolveCardEffects(
       nextRun.exhaustPile = currentExhaust.includes('TEK_58')
         ? currentExhaust
         : [...currentExhaust, 'TEK_58']
+      cardAlerts.push({ text: `🔥 Kartu Keluar (Exhaust): ${card?.name ?? 'Deliberate Practice'}`, type: 'info' })
       break
     }
 
@@ -920,6 +941,10 @@ export function resolveCardEffects(
       cardAlerts.push({
         text: '🏡 Pulang Kampung! Melewati 2 Siklus (Bebas Bolos)',
         type: 'gain',
+      })
+      cardAlerts.push({
+        text: `🔥 Kartu Keluar (Exhaust): ${card?.name ?? 'Homecoming Break'}`,
+        type: 'info',
       })
       logMessage =
         'Homecoming Break: Pulang kampung meredakan beban pikiran (+8 Energi, +5 Joy, -6 Stres) & melompati 2 Siklus penuh!'
@@ -956,6 +981,10 @@ export function resolveCardEffects(
       cardAlerts.push({
         text: '☕ Me Time: Relaksasi & +1 Cari Ide Lain',
         type: 'gain',
+      })
+      cardAlerts.push({
+        text: `🔥 Kartu Keluar (Exhaust): ${card?.name ?? 'Me Time'}`,
+        type: 'info',
       })
       logMessage = targetCond
         ? `Me Time: Menghapus kondisi ${targetCond.name}, +4 Energi, +4 Joy, -4 Stres, dan +1 Cari Ide Lain!`
@@ -1029,19 +1058,16 @@ export function resolveDelayedEffectsForPhase(
 
   for (const effect of dueEffects) {
     if (effect.type === 'sleepConsolidation') {
-      const { isHighStressSleep, studyActionsToday, targetCourse } =
+      const { studyActionsToday, targetCourse } =
         effect.payload ?? {}
-      let gain = Math.min(18, 6 + 4 * (studyActionsToday ?? 0))
-      if (isHighStressSleep) {
-        gain = Math.floor(gain / 2)
-      }
+      const gain = Math.min(24, 12 + 4 * (studyActionsToday ?? 0))
 
       // Ensure Pikiran Jernih lasts a full 4 phases (Pagi, Siang, Sore, Malam) in the new day
       nextRun.activeConditions = [
         ...(nextRun.activeConditions || []).filter((c) => c.key !== 'buff_sleep_clarity'),
         {
           key: 'buff_sleep_clarity',
-          name: 'Pikiran Jernih (Beban Mental Terkunci = 1)',
+          name: 'Pikiran Jernih (Beban Mental = 1, +25% Pemahaman & Progres)',
           durationTurns: 4,
         },
       ]
@@ -1111,11 +1137,16 @@ export function resolveChapterTransitionEffects(
   }
 
   const cleanDiscard = [...run.discardPile, ...ltm]
+  const recoveredNames = ltm.map((id) => getCardData(id)?.name ?? id).join(', ')
   return {
     run: {
       ...run,
       discardPile: cleanDiscard,
       longTermMemoryPile: [],
+      pendingFloatingAlerts: [
+        ...(run.pendingFloatingAlerts ?? []),
+        { text: `✨ Kartu Kembali ke Dek: ${recoveredNames}`, type: 'gain' },
+      ],
     },
     recoveredCards: [...ltm],
   }

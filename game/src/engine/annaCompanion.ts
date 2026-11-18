@@ -41,6 +41,7 @@ export const evaluateAnnaCompanionSpeech = (
   const { stats, absenceCount, activeTasks, cycle, phase, characterId } = run;
 
   const isEn = locale === 'en' || locale === 'en-slang';
+  const isSlang = locale === 'en-slang';
   const isZh = locale === 'zh';
   const isJa = locale === 'ja';
   const isEs = locale === 'es-MX';
@@ -168,6 +169,48 @@ export const evaluateAnnaCompanionSpeech = (
         pose: tip.pose,
         title: localizedTip?.title ?? tip.title,
         message: localizedTip?.message ?? tip.message,
+      };
+    }
+  }
+
+  // 9. Saran Potret Kamera Analog untuk Senja saat Energi & Joy prima (di luar Ruminasi)
+  if (
+    characterId === 'CHR-14' &&
+    (run.senjaRuminationTurnsLeft ?? 0) === 0 &&
+    (run.senjaFilmRollsLeft ?? 0) > 0 &&
+    (run.senjaAlbum?.length ?? 0) < 3 &&
+    stats.energy >= 7 &&
+    stats.joy >= 7 &&
+    stats.stress <= 4
+  ) {
+    const key = `senja-potret-${cycle}`;
+    if (!alreadyTriggeredSet.has(key)) {
+      return {
+        id: key,
+        category: 'potret_tip',
+        pose: 'celebrate',
+        title: isZh
+          ? '绝佳拍摄时机！'
+          : isJa
+          ? 'ベストショットの好機！'
+          : isEs
+          ? '¡Momento Ideal para Fotografiar!'
+          : isSlang
+          ? 'Prime Time for a Snap!'
+          : isEn
+          ? 'Golden Snapshot Opportunity!'
+          : 'Momen Emas untuk Potret!',
+        message: isZh
+          ? '现在精力与心情都很充沛，压力也很低！趁这个状态按下拍摄键存进相册，之后遇到危机还能安心回溯。'
+          : isJa
+          ? '今の体力とやる気は絶好調で、ストレスも低めです！この状態を撮影してアルバムに残しておくと、後でピンチのときに安心ですよ。'
+          : isEs
+          ? 'Tu Energía y Ánimo están en su punto ideal y el estrés está bajo. ¡Aprovecha para fotografiar este momento y guardarlo en el Álbum!'
+          : isSlang
+          ? 'Your Stamina and Vibe are peaking right now with low Panic! Hit SNAP and save this golden frame into your Album while things look clean.'
+          : isEn
+          ? 'Your Energy and Joy are in great shape right now! Take a quick SNAP to save this golden moment into your Album for later.'
+          : 'Energi dan Joy lagi bagus banget sekarang! Yuk ambil POTRET babak ini buat disimpan ke Album jaga-jaga kalau nanti butuh balik.',
       };
     }
   }

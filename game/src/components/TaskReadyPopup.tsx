@@ -46,14 +46,29 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
     }, 1000);
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
         onCloseRef.current();
       }
     };
+
+    const handleGlobalPointerDown = (e: MouseEvent | TouchEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('#tutorial-task-ready-turnin-button')) return;
+      onCloseRef.current();
+    };
+
+    const listenerTimer = window.setTimeout(() => {
+      window.addEventListener('mousedown', handleGlobalPointerDown);
+      window.addEventListener('touchstart', handleGlobalPointerDown, { passive: true });
+    }, 120);
+
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       clearInterval(interval);
+      window.clearTimeout(listenerTimer);
+      window.removeEventListener('mousedown', handleGlobalPointerDown);
+      window.removeEventListener('touchstart', handleGlobalPointerDown);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [task, isTutorialMode]);
@@ -65,20 +80,25 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
   return (
     <div
       id="tutorial-task-ready-popup"
-      className={`fixed top-8 right-8 ${
+      className={`fixed top-8 left-1/2 -translate-x-1/2 ${
         isTutorialMode ? 'z-[50000]' : 'z-[110]'
-      } w-full max-w-xl px-2 pointer-events-none select-none`}
+      } w-full max-w-xl px-4 pointer-events-none select-none`}
     >
       <AnimatePresence>
         <motion.div
           key={task.id}
-          initial={{ opacity: 0, x: 24, scale: 0.98 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          exit={{ opacity: 0, x: 16, scale: 0.98 }}
+          initial={{ opacity: 0, y: -16, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -10, scale: 0.98 }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="pointer-events-auto"
+          onClick={onClose}
+          title={t('restOutcomeModal.clickToClose', undefined, locale)}
+          className="pointer-events-auto cursor-pointer"
         >
-          <div className="w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl shadow-xl overflow-hidden p-6 flex flex-col gap-3.5 relative select-none">
+          <div
+            onClick={onClose}
+            className="w-full bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl shadow-xl overflow-hidden p-6 flex flex-col gap-3.5 relative select-none cursor-pointer pointer-events-auto"
+          >
             {/* Top Row: Icon, Badges, Title & Close Button */}
             <div className="flex items-center justify-between gap-4 relative z-10">
               <div className="flex items-center gap-3.5">
@@ -114,7 +134,10 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
                   </span>
                 )}
                 <button
-                  onClick={onClose}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onClose();
+                  }}
                   className="w-8 h-8 rounded-lg bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#5C3D24] flex items-center justify-center cursor-pointer transition-colors"
                   title={t('taskReady.closeTooltip', undefined, locale)}
                 >
@@ -125,13 +148,19 @@ export const TaskReadyPopup: React.FC<TaskReadyPopupProps> = ({
 
             {/* Action Buttons Row */}
             <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#D4C3A3] relative z-10">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#5C3D24]">
-                <span>{percent}% {t('common.score', undefined, locale)}</span>
+              <div className="flex flex-col gap-0.5">
+                <span className="text-xs font-bold text-[#5C3D24]">
+                  {percent}% {t('common.score', undefined, locale)}
+                </span>
+                <span className="text-xs text-[#8C6D52] font-medium">
+                  {t('restOutcomeModal.clickToClose', undefined, locale)}
+                </span>
               </div>
 
               <button
                 id="tutorial-task-ready-turnin-button"
-                onClick={() => {
+                onClick={(e) => {
+                  e.stopPropagation();
                   onTurnIn(task);
                   onClose();
                 }}

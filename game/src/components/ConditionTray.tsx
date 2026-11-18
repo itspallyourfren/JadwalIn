@@ -1,5 +1,6 @@
 // src/components/ConditionTray.tsx - Clean Vector Icon Active Status Tray with GlassPanel Tooltips
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Zap,
   Flame,
@@ -15,13 +16,23 @@ import {
   Scale,
   Crown,
   FlaskConical,
+  Music,
+  Camera,
+  Repeat,
+  Tag,
+  HeartCrack,
+  FileX,
+  Drama,
+  BookOpen,
+  ShieldCheck,
+  X,
   type LucideIcon,
 } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, type LocaleId } from '../engine/i18n';
-import type { ActiveRunState, ConditionState } from '../data/types';
+import type { ActiveRunState, ConditionState, KarsaSinId } from '../data/types';
 import { EVENT_CONDITION_DISPLAY, getEventConditionDisplay } from '../engine/campusEvent';
 import {
   getCourtVariantInfo,
@@ -30,6 +41,14 @@ import {
   calcRasheedEasyAiProgress,
   calcNindyaEasyUncollectedBonus,
 } from '../engine/expertMechanics';
+import { calcSeruniSarasvatiBonus } from '../engine/seruniMechanics';
+import { calcSenjaIcebergFlatBonus } from '../engine/senjaMechanics';
+import { SENJA_TITLES_META } from '../data/senjaCards';
+import { calcKarsaFpCounter } from '../engine/karsaMechanics';
+import { KARSA_SINS_META } from '../data/karsaCards';
+import { KARSA_MASK_ICONS } from '../data/assetMap';
+import { KARSA_FINALE_TURNS, KARSA_FP_THRESHOLD, KARSA_SINS_ORDER } from '../data/constants';
+import { ModalBackdrop } from './ModalBackdrop';
 import {
   CAMPUS_EVENT_PREFIX,
   CONDITION_TYPE_BADGE_LABELS,
@@ -55,6 +74,8 @@ export interface ConditionMeta {
   type: 'BUFF' | 'DEBUFF' | 'SPECIAL';
   icon: LucideIcon;
   colorClass: string;
+  customImageSrc?: string;
+  karsaSin?: KarsaSinId;
 }
 
 const CONDITION_META: Record<string, ConditionMeta> = {
@@ -284,10 +305,17 @@ const CONDITION_META: Record<string, ConditionMeta> = {
   },
   buff_sleep_clarity: {
     title: 'Pikiran Jernih (Konsolidasi Tidur)',
-    desc: 'Otak segar sehabis tidur nyenyak berkualitas: Total Beban Mental dikunci menjadi 1 berapapun banyaknya tugas aktif di mejamu.',
+    desc: 'Otak segar sehabis tidur nyenyak berkualitas: Total Beban Mental dikunci menjadi 1, serta seluruh perolehan Pemahaman & Progres meningkat +25%.',
     type: 'BUFF',
     icon: Moon,
     colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  buff_prime_focus: {
+    title: 'Prime Focus (Ritme Biologis Puncak)',
+    desc: 'Jam biologis berada di puncak kejernihan pagi: Seluruh perolehan Pemahaman & Progres meningkat +35% selama 2 Babak ke depan.',
+    type: 'BUFF',
+    icon: Sun,
+    colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   buff_novel_reading: {
     title: 'Pikiran Segar (Sehabis Baca Novel)',
@@ -347,7 +375,7 @@ const CONDITION_META: Record<string, ConditionMeta> = {
   },
   jam_terbang: {
     title: 'Jam Terbang Mahasiswa',
-    desc: 'Pengalaman matang menghadapi ritme semester: Efisiensi kartu belajar meningkat +15% Progres dan hemat 1 Energi.',
+    desc: 'Pengalaman matang menghadapi ritme semester: Seluruh perolehan Pemahaman & Progres kartu belajar meningkat +15% sampai akhir semester.',
     type: 'BUFF',
     icon: Crown,
     colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
@@ -487,6 +515,8 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
   run,
 }) => {
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const [isOverflowOpen, setIsOverflowOpen] = useState(false);
+  const [isKarsaGuideOpen, setIsKarsaGuideOpen] = useState(false);
   const locale = useSettingsStore((s) => s.locale);
   const dyn = (
     key: string,
@@ -495,8 +525,16 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     params: Record<string, string | number> = {}
   ) => getDynamicConditionText(key, locale, params) ?? { title: idTitle, desc: idDesc };
 
-  const items = [
-    ...conditions.map((c) => {
+  const items: Array<{
+    key: string;
+    name: string;
+    turns: number;
+    badgeText?: string;
+    meta: ReturnType<typeof resolveConditionMeta>['meta'];
+  }> = [
+    ...conditions
+      .filter((c) => c.key !== 'senja_rumination' && c.key !== 'senja_title_bodoh')
+      .map((c) => {
       const { meta, badgeCount } = resolveConditionMeta(c, locale);
       const titleKey = `conditions.${c.key}Title`;
       const descKey = `conditions.${c.key}Desc`;
@@ -575,7 +613,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     });
   }
 
-  if (stress >= 8 && stress < 10) {
+  if (stress >= 8 && stress < 10 && characterId !== 'CHR-14') {
     const loc = dyn(
       'hazard_high_stress',
       `Stres Tinggi [Ambang Bahaya ${stress}/10]`,
@@ -1185,6 +1223,7 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         key: 'bhumi_energy_reserve',
         name: loc.title,
         turns: reserve,
+        badgeText: `+${reserve}`,
         meta: {
           ...loc,
           type: 'BUFF' as const,
@@ -1697,6 +1736,121 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     });
   }
 
+  // --- CHR-13 Seruni ---
+  if (characterId === 'CHR-13' && run) {
+    const slotLen = (run.seruniScoreSlots ?? []).length;
+    const isScoreReady = Boolean(run.seruniIsScoreReady);
+    const overchargeJoy = run.seruniOverchargeJoy ?? 0;
+    const fatigueTurns = run.seruniPostConcertFatigueTurns ?? 0;
+
+    const melodyLoc = dyn(
+      'seruni_magical_melody',
+      slotLen === 6 ? 'Partitur 6/7 — 1 Not Lagi Meledak!' : `Magical Melody (${slotLen}/7 Nada)`,
+      slotLen === 6
+        ? 'Partitur sudah terisi 6/7! Memainkan 1 kartu bernada lagi langsung mengaktifkan Ledakan Partitur (not ke-7 hingga ke-1 berbunyi berurutan)!'
+        : `Partitur terisi ${slotLen}/7 not musik. Sekitar 60% kartu di tangan membawa not acak (Do–Si), dan tiap not unik baru memberi +1 Energi & +1 Joy. Not ke-7 langsung memicu Ledakan Partitur (7→1) otomatis!`,
+      { count: slotLen, ready: isScoreReady ? 1 : 0 }
+    );
+    items.push({
+      key: 'seruni_magical_melody',
+      name: melodyLoc.title,
+      turns: 0,
+      meta: {
+        ...melodyLoc,
+        type: 'SPECIAL' as const,
+        icon: Music,
+        colorClass: isScoreReady
+          ? 'text-amber-950 border-amber-500 bg-amber-200'
+          : 'text-amber-900 border-amber-400 bg-amber-100',
+      },
+    });
+
+    if (overchargeJoy > 0) {
+      const ocLoc = dyn(
+        'seruni_overcharge_joy',
+        `Cadangan Joy (+${overchargeJoy})`,
+        `Perisai Cadangan Joy sebesar +${overchargeJoy} siap menyerap penurunan Joy negatif terlebih dahulu sebelum mengurangi Joy utama.`,
+        { amount: overchargeJoy }
+      );
+      items.push({
+        key: 'seruni_overcharge_joy',
+        name: ocLoc.title,
+        turns: 0,
+        badgeText: `+${overchargeJoy}`,
+        meta: {
+          ...ocLoc,
+          type: 'BUFF' as const,
+          icon: Sparkles,
+          colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+        },
+      });
+    }
+
+    if (fatigueTurns > 0) {
+      const fatLoc = dyn(
+        'seruni_post_concert_fatigue',
+        `Pasca-Konser Lelah (${fatigueTurns}b)`,
+        'Kelelahan pasca-konser: pilihan kartu di tangan berkurang -1 dan pemulihan Energi dari istirahat dibatasi maksimal +1.',
+        { turns: fatigueTurns }
+      );
+      items.push({
+        key: 'seruni_post_concert_fatigue',
+        name: fatLoc.title,
+        turns: fatigueTurns,
+        meta: {
+          ...fatLoc,
+          type: 'DEBUFF' as const,
+          icon: AlertTriangle,
+          colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
+        },
+      });
+    }
+
+    if ((run.stats?.stress ?? 0) >= 10) {
+      const gugupLoc = dyn(
+        'seruni_gugup_panggung',
+        'Gugup Panggung (Stres 10)',
+        'Stres mencapai batas maksimal: kartu teknik belajar tidak dapat menghasilkan not musik hingga Stres kembali turun di bawah 10.',
+        {}
+      );
+      items.push({
+        key: 'seruni_gugup_panggung',
+        name: gugupLoc.title,
+        turns: 0,
+        meta: {
+          ...gugupLoc,
+          type: 'DEBUFF' as const,
+          icon: AlertOctagon,
+          colorClass: 'text-rose-900 border-rose-500 bg-rose-100',
+        },
+      });
+    }
+
+    const sarasvatiStacks = run.seruniSarasvatiStacks ?? 0;
+    const sarasvati = calcSeruniSarasvatiBonus(sarasvatiStacks, run.stats?.stress ?? 0);
+    const sarasvatiLoc = dyn(
+      'seruni_sarasvati',
+      `Sarasvati (${sarasvatiStacks} Stack · ${sarasvati.effectivenessPct}%)`,
+      `Pasif permanen Sarasvati: +1 stack tiap not dimainkan & +3 bonus stack saat Ledakan Partitur (1 siklus = 10 stack). Efektivitas dipengaruhi Stres (0–3: 100%, 4–6: 75%, 7–9: 50%, 10: 25%). Boost aktif: +${sarasvati.perCardBonus} Pemahaman & +${sarasvati.perCardBonus} Progres per kartu.`,
+      { stacks: sarasvatiStacks, pct: sarasvati.effectivenessPct, bonus: sarasvati.perCardBonus }
+    );
+    items.push({
+      key: 'seruni_sarasvati',
+      name: sarasvatiLoc.title,
+      turns: 0,
+      badgeText: String(sarasvatiStacks),
+      meta: {
+        ...sarasvatiLoc,
+        type: 'BUFF' as const,
+        icon: Sparkles,
+        colorClass:
+          sarasvatiStacks > 0
+            ? 'text-teal-900 border-teal-500 bg-teal-100'
+            : 'text-stone-700 border-stone-400 bg-stone-100',
+      },
+    });
+  }
+
   // --- CHR-22 Bhumi (Mindfulness) ---
   if (characterId === 'CHR-22') {
     const loc = dyn(
@@ -1773,11 +1927,332 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
     });
   }
 
+  // --- CHR-14 Senja (Memoire) ---
+  if (characterId === 'CHR-14' && run) {
+    const resPct = run.senjaResilienceBonusPct ?? 0;
+    const resLoc = dyn(
+      'senja_resilience',
+      `Resiliensi (+${resPct}%)`,
+      `Pasif Memoire: +1% Progres (+0.5% Pemahaman) tiap babak yang dilewati; mengunjungi babak masa lalu yang pernah dikunjungi menambah bonus lebih besar (+1.5%, +2%, dst., maks +80%). Akumulasi saat ini: +${resPct}%.`,
+      { pct: resPct }
+    );
+    items.push({
+      key: 'senja_resilience',
+      name: resLoc.title,
+      turns: 0,
+      badgeText: `+${resPct}%`,
+      meta: {
+        ...resLoc,
+        type: 'BUFF' as const,
+        icon: Repeat,
+        colorClass: 'text-amber-900 border-amber-500 bg-amber-100',
+      },
+    });
+
+    const icebergStacks = run.senjaIcebergStacks ?? run.exhaustPile?.length ?? 0;
+    const icebergFlat = calcSenjaIcebergFlatBonus(run.exhaustPile);
+    const iceLoc = dyn(
+      'senja_iceberg',
+      `Iceberg (+${icebergFlat} Flat · ${icebergStacks} Exhaust)`,
+      `Pasif Iceberg: Setiap kartu yang masuk Exhaust Pile memberikan +2 FLAT Pemahaman & Progres per aksi belajar (tidak terpengaruh persentase lain). Saat ini ada ${icebergStacks} kartu ter-exhaust.`,
+      { flat: icebergFlat, stacks: icebergStacks }
+    );
+    items.push({
+      key: 'senja_iceberg',
+      name: iceLoc.title,
+      turns: 0,
+      badgeText: icebergFlat > 0 ? `+${icebergFlat}` : '0',
+      meta: {
+        ...iceLoc,
+        type: 'BUFF' as const,
+        icon: Snowflake,
+        colorClass: icebergFlat > 0 ? 'text-sky-900 border-sky-500 bg-sky-100' : 'text-stone-700 border-stone-400 bg-stone-100',
+      },
+    });
+
+    if ((run.senjaRuminationTurnsLeft ?? 0) > 0) {
+      const rumTurns = run.senjaRuminationTurnsLeft ?? 0;
+      const rumLoc = dyn(
+        'senja_rumination',
+        `Ruminasi (${rumTurns} Babak)`,
+        `Pasca-Nostalgia (${rumTurns} babak tersisa): Ukuran tangan +2 (5 kartu), setiap kartu yang dimainkan langsung masuk Exhaust, dan 1 kartu Pikiran Negatif unik pasti muncul setiap babak.`,
+        { turns: rumTurns }
+      );
+      items.push({
+        key: 'senja_rumination',
+        name: rumLoc.title,
+        turns: rumTurns,
+        meta: {
+          ...rumLoc,
+          type: 'SPECIAL' as const,
+          icon: Camera,
+          colorClass: 'text-indigo-900 border-indigo-500 bg-indigo-100',
+        },
+      });
+    }
+
+    if ((run.senjaRuminationTurnsLeft ?? 0) > 0 && run.senjaMemoryTaggedActive) {
+      const memLoc = dyn(
+        'senja_memori_tag',
+        'Memori Aktif (Kartu Tangan)',
+        'Semua kartu teknik mendapat tag Memori selama Ruminasi: seluruh efek menjadi 3× lipat! Jika Stres <= Biaya Energi, menjadi Memori Positif; jika Stres > Biaya Energi, menjadi Memori Terkutuk (tetap 3× lalu langsung masuk Exhaust saat dimainkan).',
+        {}
+      );
+      items.push({
+        key: 'senja_memori_tag',
+        name: memLoc.title,
+        turns: 0,
+        meta: {
+          ...memLoc,
+          type: 'SPECIAL' as const,
+          icon: Sparkles,
+          colorClass: 'text-cyan-900 border-cyan-500 bg-cyan-100',
+        },
+      });
+    }
+
+    if ((run.senjaRuminationTurnsLeft ?? 0) === 0 && (run.senjaMemorabiliaLockedHand?.turnsLeft ?? 0) > 0) {
+      const mTurns = run.senjaMemorabiliaLockedHand?.turnsLeft ?? 0;
+      const mLoc = dyn(
+        'senja_memorabilia_lock',
+        `Memorabilia: Tangan Terkunci (${mTurns} Babak)`,
+        `Kombinasi kartu di tangan saat ini terkunci dan terus kembali selama ${mTurns} babak berikutnya.`,
+        { turns: mTurns }
+      );
+      items.push({
+        key: 'senja_memorabilia_lock',
+        name: mLoc.title,
+        turns: mTurns,
+        meta: {
+          ...mLoc,
+          type: 'DEBUFF' as const,
+          icon: AlertTriangle,
+          colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+        },
+      });
+    }
+
+    if ((run.senjaRuminationTurnsLeft ?? 0) === 0 && (run.senjaHelplessnessLockTurns ?? 0) > 0) {
+      const hTurns = run.senjaHelplessnessLockTurns ?? 0;
+      const hLoc = dyn(
+        'senja_helplessness_lock',
+        `Learned Helplessness: Energi 3 (${hTurns} Babak)`,
+        `Energi terkunci tetap di angka 3 selama ${hTurns} babak tersisa akibat pikiran ketidakberdayaan.`,
+        { turns: hTurns }
+      );
+      items.push({
+        key: 'senja_helplessness_lock',
+        name: hLoc.title,
+        turns: hTurns,
+        meta: {
+          ...hLoc,
+          type: 'DEBUFF' as const,
+          icon: AlertOctagon,
+          colorClass: 'text-rose-900 border-rose-500 bg-rose-100',
+        },
+      });
+    }
+
+    if ((run.senjaRuminationTurnsLeft ?? 0) > 0 && run.senjaClaustrumActiveThisTurn) {
+      const clLoc = dyn(
+        'senja_claustrum',
+        'Claustrum: Semua Kartu akan Exhaust',
+        'Efek Ruminasi Claustrophobia: Setelah aksi babak ini selesai, seluruh kartu teknik di tanganmu langsung masuk Exhaust Pile.',
+        {}
+      );
+      items.push({
+        key: 'senja_claustrum',
+        name: clLoc.title,
+        turns: 1,
+        meta: {
+          ...clLoc,
+          type: 'DEBUFF' as const,
+          icon: AlertTriangle,
+          colorClass: 'text-indigo-900 border-indigo-500 bg-indigo-100',
+        },
+      });
+    }
+
+    if ((run.senjaRuminationTurnsLeft ?? 0) === 0 && (run.senjaNextTurnSingleTechOnly || run.senjaNextTurnNoTechCards)) {
+      const lockLoc = dyn(
+        run.senjaNextTurnNoTechCards ? 'senja_avoidant_lock' : 'senja_claustrophobia_lock',
+        run.senjaNextTurnNoTechCards ? 'Avoidant: Tanpa Kartu Teknik' : 'Claustrophobia: Hanya 1 Kartu Teknik',
+        run.senjaNextTurnNoTechCards
+          ? 'Kamu tidak menarik kartu teknik pada babak berikutnya dan harus Istirahat Sejenak untuk memulihkan diri.'
+          : 'Hanya 1 kartu teknik yang akan ditarik pada babak berikutnya (bebas kartu Pikiran Negatif / Kesesatan Logika).',
+        {}
+      );
+      items.push({
+        key: run.senjaNextTurnNoTechCards ? 'senja_avoidant_lock' : 'senja_claustrophobia_lock',
+        name: lockLoc.title,
+        turns: 1,
+        meta: {
+          ...lockLoc,
+          type: 'DEBUFF' as const,
+          icon: HeartCrack,
+          colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+        },
+      });
+    }
+
+    if ((run.senjaRuminationTurnsLeft ?? 0) === 0 && (run.senjaTitledFlatOnlyTurns ?? 0) > 0) {
+      const tTurns = run.senjaTitledFlatOnlyTurns ?? 0;
+      const tLoc = dyn(
+        'senja_titled_flat',
+        `Titled: Tanpa Efek Khusus (${tTurns} Babak)`,
+        `Kartu teknik hanya memberikan angka dasar statis tanpa efek khusus tambahan selama ${tTurns} babak tersisa.`,
+        { turns: tTurns }
+      );
+      items.push({
+        key: 'senja_titled_flat',
+        name: tLoc.title,
+        turns: tTurns,
+        meta: {
+          ...tLoc,
+          type: 'DEBUFF' as const,
+          icon: Tag,
+          colorClass: 'text-stone-900 border-stone-500 bg-stone-200',
+        },
+      });
+    }
+
+    for (const titleKey of run.senjaPermanentTitles ?? []) {
+      const meta = SENJA_TITLES_META[titleKey];
+      const titleLoc = dyn(
+        `senja_title_${titleKey}`,
+        `Gelar: ${meta.name}`,
+        meta.effectDesc,
+        {}
+      );
+      items.push({
+        key: `senja_title_${titleKey}`,
+        name: titleLoc.title,
+        turns: 0,
+        meta: {
+          ...titleLoc,
+          type: 'DEBUFF' as const,
+          icon: Tag,
+          colorClass: 'text-stone-900 border-stone-700 bg-stone-200',
+        },
+      });
+    }
+  }
+
+  // --- CHR-15 Karsa (Seven Deadly Sins & Finale Performance) ---
+  if (characterId === 'CHR-15' && run) {
+    const activeMask = run.karsaActiveMask ?? null;
+    const isFinale = Boolean(run.karsaIsInFinale);
+    const idStacks = run.karsaIdStacks ?? 0;
+    const superegoStacks = run.karsaSuperegoStacks ?? 0;
+    const egoStacks = run.karsaEgoStacks ?? 0;
+    const fp = calcKarsaFpCounter(idStacks, superegoStacks, egoStacks);
+
+    if (activeMask) {
+      const sinName = t(`karsa.sin_${activeMask}_name`, undefined, locale);
+      const sinPos = t(`karsa.sin_${activeMask}_pos`, undefined, locale);
+      const sinNeg = t(`karsa.sin_${activeMask}_neg`, undefined, locale);
+      const maskLoc = dyn(
+        'karsa_active_mask',
+        isFinale ? `Topeng Finale: ${sinName} (Bebas Penalti)` : `Topeng Aktif: ${sinName}`,
+        isFinale ? `Kekuatan (+): ${sinPos}. Efek negatif dinonaktifkan selama Finale Performance.` : `Kekuatan (+): ${sinPos} · Beban (-): ${sinNeg}`,
+        { sin: sinName, pos: sinPos, neg: sinNeg, finale: isFinale ? 1 : 0 }
+      );
+      items.push({
+        key: 'karsa_active_mask',
+        name: maskLoc.title,
+        turns: isFinale ? (run.karsaFinaleTurnsLeft ?? 0) : 0,
+        badgeText: isFinale ? 'BUFF' : undefined,
+        meta: {
+          ...maskLoc,
+          type: isFinale ? ('BUFF' as const) : ('SPECIAL' as const),
+          icon: Drama,
+          customImageSrc: KARSA_MASK_ICONS[activeMask],
+          karsaSin: activeMask,
+          colorClass: isFinale
+            ? 'text-emerald-950 border-emerald-600 bg-emerald-100'
+            : 'text-amber-950 border-amber-500 bg-amber-100',
+        },
+      });
+    }
+
+    if (!run.karsaFpTriggered || isFinale) {
+      const fpLoc = dyn(
+        'karsa_freud_fp',
+        isFinale
+          ? `Final Performance (${run.karsaFinalePoolProgress ?? 0}P / ${run.karsaFinalePoolUnderstanding ?? 0}U)`
+          : `Final Performance (${fp}/${KARSA_FP_THRESHOLD} Stack)`,
+        isFinale
+          ? `Berjalan di luar waktu normal. Semua Progres & Pemahaman (${(run.karsaFinalePoolProgress ?? 0) + (run.karsaFinalePoolUnderstanding ?? 0)}) serta Vitalitas (${run.karsaFinalePoolVitality ?? 0}) ditampung eksitu untuk diledakkan acak + Overcharge!`
+          : `Id: ${idStacks} · Superego: ${superegoStacks} · Ego: ${egoStacks}. Total Stack Final Performance = Id + Superego + Ego (${fp}/${KARSA_FP_THRESHOLD} Stack).`,
+        {
+          fp,
+          threshold: KARSA_FP_THRESHOLD,
+          id: idStacks,
+          superego: superegoStacks,
+          ego: egoStacks,
+          prog: run.karsaFinalePoolProgress ?? 0,
+          und: run.karsaFinalePoolUnderstanding ?? 0,
+          finale: isFinale ? 1 : 0,
+        }
+      );
+      items.push({
+        key: 'karsa_freud_fp',
+        name: fpLoc.title,
+        turns: isFinale ? (run.karsaFinaleTurnsLeft ?? 0) : 0,
+        badgeText: isFinale ? 'FINALE' : `${fp}/${KARSA_FP_THRESHOLD}`,
+        meta: {
+          ...fpLoc,
+          type: 'SPECIAL' as const,
+          icon: Sparkles,
+          colorClass: isFinale
+            ? 'text-amber-950 border-amber-600 bg-amber-200'
+            : 'text-emerald-950 border-emerald-500 bg-emerald-100',
+        },
+      });
+    }
+  }
+
+  if ((run?.exhaustPile?.length ?? 0) > 0) {
+    const exhaustCount = run!.exhaustPile.length;
+    const exLoc = dyn(
+      'exhausted_cards_summary',
+      `Catatan Hangus (${exhaustCount} Kartu)`,
+      `Sebanyak ${exhaustCount} kartu belajar telah ter-exhaust permanen dan keluar dari deck selama sisa semester ini. Buka menu Kartu di sisi kanan untuk melihat kartu apa saja yang hangus.`,
+      { count: exhaustCount }
+    );
+    items.push({
+      key: 'exhausted_cards_summary',
+      name: exLoc.title,
+      turns: 0,
+      badgeText: `${exhaustCount}`,
+      meta: {
+        ...exLoc,
+        type: 'DEBUFF' as const,
+        icon: FileX,
+        colorClass: 'text-rose-900 border-rose-400 bg-rose-100',
+      },
+    });
+  }
+
   if (items.length === 0) return null;
+
+  const MAX_VISIBLE_CONDITIONS = 5;
+  const PRIORITY_VISIBLE_KEYS = new Set(['karsa_active_mask', 'karsa_freud_fp', 'exhausted_cards_summary']);
+  const visibleItems =
+    items.length <= MAX_VISIBLE_CONDITIONS
+      ? items
+      : (() => {
+          const priorityItems = items.filter((it) => PRIORITY_VISIBLE_KEYS.has(it.key));
+          const regularItems = items.filter((it) => !PRIORITY_VISIBLE_KEYS.has(it.key));
+          const remainingSlots = Math.max(0, MAX_VISIBLE_CONDITIONS - priorityItems.length);
+          return [...priorityItems, ...regularItems.slice(0, remainingSlots)];
+        })();
+  const visibleSet = new Set(visibleItems.map((it) => it.key));
+  const overflowItems = items.filter((it) => !visibleSet.has(it.key));
 
   return (
     <div className="flex items-center gap-2 relative select-none">
-      {items.map((item) => {
+      {visibleItems.map((item) => {
         const Icon = item.meta.icon;
 
         return (
@@ -1787,17 +2262,33 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
               if (item.key.startsWith('ai_issue_')) {
                 soundManager.playCue('warning');
                 useGameStore.getState().openSudokuDebug();
+              } else if (item.key === 'karsa_active_mask' || item.key === 'karsa_freud_fp') {
+                soundManager.playCue('open');
+                setHoveredKey(null);
+                setIsKarsaGuideOpen(true);
               }
             }}
-            onMouseEnter={() => setHoveredKey(item.key)}
+            onMouseEnter={() => {
+              setIsOverflowOpen(false);
+              setHoveredKey(item.key);
+            }}
             onMouseLeave={() => setHoveredKey(null)}
             className={`relative w-12 h-12 rounded-xl border flex items-center justify-center cursor-pointer transition-transform hover:scale-105 ${item.meta.colorClass}`}
           >
-            <Icon size={22} />
+            {item.meta.customImageSrc ? (
+              <img
+                src={item.meta.customImageSrc}
+                alt={item.meta.title}
+                className="w-8 h-8 object-contain pointer-events-none"
+                draggable={false}
+              />
+            ) : (
+              <Icon size={22} />
+            )}
 
-            {item.turns > 0 && (
+            {(item.turns > 0 || item.badgeText !== undefined) && (
               <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 bg-[var(--color-coffee-dark)] border border-[var(--color-paper-cream)] rounded-full text-xs font-black text-[var(--color-paper-cream)] leading-none">
-                {item.turns}
+                {item.badgeText ?? item.turns}
               </span>
             )}
 
@@ -1827,12 +2318,297 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
                   <p className="text-sm text-[var(--color-ink)] font-semibold leading-relaxed relative z-10 whitespace-pre-line">
                     {item.meta.desc}
                   </p>
+                  {item.key === 'karsa_active_mask' && item.meta.karsaSin && run && (
+                    <div className="pt-1.5 space-y-1.5 border-t border-[var(--color-coffee-roast)]/15 relative z-10">
+                      <div className="px-2.5 py-1.5 rounded-lg bg-[#ECFDF5] border border-[#10B981]/70 text-[#065F46] text-xs font-bold leading-snug flex items-start gap-1.5">
+                        <Sparkles size={13} className="shrink-0 mt-0.5 text-[#059669]" />
+                        <span>{t(`karsa.sin_${item.meta.karsaSin}_pos`, undefined, locale)}</span>
+                      </div>
+                      <div
+                        className={`px-2.5 py-1.5 rounded-lg border text-xs font-bold leading-snug flex items-start gap-1.5 ${
+                          run.karsaIsInFinale
+                            ? 'bg-[#F5EFE6] border-[#CBB59D] text-[#78716C] line-through'
+                            : 'bg-[#FFF1F2] border-[#FB7185] text-[#9F1239]'
+                        }`}
+                      >
+                        <Flame size={13} className="shrink-0 mt-0.5" />
+                        <span>
+                          {run.karsaIsInFinale
+                            ? t('karsa.debuffNegated', undefined, locale)
+                            : t(`karsa.sin_${item.meta.karsaSin}_neg`, undefined, locale)}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1 text-xs font-bold text-[#92400E] pt-0.5">
+                        <BookOpen size={13} />
+                        <span>{t('karsa.guideClickHint', undefined, locale)}</span>
+                      </div>
+                    </div>
+                  )}
+                  {item.key === 'karsa_freud_fp' && run && (
+                    <div className="pt-1.5 space-y-2 border-t border-[var(--color-coffee-roast)]/15 relative z-10">
+                      {!run.karsaIsInFinale && (() => {
+                        const idS = run.karsaIdStacks ?? 0;
+                        const supS = run.karsaSuperegoStacks ?? 0;
+                        const egoS = run.karsaEgoStacks ?? 0;
+                        const fpVal = calcKarsaFpCounter(idS, supS, egoS);
+                        const pct = Math.min(100, Math.round((fpVal / KARSA_FP_THRESHOLD) * 100));
+                        return (
+                          <div className="w-full h-2.5 rounded-full bg-[#EADBCE] border border-[#8C6D53] overflow-hidden">
+                            <div
+                              className="h-full transition-all duration-300"
+                              style={{
+                                width: `${pct}%`,
+                                backgroundColor: fpVal >= KARSA_FP_THRESHOLD ? '#D97706' : '#15803D',
+                              }}
+                            />
+                          </div>
+                        );
+                      })()}
+                      <div className="grid grid-cols-3 gap-1.5">
+                        <div className="px-2 py-1 rounded-md bg-[#FFF1F2] border border-[#FDA4AF] text-center">
+                          <span className="block text-xs font-black text-[#9F1239] truncate">{t('karsa.idLabel', undefined, locale)}</span>
+                          <span className="text-sm font-black text-[#881337]">{run.karsaIdStacks ?? 0}</span>
+                        </div>
+                        <div className="px-2 py-1 rounded-md bg-[#EFF6FF] border border-[#93C5FD] text-center">
+                          <span className="block text-xs font-black text-[#1E40AF] truncate">{t('karsa.superegoLabel', undefined, locale)}</span>
+                          <span className="text-sm font-black text-[#1E3A8A]">{run.karsaSuperegoStacks ?? 0}</span>
+                        </div>
+                        <div className="px-2 py-1 rounded-md bg-[#ECFDF5] border border-[#6EE7B7] text-center">
+                          <span className="block text-xs font-black text-[#065F46] truncate">{t('karsa.egoLabel', undefined, locale)}</span>
+                          <span className="text-sm font-black text-[#064E3B]">{run.karsaEgoStacks ?? 0}</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1 text-xs font-bold text-[#92400E]">
+                        <BookOpen size={13} />
+                        <span>{t('karsa.guideClickHint', undefined, locale)}</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
           </div>
         );
       })}
+
+      {overflowItems.length > 0 && (
+        <div
+          className="relative"
+          onMouseEnter={() => {
+            setHoveredKey(null);
+            setIsOverflowOpen(true);
+          }}
+          onMouseLeave={() => setIsOverflowOpen(false)}
+        >
+          <button
+            type="button"
+            aria-label={t('topBar.moreConditionsTitle', { count: overflowItems.length }, locale)}
+            onClick={() => {
+              soundManager.playSfx('click');
+              setHoveredKey(null);
+              setIsOverflowOpen((v) => !v);
+            }}
+            className="w-12 h-12 rounded-xl border-2 border-[var(--color-coffee-roast)] bg-[#F5EFE6] hover:bg-[#EADBCE] text-[var(--color-ink)] font-black text-sm flex items-center justify-center cursor-pointer transition-transform hover:scale-105 tabular-nums"
+          >
+            +{overflowItems.length}
+          </button>
+
+          {isOverflowOpen && (
+            <div className="absolute top-full mt-3 left-0 z-[100] w-[480px] text-left select-none drop-shadow-xl pointer-events-auto">
+              <div className="w-full bg-[#FAF6EE] border-2 border-[var(--color-coffee-roast)] rounded-xl p-4 space-y-2.5 shadow-xl relative">
+                <div className="absolute -top-1.5 left-4 w-3.5 h-3.5 bg-[#FAF6EE] border-t-2 border-l-2 border-[var(--color-coffee-roast)] rotate-45" />
+                <div className="flex items-center justify-between border-b border-[var(--color-coffee-roast)]/20 pb-1.5">
+                  <span className="font-black text-sm uppercase tracking-wider text-[var(--color-ink)]">
+                    {t('topBar.moreConditionsTitle', { count: overflowItems.length }, locale)}
+                  </span>
+                </div>
+                <div className="max-h-[360px] overflow-y-auto custom-scrollbar pr-1 space-y-2">
+                  {overflowItems.map((ov) => {
+                    const OvIcon = ov.meta.icon;
+                    return (
+                      <div
+                        key={ov.key}
+                        className="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#F5EFE6] border border-[#D4C3A3]"
+                      >
+                        <div className={`relative w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 ${ov.meta.colorClass}`}>
+                          <OvIcon size={18} />
+                          {(ov.turns > 0 || ov.badgeText !== undefined) && (
+                            <span className="absolute -bottom-1 -right-1 px-1 py-0.5 bg-[var(--color-coffee-dark)] border border-[var(--color-paper-cream)] rounded-full text-xs font-black text-[var(--color-paper-cream)] leading-none">
+                              {ov.badgeText ?? ov.turns}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-black text-sm text-[var(--color-ink)] leading-snug">
+                              {ov.meta.title}
+                            </span>
+                            <span
+                              className={`px-1.5 py-0.5 rounded text-xs font-black tracking-wider uppercase shrink-0 ${
+                                ov.meta.type === 'BUFF'
+                                  ? 'bg-emerald-100 border border-emerald-300 text-emerald-800'
+                                  : ov.meta.type === 'SPECIAL'
+                                  ? 'bg-amber-100 border border-amber-300 text-amber-800'
+                                  : 'bg-rose-100 border border-rose-300 text-rose-800'
+                              }`}
+                            >
+                              {CONDITION_TYPE_BADGE_LABELS[locale][ov.meta.type]}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[var(--color-ink-muted)] font-semibold leading-snug mt-0.5 whitespace-pre-line">
+                            {ov.meta.desc}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* CHR-15 Karsa Playbill 7 Masks Guide Modal (Opened from Status Bar) */}
+      <AnimatePresence>
+        {isKarsaGuideOpen && characterId === 'CHR-15' && run && (
+          <ModalBackdrop zIndex="z-[120]" onClose={() => setIsKarsaGuideOpen(false)}>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              className="w-[840px] max-w-[94vw] max-h-[86vh] flex flex-col bg-[#FAF6EE] border-2 border-[#3D2614] rounded-3xl shadow-2xl overflow-hidden select-none"
+            >
+              <div className="px-6 py-4 bg-[#3D2614] text-[#FAF6EE] flex items-center justify-between gap-3 shrink-0">
+                <div className="flex items-center gap-2.5">
+                  <Drama size={20} className="text-[#FDE68A]" />
+                  <h3 className="text-lg font-black tracking-tight">
+                    {t('karsa.guideModalTitle', undefined, locale)}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsKarsaGuideOpen(false)}
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#FAF6EE] hover:bg-[#FEF3C7] text-[#241711] text-xs font-black uppercase flex items-center gap-1 cursor-pointer"
+                >
+                  <X size={16} />
+                  <span>{t('karsa.guideClose', undefined, locale)}</span>
+                </button>
+              </div>
+
+              <div className="p-5 overflow-y-auto custom-scrollbar space-y-3">
+                {/* Live Freud Ledger & FP Meter */}
+                <div className="p-3.5 rounded-2xl bg-[#F5EFE6] border-2 border-[#D4C3A3] space-y-2.5">
+                  {(() => {
+                    const idS = run.karsaIdStacks ?? 0;
+                    const supS = run.karsaSuperegoStacks ?? 0;
+                    const egoS = run.karsaEgoStacks ?? 0;
+                    const fpVal = calcKarsaFpCounter(idS, supS, egoS);
+                    const pct = Math.min(100, Math.round((fpVal / KARSA_FP_THRESHOLD) * 100));
+                    return (
+                      <>
+                        {run.karsaIsInFinale ? (
+                          <div className="px-3 py-2 rounded-xl bg-[#FEF3C7] border-2 border-[#D97706] flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#92400E] uppercase tracking-wide">
+                              <ShieldCheck size={14} />
+                              {t('karsa.finaleBanner', { turns: KARSA_FINALE_TURNS + 1 - Math.max(1, run.karsaFinaleTurnsLeft ?? 1) }, locale)}
+                            </span>
+                            <span className="text-xs font-black text-[#78350F]">
+                              {t('karsa.finalePoolStats', { prog: run.karsaFinalePoolProgress ?? 0, und: run.karsaFinalePoolUnderstanding ?? 0 }, locale)}
+                            </span>
+                          </div>
+                        ) : (
+                          <div>
+                            <div className="flex items-center justify-between text-xs font-black text-[#3D2614] mb-1">
+                              <span>{t('karsa.fpCounterLabel', undefined, locale)}</span>
+                              <span className={fpVal >= KARSA_FP_THRESHOLD ? 'text-[#B45309]' : ''}>
+                                {fpVal}/{KARSA_FP_THRESHOLD}{' '}
+                                {fpVal >= KARSA_FP_THRESHOLD ? `· ${t('karsa.fpReadyTag', undefined, locale)}` : ''}
+                              </span>
+                            </div>
+                            <div className="w-full h-2.5 rounded-full bg-[#EADBCE] border border-[#8C6D53] overflow-hidden">
+                              <div
+                                className="h-full transition-all duration-300"
+                                style={{
+                                  width: `${pct}%`,
+                                  backgroundColor: fpVal >= KARSA_FP_THRESHOLD ? '#D97706' : '#15803D',
+                                }}
+                              />
+                            </div>
+                          </div>
+                        )}
+                        <div className="grid grid-cols-3 gap-2">
+                          <div className="px-2.5 py-1.5 rounded-lg bg-[#FFF1F2] border border-[#FDA4AF] text-center">
+                            <span className="block text-xs font-black text-[#9F1239]">{t('karsa.idLabel', undefined, locale)}</span>
+                            <span className="text-base font-black text-[#881337]">{idS}</span>
+                          </div>
+                          <div className="px-2.5 py-1.5 rounded-lg bg-[#EFF6FF] border border-[#93C5FD] text-center">
+                            <span className="block text-xs font-black text-[#1E40AF]">{t('karsa.superegoLabel', undefined, locale)}</span>
+                            <span className="text-base font-black text-[#1E3A8A]">{supS}</span>
+                          </div>
+                          <div className="px-2.5 py-1.5 rounded-lg bg-[#ECFDF5] border border-[#6EE7B7] text-center">
+                            <span className="block text-xs font-black text-[#065F46]">{t('karsa.egoLabel', undefined, locale)}</span>
+                            <span className="text-base font-black text-[#064E3B]">{egoS}</span>
+                          </div>
+                        </div>
+                      </>
+                    );
+                  })()}
+                </div>
+
+                <div className="p-3 rounded-xl bg-[#FEF3C7] border border-[#D97706] text-xs font-bold text-[#78350F]">
+                  {t('karsa.fpFormulaHint', undefined, locale)}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {KARSA_SINS_ORDER.map((sin) => {
+                    const m = KARSA_SINS_META[sin];
+                    const isCurrent = run.karsaActiveMask === sin;
+                    return (
+                      <div
+                        key={sin}
+                        className="rounded-2xl border-2 p-3 flex items-start gap-3"
+                        style={{
+                          backgroundColor: isCurrent ? m.paperTintHex : '#F5EFE6',
+                          borderColor: isCurrent ? m.borderHex : '#D4C3A3',
+                        }}
+                      >
+                        <div
+                          className="w-14 h-14 rounded-xl border-2 shrink-0 flex items-center justify-center p-1 bg-[#FAF6EE]"
+                          style={{ borderColor: m.borderHex }}
+                        >
+                          <img
+                            src={KARSA_MASK_ICONS[sin]}
+                            alt={t(`karsa.sin_${sin}_name`, undefined, locale)}
+                            className="w-11 h-11 object-contain"
+                            draggable={false}
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0 space-y-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-black text-[#2C1810]">
+                              {t(`karsa.sin_${sin}_name`, undefined, locale)}
+                            </span>
+                            <span className="text-xs font-extrabold text-[#5C3D28]">
+                              {t(`karsa.sin_${sin}_trig`, undefined, locale)}
+                            </span>
+                          </div>
+                          <p className="text-xs font-bold text-[#065F46] leading-snug">
+                            + {t(`karsa.sin_${sin}_pos`, undefined, locale)}
+                          </p>
+                          <p className="text-xs font-bold text-[#9F1239] leading-snug">
+                            − {t(`karsa.sin_${sin}_neg`, undefined, locale)}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </motion.div>
+          </ModalBackdrop>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

@@ -1,7 +1,7 @@
 // src/components/LectureSlot.tsx - Mandatory Lecture Modal with GlassPanel
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, AlertCircle, Check, X } from 'lucide-react';
+import { GraduationCap, AlertCircle, Check, X, Sparkles } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { ModalBackdrop } from './ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
@@ -27,6 +27,9 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
 }) => {
   const locale = useSettingsStore((s) => s.locale);
   const storeIsCelyn = useGameStore((s) => s.currentRun?.characterId === 'CHR-03');
+  const isSeruniFreeLecture = useGameStore(
+    (s) => s.currentRun?.characterId === 'CHR-13' && Boolean(s.currentRun?.seruniIsScoreReady)
+  );
   const isCelyn = propIsCelyn ?? storeIsCelyn;
   const [isSubmitting, setIsSubmitting] = React.useState(false);
 
@@ -104,19 +107,27 @@ export const LectureSlot: React.FC<LectureSlotProps> = ({
           </div>
         </div>
 
+        {/* Banner Dispensasi Gratis Seruni (Saat Partitur 7/7 Aktif) */}
+        {isSeruniFreeLecture && (
+          <div className="px-4 py-2.5 rounded-xl bg-[#FEF3C7] border-2 border-[#D97706] text-[#78350F] flex items-center gap-2.5 text-sm font-black shadow-xs">
+            <Sparkles size={18} className="text-[#D97706] shrink-0" />
+            <span>{t('seruni.freeLectureBanner', undefined, locale)}</span>
+          </div>
+        )}
+
         {/* 2 Kolom Pilihan Aksi Bersih */}
         <div className="grid grid-cols-2 gap-4">
           {/* Kartu Kiri: MASUK KELAS */}
-          <div id="tutorial-lecture-attend" className="rounded-xl p-5 border-1.5 border-blue-300 bg-blue-50/70 flex flex-col justify-between gap-4">
+          <div id="tutorial-lecture-attend" className={`rounded-xl p-5 border-1.5 flex flex-col justify-between gap-4 ${isSeruniFreeLecture ? 'border-amber-400 bg-amber-50/80' : 'border-blue-300 bg-blue-50/70'}`}>
             <div className="space-y-1.5">
-              <span className="font-black text-xs text-blue-900 flex items-center gap-1.5 uppercase tracking-wide">
+              <span className={`font-black text-xs flex items-center gap-1.5 uppercase tracking-wide ${isSeruniFreeLecture ? 'text-amber-900' : 'text-blue-900'}`}>
                 <Check size={16} /> {t('lectureSlot.attendTitle', undefined, locale)}
               </span>
-              <p className="text-base font-bold text-blue-950 leading-snug">
+              <p className={`text-base font-bold leading-snug ${isSeruniFreeLecture ? 'text-amber-950' : 'text-blue-950'}`}>
                 {t('lectureSlot.attendBenefit', { points: isCelyn ? 25 : 20 }, locale)}
               </p>
-              <p className="text-sm font-semibold text-blue-800/80">
-                {t('lectureSlot.attendCost', undefined, locale)}
+              <p className={`text-sm font-semibold ${isSeruniFreeLecture ? 'text-emerald-800 font-black' : 'text-blue-800/80'}`}>
+                {isSeruniFreeLecture ? t('seruni.freeLectureCost', undefined, locale) : t('lectureSlot.attendCost', undefined, locale)}
               </p>
             </div>
 

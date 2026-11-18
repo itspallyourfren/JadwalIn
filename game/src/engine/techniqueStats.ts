@@ -1,5 +1,5 @@
 // src/engine/techniqueStats.ts - Deterministic 5-Stat WYSIWYG & Visual State Calculator
-import type { ActiveRunState, TaskId, TechniqueData, TechniqueId } from '../data/types'
+import type { ActiveRunState, KarsaSinId, TaskId, TechniqueData, TechniqueId } from '../data/types'
 import {
   CLOSING_PHASE_ENERGY_COST_MULT,
   CLOSING_PHASE_UNDERSTANDING_MULT,
@@ -11,7 +11,11 @@ import { applyEventTechniqueModifiers } from './campusEvent'
 import { applyExpertTechniqueAdjustments, type ExpertAdjustmentRun } from './expertMechanics'
 import { calcHandFallacyModifiers } from './fallacy'
 import { isFallacyCard } from '../data/fallacyCards'
-import { calcMentalBurden, calcProgressMultiplier, getTaskEffectiveRemainingBabak } from './formula'
+import { isKarsaSinCard } from '../data/karsaCards'
+import { isSenjaNegativeThoughtCard } from '../data/senjaCards'
+import teknikJson from '../data/teknik.json'
+import { calcMentalBurden, calcProgressMultiplier, getCourseUnderstandingCap, getTaskEffectiveRemainingBabak } from './formula'
+import { resolveKarsaGluttonyAggregate } from './karsaMechanics'
 import { checkIsPreviousActionStudy } from './technique'
 
 export const getEnergyColor = (baseEnergy: number, currentEnergy: number): string => {
@@ -76,12 +80,23 @@ export const calcEffectiveCardEnergy = (
         | 'isOverwhelmed'
         | 'judgementCyclesLeft'
         | 'piaActiveReaction'
+        | 'senjaRuminationTurnsLeft'
+        | 'senjaTitledFlatOnlyTurns'
+        | 'karsaActiveMask'
+        | 'karsaIsInFinale'
       >
     > & { hand?: TechniqueId[] },
   targetTaskId?: TaskId | null,
-  isFree?: boolean
+  isFree?: boolean,
+  _karsaMaskOverride?: KarsaSinId | null
 ): number => {
-  if (isFree || card.id === 'TEK_36') return 0
+  // Only the currently equipped run.karsaActiveMask governs card Energy (hand mask equips after play).
+  const effectiveRun = run
+  const isTitledFlatOnly =
+    run.characterId === 'CHR-14' &&
+    (run.senjaRuminationTurnsLeft ?? 0) === 0 &&
+    (run.senjaTitledFlatOnlyTurns ?? 0) > 0
+  if ((!isTitledFlatOnly && isFree) || card.id === 'TEK_36') return 0
 
   let energyCost = card.energy
   const hasBuff = (key: string) => run.activeConditions?.some((c) => c.key === key)
@@ -98,27 +113,33 @@ export const calcEffectiveCardEnergy = (
     energyCost = Math.min(0, energyCost + 1)
   }
 
-  // 2. Specific card overrides
+  // 2. Specific card overrides (disabled if Senja Titled Normal flat-only debuff is active)
   const targetTask = run.activeTasks?.find((t) => t.id === targetTaskId) ??
     run.activeTasks?.find((t) => t.status === 'ACTIVE')
 
-  if (card.id === 'TEK_31') {
-    const curProg = targetTask?.progress ?? 0
-    const targetProg = targetTask?.targetProgress ?? 100
-    if (targetProg > 0 && curProg / targetProg < 0.25) {
-      energyCost = 0
+  if (!isTitledFlatOnly) {
+    if (card.id === 'TEK_31') {
+      const curProg = targetTask?.progress ?? 0
+      const targetProg = targetTask?.targetProgress ?? 100
+      if (targetProg > 0 && curProg / targetProg < 0.25) {
+        energyCost = 0
+      }
     }
-  }
 
-  if (card.id === 'TEK_32' && checkIsPreviousActionStudy(run as ActiveRunState)) {
-    energyCost = 2 // +2 energy refund
-  }
+    if (card.id === 'TEK_32' && checkIsPreviousActionStudy(run as ActiveRunState)) {
+      energyCost = 2 // +2 energy refund
+    }
 
-  if (card.id === 'TEK_33') {
-    if (run.phase === 'Sore' || run.phase === 'Malam') {
-      energyCost = 4
-    } else {
-      energyCost = 0
+    if (card.id === 'TEK_33') {
+      if (run.phase === 'Sore') {
+        energyCost = 6
+      } else if (run.phase === 'Malam') {
+        energyCost = 4
+      } else if (run.phase === 'Siang') {
+        energyCost = 1
+      } else {
+        energyCost = 0
+      }
     }
   }
 
@@ -142,7 +163,7 @@ export const calcEffectiveCardEnergy = (
   }
   const curStats = run.stats ?? { energy: 5, joy: 5, stress: 0 }
   const expAdj = applyExpertTechniqueAdjustments(
-    run as ExpertAdjustmentRun,
+    effectiveRun as ExpertAdjustmentRun,
     targetTask,
     {
       energyCost,
@@ -175,20 +196,26 @@ const applySharedUnderstandingModifiers = (
   if (hasBuff('buff_premortem')) understanding = Math.round(understanding * 1.75)
   if (hasBuff('nsdr_alertness')) understanding = Math.round(understanding * 1.20)
   if (hasBuff('tahu_celah')) understanding = Math.round(understanding * 1.25)
-  if (hasBuff('jam_terbang')) understanding = Math.round(understanding * 1.10)
+  if (hasBuff('buff_sleep_clarity')) understanding = Math.round(understanding * 1.25)
+  if (hasBuff('buff_prime_focus')) understanding = Math.round(understanding * 1.35)
+  if (hasBuff('jam_terbang')) understanding = Math.round(understanding * 1.15)
   return understanding
 }
 
 const applySharedProgressModifiers = (
   baseProgress: number,
   card: TechniqueData,
-  run: Pick<ActiveRunState, 'characterId' | 'phase' | 'stats'> & Partial<Pick<ActiveRunState, 'activeTasks' | 'activeConditions' | 'pinnedTaskIds'>>,
+  run: Pick<ActiveRunState, 'characterId' | 'phase' | 'stats'> & Partial<Pick<ActiveRunState, 'activeTasks' | 'activeConditions' | 'pinnedTaskIds' | 'senjaTitledFlatOnlyTurns' | 'senjaRuminationTurnsLeft'>>,
   targetTask: ActiveRunState['activeTasks'][number] | undefined,
   curUnderstanding: number,
   hasBuff: (key: string) => boolean,
   extraUnmultipliedBonus: number = 0
 ): number => {
-  const baseMult = calcProgressMultiplier(curUnderstanding, run.stats?.stress ?? 0)
+  const isTitledFlatOnly =
+    run.characterId === 'CHR-14' &&
+    (run.senjaRuminationTurnsLeft ?? 0) === 0 &&
+    (run.senjaTitledFlatOnlyTurns ?? 0) > 0
+  const baseMult = calcProgressMultiplier(curUnderstanding, run.stats?.stress ?? 0, run.characterId)
   let bonusMult = 0
 
   if (run.characterId === 'CHR-02' && run.phase === 'Malam') bonusMult += 0.5
@@ -199,6 +226,9 @@ const applySharedProgressModifiers = (
   if (hasBuff('buff_mind_mapping')) bonusMult += 0.33
   if (hasBuff('buff_time_blocking')) bonusMult += 0.25
   if (hasBuff('buff_premortem')) bonusMult += 0.75
+  if (hasBuff('buff_sleep_clarity')) bonusMult += 0.25
+  if (hasBuff('buff_prime_focus')) bonusMult += 0.35
+  if (hasBuff('jam_terbang')) bonusMult += 0.15
   if (hasBuff('debuff_food_coma')) bonusMult -= 0.10
   if (hasBuff('exercise_snack_focus')) bonusMult += 0.10
   if (hasBuff('sleep_inertia')) bonusMult -= 0.30
@@ -206,7 +236,7 @@ const applySharedProgressModifiers = (
   if (burden > MENTAL_BURDEN_THRESHOLD && run.characterId !== 'CHR-11') {
     bonusMult -= Math.min(MENTAL_BURDEN_PENALTY_CAP, (burden - MENTAL_BURDEN_THRESHOLD) * MENTAL_BURDEN_PENALTY_PER_POINT)
   }
-  if (card.id === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.0
+  if (!isTitledFlatOnly && card.id === 'TEK_07' && run.phase === 'Malam') bonusMult += 1.0
   if (hasBuff('adrenalineRush') && run.phase === 'Malam') bonusMult += 1.0
 
   const mult = Math.max(0.5, baseMult + bonusMult)
@@ -216,15 +246,15 @@ const applySharedProgressModifiers = (
     targetTask?.scale === 'Tugas Akhir'
       ? (curTargetProg > 0 && curTaskProg * 100 >= curTargetProg * 85 ? 0 : 30)
       : 70
-  let effProgress = card.id === 'TEK_24' ? tek24Progress : Math.round(baseProgress * mult)
-  if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir' && card.id !== 'TEK_24') {
+  let effProgress = !isTitledFlatOnly && card.id === 'TEK_24' ? tek24Progress : Math.round(baseProgress * mult)
+  if (run.characterId === 'CHR-03' && targetTask?.scale === 'Tugas Akhir' && (isTitledFlatOnly || card.id !== 'TEK_24')) {
     effProgress = Math.round(effProgress * 0.95)
   }
   effProgress += extraUnmultipliedBonus
 
   const tekNum = parseInt(card.id.replace('TEK_', ''), 10)
   const isV2 = !Number.isNaN(tekNum) && tekNum >= 39
-  const allowFlatProgressBonuses = card.id !== 'TEK_24' && (!isV2 || baseProgress > 0)
+  const allowFlatProgressBonuses = (isTitledFlatOnly || card.id !== 'TEK_24') && (!isV2 || baseProgress > 0)
 
   if (allowFlatProgressBonuses) {
     if (hasBuff('theZone')) effProgress += 5
@@ -262,7 +292,10 @@ export const calcEffectiveCardStats = (
   card: TechniqueData,
   run?: ActiveRunState | null,
   targetTaskId?: TaskId | null,
-  isFree?: boolean
+  isFree?: boolean,
+  karsaMaskOverride?: KarsaSinId | null,
+  handIndex?: number,
+  skipGluttonyPreview?: boolean
 ): EffectiveCardStats => {
   if (!run) {
     return {
@@ -281,8 +314,10 @@ export const calcEffectiveCardStats = (
     }
   }
 
+  const effectiveRun = run
+
   // 1. Effective Energy
-  const effEnergy = calcEffectiveCardEnergy(card, run, targetTaskId, isFree)
+  let effEnergy = calcEffectiveCardEnergy(card, effectiveRun, targetTaskId, isFree, karsaMaskOverride)
 
   // 2. Target task determination
   const targetTask = run.activeTasks?.find((t) => t.id === targetTaskId) ??
@@ -300,6 +335,7 @@ export const calcEffectiveCardStats = (
 
   const tekNum = parseInt(card.id.replace('TEK_', ''), 10)
   const isV2 = !Number.isNaN(tekNum) && tekNum >= 39
+  const isTitledFlatOnly = run.characterId === 'CHR-14' && (run.senjaTitledFlatOnlyTurns ?? 0) > 0
 
   let effProgress = 0
   let effUnderstanding = 0
@@ -313,14 +349,15 @@ export const calcEffectiveCardStats = (
     let baseJoy = card.joy
     let baseStress = card.stress
 
-    switch (card.id) {
+    if (!isTitledFlatOnly) {
+      switch (card.id) {
       case 'TEK_42': { // Nature Break
         if (checkIsPreviousActionStudy(run)) {
-          baseJoy = 4
-          baseStress = -5
-        } else {
           baseJoy = 3
           baseStress = -3
+        } else {
+          baseJoy = 2
+          baseStress = -2
         }
         break
       }
@@ -336,7 +373,8 @@ export const calcEffectiveCardStats = (
         break
       }
       case 'TEK_46': { // Error Log
-        const poolPercent = Math.min(100, Math.round((curUnderstanding / 120) * 100))
+        const undCap = getCourseUnderstandingCap(run.characterId)
+        const poolPercent = Math.min(100, Math.round((curUnderstanding / undCap) * 100))
         const missingTenPercents = Math.max(0, Math.floor((100 - poolPercent) / 10))
         const lowPoolBonus = Math.min(8, missingTenPercents)
         baseUnd = 4 + lowPoolBonus
@@ -362,7 +400,8 @@ export const calcEffectiveCardStats = (
         break
       }
       case 'TEK_55': { // Desirable Difficulty
-        const poolPercent = Math.min(100, Math.round((curUnderstanding / 120) * 100))
+        const undCap = getCourseUnderstandingCap(run.characterId)
+        const poolPercent = Math.min(100, Math.round((curUnderstanding / undCap) * 100))
         if (poolPercent >= 20 && poolPercent <= 70) {
           baseUnd = 18
         } else if (poolPercent > 70) {
@@ -378,12 +417,13 @@ export const calcEffectiveCardStats = (
           run.recentOfficeHoursCycle !== null &&
           Math.abs(run.cycle - run.recentOfficeHoursCycle) <= 1
         if (hasRecentOfficeHours) {
-          baseUnd = 33
+          baseUnd = 15
           baseProg = Math.round(card.progress * 1.5)
         } else {
-          baseUnd = 22
+          baseUnd = 10
         }
         break
+      }
       }
     }
 
@@ -403,12 +443,13 @@ export const calcEffectiveCardStats = (
     effStress = js.stress
 
     // 6. V1 card-specific deterministic modifications
-    switch (card.id) {
+    if (!isTitledFlatOnly) {
+      switch (card.id) {
       case 'TEK_01': // Pomodoro
         effUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.15))
         break
       case 'TEK_04': // Zeigarnik Effect
-        if (curUnderstanding < 30) effUnderstanding += 20
+        if (curUnderstanding < 30) effUnderstanding += 12
         break
       case 'TEK_05': { // Seinfeld Strategy
         const streakCond = run.activeConditions?.find((c) => c.key === 'seinfeld_streak')
@@ -478,7 +519,7 @@ export const calcEffectiveCardStats = (
         effStress -= 1
         break
       case 'TEK_27': // Action Method Sprint
-        if ((run.stats?.energy ?? 0) >= 8) effProgress += 10
+        if ((run.stats?.energy ?? 0) >= 8) effProgress += 6
         effUnderstanding = 0
         break
       case 'TEK_29': // Flow State Sprint
@@ -488,7 +529,7 @@ export const calcEffectiveCardStats = (
         break
       case 'TEK_30': { // Kanban Focus
         const activeCount = run.activeTasks?.filter((t) => t.status === 'ACTIVE').length ?? 1
-        effProgress += activeCount * 6
+        effProgress += activeCount * 4
         break
       }
       case 'TEK_31': { // 5-Second Rule
@@ -505,26 +546,26 @@ export const calcEffectiveCardStats = (
         }
         break
       }
-      case 'TEK_33': { // Biological Prime Time: Flat 0 Cost, 1x per Chapter Adaptive Circadian Boost
+      case 'TEK_33': { // Biological Prime Time: 0 Cost, 1x per Chapter Adaptive Peak Boost
         if (run.phase === 'Pagi') {
           effJoy = 3
-          effUnderstanding = 10
+          effUnderstanding = 15
           effProgress = 0
           effStress = 0
         } else if (run.phase === 'Siang') {
           effJoy = 0
           effStress = 0
-          effProgress = 10
+          effProgress = 18
           effUnderstanding = 12
         } else if (run.phase === 'Sore') {
-          effJoy = 0
-          effStress = -3
+          effJoy = 2
+          effStress = -4
           effProgress = 0
           effUnderstanding = 0
         } else if (run.phase === 'Malam') {
-          effJoy = -3
-          effStress = -6
-          effProgress = 0
+          effJoy = 2
+          effStress = -7
+          effProgress = 8
           effUnderstanding = 0
         }
         break
@@ -545,6 +586,7 @@ export const calcEffectiveCardStats = (
           effProgress += (nextCount - 1) * 6
         }
         break
+      }
       }
     }
   }
@@ -586,9 +628,9 @@ export const calcEffectiveCardStats = (
     }
   }
 
-  const curStats = run.stats ?? { energy: 5, joy: 5, stress: 0 }
+  const curStats = effectiveRun.stats ?? { energy: 5, joy: 5, stress: 0 }
   const expAdj = applyExpertTechniqueAdjustments(
-    run as ExpertAdjustmentRun,
+    effectiveRun as ExpertAdjustmentRun,
     targetTask,
     {
       energyCost: effEnergy,
@@ -603,6 +645,74 @@ export const calcEffectiveCardStats = (
   effUnderstanding = expAdj.extraUnderstanding
   effJoy = expAdj.nextJoy - curStats.joy
   effStress = expAdj.nextStress - curStats.stress
+
+  // 7b. Karsa Gluttony WYSIWYG 3-card aggregate preview on cards in hand
+  const effectiveMask = run.karsaActiveMask ?? null
+  if (
+    run.characterId === 'CHR-15' &&
+    !skipGluttonyPreview &&
+    effectiveMask === 'gluttony' &&
+    card.isPlayable !== false &&
+    !isFallacyCard(card.id) &&
+    !isSenjaNegativeThoughtCard(card.id) &&
+    !isKarsaSinCard(card.id) &&
+    Array.isArray(run.hand) &&
+    run.hand.length > 1
+  ) {
+    const clickedIdx =
+      handIndex !== undefined && handIndex >= 0 && handIndex < run.hand.length
+        ? handIndex
+        : run.hand.indexOf(card.id)
+    if (clickedIdx >= 0) {
+      const selectedIndices: number[] = [clickedIdx]
+      for (let i = 0; i < run.hand.length && selectedIndices.length < 3; i++) {
+        if (i === clickedIdx) continue
+        const cid = run.hand[i]
+        if (!cid || isFallacyCard(cid) || isSenjaNegativeThoughtCard(cid) || isKarsaSinCard(cid)) continue
+        const cData = (teknikJson as TechniqueData[]).find((t) => t.id === cid)
+        if (!cData || cData.isPlayable === false) continue
+        selectedIndices.push(i)
+      }
+      if (selectedIndices.length > 1) {
+        const snapshots = selectedIndices.map((idx, pos) => {
+          if (pos === 0) {
+            return {
+              energy: effEnergy,
+              joy: effJoy,
+              stress: effStress,
+              understanding: effUnderstanding,
+              progress: effProgress,
+            }
+          }
+          const cid = run.hand[idx]
+          const cData = (teknikJson as TechniqueData[]).find((t) => t.id === cid)!
+          const compStats = calcEffectiveCardStats(
+            cData,
+            effectiveRun,
+            targetTaskId,
+            false,
+            !run.karsaIsInFinale ? (run.karsaHandMasks?.[idx] ?? null) : null,
+            idx,
+            true
+          )
+          return {
+            energy: compStats.energy,
+            joy: compStats.joy,
+            stress: compStats.stress,
+            understanding: compStats.understanding,
+            progress: compStats.progress,
+          }
+        })
+        const agg = resolveKarsaGluttonyAggregate(snapshots, Boolean(run.karsaIsInFinale))
+        effEnergy = agg.energy
+        effJoy = agg.joy
+        effStress = agg.stress
+        effUnderstanding = agg.understanding
+        effProgress = agg.progress
+      }
+    }
+  }
+
   // 8. Calculate status: 'buff' | 'debuff' | 'neutral'
   const energyStatus: StatOutcomeStatus = (() => {
     if (effEnergy > 0 && card.energy <= 0) return 'buff'

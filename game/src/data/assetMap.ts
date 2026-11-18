@@ -138,18 +138,18 @@ export const CHARACTER_ASSETS: Record<
     name: 'Seruni',
     avatar: '/assets/char/avatars/avatar_chr_13_seruni.webp',
     sprite: '/assets/char/sprites/sprite_chr_13_seruni.webp',
-    splash: '/assets/char/splash/splash_question_mark.webp',
-    bg: '/assets/char/bg/bg_chr_01_raden.webp',
-    themeColor: '#71717a',
-    themeBorder: 'border-zinc-400/40',
-    tintBg: 'bg-zinc-200/20',
+    splash: '/assets/char/splash/splash_chr_13_seruni.webp',
+    bg: '/assets/char/bg/bg_chr_13_seruni.webp',
+    themeColor: '#d97706',
+    themeBorder: 'border-amber-500/50',
+    tintBg: 'bg-amber-100/25',
   },
   'CHR-14': {
     name: 'Senja',
     avatar: '/assets/char/avatars/avatar_chr_14_senja.webp',
     sprite: '/assets/char/sprites/sprite_chr_14_senja.webp',
-    splash: '/assets/char/splash/splash_question_mark.webp',
-    bg: '/assets/char/bg/bg_chr_02_nirmala.webp',
+    splash: '/assets/char/splash/splash_chr_14_senja.webp',
+    bg: '/assets/char/bg/bg_chr_14_senja.webp',
     themeColor: '#ea580c',
     themeBorder: 'border-orange-500/40',
     tintBg: 'bg-orange-500/10',
@@ -158,8 +158,8 @@ export const CHARACTER_ASSETS: Record<
     name: 'Karsa',
     avatar: '/assets/char/avatars/avatar_chr_15_karsa.webp',
     sprite: '/assets/char/sprites/sprite_chr_15_karsa.webp',
-    splash: '/assets/char/splash/splash_question_mark.webp',
-    bg: '/assets/char/bg/bg_chr_09_rendra.webp',
+    splash: '/assets/char/splash/splash_chr_15_karsa.webp',
+    bg: '/assets/char/bg/bg_chr_15_karsa.webp',
     themeColor: '#15803d',
     themeBorder: 'border-emerald-700/40',
     tintBg: 'bg-emerald-700/10',
@@ -296,34 +296,56 @@ export const CARD_ASSETS: Record<TechniqueId, string> = {
   TEK_36: '/assets/cards/tek_36_adapt.webp',
   TEK_37: '/assets/cards/tek_37_revival.webp',
   TEK_38: '/assets/cards/tek_38_the_devil_himself.webp',
-  TEK_39: '/assets/cards/illustrations/tek (39).jpg',
-  TEK_40: '/assets/cards/illustrations/tek (40).jpg',
-  TEK_41: '/assets/cards/illustrations/tek (41).jpg',
-  TEK_42: '/assets/cards/illustrations/tek (42).jpg',
-  TEK_43: '/assets/cards/illustrations/tek (43).jpg',
-  TEK_44: '/assets/cards/illustrations/tek (44).jpg',
-  TEK_45: '/assets/cards/illustrations/tek (45).jpg',
-  TEK_46: '/assets/cards/illustrations/tek (46).jpg',
-  TEK_47: '/assets/cards/illustrations/tek (47).jpg',
-  TEK_48: '/assets/cards/illustrations/tek (48).jpg',
-  TEK_49: '/assets/cards/illustrations/tek (49).jpg',
-  TEK_50: '/assets/cards/illustrations/tek (50).jpg',
-  TEK_51: '/assets/cards/illustrations/tek (51).jpg',
-  TEK_52: '/assets/cards/illustrations/tek (52).jpg',
-  TEK_53: '/assets/cards/illustrations/tek (53).jpg',
-  TEK_54: '/assets/cards/illustrations/tek (54).jpg',
-  TEK_55: '/assets/cards/illustrations/tek (55).jpg',
-  TEK_56: '/assets/cards/illustrations/tek (56).jpg',
-  TEK_57: '/assets/cards/illustrations/tek (57).jpg',
-  TEK_58: '/assets/cards/illustrations/tek (58).jpg',
-  TEK_59: '/assets/cards/illustrations/tek (59).jpg',
-  TEK_60: '/assets/cards/illustrations/tek (60).jpg',
-  FAL_01: '/assets/cards/illustrations/fallacy/tek (40).jpg',
-  FAL_02: '/assets/cards/illustrations/fallacy/tek (41).jpg',
-  FAL_03: '/assets/cards/illustrations/fallacy/tek (42).jpg',
-  FAL_04: '/assets/cards/illustrations/fallacy/tek (43).jpg',
-  FAL_05: '/assets/cards/illustrations/fallacy/tek (44).jpg',
+  TEK_39: '/assets/cards/illustrations/tek (39).webp',
+  TEK_40: '/assets/cards/illustrations/tek (40).webp',
+  TEK_41: '/assets/cards/illustrations/tek (41).webp',
+  TEK_42: '/assets/cards/illustrations/tek (42).webp',
+  TEK_43: '/assets/cards/illustrations/tek (43).webp',
+  TEK_44: '/assets/cards/illustrations/tek (44).webp',
+  TEK_45: '/assets/cards/illustrations/tek (45).webp',
+  TEK_46: '/assets/cards/illustrations/tek (46).webp',
+  TEK_47: '/assets/cards/illustrations/tek (47).webp',
+  TEK_48: '/assets/cards/illustrations/tek (48).webp',
+  TEK_49: '/assets/cards/illustrations/tek (49).webp',
+  TEK_50: '/assets/cards/illustrations/tek (50).webp',
+  TEK_51: '/assets/cards/illustrations/tek (51).webp',
+  TEK_52: '/assets/cards/illustrations/tek (52).webp',
+  TEK_53: '/assets/cards/illustrations/tek (53).webp',
+  TEK_54: '/assets/cards/illustrations/tek (54).webp',
+  TEK_55: '/assets/cards/illustrations/tek (55).webp',
+  TEK_56: '/assets/cards/illustrations/tek (56).webp',
+  TEK_57: '/assets/cards/illustrations/tek (57).webp',
+  TEK_58: '/assets/cards/illustrations/tek (58).webp',
+  TEK_59: '/assets/cards/illustrations/tek (59).webp',
+  TEK_60: '/assets/cards/illustrations/tek (60).webp',
+  FAL_01: '/assets/cards/illustrations/fallacy/tek (40).webp',
+  FAL_02: '/assets/cards/illustrations/fallacy/tek (41).webp',
+  FAL_03: '/assets/cards/illustrations/fallacy/tek (42).webp',
+  FAL_04: '/assets/cards/illustrations/fallacy/tek (43).webp',
+  FAL_05: '/assets/cards/illustrations/fallacy/tek (44).webp',
+  NEG_01: '/assets/cards/illustrations/senja_memorabilia.webp',
+  NEG_02: '/assets/cards/illustrations/senja_claustrophobia.webp',
+  NEG_03: '/assets/cards/illustrations/senja_learned_helplessness.webp',
+  NEG_04: '/assets/cards/illustrations/senja_avoidant.webp',
+  NEG_05: '/assets/cards/illustrations/senja_titled.webp',
+  SIN_01: '/assets/cards/illustrations/karsa_mask_wrath.webp',
+  SIN_02: '/assets/cards/illustrations/karsa_mask_pride.webp',
+  SIN_03: '/assets/cards/illustrations/karsa_mask_greed.webp',
+  SIN_04: '/assets/cards/illustrations/karsa_mask_sloth.webp',
+  SIN_05: '/assets/cards/illustrations/karsa_mask_gluttony.webp',
+  SIN_06: '/assets/cards/illustrations/karsa_mask_envy.webp',
+  SIN_07: '/assets/cards/illustrations/karsa_mask_lust.webp',
 }
+
+export const KARSA_MASK_ICONS = {
+  wrath: '/assets/cards/masks/mask_icon_wrath.webp',
+  pride: '/assets/cards/masks/mask_icon_pride.webp',
+  greed: '/assets/cards/masks/mask_icon_greed.webp',
+  sloth: '/assets/cards/masks/mask_icon_sloth.webp',
+  gluttony: '/assets/cards/masks/mask_icon_gluttony.webp',
+  envy: '/assets/cards/masks/mask_icon_envy.webp',
+  lust: '/assets/cards/masks/mask_icon_lust.webp',
+} as const
 
 export function getCharacterAsset(id: CharacterId) {
   return CHARACTER_ASSETS[id] ?? CHARACTER_ASSETS['CHR-01']
@@ -334,7 +356,7 @@ export function getCardAsset(id: TechniqueId): string {
   const match = id.match(/^TEK_(\d+)$/)
   if (match) {
     const num = parseInt(match[1], 10)
-    return `/assets/cards/illustrations/tek (${num}).jpg`
+    return `/assets/cards/illustrations/tek (${num}).webp`
   }
   return '/assets/cards/tek_01_pomodoro.webp'
 }
@@ -348,15 +370,19 @@ export function getEndingAsset(endingId: string) {
 }
 
 export function getCharacterExpressionAsset(charId: CharacterId, expression?: string): string {
-  const normExpr = (expression || 'Biasa').toLowerCase();
+  const normExpr = (expression || 'Biasa').trim().toLowerCase();
   const exprMap: Record<string, string> = {
     biasa: 'biasa',
     normal: 'biasa',
+    tenang: 'biasa',
     senang: 'senang',
     senyum: 'senang',
+    tersenyum: 'senang',
     panik: 'panik',
     lelah: 'lelah',
     fokus: 'fokus',
+    tegas: 'fokus',
+    anggun: 'anggun',
     getir: 'getir',
     tertekan: 'tertekan',
     menangis: 'menangis',
@@ -372,8 +398,58 @@ export function getCharacterExpressionAsset(charId: CharacterId, expression?: st
     pasrah: 'pasrah',
     cemas: 'cemas',
     percaya_diri: 'percaya_diri',
+    'percaya diri': 'percaya_diri',
   };
   let cleanExpr = exprMap[normExpr] ?? 'biasa';
+
+  // Karakter V3 Seruni (CHR-13) memiliki 5 aset ekspresi: anggun, biasa, fokus, percaya_diri, senang
+  if (charId === 'CHR-13') {
+    const seruniValid = ['anggun', 'biasa', 'fokus', 'percaya_diri', 'senang'];
+    if (!seruniValid.includes(cleanExpr)) {
+      if (['hangat', 'bangga'].includes(cleanExpr)) {
+        cleanExpr = 'senang';
+      } else if (['tertekan', 'panik', 'marah', 'sinis', 'cemas'].includes(cleanExpr)) {
+        cleanExpr = 'fokus';
+      } else if (['lelah', 'sedih', 'getir', 'pasrah', 'terpukul', 'menangis'].includes(cleanExpr)) {
+        cleanExpr = 'anggun';
+      } else {
+        cleanExpr = 'biasa';
+      }
+    }
+    return `/assets/char/expressions/chr_13_seruni_${cleanExpr}.webp`;
+  }
+
+  // Karakter V3 Karsa (CHR-15) memiliki 6 aset ekspresi: biasa, fokus, lelah, marah, percaya_diri, senang
+  if (charId === 'CHR-15') {
+    const karsaValid = ['biasa', 'fokus', 'lelah', 'marah', 'percaya_diri', 'senang'];
+    if (!karsaValid.includes(cleanExpr)) {
+      if (['hangat', 'bangga'].includes(cleanExpr)) {
+        cleanExpr = 'senang';
+      } else if (['tertekan', 'panik', 'sinis', 'cemas', 'kaget'].includes(cleanExpr)) {
+        cleanExpr = 'marah';
+      } else if (['getir', 'pasrah', 'sedih', 'terpukul', 'menangis'].includes(cleanExpr)) {
+        cleanExpr = 'lelah';
+      } else {
+        cleanExpr = 'biasa';
+      }
+    }
+    return `/assets/char/expressions/chr_15_karsa_${cleanExpr}.webp`;
+  }
+
+  // Karakter V3 Senja (CHR-14) memiliki 3 aset ekspresi: biasa, datar, lelah
+  if (charId === 'CHR-14') {
+    const senjaValid = ['biasa', 'datar', 'lelah'];
+    if (!senjaValid.includes(cleanExpr)) {
+      if (['tertekan', 'sedih', 'getir', 'pasrah', 'terpukul', 'menangis', 'panik', 'cemas'].includes(cleanExpr)) {
+        cleanExpr = 'lelah';
+      } else if (['fokus', 'sinis', 'marah'].includes(cleanExpr)) {
+        cleanExpr = 'datar';
+      } else {
+        cleanExpr = 'biasa';
+      }
+    }
+    return `/assets/char/expressions/chr_14_senja_${cleanExpr}.webp`;
+  }
 
   // 6 Karakter Legacy (CHR-01 s.d. CHR-06) hanya memiliki 5 aset ekspresi: biasa, fokus, lelah, panik, senang
   const isLegacyChar = ['CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06'].includes(charId);
@@ -437,6 +513,8 @@ export function getCharacterExpressionAsset(charId: CharacterId, expression?: st
     'CHR-10': 'chr_10_rasheed',
     'CHR-11': 'chr_11_nindya',
     'CHR-12': 'chr_12_pia',
+    'CHR-13': 'chr_13_seruni',
+    'CHR-14': 'chr_14_senja',
     'CHR-22': 'chr_07_bhumi',
     'CHR-23': 'chr_10_rasheed',
     'CHR-24': 'chr_11_nindya',
@@ -555,6 +633,9 @@ export function getNpcAsset(speakerName?: string, contextText?: string): string 
     rasheed: '/assets/char/sprites/sprite_chr_10_rasheed.webp',
     nindya: '/assets/char/sprites/sprite_chr_11_nindya.webp',
     pia: '/assets/char/sprites/sprite_chr_12_pia.webp',
+    seruni: '/assets/char/sprites/sprite_chr_13_seruni.webp',
+    senja: '/assets/char/sprites/sprite_chr_14_senja.webp',
+    karsa: '/assets/char/sprites/sprite_chr_15_karsa.webp',
   };
 
   for (const [key, spritePath] of Object.entries(mainCharacterSprites)) {
@@ -606,6 +687,10 @@ export function getNpcAsset(speakerName?: string, contextText?: string): string 
   if (
     name.includes('sarah') ||
     name.includes('maya') ||
+    name.includes('萨拉') ||
+    name.includes('玛雅') ||
+    name.includes('サラ') ||
+    name.includes('マヤ') ||
     name.includes('cewek') ||
     name.includes('mahasiswi') ||
     name.includes('perempuan') ||
@@ -631,3 +716,5 @@ export const PIA_LAB_ASSETS = {
   stampLabApproved: '/assets/cards/stamp_lab_approved.webp',
   tabletopPiaLab: '/assets/bg/tabletop_pia_lab.webp',
 } as const;
+
+export const KARSA_FINALE_TABLETOP_BG = '/assets/bg/tabletop_karsa_finale.webp';

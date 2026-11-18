@@ -2,344 +2,532 @@
 import type { WartaLocaleContent } from './wartaTypes';
 
 export const WARTA_ES_MX: WartaLocaleContent = {
-  "shell": {
-    "buttonLabel": "Novedades",
-    "mastheadBadge": "Notas Oficiales de Desarrollo",
-    "mastheadLine": "Jadwal-In! Notas Claras · Edición V2.5 · Ajuste de Balance, 8 Eventos Nuevos y Contadores",
-    "title": "Notas de Versión",
-    "activeVersionPill": "VERSIÓN 2.5 ACTIVA",
-    "prevPageTitle": "Página Anterior",
-    "nextPageTitle": "Página Siguiente",
-    "closeTitle": "Cerrar Notas",
-    "footerBadge": "NOTA DEV",
-    "closeButton": "Cerrar Notas"
+  shell: {
+    buttonLabel: 'Novedades',
+    title: 'Notas de Versión',
+    versionTag: 'Versión 2.6',
+    prevLabel: 'Anterior',
+    nextLabel: 'Siguiente',
+    pageCounterTemplate: 'Página {current} de {total}',
+    closeTitle: 'Cerrar Notas',
+    closeButton: 'Cerrar Notas',
   },
-  "tabs": [
+  tabs: [
     {
-      "id": "latest",
-      "pageLabel": "P. 01",
-      "label": "Update V2.5",
-      "sub": "Balance y 8 Eventos",
-      "footerTip": "¡Los multiplicadores siguen sin límite! Mira los nuevos chips de cartas bloqueadas arriba y prueba los 8 eventos nuevos."
+      id: 'latest',
+      label: 'Parche V2.6',
+      sub: 'Karsa y 7 Máscaras',
     },
     {
-      "id": "cards",
-      "pageLabel": "P. 02",
-      "label": "Cartas V2.5",
-      "sub": "17 Ajustes de Cartas",
-      "footerTip": "Filtra por Buff, Ajuste o Rework o usa el buscador para ver el antes, después y razón de cada carta."
+      id: 'systems',
+      label: 'Héroes y Reglas',
+      sub: 'Eventos y Ajustes',
     },
     {
-      "id": "app",
-      "pageLabel": "P. 03",
-      "label": "App Jadwal-In",
-      "sub": "app.jadwalin.xyz",
-      "footerTip": "Entra a app.jadwalin.xyz para usar el gestor real de horario y tareas gratis y sin anuncios."
-    }
+      id: 'cards',
+      label: 'Notas de Cartas',
+      sub: 'Nuevas y Ajustadas',
+    },
+    {
+      id: 'app',
+      label: 'App Jadwal-In',
+      sub: 'app.jadwalin.xyz',
+    },
   ],
-  "latest": {
-    "badge": "VERSIÓN ACTUAL · V2.5",
-    "subtitle": "Reajuste Integral de Balance, 8 Eventos de Campus y Contadores de Cartas",
-    "headline": "Gran Parche V2.5: 17 Cartas Ajustadas, 10 Reacciones Parejas y 8 Eventos Nuevos",
-    "summary": "La versión 2.5 equilibra todo el juego sin limitar la emoción de apilar multiplicadores: 17 cartas reajustadas, chips de cuenta regresiva para cartas bloqueadas, 10 reacciones de Pia niveladas en 10,000 partidas simuladas, bandas de nota más suaves con bono >100 y 8 eventos nuevos de campus.",
-    "pillarHeader": "PILARES DEL PARCHE V2.5",
-    "highlights": [
+  latest: {
+    subtitle: 'Lanzamiento Principal V2.6',
+    headline: '¡Llega Karsa con 7 Máscaras y el Acto Finale Performance!',
+    summary:
+      'La versión 2.6 estrena a Karsa, estudiante de Arte Teatral. Equilibra Ello, Superyó y Yo con 7 Máscaras que cambian las reglas en escena—y cierra con el Finale Performance fuera del reloj y sin castigos.',
+    highlightsTitle: '3 Novedades Principales',
+    highlights: [
       {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "Cartas",
-        "badgeBg": "bg-[#DCFCE7]",
-        "badgeText": "text-[#166534]",
-        "badgeBorder": "border-[#86EFAC]",
-        "title": "17 Cartas Ajustadas y Multiplicadores Libres",
-        "desc": "Rule of 85, Ivy Lee, Prime Time, Seinfeld, Feynman, Leitner y Side Hustle niveladas sin poner tope a tus combos."
+        tag: 'Nuevo Personaje',
+        title: 'Karsa · Arte Teatral',
+        desc: 'Incluye 6 materias (23 créditos), 20 tareas únicas y un sistema escénico de Ello, Superyó y Yo.',
       },
       {
-        "categoryKey": "UX",
-        "badgeLabel": "Barra Superior",
-        "badgeBg": "bg-[#DBEAFE]",
-        "badgeText": "text-[#1D4ED8]",
-        "badgeBorder": "border-[#93C5FD]",
-        "title": "Chips de Espera de Cartas",
-        "desc": "Cada carta bloqueada (por Capítulo, ciclo, eco diferido o uso único) muestra su chip con días restantes y desaparece al volver."
+        tag: 'Mecánica Central',
+        title: '7 Máscaras y Finale Performance',
+        desc: 'Llena el contador escénico para abrir turnos extra fuera del reloj normal sin efectos negativos.',
       },
       {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "Personajes",
-        "badgeBg": "bg-[#FEF3C7]",
-        "badgeText": "text-[#B45309]",
-        "badgeBorder": "border-[#FCD34D]",
-        "title": "Mejoras de Personajes y 10 Reacciones Niveladas",
-        "desc": "Bonos para Celyn, Zona de 3 turnos para Sheva, salidas x2 para Raden y las 10 reacciones químicas de Pia igualadas en nivel A."
+        tag: 'Arte y Celular',
+        title: 'Marcos de Máscara y Ajuste Móvil',
+        desc: 'Las cartas con máscara lucen marcos propios conservando su arte original, con mejor espacio táctil en celular.',
       },
-      {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "Eventos",
-        "badgeBg": "bg-[#F3E8FF]",
-        "badgeText": "text-[#6B21A8]",
-        "badgeBorder": "border-[#D8B4FE]",
-        "title": "8 Eventos Nuevos, Condiciones y Descansos",
-        "desc": "Prórroga de plazo (+4 fases), quiz condicional (>=50%), cambio de asesor 50/50 y reajuste de La Zona, Tarde Serena y Carga Mental."
-      }
     ],
-    "changesHeader": "LISTA DETALLADA DE CAMBIOS V2.5:",
-    "filterAllLabel": "Todos",
-    "changes": [
+    detailsTitle: 'Cómo Funcionan las Novedades V2.6',
+    details: [
       {
-        "title": "Contadores de Cartas Bloqueadas Arriba",
-        "categoryKey": "UX",
-        "categoryLabel": "Interfaz",
-        "desc": "Un chip por cada carta en espera con los días restantes (o X permanente), separado de las condiciones."
+        title: 'Las 7 Máscaras de Pecados (Ello, Superyó y Yo)',
+        tag: 'Cartas en Mano',
+        desc: 'Las cartas en mano tienen 21% de probabilidad (35% con detonante activo) de llevar una de las 7 Máscaras. Jugar una carta con máscara da +1 Ello, las cartas limpias dan +1 Superyó y Descanso o Clase da +1 Yo. La máscara activa se queda hasta cambiarla.',
       },
       {
-        "title": "Multiplicadores Sin Límite y 17 Cartas Ajustadas",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Cartas",
-        "desc": "Rule of 85, Ivy Lee, Prime Time, All-Nighter, Ulysses Pact, SQ3R, Feynman, Seinfeld, Leitner y Side Hustle actualizadas manteniendo combos ilimitados."
+        title: 'Acto Especial Finale Performance',
+        tag: 'Fuera del Reloj',
+        desc: 'Cuando el contador escénico se llena, el cambio de día abre turnos de Finale Performance sin gastar días. Elige 1 Máscara sin ninguna desventaja y guarda todo tu Avance y Entendimiento para repartirlos entre tus tareas obligatorias.',
       },
       {
-        "title": "Corrección de Retorno Diferido en Spaced Echo",
-        "categoryKey": "FIX",
-        "categoryLabel": "Corrección",
-        "desc": "Garantiza que las cartas diferidas regresen tras 2 días completos incluso si se salta la Mañana."
+        title: 'Mesa y Galería Más Claras',
+        tag: 'UI y Móvil',
+        desc: 'En la Galería de Cartas, las 7 Máscaras lucen sus ilustraciones completas de animales. Los contadores arriba a la izquierda y el abanico de 5 cartas están ajustados para leerse y tocarse cómodo en celular y laptop.',
       },
-      {
-        "title": "Mejoras para Celyn, Sheva, Raden y Regulares",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Personajes",
-        "desc": "Celyn suma +10% Entendimiento en cartas >=10P y +0.05 GPA en Tesis; Sheva retiene La Zona 3 turnos; Raden duplica salidas; ajustes en Fabian, Nirmala y Divan."
-      },
-      {
-        "title": "10 Reacciones Químicas de Pia Niveladas",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Laboratorio",
-        "desc": "Probado en 10,000 corridas: Le Chatelier recuperable, Hydroxide solo en Mañana, Fractional bloqueando Noche y ajustes en Fischer/Alkaline/Grignard/Ziegler."
-      },
-      {
-        "title": "Bandas de Calificación Suaves y Bono >100",
-        "categoryKey": "UX",
-        "categoryLabel": "Notas",
-        "desc": "División de bandas 26-90 en 6 rangos progresivos más +50 pts de Puntaje Final por cada 10 sobre 100."
-      },
-      {
-        "title": "Reajuste de La Zona, Tarde Serena y Carga Mental",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Condiciones",
-        "desc": "La Zona pide Ánimo >= 7 y Estrés <= 4 (+5 Avance); Tarde Serena tiene pausa de 1 día (-3 Estrés, +4 Noche); Carga Mental > 6 resta -10%/pto (tope -40%, Nindya inmune)."
-      },
-      {
-        "title": "Reajuste de Resultados de Descanso",
-        "categoryKey": "UX",
-        "categoryLabel": "Descanso",
-        "desc": "Siesta Tarde (+3 Energía), Sueño Profundo Noche (+1 Ánimo), Doomscrolling (40% +1 Ánimo, Media) y Mal del Puerco (-10% Avance, Media)."
-      },
-      {
-        "title": "8 Eventos de Campus Nuevos Interactivos",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Eventos",
-        "desc": "Incluye Beca Registrada (-1 Estrés diario), Respetado (+1 Entendimiento/carta), Quiz Sorpresa (>=50%), Prórroga (+4 fases), Webinar y Volado de Asesor 50/50."
-      },
-      {
-        "title": "Corrección de Opción B en 3 Eventos Clásicos",
-        "categoryKey": "FIX",
-        "categoryLabel": "Eventos",
-        "desc": "Se equilibraron las opciones B de Biblioteca, Emergencia Médica y Prácticas Profesionales."
-      }
-    ]
-  },
-  "cards": {
-    "filterPrefix": "Filtrar:",
-    "filterLabels": {
-      "ALL": "Todos",
-      "NEW": "Nuevas",
-      "BUFF": "Mejoras",
-      "ADJUST": "Ajustes",
-      "REWORK": "Rediseño"
-    },
-    "typeBadges": {
-      "NEW": "NUEVA",
-      "BUFF": "MEJORA",
-      "ADJUST": "AJUSTE",
-      "REWORK": "REDISEÑO"
-    },
-    "searchPlaceholder": "Buscar carta (ej. Rule of 85, Ivy Lee)...",
-    "emptyTemplate": "Sin notas de cartas para \"{query}\".",
-    "paramPrefix": "Área:",
-    "notes": [
-      {
-        "name": "Ivy Lee Method",
-        "type": "REWORK",
-        "param": "Costo, Descuento y Objetivo",
-        "before": "0 E · +2 Ánimo · -2 Estrés · -50% E mañana · +10P todo",
-        "after": "-2 E · +1 Ánimo · -1 Estrés · -1 E mañana · +6P a tarea elegida",
-        "reason": "Evita ciclos infinitos gratis y enfoca el bono matutino en tu tarea clave."
-      },
-      {
-        "name": "Biological Prime Time",
-        "type": "REWORK",
-        "param": "Límite por Capítulo y 4 Fases",
-        "before": "0 Energía ilimitado todo el semestre",
-        "after": "1 vez/Capítulo · Rareza Muy Baja · Escalado equilibrado",
-        "reason": "Conserva su versatilidad circadiana evitando abusos diarios de costo cero."
-      },
-      {
-        "name": "All-Nighter Cramming",
-        "type": "ADJUST",
-        "param": "Avance Común y de Tesis",
-        "before": "Común +100 · Tesis (<85%) +40",
-        "after": "Común +70 · Tesis (<85%) +30 (1 vez/semestre)",
-        "reason": "Mantiene su poder de emergencia sin resolver proyectos enormes de un golpe."
-      },
-      {
-        "name": "Ulysses Pact",
-        "type": "ADJUST",
-        "param": "Multiplicador Nocturno",
-        "before": "Todo el Avance Nocturno x2.5",
-        "after": "Todo el Avance Nocturno x2.0 (acumulación sin límite)",
-        "reason": "Conserva combos sin tope mientras nivela el multiplicador base nocturno."
-      },
-      {
-        "name": "Rule of 85",
-        "type": "ADJUST",
-        "param": "Nuevo Nombre y Estadísticas",
-        "before": "Antes The 85% Rule · +25 Avance · +3 Estrés",
-        "after": "Ahora Rule of 85 · +22 Avance · +4 Estrés · 1x/Capítulo",
-        "reason": "Aclara su nombre frente a la regla de entrega al 85% y ajusta su pico."
-      },
-      {
-        "name": "SQ3R Method",
-        "type": "ADJUST",
-        "param": "Rareza y Avance",
-        "before": "Media · +18 Avance base",
-        "after": "Baja · +15 Avance base (+8 Entendimiento intacto)",
-        "reason": "Ajusta aparición y fuerza en sesiones nocturnas."
-      },
-      {
-        "name": "Study Group",
-        "type": "ADJUST",
-        "param": "Ganancias y Riesgo de Plática",
-        "before": "+7 Entend. · +12 Avance · 20%/35% plática",
-        "after": "+6 Entend. · +10 Avance · 25%/40% plática",
-        "reason": "Equilibra el estudio compartido frente a técnicas individuales."
-      },
-      {
-        "name": "Rubber Duck Debugging",
-        "type": "ADJUST",
-        "param": "Costo de Pilas y Estrés",
-        "before": "-4 Pilas · 0 Estrés · Entendimiento x2",
-        "after": "-5 Pilas · +1 Estrés · Entendimiento x2",
-        "reason": "Ajusta el precio por duplicar todo el Entendimiento."
-      },
-      {
-        "name": "Seinfeld Strategy",
-        "type": "BUFF",
-        "param": "Costo, Ánimo y Racha",
-        "before": "-3 Pilas · -2 Ánimo · +2 Estrés",
-        "after": "-2 Pilas · 0 Ánimo · +1 Estrés · +2 Avance desde racha 2",
-        "reason": "Quita el golpe al Ánimo para facilitar rachas diarias constantes."
-      },
-      {
-        "name": "Metode Feynman",
-        "type": "BUFF",
-        "param": "Menor Costo y Bono Sereno",
-        "before": "-6 Pilas",
-        "after": "-5 Pilas · +2 Entendimiento extra si Estrés <= 3",
-        "reason": "Más accesible y premia mantener la calma."
-      },
-      {
-        "name": "Zeigarnik Effect",
-        "type": "BUFF",
-        "param": "Avance Inicial y Estrés",
-        "before": "+10 Avance · +4 Estrés",
-        "after": "+12 Avance · +3 Estrés",
-        "reason": "Mejora el arranque en materias con dominio bajo."
-      },
-      {
-        "name": "Task Chunking",
-        "type": "BUFF",
-        "param": "Costo de Ánimo",
-        "before": "-2 Ánimo al dividir tarea",
-        "after": "-1 Ánimo al dividir tarea",
-        "reason": "Reduce la fricción emocional al partir entregas grandes."
-      },
-      {
-        "name": "Leitner System",
-        "type": "BUFF",
-        "param": "Escala Cajas 1-3",
-        "before": "+8/+13/+18 Entendimiento",
-        "after": "+11/+16/+21 Entendimiento",
-        "reason": "Recompensa mejor la repetición espaciada en todas las cajas."
-      },
-      {
-        "name": "Blurting",
-        "type": "BUFF",
-        "param": "Impacto de Estrés",
-        "before": "+4 Estrés",
-        "after": "+3 Estrés",
-        "reason": "Suaviza la carga mental al repasar activamente."
-      },
-      {
-        "name": "Premortem",
-        "type": "BUFF",
-        "param": "Costo de Ánimo",
-        "before": "-4 Ánimo",
-        "after": "-3 Ánimo",
-        "reason": "Hace más viable esta jugada de Estrés alto."
-      },
-      {
-        "name": "Side Hustle",
-        "type": "REWORK",
-        "param": "Azar y Límite por Capítulo",
-        "before": "Solo resultados buenos + rara nota A- gratis",
-        "after": "Añade leve -1 Ánimo · Quita A- gratis · 1x/Capítulo",
-        "reason": "Elimina atajos raros de calificación y alinea su límite al Capítulo."
-      },
-      {
-        "name": "Spaced Echo",
-        "type": "ADJUST",
-        "param": "Retorno Diferido Confiable",
-        "before": "Podía fallar si se saltaba la Mañana",
-        "after": "Regresa exactamente tras 2 días incluso saltando Mañana",
-        "reason": "Corrige saltos matutinos y se muestra en el contador superior."
-      },
-      {
-        "name": "The 10-Minute Rule, Eat That Frog!, Interleaving, Leitner, Prime Time, Adapt, Revival y The Devil Himself",
-        "type": "ADJUST",
-        "param": "Texto en Carta Física (1 Oración)",
-        "before": "8 cartas base tenían descripciones de 2 oraciones",
-        "after": "Pulidas a una sola oración clara sin fórmulas",
-        "reason": "Mantiene las cartas fáciles de leer al vuelo mientras los detalles quedan en el inspector."
-      }
-    ]
-  },
-  "app": {
-    "leftBadge": "HERRAMIENTA EN LA VIDA REAL",
-    "leftTag": "GRATIS · SIN ANUNCIOS · DATOS LOCALES",
-    "leftHeadline": "¡Lleva tus Hábitos Anti-Procrastinación a la Vida Real con Jadwal-In App!",
-    "leftSummary": "Además del juego, ofrecemos una aplicación web gratuita y sin anuncios que guarda tus datos localmente en tu dispositivo para organizar tus clases y entregas reales.",
-    "features": [
-      {
-        "title": "01 · HORARIO DE CLASES Y ENTREGAS",
-        "badge": "ORDENADO",
-        "desc": "Registra horarios de clase, salones y fechas límite en una vista diaria clara."
-      },
-      {
-        "title": "02 · DIVISIÓN ANTI-PÁNICO DE TAREAS",
-        "badge": "SIN BLOQUEOS",
-        "desc": "Divide tesis o proyectos grandes en pasos pequeños, igual que Task Chunking en el juego."
-      },
-      {
-        "title": "03 · LIGERA, PRIVADA Y ABIERTA A OPINIONES",
-        "badge": "PRIVACIDAD LOCAL",
-        "desc": "Funciona rápido en celular o computadora sin rastreadores ni anuncios, mejorando con tu retroalimentación."
-      }
     ],
-    "rightBadge": "APLICACIÓN OFICIAL",
-    "rightHeadline": "Jadwal-In Web App",
-    "rightSubheadline": "Asistente de Tiempo Estudiantil",
-    "rightQuote": "“Organiza tus clases reales y avanza en tus tareas pesadas a tiempo usando los mismos hábitos.”",
-    "rightTipLabel": "TRANSPARENCIA Y ACCESO",
-    "rightTipText": "100% Gratis · Sin Anuncios · Funciona directo en tu navegador sin instalaciones.",
-    "rightCta": "ABRIR JADWAL-IN WEB APP",
-    "rightUrlLabel": "app.jadwalin.xyz"
-  }
+  },
+  systems: {
+    headline: 'Personajes, Eventos y Reglas del Campus',
+    summary:
+      'Cambios para otros personajes, eventos interactivos, descansos y calificaciones—separados por tema para leer fácil.',
+    filterAllLabel: 'Todos',
+    categoryLabels: {
+      CHARACTER: 'Personajes',
+      EVENT: 'Eventos y Descanso',
+      RULE: 'Reglas y Notas',
+      FIX: 'Correcciones',
+    },
+    items: [
+      {
+        title: 'Personaje Experto: Senja (Cine y TV)',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'Personajes',
+        desc: 'Juega con una Cámara Analógica (5 rollos, 3 espacios de Álbum y el botón Nostalgia en crisis para volver al pasado e iniciar 4 fases de Rumiación). Inmune al Estrés Alto, con Resiliencia, 5 cartas prohibidas y 5 Pensamientos Negativos.',
+      },
+      {
+        title: 'Personaje Experto: Seruni (Música)',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'Personajes',
+        desc: 'Lleva la pasiva Sarasvati y una Partitura de 7 notas Do–Si sin espacios vacíos. Cada nota nueva da +1 Pilas y +1 Ánimo; al llenar la 7ª nota estalla en cadena con notas potenciadas y dos Recitales seguidos.',
+      },
+      {
+        title: 'Mejoras para Celyn, Sheva, Raden y Regulares',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'Personajes',
+        desc: 'Celyn gana +10% Entendimiento en cartas de alto Avance y +0.05 GPA al terminar Tesis. Sheva mantiene La Zona 3 turnos. Raden duplica salidas; Fabian, Nirmala y Divan también fueron ajustados.',
+      },
+      {
+        title: '10 Reacciones Químicas de Pia Niveladas',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'Personajes',
+        desc: 'Probado en 10,000 partidas: las 10 combinaciones de laboratorio de Pia (incluido Le Chatelier recuperable y reglas de Mañana/Noche) rinden parejo en nivel A.',
+      },
+      {
+        title: '8 Eventos de Campus Nuevos',
+        categoryKey: 'EVENT',
+        categoryLabel: 'Eventos y Descanso',
+        desc: 'Nuevos dilemas: Apuntes de Amigo Enfermo, Sin Wi-Fi, Beca (-1 Estrés diario), Junta Caótica, Quiz Sorpresa, Prórroga (+4 fases), Webinar Profesional y Cambio de Asesor.',
+      },
+      {
+        title: 'Balance de Descansos Rápidos',
+        categoryKey: 'EVENT',
+        categoryLabel: 'Eventos y Descanso',
+        desc: 'Siesta en Tarde da +3 Pilas, Sueño Profundo en Noche da +1 Ánimo, Doomscrolling tiene 40% de dar +1 Ánimo y Mal del Puerco resta 10% de Avance.',
+      },
+      {
+        title: 'Ajuste de Opción B en 3 Eventos Clásicos',
+        categoryKey: 'EVENT',
+        categoryLabel: 'Eventos y Descanso',
+        desc: 'Equilibramos la opción B en Guerra de Biblioteca, Alarma Estomacal y Prácticas Profesionales para evitar elecciones siempre gratis.',
+      },
+      {
+        title: 'Cambios a La Zona, Tarde Serena y Carga Mental',
+        categoryKey: 'RULE',
+        categoryLabel: 'Reglas y Notas',
+        desc: 'La Zona pide Ánimo 7 o más y Estrés 4 o menos (+5 Avance). Tarde Serena da -3 Estrés y +4 Avance Nocturno con pausa de 1 día. Carga Mental mayor a 6 resta 10% de Avance por punto (máximo -40%, Nindya inmune).',
+      },
+      {
+        title: 'Rangos de Calificación Suaves y Bono >100',
+        categoryKey: 'RULE',
+        categoryLabel: 'Reglas y Notas',
+        desc: 'Dividimos el rango 26–90 en 6 niveles progresivos y sumamos +50 puntos de Puntaje Final por cada +10 de Entendimiento arriba de 100.',
+      },
+      {
+        title: 'Chips de Espera Arriba y Corrección de Spaced Echo',
+        categoryKey: 'FIX',
+        categoryLabel: 'Correcciones',
+        desc: 'Muestra 1 chip claro por carta bloqueada con los días restantes. Corregimos Spaced Echo para que siempre regrese tras 2 días completos aunque se salte la Mañana.',
+      },
+    ],
+  },
+  cards: {
+    headline: 'Cartas Nuevas y Ajustes de Balance',
+    filterLabels: {
+      ALL: 'Todas',
+      NEW: 'Nuevas',
+      BUFF: 'Mejoradas',
+      ADJUST: 'Ajustadas',
+      REWORK: 'Rediseñadas',
+    },
+    typeBadges: {
+      NEW: 'NUEVA',
+      BUFF: 'MEJORADA',
+      ADJUST: 'AJUSTADA',
+      REWORK: 'REDISEÑO',
+    },
+    searchPlaceholder: 'Buscar carta (ej. Rule of 85, Ivy Lee)...',
+    emptyTemplate: 'No hay notas para "{query}".',
+    beforeLabel: 'Antes',
+    afterLabel: 'Después',
+    notes: [
+      {
+        name: 'Task Chunking',
+        type: 'ADJUST',
+        scope: 'Sube de Nivel: Común → Épica',
+        before: 'Nivel Común · Divide 1 tarea en 3 subtareas',
+        after: 'Nivel Épica · Divide 1 tarea en 3 subtareas',
+        reason: 'Dividir tareas es demasiado influyente para aparecer seguido en Común.',
+      },
+      {
+        name: 'Interleaving Method',
+        type: 'ADJUST',
+        scope: 'Sube de Nivel: Rara → Épica',
+        before: 'Nivel Rara · Bonos crecientes al cambiar de materia (4 fases)',
+        after: 'Nivel Épica · Bonos crecientes al cambiar de materia (4 fases)',
+        reason: 'Su potencial de combo entre materias pertenece al nivel Épica.',
+      },
+      {
+        name: 'Temptation Bundling',
+        type: 'ADJUST',
+        scope: 'Sube de Nivel: Común → Rara',
+        before: 'Nivel Común · +3 Ánimo, -2 Estrés, inmunidad de Ánimo 2 fases',
+        after: 'Nivel Rara · +3 Ánimo, -2 Estrés, inmunidad de Ánimo 2 fases',
+        reason: 'Evita que la inmunidad de Ánimo aparezca con demasiada facilidad.',
+      },
+      {
+        name: 'The Zeigarnik Effect',
+        type: 'ADJUST',
+        scope: 'Carta Común (Libre)',
+        before: '+20 de Entendimiento extra si la materia < 30',
+        after: '+12 de Entendimiento extra si la materia < 30',
+        reason: 'Modera los picos excesivos al inicio del semestre.',
+      },
+      {
+        name: 'Nature Break',
+        type: 'ADJUST',
+        scope: 'Carta Común (Libre)',
+        before: '+1 Energía, +3 Ánimo, -3 Estrés (+4/-5 tras estudiar) + 1 Cambio gratis',
+        after: '+1 Energía, +2 Ánimo, -2 Estrés (+3/-3 tras estudiar) + 1 Cambio gratis',
+        reason: 'Evita que supere a las cartas de recuperación Épicas.',
+      },
+      {
+        name: 'Action Method Sprint',
+        type: 'ADJUST',
+        scope: 'Carta Común (Libre)',
+        before: '+10 de Avance extra con Energía >= 8 (+21 total)',
+        after: '+6 de Avance extra con Energía >= 8 (+17 total)',
+        reason: 'Ajusta su rendimiento al estándar de cartas Comunes.',
+      },
+      {
+        name: 'The 10-Minute Rule',
+        type: 'ADJUST',
+        scope: 'Carta Rara (Libre)',
+        before: '50% (+30 Avance al azar O +25 Entendimiento al azar)',
+        after: '50% (+20 Avance al azar O +18 Entendimiento al azar)',
+        reason: 'Reduce la varianza extrema en una carta de costo -2 Energía.',
+      },
+      {
+        name: 'Sleep Consolidation',
+        type: 'REWORK',
+        scope: 'Carta Maestra (Noche · 1x/Capítulo)',
+        before: '+3 Energía, +1 Ánimo, -3 Estrés · solo limpia Falta de Sueño · Entendimiento matutino 6–18 (mitad si Estrés >= 8)',
+        after: '+5 Energía, +3 Ánimo, -5 Estrés · purifica todas las condiciones negativas · Mente Despejada (+25% Entendimiento y Avance) · 12–24 en la mañana sin penalización',
+        reason: 'Convierte esta Carta Maestra en un reinicio capaz de remontar partidas críticas.',
+      },
+      {
+        name: 'Biological Prime Time',
+        type: 'REWORK',
+        scope: 'Carta Maestra (Libre · 1x/Capítulo)',
+        before: 'Objetivos aleatorios en Mañana/Tarde · Vespertino +4 Energía/-3 Estrés · Noche -3 Ánimo/-6 Estrés',
+        after: 'Mañana (+3 Ánimo, +15 Entendimiento objetivo, +35% por 2 fases) · Tarde (+1 Energía, +18 Avance, +12 Entendimiento) · Vespertino (+6 Energía, +2 Ánimo, -4 Estrés) · Noche (+4 Energía, +2 Ánimo, -7 Estrés, +8 Avance)',
+        reason: 'Hace que el ritmo circadiano sea un soporte de costo 0 con impacto real en cada fase.',
+      },
+      {
+        name: 'Deliberate Practice',
+        type: 'BUFF',
+        scope: 'Carta Maestra (Libre · 1x/Semestre)',
+        before: 'Req. 60% Entendimiento · -8 Energía, -4 Ánimo, +4 Estrés · +22 Entendimiento, +10 Avance',
+        after: 'Req. 50% Entendimiento · -7 Energía, -3 Ánimo, +3 Estrés · +10 Entendimiento, +38 Avance (+57 con Office Hours, Veterana +15% Entendimiento y Avance)',
+        reason: 'La consolida como un remate de élite basado en dominio de la materia.',
+      },
+      {
+        name: 'Kanban Focus',
+        type: 'ADJUST',
+        scope: 'Carta Épica (Libre)',
+        before: '+13 Avance base + (6 × tareas activas) a todas las tareas',
+        after: '+10 Avance base + (4 × tareas activas) a todas las tareas',
+        reason: 'Mantiene fuerte el multitarea sin opacar a las Cartas Maestras.',
+      },
+      {
+        name: 'Mind Mapping',
+        type: 'ADJUST',
+        scope: 'Sube de Nivel: Común → Rara',
+        before: 'Nivel Común · +5 Entendimiento, +12 Avance (+33% Avance 3 fases)',
+        after: 'Nivel Rara · +4 Entendimiento, +10 Avance (+33% Avance 3 fases)',
+        reason: 'Ajusta su rareza de aparición al poder de su multiplicador de 3 fases.',
+      },
+      {
+        name: 'Freewriting Sprint',
+        type: 'ADJUST',
+        scope: 'Sube de Nivel: Común → Rara',
+        before: 'Nivel Común · -4 Energía, +1 Ánimo, -2 Estrés, +14 Avance',
+        after: 'Nivel Rara · -4 Energía, +1 Ánimo, -2 Estrés, +14 Avance',
+        reason: 'Su alta eficiencia de avance y alivio de estrés encaja mejor en nivel Rara.',
+      },
+      {
+        name: 'Mask of Wrath',
+        type: 'NEW',
+        scope: 'Máscara de Karsa (Activa con Estrés en 10)',
+        after: 'Avance doble (+100%) · Estrés doble y +2 costo de Pilas por carta (sin castigo en Finale)',
+        reason: 'Ofrece un empuje de alto riesgo cuando Karsa fuerza resultados bajo máxima presión.',
+      },
+      {
+        name: 'Mask of Pride',
+        type: 'NEW',
+        scope: 'Máscara de Karsa (Activa al entregar tarea)',
+        after: 'Con 1 sola tarea en mesa: +20 Avance, +20 Entendimiento y 15% al cajón · Sin Buscar Ideas, Descanso negativo y >1 tarea suma +3 Estrés',
+        reason: 'Premia el enfoque absoluto en una sola prioridad y castiga tener la mesa llena.',
+      },
+      {
+        name: 'Mask of Greed',
+        type: 'NEW',
+        scope: 'Máscara de Karsa (Activa con Ánimo 8+)',
+        after: 'Mano de 5 cartas y doble Entendimiento · Sin Descanso, sin Buscar Ideas y Pilas fijas en 4',
+        reason: 'Da muchas opciones en mano y dominio de temas a cambio de sacrificar recuperación.',
+      },
+      {
+        name: 'Mask of Sloth',
+        type: 'NEW',
+        scope: 'Máscara de Karsa (Activa con Pilas en 3 o menos)',
+        after: 'Costo de Pilas 0 y doble recuperación al descansar · El Avance ganado baja 60%',
+        reason: 'Funciona como salvavidas cuando falta energía para recuperarse sin quedar atascado.',
+      },
+      {
+        name: 'Mask of Gluttony',
+        type: 'NEW',
+        scope: 'Máscara de Karsa (Activa tras Buscar Ideas)',
+        after: 'Jugar 1 carta activa hasta 3 cartas juntas · Aplican el costo total de Pilas, el Estrés más alto y el peor Ánimo en mano',
+        reason: 'Permite combos de tres jugadas a la vez cobrando el peso combinado de la mano.',
+      },
+      {
+        name: 'Mask of Envy',
+        type: 'NEW',
+        scope: 'Máscara de Karsa (Activa con una tarea en 0%)',
+        after: 'Avance doble (0–25%) y +50% (26–50%) · Baja a la mitad (51–75%) y a 0 arriba de 75%',
+        reason: 'Impulsa arranques rápidos en tareas nuevas y reta a cambiar de máscara antes de cerrar.',
+      },
+      {
+        name: 'Mask of Lust',
+        type: 'NEW',
+        scope: 'Máscara de Karsa (Activa con todas las tareas en mesa)',
+        after: '+25% Avance y +25% Entendimiento (+1 Ánimo por carta) por cada punto de Ánimo · Gasta todas las Pilas restantes a 0 tras jugar',
+        reason: 'Convierte el buen ánimo en un salto enorme de resultados gastando toda la energía.',
+      },
+      {
+        name: 'Memorabilia',
+        type: 'REWORK',
+        scope: 'Pensamiento Negativo de Senja',
+        after: 'Normal: -3 Ánimo y mano bloqueada 2 fases · En Rumiación: marca de Memoria permanente (efecto triple, pero si el Estrés supera el costo de Pilas la carta se quema al usarse)',
+        reason: 'Hace que los recuerdos oscuros se sientan como maldiciones potentes que se consumen tras usarse.',
+      },
+      {
+        name: 'Claustrophobia',
+        type: 'NEW',
+        scope: 'Pensamiento Negativo de Senja',
+        after: 'Normal: solo 1 carta limpia la siguiente fase · En Rumiación: quema al instante todas las cartas de estudio y Falacias en mano',
+        reason: 'Representa la sensación de encierro mientras limpia de forma justa las Falacias en mano.',
+      },
+      {
+        name: 'Learned Helplessness',
+        type: 'NEW',
+        scope: 'Pensamiento Negativo de Senja',
+        after: 'Normal: Pilas fijas en 3 por 2 fases · En Rumiación: 10 Pilas la siguiente fase con 1 carta obligatoria (pelear deja Pilas en 0)',
+        reason: 'Pone a prueba si aceptas la pausa o peleas a costa de vaciar toda tu energía.',
+      },
+      {
+        name: 'Avoidant',
+        type: 'ADJUST',
+        scope: 'Pensamiento Negativo de Senja',
+        after: 'Normal: 0 cartas de estudio la siguiente fase · En Rumiación: devuelve tareas al cajón, +2 Estrés y -20 Avance en hasta 2 tareas normales (sin tocar Tesis)',
+        reason: 'Refuerza el costo de evadir tareas diarias sin castigar injustamente la Tesis.',
+      },
+      {
+        name: 'Titled',
+        type: 'NEW',
+        scope: 'Pensamiento Negativo de Senja',
+        after: 'Normal: apaga efectos especiales de cartas por 2 fases · En Rumiación: aplica 1 de 5 etiquetas negativas permanentes',
+        reason: 'Refleja cómo las etiquetas del pasado pesan cuando Senja cae en rumiación.',
+      },
+      {
+        name: 'Ivy Lee Method',
+        type: 'REWORK',
+        scope: 'Costo de Pilas, Descuento y Objetivo',
+        before: '0 Pilas · +2 Ánimo · -2 Estrés · descuento de 50% al día siguiente · +10 Avance a todas las tareas',
+        after: '2 Pilas · +1 Ánimo · -1 Estrés · -1 Pilas al día siguiente · +6 Avance a 1 tarea elegida',
+        reason: 'Evita ciclos infinitos de costo cero y concentra el bono en tu tarea prioritaria.',
+      },
+      {
+        name: 'Biological Prime Time',
+        type: 'REWORK',
+        scope: 'Límite de Uso y Ritmo Diario',
+        before: '0 Pilas sin límite de usos en todo el semestre',
+        after: '1 uso por Capítulo · Rareza Muy Baja · Fuerza equilibrada en Mañana, Tarde, Vespertino y Noche',
+        reason: 'Evita repetir sin fin una carta gratuita manteniendo su esencia de ritmo circadiano.',
+      },
+      {
+        name: 'All-Nighter Cramming',
+        type: 'ADJUST',
+        scope: 'Tareas Normales y Tesis',
+        before: 'Tarea Normal +100 Avance · Tesis (<85%) +40 Avance',
+        after: 'Tarea Normal +70 Avance · Tesis (<85%) +30 Avance (sigue siendo 1 vez por semestre)',
+        reason: 'Mantiene esta carta de emergencia fuerte sin terminar una tarea entera al instante.',
+      },
+      {
+        name: 'Ulysses Pact',
+        type: 'ADJUST',
+        scope: 'Multiplicador Nocturno',
+        before: 'Todo el Avance de Noche multiplicado por 2.5x (+150%)',
+        after: 'Todo el Avance de Noche multiplicado por 2.0x (+100%) — sigue acumulándose sin tope',
+        reason: 'Alinea el multiplicador base con otras cartas sin limitar combinaciones.',
+      },
+      {
+        name: 'Rule of 85',
+        type: 'ADJUST',
+        scope: 'Nombre y Estadísticas Base',
+        before: 'Llamada The 85% Rule · +25 Avance · +3 Estrés',
+        after: 'Renombrada a Rule of 85 · +22 Avance · +4 Estrés · 1 vez por Capítulo',
+        reason: 'Evita confusiones con la regla de entrega de Tesis al 85% y ajusta su rendimiento.',
+      },
+      {
+        name: 'SQ3R Method',
+        type: 'ADJUST',
+        scope: 'Rareza y Avance Base',
+        before: 'Rareza Media · +18 Avance base',
+        after: 'Rareza Baja · +15 Avance base (+8 Entendimiento sin cambio)',
+        reason: 'Ajusta el poder de esta carta nocturna a su nivel de rareza.',
+      },
+      {
+        name: 'Study Group',
+        type: 'ADJUST',
+        scope: 'Resultado y Probabilidad de Plática',
+        before: '+7 Entendimiento · +12 Avance · Plática 20% / 35%',
+        after: '+6 Entendimiento · +10 Avance · Plática 25% / 40%',
+        reason: 'Equilibra el avance grupal frente a las cartas de estudio individual.',
+      },
+      {
+        name: 'Rubber Duck Debugging',
+        type: 'ADJUST',
+        scope: 'Costo de Pilas y Estrés',
+        before: '4 Pilas · 0 Estrés · Entendimiento doble',
+        after: '5 Pilas · +1 Estrés · Entendimiento doble',
+        reason: 'Añade un costo justo por duplicar el Entendimiento ganado.',
+      },
+      {
+        name: 'Seinfeld Strategy',
+        type: 'BUFF',
+        scope: 'Costo, Ánimo y Racha',
+        before: '3 Pilas · -2 Ánimo · +2 Estrés',
+        after: '2 Pilas · 0 Ánimo · +1 Estrés · Jugarla 2+ veces seguidas suma +2 Avance extra',
+        reason: 'Quita el castigo de Ánimo para que mantener la racha diaria sea cómodo.',
+      },
+      {
+        name: 'Metode Feynman',
+        type: 'BUFF',
+        scope: 'Ahorro de Pilas y Bono de Calma',
+        before: 'Costo de 6 Pilas',
+        after: 'Costo de 5 Pilas · +2 Entendimiento extra al instante si Estrés es 3 o menos',
+        reason: 'La vuelve más accesible y premia estudiar con la mente tranquila.',
+      },
+      {
+        name: 'Zeigarnik Effect',
+        type: 'BUFF',
+        scope: 'Avance y Estrés Inicial',
+        before: '+10 Avance base · +4 Estrés',
+        after: '+12 Avance base · +3 Estrés',
+        reason: 'Ayuda más a romper el bloqueo cuando el Entendimiento de la materia aún es bajo.',
+      },
+      {
+        name: 'Task Chunking',
+        type: 'BUFF',
+        scope: 'Costo de Ánimo',
+        before: '-2 Ánimo al dividir una tarea en 3 partes',
+        after: '-1 Ánimo al dividir una tarea',
+        reason: 'Hace más ligero dividir tareas grandes para jugadores nuevos.',
+      },
+      {
+        name: 'Leitner System',
+        type: 'BUFF',
+        scope: 'Entendimiento Cajas 1–3',
+        before: '+8 Entendimiento base (Cajas 1/2/3: +8, +13, +18)',
+        after: '+9 Entendimiento base (Cajas 1/2/3: +11, +16, +21)',
+        reason: 'Fortalece el repaso espaciado desde las primeras tres cajas.',
+      },
+      {
+        name: 'Blurting',
+        type: 'BUFF',
+        scope: 'Menor Estrés',
+        before: '+4 Estrés',
+        after: '+3 Estrés',
+        reason: 'Alivia la carga mental del repaso rápido de memoria.',
+      },
+      {
+        name: 'Premortem',
+        type: 'BUFF',
+        scope: 'Costo de Ánimo',
+        before: '-4 Ánimo',
+        after: '-3 Ánimo',
+        reason: 'Hace más atractivo usar esta carta de respaldo en momentos de Estrés alto.',
+      },
+      {
+        name: 'Side Hustle',
+        type: 'REWORK',
+        scope: 'Resultados Aleatorios y Límite',
+        before: 'Solo resultados positivos más una rara subida a A-',
+        after: 'Puede salir un leve -1 Ánimo · Se quitó la subida instantánea a A- · 1 vez por Capítulo',
+        reason: 'Elimina picos extremos de suerte y la alinea con otras cartas exclusivas.',
+      },
+      {
+        name: 'Spaced Echo',
+        type: 'ADJUST',
+        scope: 'Puntualidad al Regresar',
+        before: 'Podía fallar al volver si se saltaba la Mañana',
+        after: 'Vuelve garantizado tras 2 días completos aunque se salte la Mañana',
+        reason: 'Mantiene los contadores de espera exactos y visibles arriba.',
+      },
+      {
+        name: 'Limpieza de Texto en Cartas',
+        type: 'ADJUST',
+        scope: '8 Cartas de Técnica (10-Minute Rule, Eat That Frog!, Interleaving, Leitner, Prime Time, Adapt, Revival y The Devil Himself)',
+        before: 'Algunas cartas tenían 2 oraciones largas en el frente',
+        after: 'Simplificadas a 1 oración corta sin fórmulas en la carta física',
+        reason: 'Permite leer rápido de un vistazo dejando los detalles en el panel Inspector.',
+      },
+    ],
+  },
+  app: {
+    headline: 'Lleva el Hábito Anti-Procrastinación a tu Vida Diaria',
+    summary:
+      'Además de este juego, creamos una aplicación web gratuita y sin anuncios que guarda todos tus horarios y tareas directo en tu dispositivo.',
+    features: [
+      {
+        title: 'Calendario de Materias y Clases',
+        desc: 'Organiza tus horarios de clase, salones y fechas de entrega en una vista diaria clara.',
+      },
+      {
+        title: 'Divide Tareas Grandes sin Pánico',
+        desc: 'Parte tu tesis o proyectos pesados en pasos pequeños igual que Task Chunking para no bloquearte.',
+      },
+      {
+        title: 'Ligera y con Privacidad Local',
+        desc: 'Funciona directo en el navegador de tu celular o laptop sin cuentas obligatorias, rastreadores ni anuncios.',
+      },
+    ],
+    cardTitle: 'Jadwal-In Web App',
+    cardSub: 'Organizador Escolar y de Tareas',
+    quote:
+      '“Administra tus clases reales y avanza en tus entregas pesadas con tiempo usando los mismos hábitos del juego.”',
+    transparencyText: '100% Gratis · Sin Anuncios · Abre directo en tu navegador sin instalar nada.',
+    ctaLabel: 'Abrir Aplicación Jadwal-In',
+    urlLabel: 'app.jadwalin.xyz',
+  },
 };

@@ -13,8 +13,11 @@ import { TechniqueCatalogView } from './TechniqueCatalogView';
 import { EndingCatalogView } from './EndingCatalogView';
 import { AchievementGalleryView } from './AchievementGalleryView';
 import { getCardAsset } from '../data/assetMap';
-import { CLOSING_PHASE_REAL_WORLD_ENTRIES, getClosingPhaseCard } from '../data/closingPhaseCards';
+import { CLOSING_PHASE_CARDS, CLOSING_PHASE_REAL_WORLD_ENTRIES, getClosingPhaseCard } from '../data/closingPhaseCards';
 import { FALLACY_REAL_WORLD_ENTRIES, getFallacyCard, isFallacyCard } from '../data/fallacyCards';
+import { SENJA_NEGATIVE_THOUGHT_IDS } from '../data/constants';
+import { getSenjaNegativeThoughtCard, isSenjaNegativeThoughtCard, SENJA_REAL_WORLD_ENTRIES } from '../data/senjaCards';
+import { getKarsaSinCard, KARSA_REAL_WORLD_ENTRIES } from '../data/karsaCards';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
 import eventJson from '../data/event_kampus.json';
 import istirahatJson from '../data/istirahat.json';
@@ -24,7 +27,7 @@ import type { TechniqueData, TechniqueId, RealWorldTechnique, RealWorldCategory,
 import { getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t, localizeTechnique, cleanCardName, tTier, tPhase, tCardCategory } from '../engine/i18n';
+import { t, localizeTechnique, localizeRealWorldTechnique, cleanCardName, tTier, tPhase, tCardCategory, getActiveLocale, type LocaleId } from '../engine/i18n';
 
 export type TabType =
   | 'ALL'
@@ -47,8 +50,11 @@ interface DeckViewerModalProps {
   hand: TechniqueId[];
   discardPile: TechniqueId[];
   exhaustPile: TechniqueId[];
+  characterId?: string;
+  isSenjaRumination?: boolean;
   initialTab?: TabType;
   allowRealWorldCatalog?: boolean;
+  locale?: LocaleId;
 }
 
 export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
@@ -59,8 +65,10 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
   hand,
   discardPile,
   exhaustPile,
+  characterId,
   initialTab = 'ALL',
   allowRealWorldCatalog = false,
+  locale: propLocale,
 }) => {
   const [activeTab, setActiveTab] = useState<TabType>(initialTab);
   const [selectedCardId, setSelectedCardId] = useState<TechniqueId | null>(null);
@@ -70,7 +78,8 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
   const [fullCardViewId, setFullCardViewId] = useState<TechniqueId | null>(null);
 
   const archive = useGameStore((s) => s.archive);
-  const locale = useSettingsStore((s) => s.locale);
+  const storeLocale = useSettingsStore((s) => s.locale);
+  const locale = propLocale ?? (typeof window === 'undefined' ? (getActiveLocale() || storeLocale) : storeLocale);
   const unlockedEndingsCount = (archive?.completedRuns ?? []).length > 0
     ? new Set((archive?.completedRuns ?? []).map((r) => r.endingId)).size
     : 0;
@@ -100,11 +109,13 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
 
   if (!isOpen) return null;
 
-  const allTeknik = teknikJson as TechniqueData[];
+  const allTeknik: TechniqueData[] = [...(teknikJson as TechniqueData[]), ...CLOSING_PHASE_CARDS];
   const allRealWorld: RealWorldTechnique[] = [
     ...(teknikRealitaJson as RealWorldTechnique[]),
     ...FALLACY_REAL_WORLD_ENTRIES,
     ...CLOSING_PHASE_REAL_WORLD_ENTRIES,
+    ...SENJA_REAL_WORLD_ENTRIES,
+    ...KARSA_REAL_WORLD_ENTRIES,
   ];
   const allCampusEvents = eventJson as unknown as CampusEventData[];
   const allRests = istirahatJson as RestData[];
@@ -129,6 +140,11 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
     setSelectedRealWorldCardId(filteredRealWorld[prevIdx].id);
   };
 
+  const ownedDeckCards: TechniqueId[] =
+    characterId === 'CHR-14'
+      ? [...deck, ...SENJA_NEGATIVE_THOUGHT_IDS.filter((id) => !deck.includes(id))]
+      : deck;
+
   const getCardList = (): TechniqueId[] => {
     switch (activeTab) {
       case 'DRAW':
@@ -140,13 +156,13 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
       case 'EXHAUST':
         return exhaustPile;
       default:
-        return deck;
+        return ownedDeckCards;
     }
   };
 
   const currentCards = getCardList();
   const activeDetailCard = selectedCardId
-    ? allTeknik.find((t) => t.id === selectedCardId) ?? getFallacyCard(selectedCardId) ?? getClosingPhaseCard(selectedCardId) ?? null
+    ? allTeknik.find((t) => t.id === selectedCardId) ?? getFallacyCard(selectedCardId) ?? getClosingPhaseCard(selectedCardId) ?? getSenjaNegativeThoughtCard(selectedCardId) ?? getKarsaSinCard(selectedCardId) ?? null
     : null;
 
   const realWorldSelectedCard = selectedRealWorldCardId
@@ -220,18 +236,18 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
           : `Student Hall of Fame (${unlockedAchievementsCount}/158 Unlocked)`;
       default:
         return locale === 'id'
-          ? `Daftar Catatan Belajar (${deck.length} Kartu Aktif)`
+          ? `Daftar Catatan Belajar (${ownedDeckCards.length} Kartu Aktif)`
           : locale === 'zh'
-          ? `研习笔记清单 (${deck.length} 张活动卡)`
+          ? `研习笔记清单 (${ownedDeckCards.length} 张活动卡)`
           : locale === 'ja'
-          ? `学習ノートリスト (${deck.length} 枚の活動中カード)`
+          ? `学習ノートリスト (${ownedDeckCards.length} 枚の活動中カード)`
           : locale === 'es-MX'
-          ? `Lista de Apuntes de Estudio (${deck.length} Cartas Activas)`
-          : `Active Study Notebook (${deck.length} Cards in Play)`;
+          ? `Lista de Apuntes de Estudio (${ownedDeckCards.length} Cartas Activas)`
+          : `Active Study Notebook (${ownedDeckCards.length} Cards in Play)`;
     }
   };
 
-  const showActiveDeckTabs = deck.length > 0;
+  const showActiveDeckTabs = ownedDeckCards.length > 0;
   const isDeckActive = ['ALL', 'DRAW', 'HAND', 'DISCARD', 'EXHAUST'].includes(activeTab);
 
   const bookmarkItems = [
@@ -240,8 +256,8 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
           {
             id: 'ALL' as TabType,
             title: t('deckViewer.tabAll', undefined, locale),
-            subtitle: `${deck.length} ${t('common.deck', undefined, locale)}`,
-            count: deck.length,
+            subtitle: `${ownedDeckCards.length} ${t('common.deck', undefined, locale)}`,
+            count: ownedDeckCards.length,
             isActive: isDeckActive,
             bg: 'bg-[#9A3412]',
             hoverBg: 'hover:bg-[#7C2D12]',
@@ -334,14 +350,14 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
       <div className="relative w-[1240px] max-w-[90%] h-[880px] max-h-[920px] select-none ml-14">
         {/* Outward Colorful Bookmark Tabs & Slide-Out Sidebar (Mencuat Keluar & Keluar ke Samping, Tidak Mengambil Spot di Dalam Kotak) */}
         <aside
-          aria-label="Penanda Buku Kategori"
+          aria-label={t('deckViewer.openBookmark', undefined, locale)}
           className="absolute right-full top-7 -mr-1 z-10 flex flex-col items-end gap-2.5"
         >
           {/* Toggle Handle Bookmark (Bentuk Tab Klem Sekat Pembatas) */}
           <button
             type="button"
             onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-            title={isSidebarCollapsed ? 'Buka Penanda Buku ke Samping' : 'Tutup Penanda Buku'}
+            title={isSidebarCollapsed ? t('deckViewer.openBookmark', undefined, locale) : t('deckViewer.closeBookmark', undefined, locale)}
             style={{
               clipPath: 'polygon(14px 0%, 100% 0%, 100% 100%, 14px 100%, 0% 50%)',
               filter: 'drop-shadow(-3px 3px 0px rgba(36, 23, 17, 0.4))',
@@ -398,7 +414,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                   {/* Brass Eyelet Ring (Mata Ayam / Cincin Keling Kuningan di Ujung Pita) */}
                   <div
                     className="w-4 h-4 rounded-full bg-[#E5C158] border-2 border-[#5C3D24] shadow-inner flex items-center justify-center shrink-0"
-                    title="Cincin Logam Pengikat Pita"
+                    title={t('deckViewer.ribbonRing', undefined, locale)}
                   >
                     <div className="w-1.5 h-1.5 rounded-full bg-[#241711] shadow-xs" />
                   </div>
@@ -502,9 +518,9 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                   {/* Category Filter Chips */}
                   <div className="flex items-center gap-2 overflow-x-auto pb-1 shrink-0">
                     <span className="text-sm font-black text-[#8C6D53] uppercase tracking-wider mr-1">
-                      {locale === 'zh' ? '分类:' : locale === 'ja' ? 'カテゴリー:' : locale === 'es-MX' ? 'Categoría:' : (locale === 'en' || locale === 'en-slang') ? 'Category:' : 'Kategori:'}
+                      {t('deckViewer.categoryLabel', undefined, locale)}
                     </span>
-                    {(['Semua', 'Manajemen Waktu', 'Metode Belajar Kognitif', 'Regulasi Diri & Psikologi', 'Strategi Eksekusi & Fokus'] as const).map((cat) => (
+                    {(['Semua', 'Manajemen Waktu', 'Metode Belajar Kognitif', 'Regulasi Diri & Psikologi', 'Strategi Eksekusi & Fokus', 'Kesehatan & Pemulihan'] as const).map((cat) => (
                       <button
                         key={cat}
                         type="button"
@@ -522,10 +538,13 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
 
                   {/* Real World Cards Grid */}
                   <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-5 gap-4 h-full max-h-[640px] content-start auto-rows-max">
-                    {filteredRealWorld.map((item) => {
+                    {filteredRealWorld.map((rawItem) => {
+                      const item = localizeRealWorldTechnique(rawItem, locale);
                       const cardImg = getCardAsset(item.id);
-                      const fallacyCard = getFallacyCard(item.id);
-                      const cardData = allTeknik.find((t) => t.id === item.id) ?? fallacyCard;
+                      const fallacyCard = getFallacyCard(item.id) ?? getSenjaNegativeThoughtCard(item.id);
+                      const closingCard = getClosingPhaseCard(item.id);
+                      const rawCardData = allTeknik.find((t) => t.id === item.id) ?? fallacyCard ?? closingCard;
+                      const cardData = rawCardData ? localizeTechnique(rawCardData, locale) : undefined;
 
                       return (
                         <div
@@ -540,7 +559,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                                 e.stopPropagation();
                                 setFullCardViewId(item.id);
                               }}
-                              title="Klik untuk memperbesar gambar kartu"
+                              title={t('deckViewer.zoomCardTooltip', undefined, locale)}
                               className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2.5 shadow-xs bg-[#EADBCE] relative border border-[#D4C3A3] cursor-zoom-in group flex items-center justify-center"
                             >
                               {cardData ? (
@@ -565,7 +584,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                             </div>
 
                             <h4 className="font-black text-[#3D2614] text-base leading-snug line-clamp-1 group-hover:text-[#5C3D28] transition-colors">
-                              {item.name}
+                              {cleanCardName(item.name)}
                             </h4>
 
                             <div className="flex items-center gap-1.5 text-xs text-[#6F5643] font-bold mt-1 truncate">
@@ -589,7 +608,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                   {/* Horizontal Sub-Filter Tabs (5 tabs, shrink-0, zero clipping, 1 row) */}
                   <div className="flex items-center gap-2 border-b-2 border-[#EADBCE] pb-3 mb-3 overflow-x-auto shrink-0">
                     {[
-                      { id: 'ALL' as TabType, label: `${t('deckViewer.tabAll', undefined, locale)} (${deck.length})` },
+                      { id: 'ALL' as TabType, label: `${t('deckViewer.tabAll', undefined, locale)} (${ownedDeckCards.length})` },
                       { id: 'DRAW' as TabType, label: `${t('deckViewer.tabDraw', undefined, locale)} (${drawPile.length})` },
                       { id: 'HAND' as TabType, label: `${t('deckViewer.tabHand', undefined, locale)} (${hand.length})` },
                       { id: 'DISCARD' as TabType, label: `${t('deckViewer.tabDiscard', undefined, locale)} (${discardPile.length})` },
@@ -621,14 +640,15 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                     }`}>
                       {currentCards.length === 0 ? (
                         <div className="col-span-full p-12 text-center text-base font-semibold text-[#8C6D53] bg-[#F5EFE6] rounded-2xl border border-[#D4C3A3]">
-                          {locale === 'id' ? 'Belum ada kartu di bagian ini.' : 'No cards in this section yet.'}
+                          {t('deckViewer.emptySection', undefined, locale)}
                         </div>
                       ) : (
                         currentCards.map((cardId, index) => {
-                          const rawCard = allTeknik.find((t) => t.id === cardId) ?? getFallacyCard(cardId) ?? getClosingPhaseCard(cardId);
+                          const rawCard = allTeknik.find((t) => t.id === cardId) ?? getFallacyCard(cardId) ?? getClosingPhaseCard(cardId) ?? getSenjaNegativeThoughtCard(cardId);
                           if (!rawCard) return null;
                           const card = localizeTechnique(rawCard, locale);
-                          const isFallacy = isFallacyCard(card.id);
+                          const isPureFallacy = isFallacyCard(card.id);
+                          const isNegThought = isSenjaNegativeThoughtCard(card.id);
                           const cardImg = getCardAsset(card.id);
                           const isSelected = selectedCardId === card.id;
 
@@ -649,7 +669,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                                   setSelectedCardId(card.id);
                                   setFullCardViewId(card.id);
                                 }}
-                                title="Zoom Card"
+                                title={t('deckViewer.zoomCardTooltip', undefined, locale)}
                                 className="w-full aspect-[3/4] rounded-xl overflow-hidden mb-2.5 shadow-xs bg-[#EADBCE] border border-[#D4C3A3] cursor-zoom-in group relative flex items-center justify-center"
                               >
                                 <div className="pointer-events-none flex items-center justify-center w-full h-full">
@@ -668,16 +688,30 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                               <h4 className="font-black text-[#3D2614] text-base truncate">
                                 {card.name}
                               </h4>
-                              <div className="flex justify-between items-center text-xs font-black mt-2 pt-2 border-t border-[#D4C3A3]/60">
-                                {isFallacy ? (
-                                  <span className="text-[#991B1B] font-black">{locale === 'id' ? 'Pasif di Tangan' : 'Passive in Hand'}</span>
+                              <div className="flex justify-between items-center text-xs font-black mt-2 pt-2 border-t border-[#D4C3A3]/60 gap-1">
+                                {isNegThought ? (
+                                  <span className="text-stone-700 font-black truncate">{t('senja.passiveThoughtSub', undefined, locale)}</span>
+                                ) : isPureFallacy ? (
+                                  <span className="text-[#991B1B] font-black truncate">{t('deckViewer.passiveInHand', undefined, locale)}</span>
                                 ) : (
-                                  <span className="flex items-center gap-1 text-[#1D4ED8]">
+                                  <span className="flex items-center gap-1 text-[#1D4ED8] shrink-0">
                                     <Zap size={13} /> {card.energy} {t('common.energy', undefined, locale)}
                                   </span>
                                 )}
-                                <span className={`text-xs font-black px-2 py-0.5 rounded border ${isFallacy ? 'bg-red-50 text-red-900 border-red-200' : getCardTierBadgeStyle(getCardTier(card.rarity))}`}>
-                                  {isFallacy ? t('cardInspector.fallacyBadge', undefined, locale) : tTier(getCardTier(card.rarity), locale)}
+                                <span
+                                  className={`text-xs font-black px-2 py-0.5 rounded border shrink-0 ${
+                                    isNegThought
+                                      ? 'bg-stone-200 text-stone-900 border-stone-600'
+                                      : isPureFallacy
+                                      ? 'bg-red-50 text-red-900 border-red-200'
+                                      : getCardTierBadgeStyle(getCardTier(card.rarity))
+                                  }`}
+                                >
+                                  {isNegThought
+                                    ? t('senja.negThoughtBadge', undefined, locale)
+                                    : isPureFallacy
+                                    ? t('cardInspector.fallacyBadge', undefined, locale)
+                                    : tTier(getCardTier(card.rarity), locale)}
                                 </span>
                               </div>
                             </div>
@@ -689,12 +723,14 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                     {/* Sidebar Detail Card Info (When Selected or Default) */}
                     {activeDetailCard && (() => {
                       const detailCard = localizeTechnique(activeDetailCard, locale);
+                      const isDetailNeg = isSenjaNegativeThoughtCard(detailCard.id);
+                      const isDetailFallacy = isFallacyCard(detailCard.id);
                       return (
                       <div className="w-80 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-2xl p-5 flex flex-col justify-between overflow-y-auto h-full max-h-[640px] shadow-xs shrink-0">
                         <div className="space-y-3">
                           <div
                             onClick={() => setFullCardViewId(detailCard.id)}
-                            title="Zoom Card"
+                            title={t('deckViewer.zoomCardTooltip', undefined, locale)}
                             className="w-36 aspect-[3/4] mx-auto rounded-xl overflow-hidden shadow-xs border-2 border-[#D4C3A3] cursor-zoom-in group relative hover:border-[#8C6D53] transition-all flex items-center justify-center"
                           >
                             <div className="pointer-events-none flex items-center justify-center w-full h-full">
@@ -705,22 +741,28 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                             </div>
                             <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-white text-xs font-black pointer-events-none">
                               <Maximize2 size={16} />
-                              <span>{locale === 'id' ? 'Perbesar' : 'Zoom'}</span>
+                              <span>{t('catalog.fullZoom', undefined, locale)}</span>
                             </div>
                           </div>
 
                           <div className="text-center">
                             <span className="text-xs font-black text-[#8C6D53] uppercase tracking-wider block">
-                              {isFallacyCard(detailCard.id)
-                                ? (locale === 'id' ? 'Kesesatan Logika (Pasif di Tangan)' : 'Logical Fallacy (Passive)')
-                                : `${locale === 'id' ? 'Syarat Waktu' : 'Time Req'}: ${detailCard.timeRequirement === 'Bebas' ? t('common.all', undefined, locale) : `${t('common.phase', undefined, locale)} ${tPhase(detailCard.timeRequirement, locale)}`}`}
+                              {isDetailNeg
+                                ? t('senja.negThoughtBadge', undefined, locale)
+                                : isDetailFallacy
+                                ? t('deckViewer.fallacyPassive', undefined, locale)
+                                : `${t('catalog.timeReq', undefined, locale)}: ${detailCard.timeRequirement === 'Bebas' ? t('common.all', undefined, locale) : `${t('common.phase', undefined, locale)} ${tPhase(detailCard.timeRequirement, locale)}`}`}
                             </span>
                             <h3 className="font-black text-xl text-[#3D2614] mt-0.5">
                               {cleanCardName(detailCard.name)}
                             </h3>
                           </div>
 
-                          {isFallacyCard(detailCard.id) ? (
+                          {isDetailNeg ? (
+                            <div className="p-3 bg-stone-200 rounded-xl border border-stone-500 text-sm font-bold text-stone-900">
+                              "{detailCard.description}"
+                            </div>
+                          ) : isDetailFallacy ? (
                             <div className="p-3 bg-[#FEF2F2] rounded-xl border border-[#FCA5A5] text-sm font-bold text-[#991B1B]">
                               "{detailCard.description}"
                             </div>
@@ -737,7 +779,13 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                             <div className="p-3.5 bg-[#EFE6D8] border border-[#C5B294] rounded-xl shadow-xs">
                               <div className="flex items-center gap-1.5 text-[#5C3D28] text-xs font-black uppercase mb-1">
                                 <Sparkles size={15} className="text-[#B45309]" />
-                                <span>{isFallacyCard(detailCard.id) ? (locale === 'id' ? 'Dampak Pasif di Tangan' : 'Passive In-Hand Impact') : t('cardInspector.specialEffectTitle', undefined, locale)}</span>
+                                <span>
+                                  {isDetailNeg
+                                    ? t('senja.negThoughtBadge', undefined, locale)
+                                    : isDetailFallacy
+                                    ? t('deckViewer.passiveImpact', undefined, locale)
+                                    : t('cardInspector.specialEffectTitle', undefined, locale)}
+                                </span>
                               </div>
                               <p className="text-sm text-[#3D2614] leading-relaxed font-semibold whitespace-pre-line">
                                 {detailCard.specialEffect}
@@ -751,7 +799,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                         </div>
 
                         <div className="pt-2.5 text-center text-sm text-[#8C6D53] border-t-2 border-[#EADBCE] mt-3 font-semibold">
-                          {locale === 'id' ? 'Klik kartu lain di grid untuk membaca efek lengkapnya.' : 'Click another card in the grid to view its full effects.'}
+                          {t('deckViewer.clickCardHint', undefined, locale)}
                         </div>
                       </div>
                     );})()}
@@ -801,12 +849,12 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
 
               {/* Full FigmaCardView for all cards */}
               {(() => {
-                const zoomCard = allTeknik.find((t) => t.id === fullCardViewId) ?? getFallacyCard(fullCardViewId) ?? getClosingPhaseCard(fullCardViewId);
+                const zoomCard = allTeknik.find((t) => t.id === fullCardViewId) ?? getFallacyCard(fullCardViewId) ?? getClosingPhaseCard(fullCardViewId) ?? getSenjaNegativeThoughtCard(fullCardViewId) ?? getKarsaSinCard(fullCardViewId);
                 if (zoomCard) {
                   return (
                     <div
                       onClick={() => setFullCardViewId(null)}
-                      title={locale === 'id' ? 'Klik kartu untuk menutup' : 'Click card to close'}
+                      title={t('deckViewer.closeEscHint', undefined, locale)}
                       className="cursor-zoom-out select-none flex items-center justify-center"
                     >
                       <FigmaCardView
@@ -821,7 +869,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
                     src={getCardAsset(fullCardViewId)}
                     alt={fullCardViewId}
                     onClick={() => setFullCardViewId(null)}
-                    title={locale === 'id' ? 'Klik gambar untuk menutup' : 'Click image to close'}
+                    title={t('deckViewer.closeEscHint', undefined, locale)}
                     className="h-[780px] max-h-[840px] w-auto aspect-[3/4] object-contain rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.7)] cursor-zoom-out select-none transition-transform hover:scale-[1.01]"
                   />
                 );
@@ -829,7 +877,7 @@ export const DeckViewerModal: React.FC<DeckViewerModalProps> = ({
 
               {/* Minimal Hint Underneath */}
               <span className="mt-3 text-xs font-bold text-white/85 tracking-wide bg-black/60 px-3.5 py-1 rounded-full border border-white/15 shadow-sm">
-                {locale === 'id' ? 'Klik kartu atau tekan ESC untuk menutup' : 'Click card or press ESC to close'}
+                {t('deckViewer.closeEscHint', undefined, locale)}
               </span>
             </motion.div>
           </div>

@@ -18,7 +18,7 @@
     "TEK_04": {
       "name": "The Zeigarnik Effect",
       "description": "Abres la primera página y lees tantito para que a tu cerebro le den ganas de acabarlo todo.",
-      "specialEffect": "Chispa de curiosidad: Si la Comprensión de la materia es menor a 30 pts, otorga de inmediato +20 Puntos de Comprensión."
+      "specialEffect": "Detonante de curiosidad: Si el Entendimiento de esta materia es menor a 30, ganas al instante +12 de Entendimiento extra."
     },
     "TEK_05": {
       "name": "Seinfeld Strategy",
@@ -38,7 +38,7 @@
     "TEK_08": {
       "name": "The 10-Minute Rule",
       "description": "Te sientas a darle solo 10 minutos para quitarte la hueva y luego ya agarras ritmo.",
-      "specialEffect": "Catalizador contra el bajón (Activo si Joy > 3): 50% de probabilidad de dar +30 Avance a una tarea activa o +25 Comprensión."
+      "specialEffect": "Arranque antipereza (Activo si Ánimo > 3): 50% de probabilidad de activar una sorpresa:\n• Opción A: +20 de Avance a 1 tarea activa al azar en tu mesa, O\n• Opción B: +18 de Entendimiento a 1 materia al azar."
     },
     "TEK_09": {
       "name": "Eat That Frog!",
@@ -133,7 +133,7 @@
     "TEK_27": {
       "name": "Action Method Sprint",
       "description": "Conviertes ideas enredadas en una lista de acciones concretas con verbos claros.",
-      "specialEffect": "Ejecución relámpago: Suma +12 de Avance de inmediato sin requerir una comprensión profunda previa."
+      "specialEffect": "Sprint de alta energía: Si tu Energía actual es de al menos 8, obtienes +6 de Avance relámpago (¡+17 en total!)."
     },
     "TEK_28": {
       "name": "Ivy Lee Method",
@@ -148,7 +148,7 @@
     "TEK_30": {
       "name": "Kanban Focus",
       "description": "Mueves tus notas adhesivas de 'Por Hacer' a 'En Proceso' y luego a 'Completado'.",
-      "specialEffect": "Impulso visual Kanban: Cada vez que se completa una tarea activa en esta fase, roba de inmediato 1 carta extra."
+      "specialEffect": "Empuje de tablero Kanban: Otorga Avance adicional a todas las tareas activas en tu mesa igual a 4x el total de tareas activas (1 tarea: +4, 2 tareas: +8, 3 tareas: +12)."
     },
     "TEK_31": {
       "name": "5-Second Rule",
@@ -163,7 +163,7 @@
     "TEK_33": {
       "name": "Biological Prime Time",
       "description": "Haces la tarea más pesada en las horas del día en que tu mente está al tiro y con más pila.",
-      "specialEffect": "Ritmo biológico (1x por Capítulo, 0⚡):\n• Mañana: +3 Ánimo y +10 Entendimiento.\n• Mediodía: +10 Avance y +12 Entendimiento.\n• Tarde: +4 Pilas y -3 Estrés.\n• Noche: -6 Estrés, -3 Ánimo y +4 Pilas."
+      "specialEffect": "Ritmo biológico estudiantil (1x por Capítulo, Costo 0 de Energía):\n• Mañana: +3 Ánimo, +15 Entendimiento (materia objetivo) y Enfoque Óptimo (+35% Entendimiento y Avance por 2 Fases).\n• Tarde: +18 Avance (tarea objetivo), +12 Entendimiento (materia objetivo) y +1 Energía.\n• Vespertino: Recupera +6 Energía, +2 Ánimo y -4 Estrés.\n• Noche: -7 Estrés, +4 Energía, +2 Ánimo y +8 Avance (tarea objetivo)."
     },
     "TEK_34": {
       "name": "Parkinson's Law",
@@ -193,7 +193,7 @@
     "TEK_39": {
       "name": "Sleep Consolidation",
       "description": "Te vas a dormir temprano después de repasar para que tu cerebro guarde todo en la noche.",
-      "specialEffect": "Consolidación nocturna: El aprendizaje madura durante el sueño y se desbloquea con +15 de Comprensión al amanecer."
+      "specialEffect": "Consolidación de Memoria al Dormir (1x por Capítulo):\n• Otorga +5 Energía, +3 Ánimo y -5 Estrés al instante, limpiando todas las condiciones negativas activas.\n• Mente Despejada: Durante todo el día siguiente (4 Fases), la Carga Mental se fija en 1 y todo Entendimiento y Avance sube +25%.\n• Efecto Diferido en la Mañana: Suma Entendimiento a la materia más estudiada hoy (12 + 4 por sesión de estudio, máx. 24) sin penalización por estrés."
     },
     "TEK_40": {
       "name": "Power Nap",
@@ -208,7 +208,7 @@
     "TEK_42": {
       "name": "Nature Break",
       "description": "Sales a dar la vuelta entre los árboles del campus para despejar la vista y respirar aire fresco.",
-      "specialEffect": "Pausa en la naturaleza: Reduce el Estrés en -3 y restaura +2 de Joy sin consumir horas de estudio."
+      "specialEffect": "Restauración Natural de Atención:\n• Otorga al instante +1 Energía, +2 Ánimo y -2 Estrés.\n• Si tu acción anterior fue Estudiar: La calma extra mejora la recuperación a -3 Estrés y +3 Ánimo.\n• Cola de Siguiente Fase: Te da 1 Cambio de Cartas [R] gratis sin gastar tu cuota del ciclo."
     },
     "TEK_43": {
       "name": "Peer Teaching",
@@ -240,7 +240,7 @@
       "description": "Evalúas con sinceridad qué tanto entendiste para no engañarte creyendo que te lo sabes todo.",
       "specialEffect": "Calibración metacognitiva: Evalúa tu propia precisión de aprendizaje; acertar otorga gran cantidad de Joy y +15 Comprensión."
     },
-    "TEK_49": {
+    "TEK_60": {
       "name": "If-Then Plan",
       "description": "Fijas una regla clara: 'Si dan las dos de la tarde, de inmediato me pongo a escribir la tesis'.",
       "specialEffect": "Plan Si-Entonces: Ejecuta automáticamente la bonificación de estudio prometida en cuanto se cumplan las condiciones."
@@ -288,7 +288,7 @@
     "TEK_58": {
       "name": "Deliberate Practice",
       "description": "Te clavas practicando justo la parte que peor se te da hasta que la domines por completo.",
-      "specialEffect": "Práctica deliberada magistral: Práctica avanzada de máximo nivel que aporta +22 de Avance y +18 de Comprensión."
+      "specialEffect": "Práctica Deliberada de Alto Nivel (1x por Semestre):\n• Requisito Estricto: El Entendimiento de la materia seleccionada debe ser al menos del 50%.\n• Otorga +10 Entendimiento, +38 Avance, -7 Energía, -3 Ánimo y +3 Estrés.\n• Sinergia con Office Hours: Si usaste Office Hours en el último Ciclo, los resultados se multiplican x1.5 (+15 Entendimiento y +57 Avance) y ganas Experiencia Veterana (+15% Entendimiento y Avance todo el semestre)."
     },
     "FAL_01": {
       "name": "Ad Hominem",
@@ -324,6 +324,66 @@
       "name": "Me Time",
       "description": "Dedicar tiempo libre personal a jugar tus videojuegos favoritos, ver películas y consentirte en tu cuarto sin presión de entregas.",
       "specialEffect": "Tiempo Personal sin Saltar Ciclos (solo en etapa de cierre):\n• Recupera +4 Pilas, +4 Ánimo, reduce -4 Estrés, limpia 1 estado negativo y otorga +1 Reintento.\n• Avanza 1 fase normal sin saltar días.\n• Se agota permanentemente tras 1 uso."
+    },
+    "NEG_01": {
+      "name": "Memorabilia",
+      "description": "Esos recuerdos en fotos se sienten mucho más cálidos que enfrentar las tareas de hoy.",
+      "specialEffect": "Injugable y no descartable.\n\nEfecto Normal (20%): -3 de Ánimo y congela tu mano actual para volver igual por 2 fases.\n\nPotenciado en Rumiación: Todas las cartas ganan 'Memoria' con multiplicador 3x. Si Estrés <= Costo, Memoria Positiva (3x); si Estrés > Costo, Memoria Maldita (mantiene 3x pero se agota al jugarla)."
+    },
+    "NEG_02": {
+      "name": "Claustrophobia",
+      "description": "Los rollos acumulados y los estantes parecen cerrarse hasta faltarme el aire.",
+      "specialEffect": "Injugable y no descartable.\n\nEfecto Normal (20%): En la próxima fase solo robas 1 carta técnica (libre de Falacias o Pensamientos Negativos).\n\nPotenciado en Rumiación: Tu mano recibe 'Claustrum'. Tras actuar, toda carta en mano (salvo negativas) se agota."
+    },
+    "NEG_03": {
+      "name": "Learned Helplessness",
+      "description": "Por más que organice mi horario, siento que todo igual terminará saliéndose de control.",
+      "specialEffect": "Injugable y no descartable.\n\nEfecto Normal (20%): Pilas fijas en 3 por 2 fases.\n\nPotenciado en Rumiación: Próxima fase Pilas en 10 con 1 carta obligatoria. Si te rebelas con otra acción, tus Pilas caen a 0 después."
+    },
+    "NEG_04": {
+      "name": "Avoidant",
+      "description": "Prefiero cerrar los ojos ante la montaña de tareas antes de que me estalle la cabeza.",
+      "specialEffect": "Injugable y no descartable.\n\nEfecto Normal (20%): No robas cartas técnicas en la próxima fase.\n\nRefuerzo en Rumiación: Hagas lo que hagas este turno, las tareas del escritorio vuelven al cajón, Estrés +2 y hasta 2 tareas normales activas pierden -20 Avance (sin tocar la Tesis ni soltar tareas)."
+    },
+    "NEG_05": {
+      "name": "Titled",
+      "description": "Las etiquetas crueles y los murmullos del pasado siguen resonando en mi cabeza.",
+      "specialEffect": "Injugable y no descartable.\n\nEfecto Normal (20%): Desactiva efectos especiales de cartas por 2 fases (solo valores base).\n\nPotenciado en Rumiación: Otorga 1 Título Negativo permanente (Niño Malo -3 Ent., Feo -1 Ánimo desc., Sucio -1 Pilas desc., Inútil -5 Av., Tonto Carga mín. 6)."
+    },
+    "SIN_01": {
+      "name": "Mask of Wrath",
+      "description": "La furia escénica en bruto se canaliza en energía explosiva para romper tareas estancadas.",
+      "specialEffect": "Máscara Persona exclusiva de Karsa. Beneficio: El Avance se duplica (2x) y Entendimiento +25%. Desventaja: El Estrés sube 2x y las cartas cuestan +2 Pilas. Mayor probabilidad con Estrés en 10."
+    },
+    "SIN_02": {
+      "name": "Mask of Pride",
+      "description": "El orgullo del reflector único exige concentración absoluta sin otra tarea robando escena.",
+      "specialEffect": "Máscara Persona exclusiva de Karsa. Beneficio: Con exactamente 1 tarea en escritorio, +25 Avance, +25 Entendimiento y 20% salpicadura al cajón. Desventaja: Prohíbe Cambiar Cartas (salvo mano bloqueada), Descanso siempre negativo y >1 tarea da +3 Estrés."
+    },
+    "SIN_03": {
+      "name": "Mask of Greed",
+      "description": "La codicia por acaparar cada libreto llena la mano de opciones mientras clava tus energías.",
+      "specialEffect": "Máscara Persona exclusiva de Karsa. Beneficio: Mano de 5 cartas, Entendimiento 2x, +1 Ánimo y -1 Estrés por jugada. Desventaja: Pilas fijas en 4 (cartas >4 no jugables); sin Descanso/Cambio salvo mano bloqueada o Estrés>=8/Ánimo<=2."
+    },
+    "SIN_04": {
+      "name": "Mask of Sloth",
+      "description": "Un paso lento y sin gasto regala un respiro profundo para reponer al actor agotado.",
+      "specialEffect": "Máscara Persona exclusiva de Karsa. Beneficio: Cartas cuestan 0 Pilas (prioridad), -1 Estrés por jugada y Descanso recupera 2x. Desventaja: Todo Avance se reduce -45%."
+    },
+    "SIN_05": {
+      "name": "Mask of Gluttony",
+      "description": "La gula escénica devora hasta tres escenas de golpe antes de que baje el telón.",
+      "specialEffect": "Máscara exclusiva de Karsa. Poder: Jugar 1 carta ejecuta hasta 3 cartas de tu mano a la vez y solo descarta la elegida. Costo: Aplican mayor costo de Pilas, peor Ánimo y mayor Estrés."
+    },
+    "SIN_06": {
+      "name": "Mask of Envy",
+      "description": "El hambre por alcanzar a los demás arde al inicio del guion y se apaga cerca de la meta.",
+      "specialEffect": "Máscara Persona exclusiva de Karsa. Beneficio: Avance 2.2x en 0-25%, 1.6x en 26-50% y +10 Entendimiento en <=50%. Desventaja: Baja a 0.6x en 51-75% y 0.2x arriba de 75%."
+    },
+    "SIN_07": {
+      "name": "Mask of Lust",
+      "description": "El éxtasis del aplauso convierte cada punto de entusiasmo en avance masivo hasta vaciar las Pilas.",
+      "specialEffect": "Máscara Persona exclusiva de Karsa. Beneficio: Cada punto de Ánimo da +25% Avance y Entendimiento, más +1 Ánimo al jugar carta. Desventaja: Drena las Pilas restantes a 0 tras jugar."
     }
   },
   "courses": {
@@ -410,7 +470,25 @@
     "Biokimia Struktur & Kinetika Enzim": "Bioquímica Estructural y Cinética Enzimática",
     "Kimia Anorganik & Struktur Kristal": "Química Inorgánica y Estructuras Cristalinas",
     "Metodologi Riset Kimia & Keselamatan Lab B3": "Metodología de Investigación Química y Seguridad de Lab",
-    "Kegiatan Mahasiswa": "Actividades Estudiantiles"
+    "Kegiatan Mahasiswa": "Actividades Estudiantiles",
+    "Komposisi & Orkestrasi Modern": "Composición Moderna y Orquestación",
+    "Harmoni Lanjut & Kontrapung": "Armonía Avanzada y Contrapunto",
+    "Solmisasi & Pelatihan Pendengaran": "Solfeo y Entrenamiento Auditivo",
+    "Musik Kamar & Ansambel Resital": "Música de Cámara y Ensamble",
+    "Sejarah Musik Klasik & Estetika": "Historia de la Música y Estética",
+    "Manajemen Pertunjukan & Akustik": "Gestión Escénica y Acústica",
+    "Sinematografi & Tata Kamera Analog": "Cinematografía y Cámara Analógica",
+    "Penulisan Skenario & Dramaturgi": "Guionismo y Dramaturgia",
+    "Penyuntingan Film & Tata Suara": "Montaje Fílmico y Diseño Sonoro",
+    "Penyutradaraan Film Fiksi": "Dirección de Cine de Ficción",
+    "Produksi & Manajemen Film Independen": "Producción y Gestión de Cine Independiente",
+    "Sejarah Perfilman Dunia & Estetika": "Historia del Cine Mundial y Estética",
+    "Seni Peran & Method Acting": "Actuación y Method Acting",
+    "Dramaturgi & Analisis Naskah": "Dramaturgia y Análisis de Guion",
+    "Vokal Panggung & Olah Tubuh": "Voz Escénica y Expresión Corporal",
+    "Penyutradaraan Teater Kontemporer": "Dirección de Teatro Contemporáneo",
+    "Sejarah Teater Klasik & Modern": "Historia del Teatro Clásico y Moderno",
+    "Tata Artistik & Manajemen Panggung": "Escenografía y Gestión Escénica"
   },
   "rests": {
     "IST_01": {
@@ -460,6 +538,38 @@
     "IST_12": {
       "name": "Limpieza Impulsiva",
       "description": "Te pones a trapear y ordenar tu cuarto con tal de no hacer la tarea."
+    },
+    "IST_13": {
+      "name": "Trote Ligero por el Campus",
+      "description": "Sales a trotar o andar en bici por las áreas verdes del campus para soltar los músculos."
+    },
+    "IST_14": {
+      "name": "Diario y Autorreflexión",
+      "description": "Escribes lo que traes en la cabeza y ordenas tus prioridades con calma en tu libreta."
+    },
+    "IST_15": {
+      "name": "Preparar un Té Calentito",
+      "description": "Te preparas una taza de té caliente en la cocina y te la tomas con calma antes de volver."
+    },
+    "IST_16": {
+      "name": "Sentarse en el Parque",
+      "description": "Te sientas un rato en una banca del campus a despejar la mente viendo los árboles."
+    },
+    "IST_17": {
+      "name": "Estiramiento Corporal",
+      "description": "Te levantas de la silla un momento para estirar hombros, cuello y espalda entumidos."
+    },
+    "IST_18": {
+      "name": "Plática Breve en el Pasillo",
+      "description": "Te topas con una amistad en el pasillo y echan una platicada rápida de diez minutos."
+    },
+    "IST_19": {
+      "name": "Tomar Aire y Antojito",
+      "description": "Caminas tantito a la entrada del campus por una botana ligera y a ver el movimiento."
+    },
+    "IST_20": {
+      "name": "Ordenar el Escritorio",
+      "description": "Acomodas libros, apuntes sueltos y plumas en tu mesa para sentir la mente más despejada."
     }
   },
   "characters": {
@@ -789,33 +899,54 @@
     },
     "CHR-13": {
       "name": "Seruni",
-      "major": "Lic. en Música",
+      "major": "Lic. en Música y Composición",
       "faculty": "Facultad de Artes Escénicas",
       "traitName": "Magical Melody",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "Una talentosa estudiante de música que percibe cada estudio como una partitura melódica."
+      "positiveTrait": "Pasiva Sarasvati y Partitura de 7 Notas: +1 carga Sarasvati por nota y +3 al detonar (10/ciclo; bono permanente de Entendimiento y Avance según Estrés). ~60% cartas traen notas activas, notas únicas +1 Pilas/+1 Ánimo y la 7.ª detona 7→1 hasta 7x!",
+      "negativeTrait": "Fatiga Post-Concierto (1 día completo: -1 carta en mano y descanso máx. +1 Pilas), Adrenalina (-4 Pilas, +2 Estrés) y Pánico Escénico en Estrés 10.",
+      "finalProjectSpawn": "Recital Inicial (Días 5-12, 100 Ent / 100 Avance) y Concierto de Graduación (Días 13-16, 250 Ent total [+150 extra = 100% Nota A], 120 Avance + 1x Explosión).",
+      "description": "Estudiante talentosa de Música que convierte cada sesión de estudio en partituras vivas rumbo a dos grandes recitales.",
+      "extendedLore": "Seruni es una estudiante de Música cálida y expresiva que escucha cada esfuerzo académico como notas sobre un pentagrama. Este semestre le exige superar dos hitos encadenados en su materia estrella: entregar su Recital Inicial antes de terminar el Día 12 y luego brillar en su Concierto de Graduación.",
+      "skillName": "Magical Melody",
+      "summary": "~60% de cartas traen notas Do–Si 100% activas. Cada nota da +1 carga de Sarasvati y +3 al activar (10 por ciclo), potenciando Entendimiento y Avance permanentemente según tu Estrés! La 7.ª nota detona 7→1 al instante.",
+      "coreMechanicDesc": "Pasiva Sarasvati: +1 carga por nota y +3 al detonar partitura (10 por ciclo), dando +1 Entendimiento y +1 Avance por carga (100% en Estrés 0–3, 75% en 4–6, 50% en 7–9, 25% en 10). La 7.ª nota detona todas 7→1 al instante (Do +14, Re +2, Mi -2, Fa 25%, Sol +16, La +3, Si improv) con hasta 7x resonancia!",
+      "advantageDesc": "Sarasvati escala permanentemente tus cartas si mantienes el Estrés bajo. Cero notas vacías, +1 Pilas y +1 Ánimo por nota nueva única, y explosión instantánea al llenar la 7.ª ranura.",
+      "challengeDesc": "No todas las cartas en mano traen nota (~60% de probabilidad), así que planea el orden. Tras detonar la 7.ª nota pierdes -4 Pilas/+2 Estrés y activas 1 día de Fatiga (-1 carta, descanso tope +1 Pilas). Estrés 10 bloquea notas. ¡Termina el Recital Inicial antes del Día 12 Noche!",
+      "studentAdvice": "Junta notas repetidas para picos de 7x o busca las 7 distintas para Escala Perfecta. Guarda Pilas antes de jugar la 7.ª nota y prioriza el Recital Inicial antes del Día 12."
     },
     "CHR-14": {
       "name": "Senja",
-      "major": "Lic. en Cine y Televisión",
-      "faculty": "Facultad de Comunicación",
-      "traitName": "La Nostalgia",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "Una encantadora estudiante de cine que guarda momentos de estudio en álbumes nostálgicos."
+      "major": "Cine y Televisión",
+      "faculty": "Facultad de Comunicación (FIKOM)",
+      "traitName": "Memoire",
+      "positiveTrait": "Cámara Analógica (5 rollos, Álbum de 3 fotos, botón luminoso NOSTALGIA en crisis—Estrés 10 x2, Ánimo 0 x2, o Estrés 10 y Ánimo 0 a la vez—para viajar al pasado + 4 fases de Rumiación), Inmunidad total al Estrés Alto, Resiliencia (+1% Avance / +0.5% Ent. por fase, máx. +80%) e Iceberg (+2 FIJOS por carta agotada).",
+      "negativeTrait": "4 pasivas de vulnerabilidad al Estrés, Regla del 85% bloqueada, 5 cartas prohibidas y 5 cartas de Pensamiento Negativo.",
+      "finalProjectSpawn": "Cortometraje de Tesis 16mm (Día 3 Mañana, Fecha Límite Día 16 Noche, 300 Entendimiento / 250 Avance).",
+      "description": "Un estudiante solitario de Cine que guarda el tiempo en su cámara analógica y rebobina recuerdos entre destellos cuando la presión lo abruma.",
+      "extendedLore": "Senja recorre los pasillos vacíos abrazando una vieja cámara con 5 rollos de película. Cuando llega una crisis (Estrés 10 por 2 fases, Ánimo 0 por 2 fases o Estrés 10 y Ánimo 0 juntos), un destello de luz lo devuelve a una foto guardada en su álbum, manteniendo el avance de tareas pero desatando 4 fases de Rumiación.",
+      "skillName": "Memoire",
+      "summary": "Cámara Analógica (5 rollos, 3 espacios, FOTOGRAFIAR gratis, NOSTALGIA luminosa + Rumiación 4 fases), inmunidad a penalizaciones por Estrés Alto, Resiliencia (+1% Av. / +0.5% Ent., máx. +80%), Iceberg (+2 FIJOS por Agotada), 85% bloqueado, 5 cartas vetadas y 5 Pensamientos Negativos.",
+      "coreMechanicDesc": "Pulsa FOTOGRAFIAR gratis para guardar tu fase, mano y estadísticas en el Álbum de 3 espacios (fotografiar con 3/3 quema un rollo). Con al menos 1 foto y una crisis activa (Estrés 10 x2 fases, Ánimo 0 x2 fases, o Estrés 10 y Ánimo 0 a la vez), NOSTALGIA brilla: elige una foto para regresar sin perder tareas ni entendimiento e inicia Rumiación (mano de 5, cartas usadas se agotan y aparece 1 Pensamiento Negativo único).",
+      "advantageDesc": "100% inmune a caídas de eficiencia o tope de calificación por Estrés Alto. Combina viajes de Resiliencia y cartas en Agotadas para escalar Iceberg frente a la tesis masiva de 300 Entendimiento / 250 Avance.",
+      "challengeDesc": "Cuatro pasivas elevan rápido tu Estrés (noche con Ánimo <= 4, tarde/noche +1 estrés, -1 alivio en cartas, 3 tareas en mesa). Regla del 85% bloqueada, 5 técnicas vetadas y 5 Pensamientos Negativos severos.",
+      "studentAdvice": "Captura fotos en momentos buenos antes de llenar el Álbum. Limita el escritorio a 2 tareas activas y convierte las cartas agotadas de Rumiación en combustible de Iceberg."
     },
     "CHR-15": {
       "name": "Karsa",
-      "major": "Lic. en Artes Teatrales",
-      "faculty": "Facultad de Humanidades",
+      "major": "Lic. en Arte Teatral",
+      "faculty": "Facultad de Humanidades (FIB)",
       "traitName": "Seven Deadly Sins",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "Un fornido y carismático actor de teatro que explora el alma humana mediante siete máscaras dramáticas."
+      "positiveTrait": "Usa 7 Máscaras de Pecados con efectos extremos (Avance/Entendimiento 2x, 6 cartas, hasta 3 cartas juntas) y desbloquea el Finale Performance sin castigos.",
+      "negativeTrait": "Cada máscara conlleva un costo severo (Estrés 2x, Pilas fijas en 4, Avance -45% o Pilas a 0) hasta cambiarla o llegar al Finale.",
+      "finalProjectSpawn": "Día 7 (Pagi) · Puesta en Escena del Gran Monólogo (150 Avance, 100 Entendimiento).",
+      "description": "Un carismático actor de teatro con gran presencia escénica que explora la naturaleza humana con siete máscaras dramáticas.",
+      "extendedLore": "Karsa es estudiante de Arte Teatral famoso por su Method Acting extremo: adopta siete máscaras emocionales para habitar los impulsos más intensos del ser humano en escena. Detrás de su risa sonora y porte escénico, el Ello, el Superyó y el Yo libran una lucha constante cada día.",
+      "skillName": "Seven Deadly Sins",
+      "summary": "Las cartas pueden portar 1 de 7 Máscaras de Pecados que alteran las reglas; acumular Ello, Superyó y Yo desata el Finale Performance libre de penalizaciones.",
+      "coreMechanicDesc": "Cada carta en mano tiene 21% de probabilidad (35% con su disparador activo) de portar una de las 7 Máscaras. Los efectos de máscara tienen prioridad absoluta y duran hasta ser reemplazados. Cartas con máscara dan +1 Ello, cartas normales +1 Superyó y Descanso/Clase +1 Yo. Al llegar a 15 en el Contador FP (Superyó + Ello - Yo) entras al Finale Performance: elige 1 máscara sin penalizaciones para 7 jugadas fuera del reloj y carga la Barra para detonar en todas las tareas obligatorias.",
+      "advantageDesc": "Cada máscara desata un pico extremo: 2x Avance y +25% Entendimiento (Wrath), 2.2x al inicio (Envy), 6 cartas y costo máx. 4 Pilas (Greed), costo 0 y -1 Estrés (Sloth), combos de 3 cartas (Gluttony) o +25%/Ánimo y +1 Ánimo (Lust), y el Finale borra todo castigo.",
+      "challengeDesc": "Fuera del Finale exigen control: 2x Estrés y +2 Pilas (Wrath), sin Cambio ni >1 tarea en mesa (Pride), sin Descanso y Pilas en 4 (Greed), -45% Avance (Sloth), Pilas a 0 (Lust) o avance lento >75% (Envy). Si no hay cartas jugables se desbloquea el rescate.",
+      "studentAdvice": "Adapta tu máscara al momento: acelera al inicio con Envy/Wrath, recupérate barato con Sloth, aísla 1 tarea con Pride y dosifica tu Yo para activar Finale en el momento decisivo."
     }
   },
   "tasks": {
@@ -2210,6 +2341,152 @@
     },
     "TSK-2409": {
       "name": "Tesis y Maqueta: Revitalización Urbana 1:100"
+    },
+    "TSK-1301": "Dictado Melódico y Reconocimiento de Intervalos",
+    "TSK-1302": "Práctica de Lectura a Primera Vista",
+    "TSK-1303": "Transcripción de Solo Pop-Clásico",
+    "TSK-1304": "Bocetos de Motivos y Cadencias",
+    "TSK-1305": "Análisis de Progresiones a Cuatro Voces",
+    "TSK-1306": "Estudio de Compás Compuesto y Síncopa",
+    "TSK-1307": "Arreglo Miniatura para Cuarteto de Cuerdas",
+    "TSK-1308": "Notación de Partitura Orquestal de Cámara",
+    "TSK-1309": "Evaluación Auditiva de Escalas Modales",
+    "TSK-1310": "Sincronización de Tempo en Ensamble de Vientos",
+    "TSK-1311": "Ensayo General de Repertorio Intermedio",
+    "TSK-1312": "Fuga Barroca a Tres Voces",
+    "TSK-1313": "Anotaciones de Dinámica y Articulación Escénica",
+    "TSK-1314": "Entonación Polifónica A Cappella",
+    "TSK-1315": "Estudio de Timbre y Color en Maderas",
+    "TSK-1316": "Simulación de Dirección y Entradas",
+    "TSK-1317": "Orquestación Completa de Obertura Inicial",
+    "TSK-1318": "Modulación Cromática y Rearmonización Jazz",
+    "TSK-1319": "Proyecto de Composición Musical (Recital Inicial)",
+    "TSK-1320": "Recital de Graduación Musical",
+    "TSK-1401": "Prueba de Exposición 35mm Blanco y Negro",
+    "TSK-1402": "Bocetos de Storyboard de Apertura",
+    "TSK-1403": "Logline y Premisa de Tres Actos",
+    "TSK-1404": "Sincronización de Foley y Ambiente",
+    "TSK-1405": "Calibración de Lentes Prime y Profundidad",
+    "TSK-1406": "Blocking de Cámara y Líneas de Mirada",
+    "TSK-1407": "Análisis de Subtexto en Diálogo",
+    "TSK-1408": "Montaje Rítmico de J-Cut y L-Cut",
+    "TSK-1409": "Prueba de Exposición 35mm Blanco y Negro",
+    "TSK-1410": "Bocetos de Storyboard de Apertura (Revisión)",
+    "TSK-1411": "Borrador de Guion del Segundo Acto",
+    "TSK-1412": "Sincronización de Foley y Ambiente",
+    "TSK-1413": "Revelado de Negativos en Cuarto Oscuro",
+    "TSK-1414": "Shot List y Plano de Escena Clímax",
+    "TSK-1415": "Análisis de Subtexto en Diálogo",
+    "TSK-1416": "Mezcla de Diálogo y Música de Fondo",
+    "TSK-1417": "Calibración de Lentes Prime y Profundidad (Revisión)",
+    "TSK-1418": "Blocking de Cámara y Líneas de Mirada",
+    "TSK-1419": "Borrador de Guion del Segundo Acto (Revisión)",
+    "TSK-1420": "Montaje Rítmico de J-Cut y L-Cut (Improvisación)",
+    "TSK-1421": "Revelado de Negativos en Cuarto Oscuro",
+    "TSK-1422": "Revisión de Primer Corte con Asesor",
+    "TSK-1423": "Borrador de Guion del Segundo Acto",
+    "TSK-1424": "Mezcla de Diálogo y Música de Fondo (Revisión)",
+    "TSK-1425": "Archivo de Hoja de Contactos y Curaduría",
+    "TSK-1426": "Corto de Tesis 16mm: Memoria del Ocaso",
+    "TSK-1501": {
+      "title": "Diario de Observación Emocional y Gestual",
+      "name": "Diario de Observación Emocional y Gestual",
+      "course": "Actuación y Method Acting"
+    },
+    "TSK-1502": {
+      "title": "Mapa de Conflictos del Primer Acto",
+      "name": "Mapa de Conflictos del Primer Acto",
+      "course": "Dramaturgia y Análisis de Guion"
+    },
+    "TSK-1503": {
+      "title": "Práctica de Respiración Diafragmática y Resonancia",
+      "name": "Práctica de Respiración Diafragmática y Resonancia",
+      "course": "Voz Escénica y Expresión Corporal"
+    },
+    "TSK-1504": {
+      "title": "Boceto de Trazo Escénico Tres Cuartos",
+      "name": "Boceto de Trazo Escénico Tres Cuartos",
+      "course": "Dirección de Teatro Contemporáneo"
+    },
+    "TSK-1505": {
+      "title": "Estudio de Memoria Afectiva: Escena de Confrontación",
+      "name": "Estudio de Memoria Afectiva: Escena de Confrontación",
+      "course": "Actuación y Method Acting"
+    },
+    "TSK-1506": {
+      "title": "Disección del Subtexto Antagonista",
+      "name": "Disección del Subtexto Antagonista",
+      "course": "Dramaturgia y Análisis de Guion"
+    },
+    "TSK-1507": {
+      "title": "Coreografía de Expresión con Máscara y Postura",
+      "name": "Coreografía de Expresión con Máscara y Postura",
+      "course": "Voz Escénica y Expresión Corporal"
+    },
+    "TSK-1508": {
+      "title": "Diseño de Iluminación y Foco Escénico",
+      "name": "Diseño de Iluminación y Foco Escénico",
+      "course": "Dirección de Teatro Contemporáneo"
+    },
+    "TSK-1509": {
+      "title": "Improvisación de Siete Temperamentos Opuestos",
+      "name": "Improvisación de Siete Temperamentos Opuestos",
+      "course": "Actuación y Method Acting"
+    },
+    "TSK-1510": {
+      "title": "Adaptación Moderna de Monólogo Trágico",
+      "name": "Adaptación Moderna de Monólogo Trágico",
+      "course": "Dramaturgia y Análisis de Guion"
+    },
+    "TSK-1511": {
+      "title": "Articulación Rápida de Guion Absurdo",
+      "name": "Articulación Rápida de Guion Absurdo",
+      "course": "Voz Escénica y Expresión Corporal"
+    },
+    "TSK-1512": {
+      "title": "Notas de Dirección sobre Ritmo y Tensión",
+      "name": "Notas de Dirección sobre Ritmo y Tensión",
+      "course": "Dirección de Teatro Contemporáneo"
+    },
+    "TSK-1513": {
+      "title": "Ensayo de Dominio Escénico sin Utilería",
+      "name": "Ensayo de Dominio Escénico sin Utilería",
+      "course": "Actuación y Method Acting"
+    },
+    "TSK-1514": {
+      "title": "Resistencia de Monólogo de 20 Minutos",
+      "name": "Resistencia de Monólogo de 20 Minutos",
+      "course": "Voz Escénica y Expresión Corporal"
+    },
+    "TSK-1515": {
+      "title": "Revisión Final de Guion Clímax en Tres Capas",
+      "name": "Revisión Final de Guion Clímax en Tres Capas",
+      "course": "Dramaturgia y Análisis de Guion"
+    },
+    "TSK-1516": {
+      "title": "Evaluación de Puesta en Escena y Mirada del Público",
+      "name": "Evaluación de Puesta en Escena y Mirada del Público",
+      "course": "Dirección de Teatro Contemporáneo"
+    },
+    "TSK-1517": {
+      "title": "Calibración de Susurro y Proyección Vocal en Auditorio",
+      "name": "Calibración de Susurro y Proyección Vocal en Auditorio",
+      "course": "Voz Escénica y Expresión Corporal"
+    },
+    "TSK-1518": {
+      "title": "Ensayo de Persona: Entre el Actor y el Yo",
+      "name": "Ensayo de Persona: Entre el Actor y el Yo",
+      "course": "Dramaturgia y Análisis de Guion"
+    },
+    "TSK-1519": {
+      "title": "Simulacro de Ensayo General en Auditorio",
+      "name": "Simulacro de Ensayo General en Auditorio",
+      "course": "Dirección de Teatro Contemporáneo"
+    },
+    "TSK-1520": {
+      "title": "Puesta en Escena del Gran Monólogo",
+      "name": "Puesta en Escena del Gran Monólogo",
+      "course": "Actuación y Method Acting"
     }
   },
   "events": {
@@ -2376,52 +2653,52 @@
   },
   "endings": {
     "END_01": {
-      "title": "El Graduado de Oro (Cum Laude con Honores)",
+      "title": "Ser el Mejor Graduado",
       "description": "El día de la graduación tu nombre resuena con honores Cum Laude entre aplausos de toda la banda. Subes al estrado con calificaciones impecables, una sonrisa sincera, cuerpo sano y tus mejores compas festejando en las gradas.",
       "conditionDescription": "\"Demostraste que llegar a la cima académica no tiene que costarte la cordura.\""
     },
     "END_02": {
-      "title": "La Victoria Hueca (Triunfador Vacío)",
+      "title": "La Graduación Tan Esperada",
       "description": "El diploma de honor está en tus manos temblorosas, pero tu mirada está clavada en el suelo del auditorio. Tu cuerpo tiembla por meses de desvelo y te das cuenta de que olvidaste cómo reír con ganas.",
       "conditionDescription": "\"Conquistaste la cima, pero pagaste el precio con la mitad de tu alma.\""
     },
     "END_03": {
-      "title": "El Camino Equilibrado (Buena Vida y Buenas Notas)",
+      "title": "Alcanzar la Libertad",
       "description": "Calificaciones chidas y vida en paz. La noche de la defensa celebraron comiendo maruchan hasta la madrugada en los cuartos, riéndose de cómo se apoyaron en las buenas y en las malas.",
       "conditionDescription": "\"No se trata de ser perfecto, sino de salir adelante con el corazón entero.\""
     },
     "END_04": {
-      "title": "El Sobreviviente Pragmático (Pisar en Firme)",
+      "title": "Una Graduación Sencilla",
       "description": "Un título es un título. Nunca buscaste ser el consentido de los profes; para ti lo importante era cumplir sin arruinarte la existencia. Sales tranquilito por las puertas de la facultad.",
       "conditionDescription": "\"La vida real no sólo pide números en un papel, premia tu aguante para levantarte tras la tormenta.\""
     },
     "END_05": {
-      "title": "Salvada al Último Minuto (La Jugada del 85%)",
+      "title": "Al Borde del Precipicio",
       "description": "El reloj marcaba las 23:59 cuando le diste clic a enviar con el corazón en la garganta. La tesis no estaba perfecta, pero tu valor de aceptar el compromiso salvó tu carrera.",
       "conditionDescription": "\"El perfeccionismo te mata el tiempo, pero la audacia de soltar a tiempo te salva la vida.\""
     },
     "END_06": {
-      "title": "Apenas Pasaste (De Panzazo)",
+      "title": "El Invencible",
       "description": "Tus calificaciones quedaron rayando la línea de flotación del reglamento. Fue un semestre de ojeras y sustos, pero una cosa es segura: no te rajaste hasta escribir la última línea.",
       "conditionDescription": "\"Pasar de panzazo sigue siendo pasar. Arranca el próximo ciclo con un ritmo más sabio.\""
     },
     "END_07": {
-      "title": "Tronado Total (Colapso por Estrés)",
+      "title": "Presión Insoportable",
       "description": "Una noche en tu cuarto oscuro, tus dedos se trabaron en el teclado. Pecho apretado, vista borrosa y tu cuerpo te apagó el switch. Despertaste en la clínica con reposo médico obligatorio.",
       "conditionDescription": "\"Cuerpo y mente tienen límites que no se negocian. Si tú no paras, tu cuerpo te frenará en seco.\""
     },
     "END_08": {
-      "title": "El Alma Congelada (Deserción por Apatía)",
+      "title": "Un Corazón Entumecido",
       "description": "La laptop prendida muestra el documento en blanco, pero ya no sientes nada. El miedo se volvió apatía pura. Bajaste la pantalla, te cobijaste y dejaste pasar el límite del semestre.",
       "conditionDescription": "\"Perder la motivación y la alegría es mucho más peligroso para un estudiante que reprobar una materia.\""
     },
     "END_09": {
-      "title": "La Trampa de las Faltas (Reprobado por Asistencia)",
+      "title": "Repetir el Mismo Error",
       "description": "Abriste el portal de la uni y viste tu nombre tachado con una 'F' roja por faltas. Para ti tenía sentido quedarte a avanzar tareas, pero el sistema no perdona las inasistencias.",
       "conditionDescription": "\"Estar presente es el compromiso más básico; el ingenio solo jamás podrá reemplazarlo.\""
     },
     "END_10": {
-      "title": "El Semestre Inconcluso (A Repetir)",
+      "title": "El Fracaso Inevitable",
       "description": "El semestre cerró hoy y tu proyecto final se quedó en borrador a medias. Tu asesor te negó la prórroga. Te va a tocar recursar el próximo ciclo con la generación de abajo.",
       "conditionDescription": "\"Procrastinar no resuelve la chamba; el calendario escolar jamás va a esperar a que estés listo.\""
     }
@@ -2667,7 +2944,7 @@
       "desc": "Completa el semestre obteniendo el rango de graduación Tier A.",
       "hint": "Mantén un rendimiento constante y entrega tus proyectos para asegurar un gran promedio."
     },
-    "ACH_049": {
+    "ACH_060": {
       "name": "Defensa Exitosa de Tesis",
       "desc": "Completa la Tesis de Grado al 100% de progreso y entrégala formalmente.",
       "hint": "Divide el gran proyecto en etapas y avanza con constancia hasta cruzar la meta."
@@ -3167,7 +3444,7 @@
       "desc": "Juega Spaced Echo en capítulos distintos para repasar temas previos según la curva del olvido.",
       "hint": "El esfuerzo de recordar espaciadamente es lo que fija la memoria a largo plazo."
     },
-    "ACH_149": {
+    "ACH_160": {
       "name": "Dificultad Deseable Vencida",
       "desc": "Juega Desirable Difficulty y completa tareas complejas sin recurrir a atajos fáciles.",
       "hint": "Aprender con un poco de fricción y esfuerzo crea conexiones neuronales mucho más fuertes."

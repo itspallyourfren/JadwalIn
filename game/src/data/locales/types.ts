@@ -65,6 +65,7 @@ export type TechniqueDataOverlay = {
 
 export type TaskDataOverlay = {
   title?: string;
+  name?: string;
   course?: string;
 };
 

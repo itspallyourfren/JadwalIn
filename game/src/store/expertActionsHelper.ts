@@ -175,6 +175,10 @@ export const expertPlayAdaptCard = (set: ExpertStoreSet, get: ExpertStoreGet): v
       hand: run.hand.filter((id) => id !== 'TEK_36'),
       adaptUsedThisCycle: true,
       adaptOutcome,
+      pendingFloatingAlerts: [
+        ...(run.pendingFloatingAlerts ?? []),
+        { text: '🌿 Kartu Keluar Tangan: Adapt', type: 'info' },
+      ],
       actionHistory: [log, ...(run.actionHistory ?? [])],
     },
   })
@@ -241,6 +245,10 @@ export const expertTriggerCodeBlue = (set: ExpertStoreSet, get: ExpertStoreGet):
     currentRun: {
       ...run, isCodeBlue: true, criticalStacks: MAHIKA_CRITICAL_MAX_STACKS, codeBluePhasesCount: 0, stats: { ...run.stats, energy: 1, joy: 1 },
       hand, rerollsLeft: 0, activeConditions,
+      pendingFloatingAlerts: [
+        ...(run.pendingFloatingAlerts ?? []),
+        ...(hand.includes('TEK_37') ? [{ text: '💖 Kartu Masuk Tangan: Revival', type: 'gain' as const }] : []),
+      ],
       modalQueue: pushModal(run.modalQueue, 'CRITICAL_CONDITION_NOTICE'),
     },
   })

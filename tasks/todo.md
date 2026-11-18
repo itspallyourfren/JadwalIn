@@ -321,3 +321,26 @@
 - [x] 36.3 Slice 3 — Evaluator Cermin MBTI (`evaluateRunMbtiMirror`) di `src/engine/playStyle.ts` & pita perbandingan di `src/components/PlayStyleCard.tsx`.
 - [x] 36.4 Slice 4 — Sinergi Mikro MBTI (`src/engine/mbtiAffinity.ts`), integrasi `gameTurn.ts` & `gameActionsHelper.ts` beserta Float Badge, translasi 6 bahasa di `i18nActionLog.ts`, dan pembaruan Warta Kampus (`warta_*.ts`).
 - [x] 36.5 Slice 5 — Protokol Review Mendalam 5-Axis & unit test `src/engine/mbtiIntegration.test.ts` (881/881 tests lulus, `npm run build` diverifikasi).
+
+## [Fase 37: Karakter Baru V3 — Seruni (`CHR-13` · Magical Melody & Sarasvati) — READY / HOLD ON `prototype`]
+
+> [!NOTE]
+> **Status Rilis:** Balanced, teruji playtest, & **Deploy-Ready**. Sesuai arahan user, rilis **ditahan di branch `prototype`** (belum merge/deploy ke `development` ataupun `main`) untuk disimpan sebagai catatan dulu.
+
+- [x] 37.1 Aset & Identitas Karakter `CHR-13` (Seruni): konversi avatar (`avatar_chr_13_seruni.webp`), background, splash, 5 ekspresi VN, data master karakter, briefing `PG-02B`, prolog, serta kartu eksklusif.
+- [x] 37.2 Rebalance Kurva Tugas & TA-1/TA-2 (`250` = 100% Grade A; TA-1 `100` Und / `100` Prog, TA-2 `250` Und / `120` Prog; tugas reguler `-10` `targetProgress`, mulai 1 tugas aktif, batas maks 6 tugas reguler via `capSeruniRegularTasks`).
+- [x] 37.3 Sistem Partitur 7-Slot Bebas Not Kosong (`seruniMechanics.ts` & `seruniActionsHelper.ts`): peluang ~60% not di kartu tangan, bonus nada unik (`+1 Energi & +1 Joy`), aktivasi instan not ke-7 dengan kaskade berurutan `7→1` & float badge bertahap (`staggerMs`), plus kuliah gratis tanpa biaya energi saat aktivasi bentrok jadwal kuliah.
+- [x] 37.4 Pasif Bawaan Permanen **Sarasvati** (`+1`/not, `+3`/ledakan = `10` stack/siklus; efektivitas berskala Stres `100%/75%/50%/25%`) terintegrasi ke WYSIWYG `calcEffectiveCardStats` & eksekusi kartu, serta Audio Web Audio Synth harpa/piano lembut di `AudioPlayer.tsx`.
+- [x] 37.5 Poles UI Game & L10n 6 Bahasa: `SeruniScoreTray.tsx` (header parchment `Plus Jakarta Sans`, staff rapi bebas pill Sarasvati/Cadangan Joy, 4 shadow-box kombo hidup), lencana angka stack Sarasvati di `ConditionTray.tsx`, `StatGauge.tsx` `20/10` chromatic rainbow bar untuk `energyReserve` & `seruniOverchargeJoy` (termasuk Bhumi), sinkronisasi 6 locale (`id`, `en`, `en-slang`, `zh`, `ja`, `es-MX`), dan catatan Warta Kampus.
+- [x] 37.6 Verifikasi Akhir sebelum Hold: `npm run build` (`tsc -b && vite build`) bersih & `npm test -- --run` lulus **72/72 file (934/934 tests)**.
+
+## [Fase 38: Karakter Baru V3 — Senja (`CHR-14` · Memoire) — READY FOR PUBLISH / DEPLOY (HOLD / NO PUSH)]
+
+> [!NOTE]
+> **Status Rilis:** Balanced, teruji playtest, & **Ready untuk Publikasi / Deploy**. Sesuai catatan user (17 Nov 2026), **tidak dilakukan commit maupun push** dulu (`prototype` only — catatan status saja).
+
+- [x] 38.1 Sistem Kamera Analog & Nostalgia (`senjaMechanics.ts`, `senjaActionsHelper.ts`, `SenjaCameraTray.tsx`, `SenjaAlbumModal.tsx`): 5 Roll Film, Album 3 slot, tombol sirkular transparan `POTRET` / `ALBUM` / `NOSTALGIA`, pemicu Nostalgia diperluas (Stres 10 × 2 babak, Joy 0 × 2 babak, atau Stres 10 & Joy 0 bersamaan), dan overlay cahaya putih (`bg-white`) pada cutscene kembali ke masa lalu (`GameplayScreen.tsx`).
+- [x] 38.2 Ruminasi & 5 Kartu Pikiran Negatif (`senjaCards.ts`, `expertMechanics.ts`): Tangan 5 kartu, seluruh kartu dimainkan masuk Exhaust, `Memorabilia` (Kutukan 3× aktif baik di Memori Positif maupun Memori Negatif + Exhaust), `Claustrophobia` (fair Exhaust termasuk Fallacy), `Learned Helplessness` (Energi 10 + kartu wajib/Fight-Back), `Avoidant` (-20 Progres hingga 2 tugas biasa, bebas Tugas Akhir, tanpa hapus tugas), & `Titled` (5 gelar permanen), plus sinkronisasi 6 bahasa & Warta Kartu (`warta_*.ts`).
+- [x] 38.3 Rebalance Efek Pasif, Tugas Non-TA, & Dialog Anna: Resiliensi dipotong setengah (`+1%` Progres / `+0.5%` Pemahaman per babak, `+1.5%`+ ulangan, maks `+80%`, aditif terhadap Memori 3×), Iceberg (`+2` Flat/Exhaust), kenaikan target 25 tugas non-TA `TSK-1401`–`TSK-1425` (TA tetap `300U / 250P`), serta dialog Anna saran `[POTRET]` (`annaCompanion.ts`).
+- [x] 38.4 Epilog Visual Novel Kekalahan Senja (`END_07`–`END_10` varian A & B): Seluruh 8 epilog gagal diisi oleh percakapan/gosip mahasiswa lain & NPC tanpa kehadiran maupun dialog Senja (`StoryDialoguePlayer.tsx`), ditutup Narator dalam gaya bahasa natural di 6 bahasa.
+- [x] 38.5 Verifikasi Akhir Ready Deploy: `npm run build` (`tsc -b && vite build`) bersih & `npm test -- --run` lulus **74/74 file (957/957 tests)**.

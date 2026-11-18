@@ -524,7 +524,7 @@ describe('Empirical Verification 5: Pia 10 Reagent Reactions & Gameplay Invocati
   })
 
   it('5.8: Reaction 7 (Hydroxide Flocculation) clamps hand size to 2 at Pagi (3 at Siang) and doubles rest recovery', () => {
-    useGameStore.getState().initRun('CHR-12', 1207)
+    useGameStore.getState().initRun('CHR-12', 1201)
     useGameStore.setState((s) => ({
       currentRun: s.currentRun ? {
         ...s.currentRun,

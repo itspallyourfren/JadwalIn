@@ -20,6 +20,7 @@ export interface AnnaSpeechEntry {
     | 'chapter_eve'
     | 'final_project'
     | 'character_tip'
+    | 'potret_tip'
     | 'steady';
   pose: AnnaCompanionPose;
   title: string;
@@ -89,6 +90,21 @@ export const ANNA_CHARACTER_TIPS: Record<string, { pose: AnnaCompanionPose; titl
     pose: 'celebrate',
     title: 'Tips untuk Pia',
     message: 'Eksperimen sintesis reagen Pia seru banget! Racik ramuan di awal bab baru untuk bonus belajar optimal.',
+  },
+  'CHR-13': {
+    pose: 'ngomong',
+    title: 'Tips untuk Seruni',
+    message: 'Rangkai 7 nada solmisasi di partitur agar meledak sekaligus! Perhatikan Stres agar jangan sampai Gugup Panggung.',
+  },
+  'CHR-14': {
+    pose: 'hmm',
+    title: 'Tips untuk Senja',
+    message: 'Simpan kondisi prima lewat tombol Potret lebih awal sebelum krisis datang, dan kelola tugas meja agar Stres tidak melambung.',
+  },
+  'CHR-15': {
+    pose: 'ngomong',
+    title: 'Tips untuk Karsa',
+    message: 'Perhatikan Topeng Dosa yang sedang aktif sebelum bertindak! Atur kapan menumpuk Id, Superego, dan kapan meredamnya dengan Ego.',
   },
 };
 
@@ -179,5 +195,26 @@ export const ANNA_CHARACTER_TIPS_I18N: Record<string, Record<string, { title: st
     zh: { title: '给皮亚的建议', message: '皮亚的化学试剂合成趣味十足！在章节伊始调配实验配方，获取最理想的学习增益。' },
     ja: { title: 'ピアへのヒント', message: 'ピアの試薬合成実験は最高に刺激的！章の始まりに調合を行い、最適な勉強ボーナスを獲得しましょう。' },
     'es-MX': { title: 'Consejo para Pia', message: '¡La síntesis de reactivos de Pia es emocionante! Prepara fórmulas al inicio del capítulo para un impulso óptimo.' },
+  },
+  'CHR-13': {
+    en: { title: 'Tips for Seruni', message: 'Stack 7 solfège notes on your score to trigger a massive burst! Keep Stress below 10 to avoid Stage Fright.' },
+    'en-slang': { title: 'Tips for Seruni', message: 'Fill up the 7-note staff for a mega burst drop! Keep Panic away from 10 or Stage Freeze stops the music.' },
+    zh: { title: '给瑟鲁妮的建议', message: '集齐 7 个唱名音符即可引爆乐谱大爆发！注意将压力压在 10 以下，避免触发舞台怯场。' },
+    ja: { title: 'セルニへのヒント', message: '7つの音符を楽譜に集めて大爆発を起こそう！ストレス10の舞台あがり症には要注意。' },
+    'es-MX': { title: 'Consejo para Seruni', message: '¡Llena la partitura de 7 notas para detonar una explosión musical! Cuida que el Estrés no toque 10.' },
+  },
+  'CHR-14': {
+    en: { title: 'Tips for Senja', message: 'Snap golden moments early into your Album before crisis hits, and avoid overcrowding your study desk.' },
+    'en-slang': { title: 'Tips for Senja', message: 'Snap good frames into your Album early before disaster hits, and do not cram too many quests on the desk.' },
+    zh: { title: '给森贾的建议', message: '趁状态良好时尽早将黄金时刻拍入相册以备危机回溯，并尽量别在书桌放满 3 个任务。' },
+    ja: { title: 'センジャへのヒント', message: '調子が良いうちに早めにアルバムへ撮影しておき、机に課題を詰め込みすぎないよう気をつけましょう。' },
+    'es-MX': { title: 'Consejo para Senja', message: 'Fotografía tus mejores momentos temprano antes de la crisis y evita saturar el escritorio con 3 tareas.' },
+  },
+  'CHR-15': {
+    en: { title: 'Tips for Karsa', message: 'Always check your active Sin Mask before acting! Balance Id masks, Superego clean cards, and Ego recovery for Finale Performance.' },
+    'en-slang': { title: 'Tips for Karsa', message: 'Read your active Sin Mask carefully before committing! Balance Id masks, Superego plays, and Ego breaks to ace Finale Performance.' },
+    zh: { title: '给卡尔萨的建议', message: '行动前先看清当前佩戴的七宗罪面具！平衡本我面具、超我常规牌与自我休整，迎接终章演出爆发。' },
+    ja: { title: 'カルサへのヒント', message: '行動前に現在装着中の大罪マスクを要確認！イドの仮面・超自我・自我のバランスを整えてフィナーレに挑もう。' },
+    'es-MX': { title: 'Consejo para Karsa', message: '¡Revisa tu Máscara activa antes de actuar! Equilibra Id, Superyó y Yo para dominar el Finale Performance.' },
   },
 };

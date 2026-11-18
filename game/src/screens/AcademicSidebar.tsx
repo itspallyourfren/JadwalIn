@@ -6,11 +6,12 @@ import { soundManager } from '../components/AudioPlayer';
 import { drawerVariants } from '../components/motion';
 import { TaskSidebarItem } from '../components/TaskSidebarItem';
 import { TurnInModal } from '../components/TurnInModal';
-import { MENTAL_BURDEN_THRESHOLD } from '../data/constants';
+import { MENTAL_BURDEN_THRESHOLD, SENJA_TA_COURSE, SERUNI_TA_COURSE, UNDERSTANDING_CAP_SENJA, UNDERSTANDING_CAP_SERUNI } from '../data/constants';
+import { EXPERT_CHARACTERS } from '../data/expertCharacters';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
 import karakterJson from '../data/karakter.json';
-import type { ActiveRunState, TaskId, TaskRunState, TaskScale } from '../data/types';
-import { calcMentalBurden } from '../engine/formula';
+import type { ActiveRunState, CharacterData, TaskId, TaskRunState, TaskScale } from '../data/types';
+import { calcMentalBurden, getCourseUnderstandingCap } from '../engine/formula';
 import { getPointsToNextGrade, getProjectedGpaRange, resolveMidRunCourseGrades } from '../engine/gradeProjection';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
@@ -72,7 +73,11 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
 
   const charInfo = useMemo(() => {
     if (!currentRun) return null;
-    return (karakterJson as any[]).find((c) => c.id === currentRun.characterId) ?? null;
+    return (
+      (karakterJson as CharacterData[]).find((c) => c.id === currentRun.characterId) ??
+      EXPERT_CHARACTERS.find((c) => c.id === currentRun.characterId) ??
+      null
+    );
   }, [currentRun?.characterId]);
 
   // Specific courses for the active character
@@ -97,12 +102,18 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
       const tasksForCourse = currentRun.activeTasks.filter(
         (t) => t.course === courseName && t.status !== 'QUEUED' && !t.isOptionalTask && !t.isCourseStudyTask
       );
+      const isSeruniTaCourse = currentRun.characterId === 'CHR-13' && courseName === SERUNI_TA_COURSE;
+      const isSenjaTaCourse = currentRun.characterId === 'CHR-14' && courseName === SENJA_TA_COURSE;
       return {
         name: courseName,
         sks,
         isPassive,
         taskCount: tasksForCourse.length,
-        targetUnderstanding: tasksForCourse[0]?.targetUnderstanding,
+        targetUnderstanding: isSeruniTaCourse
+          ? UNDERSTANDING_CAP_SERUNI
+          : isSenjaTaCourse
+          ? UNDERSTANDING_CAP_SENJA
+          : tasksForCourse[0]?.targetUnderstanding,
         finalCourseGrade: currentRun.courseGrades?.[courseName],
         completedCount: tasksForCourse.filter((t) => t.status === 'COMPLETED').length,
       };
@@ -316,8 +327,9 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                     >
                       <div className="p-3 grid grid-cols-2 gap-3.5">
                         {characterCourses.map((course) => {
-                          const visualPercent = Math.min(100, Math.round((course.understanding / 120) * 100));
-                          const isOvercap = course.understanding > 100;
+                          const courseCap = getCourseUnderstandingCap(currentRun?.characterId, course.name);
+                          const visualPercent = Math.min(100, Math.round((course.understanding / courseCap) * 100));
+                          const isOvercap = courseCap > 120 ? course.understanding >= courseCap : course.understanding > 100;
                           const gradeStyle = GRADE_COLOR_MAP[course.projectedGrade] ?? 'bg-[var(--color-paper-card)] text-[var(--color-ink)] border-[var(--color-coffee-roast)]/30';
 
                           return (
@@ -378,7 +390,7 @@ export const AcademicSidebar: React.FC<AcademicSidebarProps> = ({
                                   <span className={course.isPassive && course.taskCount === 0 ? 'text-amber-800 font-black' : isOvercap ? 'text-amber-700 font-black' : visualPercent >= 100 ? 'text-emerald-700 font-black' : 'text-[#C2410C] font-black'}>
                                     {course.isPassive && course.taskCount === 0
                                       ? t('academicDrawer.creditInterpolation', undefined, locale)
-                                      : `${course.understanding}/120 pt ${isOvercap ? '★' : ''}`}
+                                      : `${course.understanding}/${courseCap} pt ${isOvercap ? '★' : ''}`}
                                   </span>
                                 </div>
                                 <div className="w-full h-2.5 bg-[var(--color-paper-card)] rounded overflow-hidden border border-[var(--color-coffee-roast)]/20">

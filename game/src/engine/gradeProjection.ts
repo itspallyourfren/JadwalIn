@@ -45,8 +45,10 @@ export const getPointsToNextGrade = (
     return null;
   }
 
-  const effectiveUnd =
-    isPassive && passiveTargetUnderstanding && passiveTargetUnderstanding > 0
+  const isHighCap = Boolean(passiveTargetUnderstanding && passiveTargetUnderstanding > 120);
+  const effectiveUnd = isHighCap
+    ? Math.min(120, Math.round((Math.max(0, understanding) / passiveTargetUnderstanding!) * 120))
+    : isPassive && passiveTargetUnderstanding && passiveTargetUnderstanding > 0
       ? Math.min(120, Math.round((Math.max(0, understanding) / passiveTargetUnderstanding) * 100))
       : Math.max(0, Math.min(120, understanding));
 
@@ -57,7 +59,9 @@ export const getPointsToNextGrade = (
   // Cari threshold berikutnya yang lebih tinggi dari effectiveUnd
   for (const t of THRESHOLDS) {
     if (t.minUnd > effectiveUnd) {
-      const ptsNeeded = t.minUnd - effectiveUnd;
+      const ptsNeeded = isHighCap
+        ? Math.max(1, Math.ceil((t.minUnd / 120) * passiveTargetUnderstanding!) - Math.max(0, understanding))
+        : t.minUnd - effectiveUnd;
       return {
         pointsNeeded: ptsNeeded,
         nextGrade: t.grade,
@@ -159,10 +163,11 @@ export const getProjectedGpaRange = (
     }
 
     const und = courseUnderstanding[c.name] ?? 0;
+    const highCap = c.targetUnderstanding && c.targetUnderstanding > 120 ? c.targetUnderstanding : 120;
     const projGrade = gradeByCourse[c.name] ?? 'E';
     const projectedPoint = GRADE_POINT_MAP[projGrade] ?? 0;
-    const minPoint = Math.max(0, projectedPoint - (und >= 120 ? 0 : 0.35));
-    const maxPoint = Math.min(4.0, projectedPoint + (und >= 120 ? 0 : 0.35));
+    const minPoint = Math.max(0, projectedPoint - (und >= highCap ? 0 : 0.35));
+    const maxPoint = Math.min(4.0, projectedPoint + (und >= highCap ? 0 : 0.35));
 
     totalProjectedWeightedPts += projectedPoint * sks;
     totalMinWeightedPts += minPoint * sks;

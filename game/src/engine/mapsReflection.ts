@@ -566,22 +566,32 @@ export const formatRunDuration = (durationMs?: number, locale: LocaleId = 'id'):
   return mins > 0 ? `${hrs}${sep}${hrUnit} ${mins}${sep}${minUnit}` : `${hrs}${sep}${hrUnit}`
 }
 
+const isHigherScoredRun = (candidate: RunSummary, incumbent: RunSummary): boolean => {
+  if (candidate.finalScore !== incumbent.finalScore) {
+    return candidate.finalScore > incumbent.finalScore
+  }
+  return candidate.finalGpa > incumbent.finalGpa
+}
+
 export const pruneArchiveRuns = (runs: RunSummary[]): RunSummary[] => {
   if (!runs || runs.length === 0) return []
 
   let bestRun: RunSummary | null = null
+  const personalBestByChar = new Map<string, RunSummary>()
+
   for (const r of runs) {
-    if (!bestRun) {
+    if (!bestRun || isHigherScoredRun(r, bestRun)) {
       bestRun = r
-      continue
     }
-    if (r.finalScore > bestRun.finalScore) {
-      bestRun = r
-    } else if (r.finalScore === bestRun.finalScore && r.finalGpa > bestRun.finalGpa) {
-      bestRun = r
+    const curCharBest = personalBestByChar.get(r.characterId)
+    if (!curCharBest || isHigherScoredRun(r, curCharBest)) {
+      personalBestByChar.set(r.characterId, r)
     }
   }
   const bestRunId = bestRun?.runId ?? null
+  const personalBestIds = new Set<string>(
+    Array.from(personalBestByChar.values()).map((r) => r.runId)
+  )
 
   let pinnedCount = 0
   let recentCount = 0
@@ -589,6 +599,7 @@ export const pruneArchiveRuns = (runs: RunSummary[]): RunSummary[] => {
 
   for (const r of runs) {
     const isBest = r.runId === bestRunId
+    const isPersonalBest = personalBestIds.has(r.runId)
     let isPinned = Boolean(r.isPinned)
     if (isPinned) {
       if (pinnedCount < ARCHIVE_PINNED_LIMIT) {
@@ -598,11 +609,11 @@ export const pruneArchiveRuns = (runs: RunSummary[]): RunSummary[] => {
       }
     }
 
-    if (isBest || isPinned) {
-      result.push({ ...r, isBestRun: isBest, isPinned })
+    if (isBest || isPersonalBest || isPinned) {
+      result.push({ ...r, isBestRun: isBest, isPersonalBest, isPinned })
     } else if (recentCount < ARCHIVE_RECENT_LIMIT) {
       recentCount += 1
-      result.push({ ...r, isBestRun: false, isPinned: false })
+      result.push({ ...r, isBestRun: false, isPersonalBest: false, isPinned: false })
     }
   }
 

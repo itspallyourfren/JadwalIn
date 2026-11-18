@@ -37,7 +37,11 @@ export type CharacterId =
   | 'CHR-23'
   | 'CHR-24'
 export type TaskId = `TSK-${string}`
-export type TechniqueId = `TEK_${string}` | `FAL_${string}`
+export type TechniqueId = `TEK_${string}` | `FAL_${string}` | `NEG_${string}` | `SIN_${string}`
+export type KarsaFreudDominance = 'id' | 'superego' | 'ego'
+export type KarsaSinId = 'wrath' | 'pride' | 'greed' | 'sloth' | 'gluttony' | 'envy' | 'lust'
+export type SenjaNegativeThoughtId = 'NEG_01' | 'NEG_02' | 'NEG_03' | 'NEG_04' | 'NEG_05'
+export type SenjaTitleKey = 'anak_nakal' | 'anak_jelek' | 'anak_kotor' | 'anak_tidak_berguna' | 'anak_bodoh'
 export type FallacyType =
   | 'AD_HOMINEM'
   | 'STRAW_MAN'
@@ -106,9 +110,18 @@ export type UnderstandingChange = {
   newUnderstanding: number
 }
 
+export type RestValence = 'Positif' | 'Netral' | 'Negatif'
+export type MbtiLetter = 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P'
+export type RestActivityCategory =
+  | 'Sosial & Luar Ruang'
+  | 'Reflektif & Imajinatif'
+  | 'Teratur & Pemulihan Fisik'
+  | 'Spontan & Pelepasan Penat'
+
 export type RestResult = {
   id?: string
   name: string
+  valence?: RestValence
   energy: number
   joy: number
   stress: number
@@ -219,6 +232,9 @@ export type RawTaskData = {
   probability: TaskProbability
   prerequisiteTaskIds?: TaskId[]
   isAiCompatible?: boolean
+  hardDeadlineCycle?: number
+  hardDeadlinePhase?: Phase
+  requiresScoreExplosion?: boolean
 }
 
 export type TaskRunState = {
@@ -256,6 +272,10 @@ export type TaskRunState = {
   optionalTier?: CompetitionTier
   optionalUnderstanding?: number
   isCourseStudyTask?: boolean
+  hardDeadlineCycle?: number
+  hardDeadlinePhase?: Phase
+  requiresScoreExplosion?: boolean
+  isScoreExplosionMet?: boolean
 }
 
 export type ActiveModalType =
@@ -278,6 +298,7 @@ export type ActiveModalType =
   | 'COURT'
   | 'LECTURER_ASSISTANCE'
   | 'TECHNIQUE_CHOICE'
+  | 'KARSA_FINALE'
 
 export type ActiveRunState = {
   seed: number
@@ -319,7 +340,7 @@ export type ActiveRunState = {
   malamRerollCount?: number
   lastRestResult?: RestResult | null
   lastStudiedCourse?: string
-  pendingFloatingAlerts?: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info' }>
+  pendingFloatingAlerts?: Array<{ text: string; type: 'gain' | 'loss' | 'stress' | 'progress' | 'info'; staggerMs?: number }>
   nirmalaInAMoodCycleTriggered?: number
   fabianRestsThisCycle?: number
   fabianJokiUsed?: boolean
@@ -388,6 +409,61 @@ export type ActiveRunState = {
   piaActiveReaction?: string | null
   piaActiveChapter?: number
   isLeChatelierExtinguished?: boolean
+
+  // --- CHR-13 Seruni (Seni Musik) ---
+  seruniScoreSlots?: SeruniScoreSlot[]
+  seruniHandNotes?: Array<SeruniNoteType | null>
+  seruniIsScoreReady?: boolean
+  seruniOverchargeJoy?: number
+  seruniPostConcertFatigueTurns?: number
+  seruniScoreExplosionsCount?: number
+  seruniNoteAddedSeq?: number
+  seruniExplosionSeq?: number
+  seruniLastExplosion?: SeruniLastExplosionSummary | null
+  seruniSarasvatiStacks?: number
+
+  // --- CHR-14 Senja (Film & Fotografi Analog) ---
+  senjaFilmRollsLeft?: number
+  senjaAlbum?: SenjaPhotoSnapshot[]
+  senjaVisitedPhases?: Record<string, number>
+  senjaResilienceBonusPct?: number
+  senjaIcebergStacks?: number
+  senjaRuminationTurnsLeft?: number
+  senjaRuminationSeenNegatives?: SenjaNegativeThoughtId[]
+  senjaMemoryTaggedActive?: boolean
+  senjaClaustrumActiveThisTurn?: boolean
+  senjaHelplessnessLockTurns?: number
+  senjaHelplessnessForcedCardIdx?: number | null
+  senjaHelplessnessRuminationPending?: boolean
+  senjaFightBackPenaltyNextTurn?: boolean
+  senjaNextTurnSingleTechOnly?: boolean
+  senjaNextTurnNoTechCards?: boolean
+  senjaMemorabiliaLockedHand?: { cards: TechniqueId[]; turnsLeft: number } | null
+  senjaTitledFlatOnlyTurns?: number
+  senjaPermanentTitles?: SenjaTitleKey[]
+  senjaLastCaptureFlashSeq?: number
+  senjaNostalgiaCutsceneSeq?: number
+  senjaNostalgiaLeapCount?: number
+
+  // --- CHR-15 Karsa (Seven Deadly Sins · Topeng Teater) ---
+  karsaActiveMask?: KarsaSinId | null
+  karsaPreviousMask?: KarsaSinId | null
+  karsaHandMasks?: Array<KarsaSinId | null>
+  karsaIdStacks?: number
+  karsaEgoStacks?: number
+  karsaSuperegoStacks?: number
+  karsaFpTriggered?: boolean
+  karsaIsInFinale?: boolean
+  karsaFinaleTurnsLeft?: number
+  karsaFinalePoolProgress?: number
+  karsaFinalePoolUnderstanding?: number
+  karsaFinalePoolVitality?: number
+  karsaFinaleDominance?: 'id' | 'superego' | 'ego' | null
+  joyReserve?: number
+  karsaPendingFinaleBeforeCycle?: boolean
+  karsaPendingChapterStory?: string | null
+  karsaJustSubmittedTask?: boolean
+  karsaJustRerolledHand?: boolean
 
   // --- Critical Emergency Condition Notice ---
   criticalConditionNotice?: {
@@ -554,6 +630,7 @@ export type RunSummary = {
   isVictory?: boolean
   isPinned?: boolean
   isBestRun?: boolean
+  isPersonalBest?: boolean
   finalCycle?: number
   finalPhase?: Phase
   absenceCount?: number
@@ -706,6 +783,9 @@ export type RestData = {
   id: RestId
   name: string
   rarity: Rarity
+  valence?: RestValence
+  activityCategory?: RestActivityCategory
+  mbtiAffinity?: MbtiLetter[]
   understanding: number
   energy: number
   joy: number
@@ -1004,6 +1084,65 @@ export type DevilOutcome = {
   deltaUnderstanding?: number
   taskName?: string
 }
+
+// --- CHR-13 Seruni (Seni Musik) Types ---
+export type SeruniNoteType = 'Do' | 'Re' | 'Mi' | 'Fa' | 'Sol' | 'La' | 'Si'
+
+export type SeruniScoreSlot = {
+  note: SeruniNoteType
+  isDiscordant: boolean
+}
+
+export type SiImprovisationOutcome =
+  | 'SALIN_BIASA'
+  | 'NADA_EMAS'
+  | 'NADA_KEMBAR'
+  | 'NADA_FALS'
+  | 'SOLO_VIRTUOSO'
+
+export type SeruniCascadeStep = {
+  slotIndex: number
+  note: SeruniNoteType
+  isDiscordant?: boolean
+  resonanceMult?: number
+  siOutcome?: SiImprovisationOutcome
+  siTargetNote?: 'Do' | 'Re' | 'Mi' | 'Fa' | 'Sol' | 'La'
+  deltaUnderstanding?: number
+  deltaJoy?: number
+  deltaStress?: number
+  deltaProgress?: number
+  splashProgress?: number
+  deltaEnergy?: number
+}
+
+export type SeruniLastExplosionSummary = {
+  isPerfectScale: boolean
+  discordantCount: number
+  siOutcomes: SiImprovisationOutcome[]
+  triggeredNotes?: SeruniNoteType[]
+  cascadeSteps?: SeruniCascadeStep[]
+  deltaEnergy: number
+  deltaJoy: number
+  overchargeJoyGained: number
+  deltaStress: number
+  deltaUnderstanding: number
+  deltaProgress: number
+  splashProgress: number
+}
+
+// --- CHR-14 Senja (Film & Fotografi Analog) Types ---
+export type SenjaPhotoSnapshot = {
+  id: string
+  cycle: number
+  phase: Phase
+  hand: TechniqueId[]
+  stats: PlayerStats
+  activeConditions: ConditionState[]
+  lastStudiedCourse?: string
+  capturedAtStep: number
+}
+
+
 
 
 

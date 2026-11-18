@@ -326,12 +326,16 @@ export function localizeTask<T extends { id?: string; definitionId?: string; nam
     };
   }
 
-  const overlay = task.id ? dataOverlays[locale]?.tasks?.[task.id] : undefined;
+  const rawOverlay = task.id ? dataOverlays[locale]?.tasks?.[task.id] : undefined;
+  const overlayTitle =
+    typeof rawOverlay === 'string'
+      ? rawOverlay
+      : (rawOverlay?.title ?? rawOverlay?.name);
   return {
     ...task,
-    name: overlay?.title ?? task.name ?? task.title ?? '',
-    title: overlay?.title ?? task.title ?? task.name ?? '',
-    description: (overlay as any)?.description ?? task.description,
+    name: overlayTitle ?? task.name ?? task.title ?? '',
+    title: overlayTitle ?? task.title ?? task.name ?? '',
+    description: typeof rawOverlay === 'string' ? task.description : ((rawOverlay as any)?.description ?? task.description),
     ...(course ? { course } : {}),
   };
 }
@@ -420,6 +424,62 @@ const REST_SPECIAL_EFFECTS: Record<string, Partial<Record<LocaleId, string>>> = 
     ja: '生産的な先延ばし：課題に向き合う代わりに部屋の掃除で体力を消費してしまいます。',
     zh: '富有成效的拖延：精力都花在了整理房间上，而非真正动手写作业。',
     'es-MX': 'Procrastinación productiva: Gastas energía limpiando el cuarto en vez de ponerte a hacer la tarea.',
+  },
+  IST_13: {
+    en: 'If triggered during Morning or Afternoon, restores an extra +2 Energy and boosts study Progress efficiency by +10% in the next phase.',
+    'en-slang': 'If hit during Morning or Afternoon, restores +2 extra Stamina and buffs next-phase grind efficiency by +10%.',
+    ja: '朝または夕方フェーズに発動した場合、追加で体力+2を回復し、次フェーズの課題進捗効率が+10%アップします。',
+    zh: '若在早晨或傍晚回合触发，额外恢复+2体力，并在下个回合提升+10%学习进度效率。',
+    'es-MX': 'Si ocurre en la Mañana o Tarde, recupera +2 de Energía extra y aumenta +10% la eficiencia de avance en la siguiente fase.',
+  },
+  IST_14: {
+    en: 'Understanding (+3) is allocated to 1 random course. If current Stress is 5 or higher, lowers Stress by an extra -2.',
+    'en-slang': 'Brain Juice (+3) goes to 1 random course. If Panic is 5 or higher, drops an extra -2 Panic.',
+    ja: 'ランダムな1科目に理解度+3を付与。現在のストレスが5以上の場合、さらにストレスを-2軽減します。',
+    zh: '随机为1门课程分配+3理解度。若当前压力达到5或以上，额外降低-2压力。',
+    'es-MX': 'Otorga +3 de Entendimiento a 1 materia al azar. Si tu Estrés actual es 5 o más, reduce -2 de Estrés extra.',
+  },
+  IST_15: {
+    en: 'If triggered during Morning or Night, lowers Stress by an extra -1 thanks to the soothing warmth.',
+    'en-slang': 'If hit in Morning or Night, drops -1 extra Panic from the cozy tea vibes.',
+    ja: '朝または夜フェーズに発動した場合、温かいお茶の癒やし効果でさらにストレス-1。',
+    zh: '若在早晨或夜晚回合触发，热茶的舒缓感将额外降低-1压力。',
+    'es-MX': 'Si ocurre en la Mañana o Noche, reduce -1 de Estrés adicional gracias al calor reconfortante.',
+  },
+  IST_16: {
+    en: 'Provides a quiet breather away from screens and textbooks with zero side effects on the next phase.',
+    'en-slang': 'Gives you a peaceful screen-free breather with zero debuffs on the next phase.',
+    ja: '画面や教科書から離れて静かに一息つき、次フェーズへのデメリットは一切ありません。',
+    zh: '远离屏幕与课本片刻，享受宁静喘息，对下个回合没有任何负面影响。',
+    'es-MX': 'Te da un respiro tranquilo lejos de pantallas y libros, sin efectos secundarios en la siguiente fase.',
+  },
+  IST_17: {
+    en: 'If current Energy is below 4, restores an extra +1 Energy as stiff muscles relax.',
+    'en-slang': 'If Stamina is under 4, gives +1 extra Stamina as your stiff shoulders loosen up.',
+    ja: '現在の体力が4未満の場合、筋肉がほぐれて追加で体力+1を回復します。',
+    zh: '若当前体力低于4点，随着肌肉放松额外恢复+1体力。',
+    'es-MX': 'Si tu Energía actual es menor a 4, recupera +1 de Energía extra al relajar los músculos.',
+  },
+  IST_18: {
+    en: 'A brief friendly chat without eating into study time; if current Joy is below 4, restores +1 extra Joy.',
+    'en-slang': 'Quick hallway banter without wasting grind time; if Vibes are under 4, grants +1 extra Vibes.',
+    ja: '学習時間を削らない気軽な挨拶。現在のやる気(Joy)が4未満なら追加で+1回復します。',
+    zh: '不耽误学习的简短寒暄；若当前心情低于4点，额外恢复+1心情。',
+    'es-MX': 'Una charla rápida sin quitarte tiempo de estudio; si tu Ánimo es menor a 4, recupera +1 extra.',
+  },
+  IST_19: {
+    en: 'Refreshes your mood with a light street snack without causing heavy food-coma drowsiness.',
+    'en-slang': 'Refreshes your mood with a light snack without catching a food coma debuff.',
+    ja: '軽いおやつで気分をリフレッシュ。食べ過ぎによる眠気ペナルティは発生しません。',
+    zh: '用轻便小食提振心情，且不会引发饱腹犯困的负面效果。',
+    'es-MX': 'Refresca tu ánimo con un antojito ligero sin provocar pesadez ni sueño.',
+  },
+  IST_20: {
+    en: 'Understanding (+2) is allocated randomly to 1 course while organizing scattered study notes.',
+    'en-slang': 'Brain Juice (+2) goes to 1 random course while sorting out your messy notes.',
+    ja: '散らばったノートを整理する過程で、ランダムな1科目に理解度+2が付与されます。',
+    zh: '在整理散落笔记的同时，随机为1门课程增加+2理解度。',
+    'es-MX': 'Otorga +2 de Entendimiento a 1 materia al azar mientras ordenas tus apuntes.',
   },
 };
 
@@ -613,7 +673,110 @@ export function tCardCategory(cat: string, locale: LocaleId = activeLocale): str
   return CARD_CATEGORIES[cat]?.[locale] ?? cat;
 }
 
-const realWorldOverlays: Record<string, Record<string, { realDefinition?: string; cognitiveMechanism?: string; practicalApplication?: string; gameplayContext?: string }>> = {
+const REAL_WORLD_CREATOR_LOCALES: Record<string, Partial<Record<LocaleId, string>>> = {
+  TEK_06: {
+    en: 'Robert Wilson et al. & Carl Lewis',
+    'en-slang': 'Robert Wilson et al. & Carl Lewis',
+    zh: '罗伯特·威尔逊等与卡尔·刘易斯',
+    ja: 'ロバート・ウィルソン他＆カール・ルイス',
+    'es-MX': 'Robert Wilson et al. y Carl Lewis',
+  },
+  TEK_16: {
+    en: 'Hermann Ebbinghaus & John Dunlosky et al.',
+    'en-slang': 'Hermann Ebbinghaus & John Dunlosky et al.',
+    zh: '赫尔曼·艾宾浩斯与约翰·邓罗斯基等',
+    ja: 'ヘルマン・エビングハウス＆ジョン・ダンロスキー他',
+    'es-MX': 'Hermann Ebbinghaus y John Dunlosky et al.',
+  },
+  FAL_01: {
+    en: 'John Locke & Classical Logic Tradition',
+    'en-slang': 'John Locke & Classical Logic Tradition',
+    zh: '约翰·洛克与古典逻辑传统',
+    ja: 'ジョン・ロック＆古典論理学の伝統',
+    'es-MX': 'John Locke y la Tradición Lógica Clásica',
+  },
+  FAL_02: {
+    en: 'Aristotle & Modern Informal Logic',
+    'en-slang': 'Aristotle & Modern Informal Logic',
+    zh: '亚里士多德与现代非形式逻辑',
+    ja: 'アリストテレス＆現代非形式論理学',
+    'es-MX': 'Aristóteles y la Lógica Informal Moderna',
+  },
+  FAL_05: {
+    en: 'Dichotomous Logic Tradition & Aaron T. Beck',
+    'en-slang': 'Dichotomous Logic Tradition & Aaron T. Beck',
+    zh: '二分逻辑传统与阿伦·贝克',
+    ja: '二分法論理の伝統＆アーロン・ベック',
+    'es-MX': 'Tradición Lógica Dicotómica y Aaron T. Beck',
+  },
+  TEK_59: {
+    en: 'Recovery Psychology & Social Restoration',
+    'en-slang': 'Recovery Psychology & Social Restoration',
+    zh: '复原心理学与社会修复',
+    ja: '回復心理学＆社会関係の修復',
+    'es-MX': 'Psicología de Recuperación y Restauración Social',
+  },
+  NEG_01: {
+    en: 'Nostalgic Rumination & Rosy Retrospection',
+    'en-slang': 'Nostalgic Rumination & Rosy Retrospection',
+    zh: '怀旧反刍与美好回忆偏误',
+    ja: 'ノスタルジア的反芻＆バラ色の回顧',
+    'es-MX': 'Rumiación Nostálgica y Retrospección Rosa',
+  },
+};
+
+const REAL_WORLD_YEAR_LOCALES: Record<string, Partial<Record<LocaleId, string>>> = {
+  FAL_02: {
+    en: '350 BCE / 1950s',
+    'en-slang': '350 BCE / 1950s',
+    zh: '公元前350年 / 20世纪50年代',
+    ja: '紀元前350年 / 1950年代',
+    'es-MX': '350 a.C. / 1950s',
+  },
+  TEK_08: {
+    en: '1970s',
+    'en-slang': '1970s',
+    zh: '20世纪70年代',
+    ja: '1970年代',
+    'es-MX': 'década de 1970',
+  },
+  TEK_30: {
+    en: '1940s / 2010',
+    'en-slang': '1940s / 2010',
+    zh: '20世纪40年代 / 2010',
+    ja: '1940年代 / 2010',
+    'es-MX': 'década de 1940 / 2010',
+  },
+  NEG_01: {
+    en: 'Modern Cognitive Psychology',
+    'en-slang': 'Modern Cognitive Psychology',
+    zh: '现代认知心理学',
+    ja: '現代認知心理学',
+    'es-MX': 'Psicología Cognitiva Moderna',
+  },
+  NEG_02: {
+    en: 'Clinical Psychology',
+    'en-slang': 'Clinical Psychology',
+    zh: '临床心理学',
+    ja: '臨床心理学',
+    'es-MX': 'Psicología Clínica',
+  },
+};
+
+const realWorldOverlays: Record<
+  string,
+  Record<
+    string,
+    {
+      realDefinition?: string;
+      cognitiveMechanism?: string;
+      practicalApplication?: string;
+      gameplayContext?: string;
+      creator?: string;
+      originYear?: string;
+    }
+  >
+> = {
   en: realWorldEn,
   'en-slang': realWorldEn,
   ja: realWorldJa,
@@ -627,9 +790,13 @@ export function localizeRealWorldTechnique(
 ): RealWorldTechnique {
   if (locale === 'id') return technique;
   const overlay = realWorldOverlays[locale]?.[technique.id];
+  const localizedCreator = overlay?.creator ?? REAL_WORLD_CREATOR_LOCALES[technique.id]?.[locale] ?? technique.creator;
+  const localizedYear = overlay?.originYear ?? REAL_WORLD_YEAR_LOCALES[technique.id]?.[locale] ?? technique.originYear;
   return {
     ...technique,
     category: tCardCategory(technique.category, locale) as any,
+    creator: localizedCreator,
+    originYear: localizedYear,
     realDefinition: overlay?.realDefinition ?? technique.realDefinition,
     cognitiveMechanism: overlay?.cognitiveMechanism ?? technique.cognitiveMechanism,
     practicalApplication: overlay?.practicalApplication ?? technique.practicalApplication,

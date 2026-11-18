@@ -1,7 +1,8 @@
 // src/prototype/card_lab/FigmaCardView.tsx - 1:1 Pixel-Perfect Modular Card from Figma Templates
 import React from 'react';
-import type { TechniqueData } from '../../data/types';
+import type { KarsaSinId, TechniqueData } from '../../data/types';
 import { getStatColor, type EffectiveCardStats, type StatOutcomeStatus } from '../../engine/technique';
+import { KarsaFigmaCardLayer } from './KarsaFigmaCardLayer';
 import { resolveCardTemplateAndArt } from './figmaCardResolver';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { localizeTechnique } from '../../engine/i18n';
@@ -15,6 +16,7 @@ export interface FigmaCardViewProps {
   disabledReason?: string | null;
   effectiveEnergy?: number;
   effectiveStats?: EffectiveCardStats;
+  karsaMaskOverride?: KarsaSinId | null;
   tweakedStats?: {
     energy?: number;
     progress?: number;
@@ -67,11 +69,14 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
   disabledReason,
   effectiveEnergy,
   effectiveStats,
+  karsaMaskOverride,
   tweakedStats,
 }) => {
   const locale = useSettingsStore((s) => s.locale);
   const card = localizeTechnique(rawCard, locale);
-  const { templateType, frameSrc, illustrationSrc } = resolveCardTemplateAndArt(card.id);
+  const { templateType, frameSrc, illustrationSrc } = resolveCardTemplateAndArt(card.id, karsaMaskOverride);
+  const isKarsaSinTemplate = templateType.startsWith('karsa_');
+  const karsaSinId = isKarsaSinTemplate ? (templateType.replace('karsa_', '') as KarsaSinId) : null;
   const defaultCopy = getDefaultFigmaCardCopy(card, locale);
 
   // Dynamic values
@@ -138,7 +143,7 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
           ? 'ring-4 ring-amber-400 shadow-2xl scale-[1.03]'
           : isHovered
           ? 'shadow-2xl -translate-y-2 scale-[1.02]'
-          : isPlayable || templateType === 'logical_fallacy'
+          : isPlayable || templateType === 'logical_fallacy' || templateType === 'senja_negative'
           ? 'shadow-xl'
           : 'opacity-70 grayscale-[25%]'
       }`}
@@ -160,6 +165,25 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
           <div className="absolute left-[145px] top-[127px] w-[811px] h-[811px] rounded-[32px] overflow-hidden bg-stone-900">
             <img src={illustrationSrc} alt={name} className="w-full h-full object-cover pointer-events-none" draggable={false} />
           </div>
+        )}
+        {karsaSinId && (
+          <KarsaFigmaCardLayer
+            sin={karsaSinId}
+            frameSrc={frameSrc}
+            illustrationSrc={illustrationSrc}
+            name={name}
+            description={description}
+            energy={energy}
+            joy={joy}
+            stress={stress}
+            understanding={understanding}
+            progress={progress}
+            energyStatus={energyStatus}
+            joyStatus={joyStatus}
+            stressStatus={stressStatus}
+            understandingStatus={understandingStatus}
+            progressStatus={progressStatus}
+          />
         )}
         {templateType === 'fabian' && (
           <div className="absolute left-[136px] top-[93px] w-[811px] h-[811px] rounded-[32px] overflow-hidden bg-stone-900">
@@ -183,6 +207,11 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
         )}
         {templateType === 'logical_fallacy' && (
           <div className="absolute left-[139px] top-[99px] w-[811px] h-[811px] rounded-[32px] overflow-hidden bg-stone-900">
+            <img src={illustrationSrc} alt={name} className="w-full h-full object-cover pointer-events-none" draggable={false} />
+          </div>
+        )}
+        {templateType === 'senja_negative' && (
+          <div className="absolute left-[131px] top-[93px] w-[825px] h-[825px] rounded-[32px] overflow-hidden bg-stone-950">
             <img src={illustrationSrc} alt={name} className="w-full h-full object-cover pointer-events-none" draggable={false} />
           </div>
         )}
@@ -217,6 +246,11 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
         )}
         {templateType === 'logical_fallacy' && (
           <div className="absolute left-0 top-0 w-[1088px] h-[1451px] pointer-events-none">
+            <img src={frameSrc} alt="Card Frame" className="w-full h-full object-cover pointer-events-none" draggable={false} />
+          </div>
+        )}
+        {templateType === 'senja_negative' && (
+          <div className="absolute left-[-16px] top-[-22px] w-[1120px] h-[1500px] pointer-events-none">
             <img src={frameSrc} alt="Card Frame" className="w-full h-full object-cover pointer-events-none" draggable={false} />
           </div>
         )}
@@ -601,10 +635,41 @@ export const FigmaCardView: React.FC<FigmaCardViewProps> = ({
             </div>
           </>
         )}
+
+        {/* --- G. SENJA NEGATIVE THOUGHT TEMPLATE (Template-Senja, Figma node 10:6) --- */}
+        {templateType === 'senja_negative' && (
+          <>
+            {/* Title (center: 543px, 877.5px, Ephesis white with #ead628 stroke) */}
+            <div
+              className={`-translate-x-1/2 -translate-y-1/2 absolute flex flex-col justify-center left-[543px] not-italic ${
+                name.length > 16 ? 'text-[76px]' : 'text-[96px]'
+              } text-white text-center top-[877.5px] w-[676px] h-[107px] overflow-visible`}
+              style={{
+                fontFamily: "'Ephesis', cursive",
+                lineHeight: 1.17,
+                WebkitTextStroke: '3.5px #ead628',
+                paintOrder: 'stroke fill',
+              }}
+            >
+              <p>{name}</p>
+            </div>
+
+            {/* Description (top: 995px, dark #1c1919 ink without stroke/shadow) */}
+            <div
+              className="-translate-x-1/2 absolute left-[540.5px] not-italic text-[48px] text-[#1c1919] text-center top-[995px] w-[737px] h-[307px] overflow-visible"
+              style={{
+                fontFamily: "'Indie Flower', cursive",
+                lineHeight: 0.98,
+              }}
+            >
+              <p>{description}</p>
+            </div>
+          </>
+        )}
       </div>
 
-      {/* Disabled Scrim Overlay if not playable (excluded for Logical Fallacy cards per design) */}
-      {!isPlayable && !isPlayed && templateType !== 'logical_fallacy' && (
+      {/* Disabled Scrim Overlay if not playable (excluded for Logical Fallacy & Senja Negative cards) */}
+      {!isPlayable && !isPlayed && templateType !== 'logical_fallacy' && templateType !== 'senja_negative' && (
         <div className="absolute inset-0 bg-stone-950/85 rounded-2xl flex flex-col items-center justify-center p-3 text-center pointer-events-none z-30">
           <span className="text-xs font-black text-rose-300 leading-tight px-3 py-1 bg-black/90 border border-rose-500/40 rounded-lg shadow-md">
             {disabledReason ?? (

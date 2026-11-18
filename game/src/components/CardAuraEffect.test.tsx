@@ -51,4 +51,46 @@ describe('CardAuraEffect Component', () => {
     expect(htmlFront).toContain('gold-twinkle');
     expect(htmlFront).toContain('★');
   });
+
+  it('renders Senja Negative Thought cards (NEG_01..NEG_05) with lightweight gloomy black-white-yellow motes and zero GPU blur/drop-shadow', () => {
+    const htmlBack = renderToString(<CardAuraEffect cardId="NEG_01" layer="back" />);
+    expect(htmlBack).toContain('senja-gloom-backlight');
+    expect(htmlBack).not.toContain('blur(');
+    const moteCount = (htmlBack.match(/ember-radial/g) || []).length;
+    expect(moteCount).toBe(8);
+
+    const htmlFront = renderToString(<CardAuraEffect cardId="NEG_01" layer="front" />);
+    expect(htmlFront).toContain('senja-bling-light');
+    expect(htmlFront).toContain('senja-bling-dark');
+    expect(htmlFront).not.toContain('drop-shadow(');
+    expect(htmlFront).not.toContain('mix-blend-mode');
+    expect(htmlFront).toContain('✦');
+  });
+
+  it('keeps zero DOM/animation overhead on technique cards even when Senja Rumination badges are active (badge-only mode)', () => {
+    const posBack = renderToString(
+      <CardAuraEffect cardId="TEK_01" layer="back" senjaMemoryStatus="POSITIVE_3X" />
+    );
+    expect(posBack).toBe('');
+
+    const posFront = renderToString(
+      <CardAuraEffect cardId="TEK_01" layer="front" senjaMemoryStatus="POSITIVE_3X" />
+    );
+    expect(posFront).toBe('');
+
+    const negFront = renderToString(
+      <CardAuraEffect cardId="TEK_01" layer="front" senjaMemoryStatus="NEGATIVE_EXHAUST" />
+    );
+    expect(negFront).toBe('');
+
+    const clFront = renderToString(
+      <CardAuraEffect cardId="TEK_01" layer="front" isSenjaClaustrum={true} />
+    );
+    expect(clFront).toBe('');
+
+    const forcedFront = renderToString(
+      <CardAuraEffect cardId="TEK_01" layer="front" isSenjaForcedCard={true} />
+    );
+    expect(forcedFront).toBe('');
+  });
 });

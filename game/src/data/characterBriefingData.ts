@@ -494,7 +494,7 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       skillName: 'Seven Deadly Sins',
       summary: 'Kartu belajar berpeluang mengenakan 7 Topeng Dosa yang mengubah aturan permainan secara radikal, sembari mengumpulkan Id, Superego, dan Ego untuk memicu babak khusus Finale Performance bebas efek negatif.',
       coreMechanicTitle: 'CARA KERJA 7 TOPENG DOSA & FINALE PERFORMANCE',
-      coreMechanicDesc: 'Setiap kartu belajar di tangan memiliki peluang 21% (naik menjadi 35% saat kondisi pemicunya terpenuhi) untuk memakai salah satu dari 7 Topeng Dosa. Efek topeng bersifat prioritas menimpa aturan kartu/beban biasa dan bertahan hingga ditimpa topeng lain (memainkan topeng yang sama tetap menambah +1 Id). Kartu biasa menambah +1 Superego, sedangkan Istirahat atau Kuliah menambah +1 Ego. Semua stack dijumlahkan (Id + Superego + Ego) tepat menuju 49 untuk membuka Final Performance: panggung bersih bebas efek negatif selama 7 aksi untuk mengisi Bar Akademik & Vitalitas tanpa batas, lalu meledak acak + Overcharge saat tirai turun! Dominasi stack saat masuk menentukan bonus khusus (Id: 1.8× Akademik, Superego: +8 Akademik/aksi & −2 Stres, Ego: +8 Vitalitas awal & −3 Stres).',
+      coreMechanicDesc: 'Setiap kartu belajar di tangan memiliki peluang 21% (naik menjadi 35% saat kondisi pemicunya terpenuhi) untuk memakai salah satu dari 7 Topeng Dosa. Efek topeng bersifat prioritas menimpa aturan kartu/beban biasa dan bertahan hingga ditimpa topeng lain (kartu bertopeng memberi +2 Id). Kartu biasa menambah +1 Superego, sedangkan Istirahat atau Kuliah menambah +1 Ego. Semua stack dijumlahkan (Id + Superego + Ego) tepat menuju 60 Stack Final Performance untuk membuka panggung bersih bebas efek negatif selama 7 aksi: isi Bar Akademik & Vitalitas tanpa batas, lalu meledak acak + Overcharge saat tirai turun! Dominasi stack saat masuk menentukan bonus khusus (Id: 1.8× Akademik, Superego: +8 Akademik/aksi & −2 Stres, Ego: +8 Vitalitas awal & −3 Stres).',
       advantageTitle: 'KEUNGGULAN: LEDAKAN SINERGI TOPENG & BABAK DI LUAR WAKTU',
       advantageDesc: 'Setiap topeng membuka jalur kekuatan ekstrem: 2x Progres & +25% Pemahaman (Wrath), 2.2x di awal tugas (Envy), 6 kartu & batas biaya 4 Energi (Greed), kartu gratis 0 Energi + -1 Stres (Sloth), eksekusi 3 kartu sekaligus (Gluttony), hingga +25%/Joy +1 Joy (Lust) dan bonus Finale Performance tanpa penalti sama sekali.',
       challengeTitle: 'TANTANGAN UTAMA: HARGA TOPENG YANG EKSTREM',
@@ -506,50 +506,50 @@ export const CHARACTER_BRIEFINGS: Partial<Record<CharacterId, CharacterBriefingI
       subtitle: 'Pemicu Kemunculan · Kekuatan (+) · Konsekuensi (-)',
       items: [
         {
-          formula: 'Target 49 Stack',
-          name: 'Final Performance (Mekanik Pembalik Kondisi)',
-          positiveEffect: 'FP = Id (+1 bertopeng) + Superego (+1 polos) + Ego (+1 Istirahat/Kuliah). Tepat di 49 stack, panggung bersih terbuka 7 aksi di luar waktu normal: pilih 1 Topeng bebas penalti, isi Bar Akademik (Progres+Pemahaman) & Bar Vitalitas (Energi+Joy) tanpa batas, lalu meledak acak + Overcharge Energi & Joy!',
+          formula: 'Target 60 Stack',
+          name: 'Final Performance',
+          positiveEffect: 'Total Stack Final Performance = Id (+2 bertopeng) + Superego (+1 polos) + Ego (+1 Istirahat/Kuliah). Tepat di 60 Stack Final Performance, panggung bersih terbuka 7 aksi di luar waktu normal: pilih 1 Topeng bebas penalti, isi Bar Akademik (Progres+Pemahaman) & Bar Vitalitas (Energi+Joy) tanpa batas, lalu meledak acak + Overcharge Energi & Joy!',
           negativeEffect: 'Dominasi saat masuk memberi bonus khusus — Id: 1.80× output Akademik · Superego: +8 Akademik/aksi & −2 Stres · Ego: +8 Vitalitas awal & −3 Stres. Tugas di meja disembunyikan sementara hingga ledakan akhir.',
         },
         {
           formula: 'Pemicu: Stres = 10',
-          name: 'Mask of Wrath (Beruang Merah)',
+          name: 'Mask of Wrath',
           positiveEffect: 'Progres tugas menjadi 2× lipat (+100%) dan perolehan Pemahaman +25%.',
           negativeEffect: 'Seluruh kenaikan Stres berlipat 2× dan biaya Energi kartu bertambah +2.',
         },
         {
           formula: 'Pemicu: Setelah Kumpul Tugas',
-          name: 'Mask of Pride (Singa Emas)',
+          name: 'Mask of Pride',
           positiveEffect: 'Jika tepat 1 tugas aktif di meja: +25 Progres, +25 Pemahaman, & 20% percikan ke tugas di laci.',
           negativeEffect: 'Dilarang Cari Ide Lain (kecuali tangan buntu), Istirahat selalu negatif, & >1 tugas di meja memicu +3 Stres.',
         },
         {
           formula: 'Pemicu: Joy ≥ 8',
-          name: 'Mask of Greed (Kucing Zamrud)',
+          name: 'Mask of Greed',
           positiveEffect: 'Tangan melebar 5 kartu, Pemahaman 2× lipat, serta +1 Joy & −1 Stres tiap main kartu.',
           negativeEffect: 'Energi terkunci tetap di angka 4 (kartu >4 Energi tak bisa dimainkan); dilarang Istirahat & Cari Ide Lain (kecuali tangan buntu atau Stres≥8 / Joy≤2).',
         },
         {
           formula: 'Pemicu: Energi ≤ 3',
-          name: 'Mask of Sloth (Rusa Sian)',
+          name: 'Mask of Sloth',
           positiveEffect: 'Biaya Energi kartu jadi 0 (prioritas), −1 Stres tiap main kartu, & pemulihan Istirahat 2× lipat.',
           negativeEffect: 'Seluruh perolehan Progres terpotong −45%.',
         },
         {
           formula: 'Pemicu: Setelah Cari Ide Lain',
-          name: 'Mask of Gluttony (Anjing Hitam)',
+          name: 'Mask of Gluttony',
           positiveEffect: 'Memainkan 1 kartu langsung mengeksekusi efek hingga 3 kartu di tangan sekaligus.',
           negativeEffect: 'Biaya Energi & Stres tertinggi serta Joy terburuk di tangan ikut diterapkan.',
         },
         {
           formula: 'Pemicu: Ada Tugas 0%',
-          name: 'Mask of Envy (Rubah Oranye)',
+          name: 'Mask of Envy',
           positiveEffect: 'Progres 2.2× (0–25%), 1.6× (26–50%), & +10 Pemahaman saat progres ≤50%.',
           negativeEffect: 'Progres merosot menjadi 0.6× (51–75%) dan 0.2× di atas 75%.',
         },
         {
           formula: 'Pemicu: Semua Tugas di Meja',
-          name: 'Mask of Lust (Merpati Pink)',
+          name: 'Mask of Lust',
           positiveEffect: 'Tiap poin Joy saat ini memberi +25% Progres & +25% Pemahaman, plus +1 Joy tiap main kartu.',
           negativeEffect: 'Seluruh sisa Energi langsung terkuras menjadi 0 setelah bermain kartu.',
         },
@@ -969,12 +969,12 @@ export function getSpecialReference(
                 'Spawn Trigger · Positive Surge (+) · Trade-Off Penalty (-)',
       items: [
         {
-          formula: isZh ? '目标 49 层' : isJa ? '目標 49 スタック' : isEs ? 'Meta 49' : 'Target 49 Stacks',
+          formula: isZh ? '目标 60 层' : isJa ? '目標 60 スタック' : isEs ? 'Meta 60 Stacks' : 'Target 60 Stacks',
           name: 'Final Performance',
-          positiveEffect: isZh ? 'FP = 本我(+1面具) + 超我(+1普通) + 自我(+1休息/上课)。达到49层立即开启7次脱离时间的洁净舞台：任选1面具免惩罚，无限蓄积学术条与活力条，落幕随机引爆并过载体力与愉悦！' :
-                          isJa ? 'FP = エス(+1仮面) + 超自我(+1通常) + 自我(+1休憩/講義)。49到達で即座に時間外の7行動を開放：ペナルティ無しの仮面を1つ選び、学業・バイタリティバーを無制限に溜めてランダム放出＆オーバーチャージ！' :
-                          isEs ? 'FP = Ello (+1 máscara) + Superyó (+1 normal) + Yo (+1 Descanso/Clase). Al llegar a 49 abre 7 jugadas fuera del reloj: elige 1 máscara sin castigos, carga Barras Académica y Vitalidad sin límite, y detona al azar + Overcharge.' :
-                          'FP = Id (+1 masked) + Superego (+1 plain) + Ego (+1 Rest/Lecture). At 49 stacks, opens a 7-action clean stage out of time: pick 1 penalty-free mask, fill uncapped Academic & Vitality Bars, then burst randomly + Overcharge Energy & Joy!',
+          positiveEffect: isZh ? 'Final Performance 总层数 = 本我(+2面具) + 超我(+1普通) + 自我(+1休息/上课)。达到 60 层立即开启 7 次脱离时间的洁净舞台：任选1面具免惩罚，无限蓄积学术条与活力条，落幕随机引爆并过载体力与愉悦！' :
+                          isJa ? 'Final Performance 合計スタック = エス(+2仮面) + 超自我(+1通常) + 自我(+1休憩/講義)。60 スタック到達で即座に時間外の 7 行動を開放：ペナルティ無しの仮面を1つ選び、学業・バイタリティバーを無制限に溜めてランダム放出＆オーバーチャージ！' :
+                          isEs ? 'Total de Stacks Final Performance = Ello (+2 máscara) + Superyó (+1 normal) + Yo (+1 Descanso/Clase). Al llegar a 60 Stacks abre 7 jugadas fuera del reloj: elige 1 máscara sin castigos, carga Barras Académica y Vitalidad sin límite, y detona al azar + Overcharge.' :
+                          'Total Final Performance Stacks = Id (+2 masked) + Superego (+1 plain) + Ego (+1 Rest/Lecture). At 60 Final Performance Stacks, opens a 7-action clean stage out of time: pick 1 penalty-free mask, fill uncapped Academic & Vitality Bars, then burst randomly + Overcharge Energy & Joy!',
           negativeEffect: isZh ? '入场主导加成——本我：1.80×学术 · 超我：每次+8学术与-2压力 · 自我：初始+8活力与-3压力。演出期间任务暂时隐藏。' :
                           isJa ? '突入時優勢ボーナス——エス：学業1.80× · 超自我：毎手+8学業＆ストレス-2 · 自我：初期バイタリティ+8＆ストレス-3。公演中は課題が一時非表示になります。' :
                           isEs ? 'Bono de dominio — Ello: 1.80× Académico · Superyó: +8 Académico/jugada y −2 Estrés · Yo: +8 Vitalidad inicial y −3 Estrés. Tareas ocultas hasta el estallido.' :

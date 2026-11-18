@@ -203,12 +203,12 @@ export function applyKarsaPostCardPlay(
   let nextPrevMask = prevRun.karsaPreviousMask ?? null
 
   if (!isFinale && context.handMask) {
-    nextId += 1
+    nextId += 2
     nextPrevMask = nextActiveMask
     nextActiveMask = context.handMask
     const meta = KARSA_SINS_META[context.handMask]
-    alerts.push({ text: `🎭 Topeng ${meta.label} Aktif (+1 Id · ${nextId})`, type: 'info' })
-    extraSpecialEffects.push(`Topeng ${meta.label}: Mengenakan topeng dosa (+1 Id)`)
+    alerts.push({ text: `🎭 Topeng ${meta.label} Aktif (+2 Id · ${nextId})`, type: 'info' })
+    extraSpecialEffects.push(`Topeng ${meta.label}: Mengenakan topeng dosa (+2 Id)`)
   } else {
     nextSuperego += 1
     alerts.push({ text: `⚖️ Kartu Polos (+1 Superego · ${nextSuperego})`, type: 'info' })
@@ -344,7 +344,7 @@ export function applyKarsaPostCardPlay(
   const fpNow = calcKarsaFpCounter(nextId, nextSuperego, nextEgo)
   if (!prevRun.karsaFpTriggered && !isFinale && fpNow >= KARSA_FP_THRESHOLD) {
     alerts.push({
-      text: `🔥 FP Counter ${KARSA_FP_THRESHOLD}/${KARSA_FP_THRESHOLD}! Final Performance Siap di Pergantian Siklus!`,
+      text: `🔥 ${KARSA_FP_THRESHOLD}/${KARSA_FP_THRESHOLD} Stack Final Performance Siap!`,
       type: 'info',
     })
   }

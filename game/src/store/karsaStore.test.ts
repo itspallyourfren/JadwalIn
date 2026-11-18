@@ -39,12 +39,12 @@ describe('Karsa (CHR-15) Store & Finale Lifecycle', () => {
 
     const r1 = applyTechniqueToRun(useGameStore.getState().currentRun!, 'TEK_01', run0.selectedTaskId, false, { handIndex: 0 }).nextRun
     expect(r1.karsaActiveMask).toBe('wrath')
-    expect(r1.karsaIdStacks).toBe(1)
+    expect(r1.karsaIdStacks).toBe(2)
     expect(r1.karsaSuperegoStacks).toBe(0)
 
     const r2 = applyTechniqueToRun({ ...r1, hand: ['TEK_02', 'TEK_03'], karsaHandMasks: [null, null] }, 'TEK_02', r1.selectedTaskId, false, { handIndex: 0 }).nextRun
     expect(r2.karsaActiveMask).toBe('wrath')
-    expect(r2.karsaIdStacks).toBe(1)
+    expect(r2.karsaIdStacks).toBe(2)
     expect(r2.karsaSuperegoStacks).toBe(1)
 
     // Rest grants +1 Ego
@@ -93,7 +93,7 @@ describe('Karsa (CHR-15) Store & Finale Lifecycle', () => {
     expect(nextRun.drawPile).toContain('TEK_03')
   })
 
-  it('enters out-of-time Final Performance when FP >= 49, harvests ex-situ Academic & Vitality pools, and overcharges on exit', () => {
+  it('enters out-of-time Final Performance when 60 stacks reached, harvests ex-situ Academic & Vitality pools, and overcharges on exit', () => {
     useGameStore.getState().initRun('CHR-15', 404)
     const base = useGameStore.getState().currentRun!
     const fpReadyRun = {
@@ -102,12 +102,12 @@ describe('Karsa (CHR-15) Store & Finale Lifecycle', () => {
       phase: 'Malam' as const,
       lectureActive: false,
       stats: { energy: 8, joy: 8, stress: 4 },
-      karsaIdStacks: 20,
-      karsaSuperegoStacks: 19,
+      karsaIdStacks: 26,
+      karsaSuperegoStacks: 24,
       karsaEgoStacks: 10,
       karsaActiveMask: 'greed' as const,
     }
-    expect(calcKarsaFpCounter(20, 19, 10)).toBe(49)
+    expect(calcKarsaFpCounter(26, 24, 10)).toBe(60)
     useGameStore.setState({ currentRun: fpReadyRun })
 
     // Crossing night of Cycle 4 enters Finale Performance at Cycle 4 (deferred chapter story!)
@@ -158,15 +158,15 @@ describe('Karsa (CHR-15) Store & Finale Lifecycle', () => {
     expect(exited.phase).toBe('Pagi')
     expect(exited.karsaFinalePoolProgress).toBe(0)
     expect(exited.karsaFinalePoolUnderstanding).toBe(0)
-    // Also verify FP >= 49 triggers Final Performance immediately mid-day (without waiting for night crossing)
+    // Also verify 60 stacks triggers Final Performance immediately mid-day (without waiting for night crossing)
     useGameStore.setState({
       currentRun: {
         ...base,
         cycle: 10,
         phase: 'Pagi',
         lectureActive: false,
-        karsaIdStacks: 20,
-        karsaSuperegoStacks: 19,
+        karsaIdStacks: 26,
+        karsaSuperegoStacks: 24,
         karsaEgoStacks: 10,
       },
     })

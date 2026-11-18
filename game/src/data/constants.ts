@@ -299,7 +299,7 @@ export const COMPETITION_TARGETS: Record<CompetitionTier, { understanding: numbe
 export const KARSA_MASK_BASE_CHANCE = 0.21
 export const KARSA_MASK_BOOSTED_CHANCE = 0.35
 export const KARSA_MASK_BOOST_WEIGHT = 3
-export const KARSA_FP_THRESHOLD = 49
+export const KARSA_FP_THRESHOLD = 60
 export const KARSA_EGO_FP_PENALTY = 0
 export const KARSA_FINALE_TURNS = 7
 export const KARSA_FINALE_ID_DOM_MULT = 1.8

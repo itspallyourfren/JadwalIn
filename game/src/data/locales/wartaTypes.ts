@@ -1,106 +1,107 @@
-// src/data/locales/wartaTypes.ts — Typed 3-Page Schema for Warta (Developer Update Notes)
+// src/data/locales/wartaTypes.ts — Modular Multi-Page Schema for Warta (Developer Update Notes)
 
-export type BulletinTabId = 'latest' | 'cards' | 'app';
+export type BulletinTabId = 'latest' | 'systems' | 'cards' | 'app';
 
-export type LatestChangeCategory = 'FEATURE' | 'L10N' | 'FIX' | 'UX';
+export type SystemCategoryKey = 'CHARACTER' | 'EVENT' | 'RULE' | 'FIX';
 
 export type CardNoteType = 'NEW' | 'BUFF' | 'ADJUST' | 'REWORK';
 
 export interface WartaTabMeta {
   id: BulletinTabId;
-  pageLabel: string;
   label: string;
   sub: string;
-  footerTip: string;
 }
 
 export interface WartaShellMeta {
   buttonLabel: string;
-  mastheadBadge: string;
-  mastheadLine: string;
   title: string;
-  activeVersionPill: string;
-  prevPageTitle: string;
-  nextPageTitle: string;
+  versionTag: string;
+  prevLabel: string;
+  nextLabel: string;
+  pageCounterTemplate: string;
   closeTitle: string;
-  footerBadge: string;
   closeButton: string;
 }
 
 export interface WartaLatestHighlight {
-  categoryKey: LatestChangeCategory;
-  badgeLabel: string;
-  badgeBg: string;
-  badgeText: string;
-  badgeBorder: string;
+  tag: string;
   title: string;
   desc: string;
 }
 
 export interface WartaLatestChangeItem {
   title: string;
-  categoryKey: LatestChangeCategory;
-  categoryLabel: string;
+  tag: string;
   desc: string;
 }
 
 export interface WartaLatestPage {
-  badge: string;
   subtitle: string;
   headline: string;
   summary: string;
-  pillarHeader: string;
+  highlightsTitle: string;
   highlights: WartaLatestHighlight[];
-  changesHeader: string;
+  detailsTitle: string;
+  details: WartaLatestChangeItem[];
+}
+
+export interface WartaSystemItem {
+  title: string;
+  categoryKey: SystemCategoryKey;
+  categoryLabel: string;
+  desc: string;
+}
+
+export interface WartaSystemsPage {
+  headline: string;
+  summary: string;
   filterAllLabel: string;
-  changes: WartaLatestChangeItem[];
+  categoryLabels: Record<SystemCategoryKey, string>;
+  items: WartaSystemItem[];
 }
 
 export interface WartaCardPatchNote {
   name: string;
   type: CardNoteType;
-  param: string;
+  scope: string;
   before?: string;
   after: string;
   reason: string;
 }
 
 export interface WartaCardsPage {
-  filterPrefix: string;
+  headline: string;
   filterLabels: Record<'ALL' | CardNoteType, string>;
   typeBadges: Record<CardNoteType, string>;
   searchPlaceholder: string;
   emptyTemplate: string;
-  paramPrefix: string;
+  beforeLabel: string;
+  afterLabel: string;
   notes: WartaCardPatchNote[];
 }
 
 export interface WartaAppFeature {
   title: string;
-  badge: string;
   desc: string;
 }
 
 export interface WartaAppPage {
-  leftBadge: string;
-  leftTag: string;
-  leftHeadline: string;
-  leftSummary: string;
+  headline: string;
+  summary: string;
   features: WartaAppFeature[];
-  rightBadge: string;
-  rightHeadline: string;
-  rightSubheadline: string;
-  rightQuote: string;
-  rightTipLabel: string;
-  rightTipText: string;
-  rightCta: string;
-  rightUrlLabel: string;
+  cardTitle: string;
+  cardSub: string;
+  quote: string;
+  transparencyText: string;
+  ctaLabel: string;
+  urlLabel: string;
 }
 
 export interface WartaLocaleContent {
   shell: WartaShellMeta;
   tabs: WartaTabMeta[];
   latest: WartaLatestPage;
+  systems: WartaSystemsPage;
   cards: WartaCardsPage;
   app: WartaAppPage;
 }

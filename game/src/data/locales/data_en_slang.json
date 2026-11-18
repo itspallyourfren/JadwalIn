@@ -18,7 +18,7 @@
     "TEK_04": {
       "name": "The Zeigarnik Effect",
       "description": "Opening the first page and reading a snippet so your brain gets hooked on finishing.",
-      "specialEffect": "Itchy brain trigger: If subject understanding is under 30 pts, boom +20 Comprehension on the spot."
+      "specialEffect": "Curiosity hook: If this subject's Brain Juice is still under 30, you get an instant +12 Brain Juice boost."
     },
     "TEK_05": {
       "name": "Seinfeld Strategy",
@@ -38,7 +38,7 @@
     "TEK_08": {
       "name": "The 10-Minute Rule",
       "description": "Telling yourself you'll only grind for 10 minutes, but once you start, you stay locked in.",
-      "specialEffect": "Low-effort bait (Joy > 3): 50% coinflip to drop either +30 Task Progress OR +25 Comprehension."
+      "specialEffect": "Anti-lazy starter (Active if Vibe > 3): 50% chance to pop a surprise:\n• Option A: +20 Grind Meter on 1 random active task on your desk, OR\n• Option B: +18 Brain Juice on 1 random subject."
     },
     "TEK_09": {
       "name": "Eat That Frog!",
@@ -133,7 +133,7 @@
     "TEK_27": {
       "name": "Action Method Sprint",
       "description": "Turning messy ideas into instant next-action checklists with clear verbs.",
-      "specialEffect": "Quick moves: Dishes out +12 Progress fast with no deep reading required."
+      "specialEffect": "High-stamina sprint: If your Stamina is at least 8, gain a +6 Grind Meter burst (+17 total!)."
     },
     "TEK_28": {
       "name": "Ivy Lee Method",
@@ -148,7 +148,7 @@
     "TEK_30": {
       "name": "Kanban Focus",
       "description": "Moving sticky notes across your desk from To-Do to Doing to Done for that dopamine hit.",
-      "specialEffect": "Board momentum: Finishing an active task this phase immediately draws +1 extra card."
+      "specialEffect": "Kanban board push: Drops bonus Grind Meter to every active task on your desk equal to 4x your active tasks (1 task: +4, 2 tasks: +8, 3 tasks: +12)."
     },
     "TEK_31": {
       "name": "5-Second Rule",
@@ -163,7 +163,7 @@
     "TEK_33": {
       "name": "Biological Prime Time",
       "description": "Saving your hardest homework for when your brain is naturally buzzing at peak energy.",
-      "specialEffect": "Body clock hack (1x per Chapter, 0⚡):\n• Morning: +3 Vibe & +10 Brain Juice.\n• Noon: +10 Grind & +12 Brain Juice.\n• Afternoon: +4 Stamina & -3 Panic.\n• Night: -6 Panic, -3 Vibe & +4 Stamina."
+      "specialEffect": "Body clock hack (1x per Chapter, Free Stamina):\n• Morning: +3 Vibe, +15 Brain Juice (target subject), & Prime Focus (+35% Brain Juice & Grind Meter for 2 Phases).\n• Afternoon: +18 Grind Meter (target task), +12 Brain Juice (target subject), & +1 Stamina.\n• Evening: Recover +6 Stamina, +2 Vibe, & -4 Panic.\n• Night: -7 Panic, +4 Stamina, +2 Vibe, & +8 Grind Meter (target task)."
     },
     "TEK_34": {
       "name": "Parkinson's Law",
@@ -193,7 +193,7 @@
     "TEK_39": {
       "name": "Sleep Consolidation",
       "description": "Going to bed early after studying so your brain cements memories while you sleep.",
-      "specialEffect": "Overnight payout: Hands over +15 Comprehension that unlocks first thing tomorrow morning."
+      "specialEffect": "Sleep Memory Consolidation (1x per Chapter):\n• Instant +5 Stamina, +3 Vibe, -5 Panic, and wipes out every active debuff.\n• Clear Mind: All day tomorrow (4 Phases), Mental Burden locks at 1 and all Brain Juice & Grind Meter gains get +25%.\n• Next Morning Delayed Boost: Drops Brain Juice into your top-studied subject today (12 + 4 per study play, max 24) with zero panic penalty."
     },
     "TEK_40": {
       "name": "Power Nap",
@@ -208,7 +208,7 @@
     "TEK_42": {
       "name": "Nature Break",
       "description": "Stepping outside to touch grass and stroll around campus trees to reset your focus.",
-      "specialEffect": "Vibe check: Drops -3 Stress and gives +2 Joy without wasting study hours."
+      "specialEffect": "Natural Attention Reset:\n• Instant +1 Stamina, +2 Vibe, and -2 Panic.\n• If your last move was Study: Extra chill upgrades it to -3 Panic and +3 Vibe.\n• Next Phase Queue: Drops 1 free Reroll [R] without touching your cycle quota."
     },
     "TEK_43": {
       "name": "Peer Teaching",
@@ -240,7 +240,7 @@
       "description": "Rating your real understanding right after studying to bust the illusion of competence.",
       "specialEffect": "Reality check: Predict your mastery; guessing right pays out massive Joy and +15 Comprehension."
     },
-    "TEK_49": {
+    "TEK_60": {
       "name": "If-Then Plan",
       "description": "Locking in an If-Then trigger: 'If the clock hits 2 PM, then I immediately open my draft.'",
       "specialEffect": "Pre-committed move: Automatically drops pledged study bonus when your trigger condition hits."
@@ -288,7 +288,7 @@
     "TEK_58": {
       "name": "Deliberate Practice",
       "description": "Drilling your absolute weakest subjects over and over with brutal self-feedback until you conquer them.",
-      "specialEffect": "Endgame practice: Ultimate capstone practice granting +22 Progress and +18 Comprehension on final projects."
+      "specialEffect": "Peak-Focus Deliberate Grind (1x per Semester):\n• Hard Requirement: Selected task's subject Brain Juice must already be at least 50%.\n• Drops +10 Brain Juice, +38 Grind Meter, -7 Stamina, -3 Vibe, and +3 Panic.\n• Office Hours Combo: If you hit Office Hours in the last Cycle, rewards jump x1.5 (+15 Brain Juice & +57 Grind Meter), plus Campus Veteran (+15% Brain Juice & Grind Meter all semester)."
     },
     "FAL_01": {
       "name": "Ad Hominem",
@@ -538,6 +538,38 @@
     "IST_12": {
       "name": "Panic Cleaning",
       "description": "Suddenly deep cleaning your whole bedroom just to dodge writing your essay."
+    },
+    "IST_13": {
+      "name": "Light Campus Jog",
+      "description": "Taking a chill jog or bike spin around the campus greenway to shake off the desk stiffness."
+    },
+    "IST_14": {
+      "name": "Journaling & Brain Dump",
+      "description": "Dumping your thoughts onto paper and sorting out your life priorities in a quiet journal."
+    },
+    "IST_15": {
+      "name": "Brewing Warm Tea",
+      "description": "Steeping a cozy mug of warm tea in the dorm kitchen and sipping it slow before grinding again."
+    },
+    "IST_16": {
+      "name": "Park Bench Spacing Out",
+      "description": "Zoning out peacefully on a campus bench for a few minutes watching the breeze hit the trees."
+    },
+    "IST_17": {
+      "name": "Quick Stretch Break",
+      "description": "Hopping out of your desk chair for a sec to crack your stiff neck, shoulders, and back."
+    },
+    "IST_18": {
+      "name": "Hallway Catch-Up",
+      "description": "Bumping into a homie in the hallway for a quick ten-minute banter session."
+    },
+    "IST_19": {
+      "name": "Fresh Air & Street Snack",
+      "description": "Strolling out to the campus gate for a quick warm snack and some people-watching."
+    },
+    "IST_20": {
+      "name": "Tidy Study Desk",
+      "description": "Stacking up your messy books, stray notes, and pens so your workspace feels fresh."
     }
   },
   "characters": {
@@ -911,7 +943,7 @@
       "extendedLore": "Karsa is a Theatre Arts actor famous for going full extreme Method Acting—cycling through seven masks to channel every flawed human impulse onstage. Behind his loud hallway laugh and main-character energy, his raw impulse (Id), inner critic (Superego), and reality check (Ego) battle nonstop.",
       "skillName": "Seven Deadly Sins",
       "summary": "Cards randomly roll 1 of 7 Sin Masks that bend the rules, while stacking Id, Superego, and Ego fires a penalty-free Finale Performance.",
-      "coreMechanicDesc": "Each card in hand has a 21% chance (35% when its trigger pops) to rock one of the 7 Deadly Sins masks. Mask effects have priority over normal card/debuff rules and stick until replaced. Masked plays add +1 Id, clean cards add +1 Superego, and Chill or Class adds +1 Ego. Hitting 15 on the FP Counter (Superego + Id - Ego)fires Finale Performance: pick 1 penalty-free mask for 7 out-of-time actions and charge the Hype Bar to blast all required quests!",
+      "coreMechanicDesc": "Each card in hand has a 21% chance (35% when its trigger pops) to rock one of the 7 Deadly Sins masks. Mask effects have priority over normal card/debuff rules and stick until replaced. Masked plays add +2 Id, clean cards add +1 Superego, and Chill or Class adds +1 Ego. Hitting 15 on the FP Counter (Superego + Id - Ego)fires Finale Performance: pick 1 penalty-free mask for 7 out-of-time actions and charge the Hype Bar to blast all required quests!",
       "advantageDesc": "Each mask gives wild spikes: 2x Grind & +25% Brain Juice (Wrath), 2.2x opener (Envy), 6-card hand & max 4 Stamina cost (Greed), 0-Stamina & -1 Panic (Sloth), 3-card combos (Gluttony), or +25%/Vibe +1 Vibe (Lust)—zero downsides in Finale.",
       "challengeDesc": "Outside Finale, masks bite: 2x Panic & +2 Stamina (Wrath), no Fresh Draw & >1 desk task penalty (Pride), Stamina locked at 4 & no Chill (Greed), -45% Grind (Sloth), Stamina wipe to 0 (Lust), or slowed Grind past 75% (Envy). Emergency controls unlock if your hand bricks.",
       "studentAdvice": "Pivot masks smartly: open tasks with Envy/Wrath, heal up safely with Sloth, solo-grind one quest under Pride, and manage Ego so Finale drops right on crunch time."
@@ -2621,52 +2653,52 @@
   },
   "endings": {
     "END_01": {
-      "title": "The Golden Graduate (Cum Laude Flex)",
+      "title": "Becoming the Top Grad",
       "description": "Commencement day pulled up and your name got called for Cum Laude to thunderous applause. You walked that stage with shiny grades, peak health, and the whole squad going wild in the bleachers.",
       "conditionDescription": "\"Proved you can secure the bag without crashing out fr fr.\""
     },
     "END_02": {
-      "title": "The Hollow Achiever (Spiritually Cooked)",
+      "title": "The Graduation We Waited For",
       "description": "Got the honors paper in hand, but you're completely dead inside staring at the floor. Shaking from months of sleepless crunch, and you forgot what genuine laughter even feels like.",
       "conditionDescription": "\"Beat the final boss, but paid with your soul no cap.\""
     },
     "END_03": {
-      "title": "The Balanced Journey (Vibe God)",
+      "title": "Finally Reaching Freedom",
       "description": "Solid GPA and immaculate vibes. Celebrated post-defense crushing midnight instant noodles with the boys, laughing about surviving the semester trenches together.",
       "conditionDescription": "\"Not about being perfect, it's about keeping the squad whole.\""
     },
     "END_04": {
-      "title": "The Pragmatic Survivor (C's Get Degrees)",
+      "title": "A Chill, Simple Graduation",
       "description": "A diploma is a diploma. Didn't kiss up to professors or sweat the small stuff; just got the job done on time without wrecking your mental. Walked out the campus gates chilling.",
       "conditionDescription": "\"Real world cares about resilience, not perfection.\""
     },
     "END_05": {
-      "title": "The 85% Clutch (23:59 Legend)",
+      "title": "Living on the Cliff's Edge",
       "description": "Clock hit 23:59 and you slammed send with 1% battery left. Draft was rough around the edges, but hitting send instead of overthinking saved your whole academic career.",
       "conditionDescription": "\"Perfectionism is a scam, clutch submit saved your life.\""
     },
     "END_06": {
-      "title": "Barely Made It (Scraped By)",
+      "title": "Straight Up Undefeated",
       "description": "Teetering on the edge of getting kicked out, but you crossed the finish line. Full of scars and regret, but you never folded until the final boss was cleared.",
       "conditionDescription": "\"Scraped through the trenches, now don't fumble next semester.\""
     },
     "END_07": {
-      "title": "The Total Burnout (Absolute Crash Out)",
+      "title": "Pressure Too Heavy to Handle",
       "description": "Locked in way too hard late at night until your vision went black. Woke up in the campus clinic hooked up to an IV with the doctor telling you to stop tweaking.",
       "conditionDescription": "\"Your body doesn't negotiate with your ego. When you refuse to rest, it pulls the plug.\""
     },
     "END_08": {
-      "title": "The Apathy Drop-Out (Ghost Mode)",
+      "title": "Heart Gone Completely Numb",
       "description": "Blank document glowing on screen and you just felt completely empty. No panic, just numb. Slammed the laptop shut, pulled the blanket up, and ghosted the whole semester.",
       "conditionDescription": "\"Numbness is deadlier than any bad grade fr fr.\""
     },
     "END_09": {
-      "title": "The Attendance Trap (Banned by Roll Call)",
+      "title": "Making the Exact Same Mistake",
       "description": "Logged into the student portal and saw a fat red 'F' for attendance violations. Tried to explain you were grinding assignments, but the registrar showed zero mercy.",
       "conditionDescription": "\"Showing up is literally 90% of the game. Can't outsmart the attendance sheet.\""
     },
     "END_10": {
-      "title": "The Unfinished Semester (Ran Out of Time)",
+      "title": "Facing the Inevitable Fall",
       "description": "Semester arc wrapped up and your thesis was still in beta testing. Advisor denied your extension plea. See you next semester with the freshmen.",
       "conditionDescription": "\"Procrastinating ain't solving it; the registrar ain't waiting for you.\""
     }
@@ -2912,7 +2944,7 @@
       "desc": "Graduated with a solid Tier A rating. Respectable, clean, and well-earned.",
       "hint": "Stay consistent throughout the 16 days to comfortably land in Tier A."
     },
-    "ACH_049": {
+    "ACH_060": {
       "name": "Thesis Defense W",
       "desc": "Finished the Final Thesis 100% and slammed it on the desk. You're officially done.",
       "hint": "Don't let the final project freeze you. Chip away at it every cycle."
@@ -3412,7 +3444,7 @@
       "desc": "Played Spaced Echo across multiple chapters. Spaced repetition keeping all concepts locked down.",
       "hint": "Use Spaced Echo in at least two different chapters in the same run."
     },
-    "ACH_149": {
+    "ACH_160": {
       "name": "Desirable Difficulty Overcome",
       "desc": "Ran Desirable Difficulty and conquered tough homework with zero shortcuts. No pain, no brain.",
       "hint": "Play Desirable Difficulty and finish tasks under harder cognitive constraints."

@@ -1,15 +1,22 @@
-// src/components/CampusBulletinModal.tsx - Interactive Campus Newspaper & Corkboard Bulletin Modal (Warta Kampus v2.2)
+// src/components/CampusBulletinModal.tsx - Clean Notebook Warta Modal (Modular Multi-Page)
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  X, ChevronLeft, ChevronRight,
-  Newspaper, Layers, ClipboardList, Sparkles,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Newspaper,
+  Layers,
+  ClipboardList,
+  Sparkles,
+  Users,
 } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
 import { ModalBackdrop } from './ModalBackdrop';
 import { getWartaContent } from '../data/patchNotesData';
 import type { BulletinTabId } from '../data/locales/wartaTypes';
 import { BulletinPageLatest } from './bulletin/BulletinPageLatest';
+import { BulletinPageSystems } from './bulletin/BulletinPageSystems';
 import { BulletinPageCards } from './bulletin/BulletinPageCards';
 import { BulletinPageApp } from './bulletin/BulletinPageApp';
 import { useSettingsStore } from '../store/useSettingsStore';
@@ -18,7 +25,7 @@ import { t } from '../engine/i18n';
 export type BulletinTab = BulletinTabId;
 
 // =========================================================================
-// 1A. TRIGGER BUTTON (Kiri Atas Meja Belajar — Bergaya Kliping Koran Mini Ber-Pin)
+// 1A. TRIGGER BUTTON (Kiri Atas Meja Belajar)
 // =========================================================================
 export interface CampusBulletinButtonProps {
   onClick: () => void;
@@ -29,17 +36,11 @@ export const CampusBulletinButton: React.FC<CampusBulletinButtonProps> = ({ onCl
 
   return (
     <motion.div
-      whileHover={{ rotate: -1.5, y: -2 }}
-      whileTap={{ scale: 0.96 }}
+      whileHover={{ y: -2 }}
+      whileTap={{ scale: 0.97 }}
       className="relative group select-none pointer-events-auto"
     >
-      {/* Corkboard Backing Shadow */}
-      <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#3D2614] rounded-2xl -z-10 border border-[#5C3D24]" />
-
-      {/* Red Pushpin at Top Center */}
-      <div className="absolute -top-2.5 left-6 z-20 w-5 h-5 rounded-full bg-[#DC2626] border-2 border-[#3D2614] shadow-sm flex items-center justify-center pointer-events-none">
-        <div className="w-1.5 h-1.5 rounded-full bg-[#FCA5A5]" />
-      </div>
+      <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#3D2614] rounded-2xl -z-10" />
 
       <button
         type="button"
@@ -47,21 +48,21 @@ export const CampusBulletinButton: React.FC<CampusBulletinButtonProps> = ({ onCl
           soundManager.playSfx('click');
           onClick();
         }}
-        className="flex items-center gap-3.5 px-4 pt-3 pb-2.5 rounded-2xl bg-[#FAF6EE] hover:bg-[#FFFDF9] border-2 border-[#3D2614] text-[#3D2614] shadow-md cursor-pointer transition-colors flat-sheen"
+        className="flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-[#FAF6EE] hover:bg-[#FFFDF9] border-2 border-[#3D2614] text-[#3D2614] shadow-md cursor-pointer transition-colors flat-sheen"
       >
-        <div className="w-10 h-10 rounded-xl bg-[#3D2614] border-2 border-[#8C6D53] flex items-center justify-center text-[#F5EFE6] shrink-0">
-          <Newspaper size={20} />
+        <div className="w-11 h-11 rounded-xl bg-[#3D2614] flex items-center justify-center text-[#FAF6EE] shrink-0">
+          <Newspaper size={22} />
         </div>
         <div className="flex flex-col text-left pr-1">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-black tracking-wider uppercase text-[#3D2614]">
+            <span className="text-base font-black tracking-wide uppercase text-[#3D2614]">
               {t('mainMenu.bulletinTitle', undefined, locale)}
             </span>
-            <span className="px-2 py-0.5 rounded-md bg-[#B91C1C] text-[#FAF6EE] text-xs font-black uppercase tracking-wider">
+            <span className="px-2 py-0.5 rounded-md bg-[#B45309] text-[#FAF6EE] text-xs font-black uppercase">
               {t('mainMenu.bulletinEdition', undefined, locale)}
             </span>
           </div>
-          <span className="text-xs font-bold text-[#7A583A] border-t border-dashed border-[#CBB59D] pt-0.5 mt-0.5">
+          <span className="text-sm font-bold text-[#7A583A] mt-0.5">
             {t('mainMenu.bulletinSub', undefined, locale)} →
           </span>
         </div>
@@ -71,7 +72,7 @@ export const CampusBulletinButton: React.FC<CampusBulletinButtonProps> = ({ onCl
 };
 
 // =========================================================================
-// 1B. FULL POP-UP MODAL (Papan Mading Gabus & Koran Suara Mahasiswa v2.2)
+// 1B. FULL POP-UP MODAL (Single Clean Notebook Sheet)
 // =========================================================================
 export interface CampusBulletinModalProps {
   isOpen: boolean;
@@ -87,18 +88,17 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
   const [activeTab, setActiveTab] = useState<BulletinTab>('latest');
 
   const tabIcons: Record<BulletinTab, React.ReactNode> = {
-    latest: <Sparkles size={16} />,
-    cards: <Layers size={16} />,
-    app: <ClipboardList size={16} />,
+    latest: <Sparkles size={18} />,
+    systems: <Users size={18} />,
+    cards: <Layers size={18} />,
+    app: <ClipboardList size={18} />,
   };
 
-  const tabs = warta.tabs.map((tab) => ({
-    ...tab,
-    page: tab.pageLabel,
-    icon: tabIcons[tab.id],
-  }));
-
-  const currentTabIdx = tabs.findIndex((t) => t.id === activeTab);
+  const tabs = warta.tabs;
+  const currentTabIdx = Math.max(
+    0,
+    tabs.findIndex((tab) => tab.id === activeTab)
+  );
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -121,159 +121,35 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
 
   if (!isOpen) return null;
 
+  const pageCounterText = warta.shell.pageCounterTemplate
+    .replace('{current}', String(currentTabIdx + 1))
+    .replace('{total}', String(tabs.length));
+
   return (
     <ModalBackdrop zIndex="z-[105]" onClose={onClose}>
       <motion.div
-        initial={{ opacity: 0, scale: 0.93, y: 14, rotate: -0.5 }}
-        animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
-        exit={{ opacity: 0, scale: 0.93, y: 14 }}
-        transition={{ duration: 0.22, ease: 'easeOut' }}
+        initial={{ opacity: 0, scale: 0.95, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 12 }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-[1220px] max-w-[96%] h-[860px] max-h-[890px] bg-[#3D2614] border-4 border-[#241711] rounded-3xl p-4 shadow-2xl z-10 flex flex-col select-none"
+        className="relative w-[1260px] max-w-[96%] h-[880px] max-h-[92%] bg-[#FAF6EE] border-4 border-[#3D2614] rounded-3xl shadow-2xl z-10 flex flex-col overflow-hidden select-none"
       >
-        {/* Top Metal Binder Clips on Wooden Frame */}
-        <div className="absolute -top-3.5 left-16 z-30 w-12 h-5 rounded-t-lg bg-[#241711] border-2 border-[#8C6D53] flex items-center justify-center pointer-events-none">
-          <div className="w-6 h-1.5 rounded-full bg-[#D4C3A3]" />
-        </div>
-        <div className="absolute -top-3.5 right-24 z-30 w-12 h-5 rounded-t-lg bg-[#241711] border-2 border-[#8C6D53] flex items-center justify-center pointer-events-none">
-          <div className="w-6 h-1.5 rounded-full bg-[#D4C3A3]" />
-        </div>
-
-        {/* Corkboard Surface Container */}
-        <div className="flex-1 bg-[#D8C1A3] border-2 border-[#5C3D24] rounded-2xl p-4 flex flex-col gap-3 overflow-hidden relative">
-          {/* NEWSPAPER MASTHEAD BANNER */}
-          <div className="relative bg-[#FAF6EE] border-2 border-[#3D2614] rounded-2xl px-5 py-3 shadow-md shrink-0">
-            <div
-              className="absolute -top-2.5 left-6 px-3 py-0.5 bg-[#EADBCE] border border-[#8C6D53] text-xs font-black uppercase tracking-widest text-[#5C3D28] -rotate-2 pointer-events-none"
-              style={{ clipPath: 'polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%)' }}
-            >
-              {warta.shell.mastheadBadge}
-            </div>
-
-            <div className="flex items-center justify-between gap-3 border-b-4 border-double border-[#3D2614] pb-2.5">
-              <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-[#3D2614] text-[#FAF6EE] border-2 border-[#8C6D53] flex items-center justify-center shrink-0 shadow-xs">
-                  <Newspaper size={26} />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-black uppercase tracking-widest text-[#B45309]">
-                      {warta.shell.mastheadLine}
-                    </span>
-                  </div>
-                  <h2 className="text-2xl font-black text-[#3D2614] tracking-tight uppercase leading-none mt-0.5">
-                    {warta.shell.title}
-                  </h2>
-                </div>
+        {/* Clean Header + Tab Bar */}
+        <div className="bg-[#F5EFE6] border-b-2 border-[#D4C3A3] px-7 pt-5 pb-4 space-y-4 shrink-0">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-2xl bg-[#3D2614] text-[#FAF6EE] flex items-center justify-center shrink-0">
+                <Newspaper size={24} />
               </div>
-
-              <div className="flex items-center gap-3">
-                <div className="flex flex-col items-center px-3 py-1 rounded-xl border-2 border-[#B91C1C] bg-[#FEE2E2] text-[#B91C1C] shrink-0">
-                  <span className="text-xs font-black uppercase tracking-widest leading-none">
-                    {warta.shell.mastheadBadge}
-                  </span>
-                  <span className="text-xs font-extrabold leading-tight">
-                    {warta.shell.activeVersionPill}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1 bg-[#F5EFE6] border-2 border-[#D4C3A3] rounded-xl p-1">
-                  <button
-                    type="button"
-                    onClick={handlePrev}
-                    title={warta.shell.prevPageTitle}
-                    className="w-8 h-8 rounded-lg bg-[#FAF6EE] hover:bg-[#EADBCE] border border-[#CBB59D] text-[#3D2614] flex items-center justify-center cursor-pointer transition-colors"
-                  >
-                    <ChevronLeft size={18} />
-                  </button>
-                  <span className="px-2 text-xs font-black text-[#3D2614]">
-                    {currentTabIdx + 1}/{tabs.length}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleNext}
-                    title={warta.shell.nextPageTitle}
-                    className="w-8 h-8 rounded-lg bg-[#FAF6EE] hover:bg-[#EADBCE] border border-[#CBB59D] text-[#3D2614] flex items-center justify-center cursor-pointer transition-colors"
-                  >
-                    <ChevronRight size={18} />
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundManager.playSfx('click');
-                    onClose();
-                  }}
-                  className="w-10 h-10 rounded-xl bg-[#3D2614] hover:bg-[#5C3D28] text-[#FAF6EE] border-2 border-[#241711] flex items-center justify-center cursor-pointer transition-colors"
-                  title={warta.shell.closeTitle}
-                >
-                  <X size={20} />
-                </button>
+              <div className="flex items-center gap-3 flex-wrap">
+                <h2 className="text-2xl font-black text-[#3D2614] tracking-tight">
+                  {warta.shell.title}
+                </h2>
+                <span className="px-3 py-1 rounded-lg bg-[#B45309] text-[#FAF6EE] text-xs font-black uppercase tracking-wider">
+                  {warta.shell.versionTag}
+                </span>
               </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-2 pt-2.5">
-              {tabs.map((tab) => {
-                const isActive = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => selectTab(tab.id)}
-                    className={`relative flex items-center gap-2.5 px-3 py-2 rounded-xl border-2 text-left transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-[#3D2614] text-[#FAF6EE] border-[#241711] shadow-sm -translate-y-0.5'
-                        : 'bg-[#F5EFE6] text-[#3D2614] border-[#D4C3A3] hover:bg-[#EADBCE]'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId="warta-active-pin"
-                        className="absolute -top-2 right-3 w-4 h-4 rounded-full bg-[#DC2626] border-2 border-[#FAF6EE] shadow-xs"
-                        transition={{ type: 'spring', stiffness: 380, damping: 25 }}
-                      />
-                    )}
-                    <div
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border ${
-                        isActive
-                          ? 'bg-[#5C3D24] text-[#FAF6EE] border-[#8C6D53]'
-                          : 'bg-[#EADBCE] text-[#5C3D24] border-[#CBB59D]'
-                      }`}
-                    >
-                      {tab.icon}
-                    </div>
-                    <div className="min-w-0">
-                      <span className={`block text-xs font-black uppercase tracking-wider leading-none ${isActive ? 'text-[#FCD34D]' : 'text-[#8C6D53]'}`}>
-                        {tab.page}
-                      </span>
-                      <span className="block text-sm font-black truncate leading-tight mt-0.5">
-                        {tab.label}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* NEWSPAPER PAGE SHEET BODY */}
-          <div className="flex-1 min-h-0 overflow-hidden">
-            <AnimatePresence mode="wait">
-              {activeTab === 'latest' && <BulletinPageLatest key="page-latest" />}
-              {activeTab === 'cards' && <BulletinPageCards key="page-cards" />}
-              {activeTab === 'app' && <BulletinPageApp key="page-app" />}
-            </AnimatePresence>
-          </div>
-
-          <div className="bg-[#3D2614] text-[#FAF6EE] border-2 border-[#241711] rounded-2xl px-4 py-2 flex items-center justify-between gap-4 shrink-0">
-            <div className="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
-              <span className="px-2.5 py-0.5 rounded-md bg-[#B91C1C] text-[#FAF6EE] text-xs font-black uppercase tracking-wider shrink-0">
-                {warta.shell.footerBadge}
-              </span>
-              <p className="text-xs sm:text-sm font-bold text-[#F5EFE6] truncate">
-                {tabs[currentTabIdx]?.footerTip}
-              </p>
             </div>
 
             <button
@@ -282,11 +158,101 @@ export const CampusBulletinModal: React.FC<CampusBulletinModalProps> = ({
                 soundManager.playSfx('click');
                 onClose();
               }}
-              className="px-4 py-1.5 rounded-xl bg-[#FAF6EE] hover:bg-[#EADBCE] text-[#3D2614] text-xs font-black uppercase tracking-wider cursor-pointer transition-colors shrink-0"
+              aria-label={warta.shell.closeTitle}
+              title={warta.shell.closeTitle}
+              className="w-11 h-11 rounded-xl bg-[#FAF6EE] hover:bg-[#EADBCE] text-[#3D2614] border-2 border-[#3D2614] flex items-center justify-center cursor-pointer transition-colors shrink-0"
             >
-              {warta.shell.closeButton}
+              <X size={22} />
             </button>
           </div>
+
+          <div className="grid grid-cols-4 gap-3">
+            {tabs.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => selectTab(tab.id)}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-2xl border-2 text-left transition-colors cursor-pointer min-h-[56px] ${
+                    isActive
+                      ? 'bg-[#3D2614] text-[#FAF6EE] border-[#241711] shadow-sm'
+                      : 'bg-[#FAF6EE] text-[#3D2614] border-[#D4C3A3] hover:bg-[#EADBCE]'
+                  }`}
+                >
+                  <div
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                      isActive
+                        ? 'bg-[#B45309] text-[#FAF6EE]'
+                        : 'bg-[#EADBCE] text-[#3D2614]'
+                    }`}
+                  >
+                    {tabIcons[tab.id]}
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-base font-black leading-tight">
+                      {tab.label}
+                    </span>
+                    <span
+                      className={`block text-xs font-bold mt-0.5 ${
+                        isActive ? 'text-[#FCD34D]' : 'text-[#7A583A]'
+                      }`}
+                    >
+                      {tab.sub}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Single Clean Content Sheet Body */}
+        <div className="flex-1 min-h-0 overflow-hidden px-7 py-6">
+          <AnimatePresence mode="wait">
+            {activeTab === 'latest' && <BulletinPageLatest key="page-latest" />}
+            {activeTab === 'systems' && <BulletinPageSystems key="page-systems" />}
+            {activeTab === 'cards' && <BulletinPageCards key="page-cards" />}
+            {activeTab === 'app' && <BulletinPageApp key="page-app" />}
+          </AnimatePresence>
+        </div>
+
+        {/* Ergonomic Navigation & Close Footer */}
+        <div className="bg-[#F5EFE6] border-t-2 border-[#D4C3A3] px-7 py-3.5 flex items-center justify-between gap-4 shrink-0">
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={handlePrev}
+              className="px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#EADBCE] border-2 border-[#CBB59D] text-[#3D2614] text-sm font-black flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <ChevronLeft size={18} />
+              <span>{warta.shell.prevLabel}</span>
+            </button>
+
+            <span className="px-3 text-sm font-black text-[#5C3D24]">
+              {pageCounterText}
+            </span>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              className="px-4 py-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#EADBCE] border-2 border-[#CBB59D] text-[#3D2614] text-sm font-black flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <span>{warta.shell.nextLabel}</span>
+              <ChevronRight size={18} />
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              soundManager.playSfx('click');
+              onClose();
+            }}
+            className="px-6 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D24] text-[#FAF6EE] text-sm font-black uppercase tracking-wider cursor-pointer transition-colors flat-sheen"
+          >
+            {warta.shell.closeButton}
+          </button>
         </div>
       </motion.div>
     </ModalBackdrop>

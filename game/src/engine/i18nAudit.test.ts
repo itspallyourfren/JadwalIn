@@ -15,6 +15,7 @@ import {
   localizeTask,
   localizeTechnique,
   localizeRealWorldTechnique,
+  localizeEnding,
   tCourse,
 } from './i18n';
 import { getCampusEventFeedback } from './campusEvent';
@@ -23,12 +24,14 @@ import {
   STATIC_CONDITION_LOCALES,
 } from '../data/locales/conditionLocales';
 import { getDynamicConditionText } from '../data/locales/dynamicConditionLocales';
+import { ACADEMIC_GUIDE_DATA } from '../data/locales/tutorialGuideData';
 import { getSpecialReference } from '../data/characterBriefingData';
 import { EXPERT_CHARACTERS } from '../data/expertCharacters';
 import { KARSA_REAL_WORLD_ENTRIES, KARSA_SEVEN_SINS_CARDS } from '../data/karsaCards';
+import endingJson from '../data/ending.json';
 import istirahatJson from '../data/istirahat.json';
 import teknikJson from '../data/teknik.json';
-import type { ActionLogEntry, CampusEventChoice, RestData } from '../data/types';
+import type { ActionLogEntry, CampusEventChoice, EndingData, RestData } from '../data/types';
 
 const ALL_LOCALES: LocaleId[] = ['id', 'en', 'en-slang', 'zh', 'ja', 'es-MX'];
 const NON_ID_LOCALES: Exclude<LocaleId, 'id'>[] = ['en', 'en-slang', 'zh', 'ja', 'es-MX'];
@@ -78,6 +81,9 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       'endgameChoice.earlyTitle',
       'endgameChoice.continueTitle',
       'endgameChoice.closingBanner',
+      'restOutcomeModal.valencePositif',
+      'restOutcomeModal.valenceNetral',
+      'restOutcomeModal.valenceNegatif',
     ] as const;
 
     for (const loc of ALL_LOCALES) {
@@ -403,7 +409,8 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
       '🕊️ Lust: Energi Terkuras (5→0⚡)',
       '🎭 Bar Performa Finale: +20 Progres, +10 Paham',
       '🎭 Bar Performa Finale: +15 Pemahaman',
-      '🔥 FP Counter 49/49! Final Performance Siap di Pergantian Siklus!',
+      '🔥 60/60 Stack Final Performance Siap!',
+      '🎭 Topeng Wrath Aktif (+2 Id · 2)',
       '🎭 Bar Performa Finale: +12 Vitalitas',
       '🎆 LEDAKAN FINALE: +85 Akademik & +16 Vitalitas!',
       '🛡️ Hadir Kuliah (+1 Ego · 1)',
@@ -470,6 +477,41 @@ describe('i18n Audit: CampusEvent, Docket, ConditionTray, FloatingBadges, Action
     for (const sinCard of KARSA_SEVEN_SINS_CARDS) {
       const sentences = sinCard.description.trim().split(/(?<=[.!?])\s+/).filter(Boolean);
       expect(sentences.length, `${sinCard.id} exceeds 1 sentence`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('audits all 20 rests (IST_01..IST_20) localization across all 6 locales', () => {
+    const rests = istirahatJson as RestData[];
+    expect(rests).toHaveLength(20);
+    for (const loc of NON_ID_LOCALES) {
+      for (const r of rests) {
+        const locR = localizeRest(r, loc);
+        expect(locR.name.trim().length, `${r.id} name empty in ${loc}`).toBeGreaterThan(0);
+        expect(locR.description, `${r.id} description not translated in ${loc}`).not.toBe(r.description);
+        expect(locR.specialEffect, `${r.id} specialEffect not translated in ${loc}`).not.toBe(r.specialEffect);
+      }
+      expect(localizeFloatingBadgeText('🏃 Fokus Olahraga (+10% Progres)', loc)).not.toBe('🏃 Fokus Olahraga (+10% Progres)');
+      expect(formatActionLogEffect('Olahraga Ringan: Aliran darah segar meningkatkan +10% Progres belajar babak berikutnya', loc)).not.toContain('Aliran darah');
+    }
+  });
+
+  it('audits all 10 ending titles across all 6 locales without parentheses and synced with guidebook', () => {
+    const endings = endingJson as EndingData[];
+    expect(endings).toHaveLength(10);
+    for (const ending of endings) {
+      const endingNum = parseInt(ending.id.replace('END_', ''), 10);
+      const guideLabel = `Ending ${endingNum}`;
+      for (const loc of ALL_LOCALES) {
+        const locEnding = localizeEnding(ending, loc);
+        expect(locEnding.title.trim().length, `${ending.id} title empty in ${loc}`).toBeGreaterThan(0);
+        expect(locEnding.title, `${ending.id} title has parentheses in ${loc}: ${locEnding.title}`).not.toMatch(/[()（）]/);
+        if (loc !== 'id') {
+          expect(locEnding.title, `${ending.id} title not localized in ${loc}`).not.toBe(ending.title);
+        }
+        const guideItem = ACADEMIC_GUIDE_DATA[loc].endings.items.find((i) => i.label === guideLabel);
+        expect(guideItem, `${guideLabel} missing in guidebook for ${loc}`).toBeDefined();
+        expect(guideItem!.title, `${guideLabel} title out of sync in guidebook (${loc})`).toBe(locEnding.title);
+      }
     }
   });
 });

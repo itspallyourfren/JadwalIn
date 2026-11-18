@@ -1,7 +1,7 @@
 [
   {
     "id": "END_01",
-    "title": "Mahakarya Paripurna (The Golden Graduate)",
+    "title": "Menjadi Wisudawan Terbaik",
     "category": "Victory",
     "finalProjectReq": 1,
     "gpaReq": "≥3.51",
@@ -14,7 +14,7 @@
   },
   {
     "id": "END_02",
-    "title": "Kemenangan yang Hampa (The Hollow Achiever)",
+    "title": "Kelulusan yang Dinanti",
     "category": "Victory",
     "finalProjectReq": 1,
     "gpaReq": "≥3.51",
@@ -27,7 +27,7 @@
   },
   {
     "id": "END_03",
-    "title": "Harmoni Kehidupan (The Balanced Journey)",
+    "title": "Mencapai Kebebasan",
     "category": "Victory",
     "finalProjectReq": 1,
     "gpaReq": "3.00−3.50",
@@ -40,7 +40,7 @@
   },
   {
     "id": "END_04",
-    "title": "Pragmatis Bertahan (The Pragmatic Survivor)",
+    "title": "Kelulusan yang Sederhana",
     "category": "Victory",
     "finalProjectReq": 1,
     "gpaReq": "2.76−2.99",
@@ -53,7 +53,7 @@
   },
   {
     "id": "END_05",
-    "title": "Penyelamat Detik Terakhir (The 85% Clutch)",
+    "title": "Menyentuh Batas Tebing",
     "category": "Victory",
     "finalProjectReq": "≥85%",
     "gpaReq": "≥2.00",
@@ -66,7 +66,7 @@
   },
   {
     "id": "END_06",
-    "title": "Lulus Tertatih (Barely Made It)",
+    "title": "Yang Tidak Terkalahkan",
     "category": "Victory",
     "finalProjectReq": 1,
     "gpaReq": "2.00−2.75",
@@ -79,7 +79,7 @@
   },
   {
     "id": "END_07",
-    "title": "Tumbang di Garis Tempur (The Total Burnout)",
+    "title": "Tekanan Yang Tidak Tertahankan",
     "category": "Defeat",
     "finalProjectReq": "-",
     "gpaReq": "-",
@@ -92,7 +92,7 @@
   },
   {
     "id": "END_08",
-    "title": "Jiwa yang Membeku (The Apathy Drop-Out)",
+    "title": "Hati yang Mati Rasa",
     "category": "Defeat",
     "finalProjectReq": "-",
     "gpaReq": "-",
@@ -105,7 +105,7 @@
   },
   {
     "id": "END_09",
-    "title": "Terjegal Presensi (The Attendance Trap)",
+    "title": "Mengulangi Kesalahan yang Sama",
     "category": "Defeat",
     "finalProjectReq": "-",
     "gpaReq": "-",
@@ -118,7 +118,7 @@
   },
   {
     "id": "END_10",
-    "title": "Karya yang Menggantung (The Unfinished Semester)",
+    "title": "Kegagalan yang Tidak Terelakkan",
     "category": "Defeat",
     "finalProjectReq": "<85%",
     "gpaReq": "-",

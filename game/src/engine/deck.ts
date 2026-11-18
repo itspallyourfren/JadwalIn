@@ -229,7 +229,7 @@ export const isTechniquePlayable = (
   if (characterId === 'CHR-11' && card.id === 'TEK_02') return false
   if (characterId === 'CHR-14' && isSenjaBannedCard(card.id)) return false
   if (card.id === 'TEK_56' && context?.targetTaskScale === 'Kecil') return false
-  if (card.id === 'TEK_58' && context?.targetCourseUnderstanding !== undefined && context.targetCourseUnderstanding < 72) return false
+  if (card.id === 'TEK_58' && context?.targetCourseUnderstanding !== undefined && context.targetCourseUnderstanding < 60) return false
   const isCardAllowed = allowedCardId === undefined || allowedCardId === null || card.id === allowedCardId
   const isTimeMatch = card.timeRequirement === 'Bebas' || card.timeRequirement === phase
   const reqEnergy = getTechniqueRequiredEnergy(card, phase, isFree, effectiveEnergy)
@@ -278,13 +278,13 @@ export const getTechniqueDisabledReason = (
     if (locale === 'en-slang') return 'Needs Mid, Big, or Final Project'
     return 'Requires Medium, Large, or Final Project'
   }
-  if (card.id === 'TEK_58' && context?.targetCourseUnderstanding !== undefined && context.targetCourseUnderstanding < 72) {
-    if (locale === 'id') return 'Wajib Pemahaman Matkul ≥ 60%'
-    if (locale === 'zh') return '要求课程理解度 ≥ 60%'
-    if (locale === 'ja') return '講義理解度 ≥ 60% 必要'
-    if (locale === 'es-MX') return 'Requiere Comprensión del Curso ≥ 60%'
-    if (locale === 'en-slang') return 'Need Subject Understanding ≥ 60%'
-    return 'Requires Course Understanding ≥ 60%'
+  if (card.id === 'TEK_58' && context?.targetCourseUnderstanding !== undefined && context.targetCourseUnderstanding < 60) {
+    if (locale === 'id') return 'Wajib Pemahaman Matkul ≥ 50%'
+    if (locale === 'zh') return '要求课程理解度 ≥ 50%'
+    if (locale === 'ja') return '講義理解度 ≥ 50% 必要'
+    if (locale === 'es-MX') return 'Requiere Comprensión del Curso ≥ 50%'
+    if (locale === 'en-slang') return 'Need Subject Understanding ≥ 50%'
+    return 'Requires Course Understanding ≥ 50%'
   }
   if (allowedCardId !== undefined && allowedCardId !== null && card.id !== allowedCardId) {
     if (locale === 'id') return 'Terkunci Tutorial'

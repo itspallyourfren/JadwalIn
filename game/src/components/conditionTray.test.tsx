@@ -252,7 +252,7 @@ describe('ConditionTray Comprehensive Stat Conditions & Localization', () => {
 
   it('localizes CHR-15 Karsa conditions (karsa_active_mask & karsa_freud_fp) across all 6 locales and SSR renders cleanly', () => {
     const karsaMaskParams = { sin: 'Wrath', pos: '+100%', neg: 'Stress 2x', finale: 0 };
-    const karsaFpParams = { fp: 16, threshold: 49, id: 6, superego: 9, ego: 1, prog: 0, und: 0, finale: 0 };
+    const karsaFpParams = { fp: 16, threshold: 60, id: 6, superego: 9, ego: 1, prog: 0, und: 0, finale: 0 };
 
     for (const loc of ALL_LOCALES) {
       if (loc !== 'id') {
@@ -291,7 +291,7 @@ describe('ConditionTray Comprehensive Stat Conditions & Localization', () => {
         />
       );
       expect(html).toBeTruthy();
-      expect(html).toContain('18/49');
+      expect(html).toContain('18/60');
     }
   });
 });

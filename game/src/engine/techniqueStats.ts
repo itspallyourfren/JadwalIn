@@ -131,8 +131,12 @@ export const calcEffectiveCardEnergy = (
     }
 
     if (card.id === 'TEK_33') {
-      if (run.phase === 'Sore' || run.phase === 'Malam') {
+      if (run.phase === 'Sore') {
+        energyCost = 6
+      } else if (run.phase === 'Malam') {
         energyCost = 4
+      } else if (run.phase === 'Siang') {
+        energyCost = 1
       } else {
         energyCost = 0
       }
@@ -192,7 +196,9 @@ const applySharedUnderstandingModifiers = (
   if (hasBuff('buff_premortem')) understanding = Math.round(understanding * 1.75)
   if (hasBuff('nsdr_alertness')) understanding = Math.round(understanding * 1.20)
   if (hasBuff('tahu_celah')) understanding = Math.round(understanding * 1.25)
-  if (hasBuff('jam_terbang')) understanding = Math.round(understanding * 1.10)
+  if (hasBuff('buff_sleep_clarity')) understanding = Math.round(understanding * 1.25)
+  if (hasBuff('buff_prime_focus')) understanding = Math.round(understanding * 1.35)
+  if (hasBuff('jam_terbang')) understanding = Math.round(understanding * 1.15)
   return understanding
 }
 
@@ -220,6 +226,9 @@ const applySharedProgressModifiers = (
   if (hasBuff('buff_mind_mapping')) bonusMult += 0.33
   if (hasBuff('buff_time_blocking')) bonusMult += 0.25
   if (hasBuff('buff_premortem')) bonusMult += 0.75
+  if (hasBuff('buff_sleep_clarity')) bonusMult += 0.25
+  if (hasBuff('buff_prime_focus')) bonusMult += 0.35
+  if (hasBuff('jam_terbang')) bonusMult += 0.15
   if (hasBuff('debuff_food_coma')) bonusMult -= 0.10
   if (hasBuff('exercise_snack_focus')) bonusMult += 0.10
   if (hasBuff('sleep_inertia')) bonusMult -= 0.30
@@ -344,11 +353,11 @@ export const calcEffectiveCardStats = (
       switch (card.id) {
       case 'TEK_42': { // Nature Break
         if (checkIsPreviousActionStudy(run)) {
-          baseJoy = 4
-          baseStress = -5
-        } else {
           baseJoy = 3
           baseStress = -3
+        } else {
+          baseJoy = 2
+          baseStress = -2
         }
         break
       }
@@ -408,10 +417,10 @@ export const calcEffectiveCardStats = (
           run.recentOfficeHoursCycle !== null &&
           Math.abs(run.cycle - run.recentOfficeHoursCycle) <= 1
         if (hasRecentOfficeHours) {
-          baseUnd = 33
+          baseUnd = 15
           baseProg = Math.round(card.progress * 1.5)
         } else {
-          baseUnd = 22
+          baseUnd = 10
         }
         break
       }
@@ -440,7 +449,7 @@ export const calcEffectiveCardStats = (
         effUnderstanding += Math.max(1, Math.round(curUnderstanding * 0.15))
         break
       case 'TEK_04': // Zeigarnik Effect
-        if (curUnderstanding < 30) effUnderstanding += 20
+        if (curUnderstanding < 30) effUnderstanding += 12
         break
       case 'TEK_05': { // Seinfeld Strategy
         const streakCond = run.activeConditions?.find((c) => c.key === 'seinfeld_streak')
@@ -510,7 +519,7 @@ export const calcEffectiveCardStats = (
         effStress -= 1
         break
       case 'TEK_27': // Action Method Sprint
-        if ((run.stats?.energy ?? 0) >= 8) effProgress += 10
+        if ((run.stats?.energy ?? 0) >= 8) effProgress += 6
         effUnderstanding = 0
         break
       case 'TEK_29': // Flow State Sprint
@@ -520,7 +529,7 @@ export const calcEffectiveCardStats = (
         break
       case 'TEK_30': { // Kanban Focus
         const activeCount = run.activeTasks?.filter((t) => t.status === 'ACTIVE').length ?? 1
-        effProgress += activeCount * 6
+        effProgress += activeCount * 4
         break
       }
       case 'TEK_31': { // 5-Second Rule
@@ -537,26 +546,26 @@ export const calcEffectiveCardStats = (
         }
         break
       }
-      case 'TEK_33': { // Biological Prime Time: Flat 0 Cost, 1x per Chapter Adaptive Circadian Boost
+      case 'TEK_33': { // Biological Prime Time: 0 Cost, 1x per Chapter Adaptive Peak Boost
         if (run.phase === 'Pagi') {
           effJoy = 3
-          effUnderstanding = 10
+          effUnderstanding = 15
           effProgress = 0
           effStress = 0
         } else if (run.phase === 'Siang') {
           effJoy = 0
           effStress = 0
-          effProgress = 10
+          effProgress = 18
           effUnderstanding = 12
         } else if (run.phase === 'Sore') {
-          effJoy = 0
-          effStress = -3
+          effJoy = 2
+          effStress = -4
           effProgress = 0
           effUnderstanding = 0
         } else if (run.phase === 'Malam') {
-          effJoy = -3
-          effStress = -6
-          effProgress = 0
+          effJoy = 2
+          effStress = -7
+          effProgress = 8
           effUnderstanding = 0
         }
         break

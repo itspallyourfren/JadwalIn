@@ -145,13 +145,13 @@ describe('resolveCardEffects for specific V2 techniques', () => {
     expect(res.run.activeConditions.some((c) => c.key === 'exercise_snack_focus')).toBe(true)
   })
 
-  it('TEK_42 Nature Break queues free reroll and gives +4 Joy / -5 Stress after study', () => {
+  it('TEK_42 Nature Break queues free reroll and gives +3 Joy / -3 Stress after study', () => {
     const run = makeTestRun({
       actionHistory: [{ phase: 'Pagi', type: 'CARD', title: 'Belajar', description: '' }],
     })
     const res = resolveCardEffects(run, 'TEK_42', null, () => 0.5)
-    expect(res.deltaStats.joy).toBe(4)
-    expect(res.deltaStats.stress).toBe(-5)
+    expect(res.deltaStats.joy).toBe(3)
+    expect(res.deltaStats.stress).toBe(-3)
     expect(res.run.pendingHandMods?.freeRerolls).toBe(1)
   })
 
@@ -211,8 +211,8 @@ describe('resolveCardEffects for specific V2 techniques', () => {
   it('TEK_58 Deliberate Practice exhausts permanently and gets x1.5 bonus if Office Hours was used', () => {
     const run = makeTestRun({ recentOfficeHoursCycle: 1, cycle: 1 })
     const res = resolveCardEffects(run, 'TEK_58', 'TSK-0101', () => 0.5)
-    expect(res.deltaUnderstanding).toBe(33)
-    expect(res.deltaProgress).toBe(15)
+    expect(res.deltaUnderstanding).toBe(15)
+    expect(res.deltaProgress).toBe(57)
     expect(res.run.exhaustPile).toContain('TEK_58')
     expect(res.run.activeConditions.some((c) => c.key === 'jam_terbang')).toBe(true)
   })
@@ -243,8 +243,8 @@ describe('resolveDelayedEffectsForPhase and resolveChapterTransitionEffects', ()
     })
 
     const { run: nextRun } = resolveDelayedEffectsForPhase(run)
-    // 6 + 4 * 3 = 18 points
-    expect(nextRun.courseUnderstanding['Komunikasi Massa']).toBe(58)
+    // 12 + 4 * 3 = 24 points
+    expect(nextRun.courseUnderstanding['Komunikasi Massa']).toBe(64)
     expect(nextRun.pendingEffects?.length).toBe(0)
   })
 

@@ -881,7 +881,9 @@ export const applyRestToRun = (
     hasSub50Task,
     run.seruniPostConcertFatigueTurns ?? 0,
     run.karsaActiveMask,
-    Boolean(run.karsaIsInFinale)
+    Boolean(run.karsaIsInFinale),
+    run.stats.energy,
+    run.stats.joy
   )
   const is135 = run.activeConditions?.some((c) => c.key === 'buff_135_rule')
   const isDeepSleep = run.activeConditions?.some((c) => c.key === 'buff_deep_sleep')
@@ -1004,6 +1006,7 @@ export const applyRestToRun = (
   }
   if (roll.rest.id === 'IST_02' && run.phase === 'Malam') setRestCond('buff_deep_sleep', 'Tidur Nyenyak (Pemulihan 1.5x)', 5)
   if (roll.rest.id === 'IST_08') setRestCond('buff_novel_reading', 'Membaca Novel (+10% Paham)', 2)
+  if (roll.rest.id === 'IST_13' && (run.phase === 'Pagi' || run.phase === 'Sore')) setRestCond('exercise_snack_focus', 'Fokus Olahraga (+10% Progres)', 2)
   if (roll.rest.id === 'IST_05') setRestCond('debuff_doomscrolling', 'Doomscrolling (-20% Paham)', 3)
   if (roll.rest.id === 'IST_07') setRestCond('debuff_late_hangout', 'Nongkrong Kemaleman (Biaya Energi 2x)', 2)
   if (roll.rest.id === 'IST_10') setRestCond('debuff_binge_watch', 'Binge Watch (Biaya Energi +1)', 2)
@@ -1028,6 +1031,7 @@ export const applyRestToRun = (
     [isDeepSleep, 'Tidur Nyenyak: Efek pemulihan dikalikan 1.5x lipat'],
     [roll.rest.id === 'IST_02' && run.phase === 'Malam', '+ Kondisi: Tidur Nyenyak (Pemulihan 1.5x selama 5 babak)'],
     [roll.rest.id === 'IST_08', '+ Kondisi: Membaca Novel (+10% Pemahaman selama 2 babak)'],
+    [roll.rest.id === 'IST_13' && (run.phase === 'Pagi' || run.phase === 'Sore'), 'Olahraga Ringan: Aliran darah segar meningkatkan +10% Progres belajar babak berikutnya'],
     [roll.rest.id === 'IST_05', 'Doomscrolling: Efektivitas pemahaman belajar berkurang -20% selama 2 babak'],
     [roll.rest.id === 'IST_07', 'Nongkrong Kemaleman: Konsumsi energi aksi belajar babak berikutnya jadi 2x lipat'],
     [roll.rest.id === 'IST_09' && hasActiveTasks, 'Guilt Trip: Memikirkan tugas aktif menambah +1 Stres ekstra'],
@@ -1050,10 +1054,10 @@ export const applyRestToRun = (
 
   const deltaUnderstanding = restUndAmount > 0 ? [{ course: restUndCourse, delta: restUndAmount, prevUnderstanding: prevUnd, newUnderstanding: nextUnderstanding[restUndCourse] ?? prevUnd + restUndAmount }] : []
   const restResult = {
-    id: roll.rest.id, name: roll.rest.name, energy: deltaEnergy, joy: deltaJoy, stress: deltaStress,
+    id: roll.rest.id, name: roll.rest.name, valence: roll.rest.valence, energy: deltaEnergy, joy: deltaJoy, stress: deltaStress,
     description: roll.bonusNote ? `${roll.rest.description} (${roll.bonusNote})` : roll.rest.description,
     understandingBonus: restUndAmount > 0 ? { course: restUndCourse, amount: restUndAmount } : undefined,
-    conditionAdded: studiedAtSiang ? 'Calm Noon (+4 Progres Malam)' : roll.rest.id === 'IST_02' && run.phase === 'Malam' ? 'Tidur Nyenyak (1.5x pemulihan)' : roll.rest.id === 'IST_08' ? 'Membaca Novel (+10% Paham)' : undefined,
+    conditionAdded: studiedAtSiang ? 'Calm Noon (+4 Progres Malam)' : roll.rest.id === 'IST_02' && run.phase === 'Malam' ? 'Tidur Nyenyak (1.5x pemulihan)' : roll.rest.id === 'IST_08' ? 'Membaca Novel (+10% Paham)' : roll.rest.id === 'IST_13' && (run.phase === 'Pagi' || run.phase === 'Sore') ? 'Fokus Olahraga (+10% Progres)' : undefined,
     specialEffects: specialEffects.length > 0 ? specialEffects : undefined,
   }
   const decisionTimeMs = run.decisionStartedAt ? Math.max(100, Date.now() - run.decisionStartedAt) : undefined
@@ -1107,6 +1111,9 @@ export const applyRestToRun = (
   }
   if (roll.rest.id === 'IST_08') {
     restFloatingAlerts.push({ text: '📖 Membaca Novel (+10% Pemahaman)', type: 'gain' })
+  }
+  if (roll.rest.id === 'IST_13' && (run.phase === 'Pagi' || run.phase === 'Sore')) {
+    restFloatingAlerts.push({ text: '🏃 Fokus Olahraga (+10% Progres)', type: 'gain' })
   }
   if (roll.rest.id === 'IST_05') {
     restFloatingAlerts.push({ text: '📱 Doomscrolling (-20% Pemahaman)', type: 'loss' })

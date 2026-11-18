@@ -77,10 +77,10 @@ function makeKarsaRun(overrides: Partial<ActiveRunState> = {}): ActiveRunState {
 }
 
 describe('Karsa (CHR-15) Pure Engine Mechanics', () => {
-  it('computes FP Counter as Id + Superego + Ego (all positive)', () => {
+  it('computes Final Performance stacks as Id + Superego + Ego (all positive)', () => {
     expect(calcKarsaFpCounter(10, 12, 0)).toBe(22)
     expect(calcKarsaFpCounter(10, 10, 2)).toBe(22)
-    expect(calcKarsaFpCounter(20, 20, 9)).toBe(49)
+    expect(calcKarsaFpCounter(26, 24, 10)).toBe(60)
   })
 
   it('detects all 7 canonical Sin contextual triggers accurately', () => {
@@ -349,11 +349,11 @@ describe('Karsa (CHR-15) Pure Engine Mechanics', () => {
     })
   })
 
-  it('triggers Final Performance strictly at FP >= 49 (no Day 15 fallback)', () => {
-    expect(evaluateKarsaCycleFinaleTrigger(makeKarsaRun({ karsaIdStacks: 20, karsaSuperegoStacks: 20, karsaEgoStacks: 9 }), 2)).toBe(true)
-    expect(evaluateKarsaCycleFinaleTrigger(makeKarsaRun({ karsaIdStacks: 10, karsaSuperegoStacks: 10, karsaEgoStacks: 5 }), 15)).toBe(false)
+  it('triggers Final Performance strictly at 60 stacks (no Day 15 fallback)', () => {
+    expect(evaluateKarsaCycleFinaleTrigger(makeKarsaRun({ karsaIdStacks: 26, karsaSuperegoStacks: 24, karsaEgoStacks: 10 }), 2)).toBe(true)
+    expect(evaluateKarsaCycleFinaleTrigger(makeKarsaRun({ karsaIdStacks: 20, karsaSuperegoStacks: 20, karsaEgoStacks: 9 }), 15)).toBe(false)
     expect(evaluateKarsaCycleFinaleTrigger(makeKarsaRun({ karsaIdStacks: 10, karsaSuperegoStacks: 10, karsaEgoStacks: 5 }), 16)).toBe(false)
-    expect(evaluateKarsaCycleFinaleTrigger(makeKarsaRun({ karsaFpTriggered: true, karsaIdStacks: 50 }), 16)).toBe(false)
+    expect(evaluateKarsaCycleFinaleTrigger(makeKarsaRun({ karsaFpTriggered: true, karsaIdStacks: 60 }), 16)).toBe(false)
   })
 
   it('distributes Finale Performance pools exclusively to mandatory active tasks', () => {

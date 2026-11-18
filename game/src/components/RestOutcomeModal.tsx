@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Coffee, Moon, Sparkles, BookOpen, X, Zap, Heart, AlertTriangle } from 'lucide-react';
 import { soundManager } from './AudioPlayer';
-import type { RestResult } from '../data/types';
+import type { RestResult, RestValence } from '../data/types';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, localizeRest, tCourse, formatActionLogEffect } from '../engine/i18n';
 
@@ -48,6 +48,13 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
 
   if (!result) return null;
   const locRest = localizeRest(result, locale);
+  const valence: RestValence | undefined = result.valence;
+  const valenceBadgeClass =
+    valence === 'Positif'
+      ? 'bg-[#D1FAE5] text-[#065F46] border-[#6EE7B7]'
+      : valence === 'Negatif'
+      ? 'bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]'
+      : 'bg-[#F3F4F6] text-[#374151] border-[#D1D5DB]';
 
   return (
     <div className="fixed top-8 left-1/2 -translate-x-1/2 z-[110] w-full max-w-xl px-4 pointer-events-none select-none">
@@ -78,10 +85,15 @@ export const RestOutcomeModal: React.FC<RestOutcomeModalProps> = ({ result, onCl
                 </div>
 
                 <div className="flex flex-col">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs font-black uppercase tracking-[0.15em] text-[#8C6D52] bg-[#EADBCE] px-2.5 py-0.5 rounded border border-[#CBB59D]">
                       {t('restOutcomeModal.title', undefined, locale)}
                     </span>
+                    {valence && (
+                      <span className={`text-xs font-black px-2 py-0.5 rounded border ${valenceBadgeClass}`}>
+                        {t(`restOutcomeModal.valence${valence}`, undefined, locale)}
+                      </span>
+                    )}
                     <span className="text-xs text-[#8C6D52] font-bold">
                       {t('restOutcomeModal.sub', undefined, locale)}
                     </span>

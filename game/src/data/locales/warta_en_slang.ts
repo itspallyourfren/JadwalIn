@@ -2,458 +2,532 @@
 import type { WartaLocaleContent } from './wartaTypes';
 
 export const WARTA_EN_SLANG: WartaLocaleContent = {
-  "shell": {
-    "buttonLabel": "Updates",
-    "mastheadBadge": "Official Dev Patch Notes",
-    "mastheadLine": "Jadwal-In! Patch 2.6 · Karsa Drops In: 7 Deadly Masks & Finale Performance",
-    "title": "Patch Notes",
-    "activeVersionPill": "PATCH 2.6 LIVE",
-    "prevPageTitle": "Prev Page",
-    "nextPageTitle": "Next Page",
-    "closeTitle": "Close Patch Notes",
-    "footerBadge": "DEV NOTE",
-    "closeButton": "Close Notes"
+  shell: {
+    buttonLabel: 'Updates',
+    title: 'Patch Notes',
+    versionTag: 'Patch 2.6',
+    prevLabel: 'Prev',
+    nextLabel: 'Next',
+    pageCounterTemplate: 'Page {current} of {total}',
+    closeTitle: 'Close Patch Notes',
+    closeButton: 'Close Notes',
   },
-  "tabs": [
+  tabs: [
     {
-      "id": "latest",
-      "pageLabel": "P. 01",
-      "label": "Patch 2.6",
-      "sub": "Karsa & 7 Sins Masks",
-      "footerTip": "Flex Karsa’s 7 Deadly Sins masks and push the FP Counter to 49 to fire a downside-free Finale Performance!"
+      id: 'latest',
+      label: 'Patch 2.6',
+      sub: 'Karsa & 7 Masks',
     },
     {
-      "id": "cards",
-      "pageLabel": "P. 02",
-      "label": "Card Logs 2.6",
-      "sub": "7 New Masks + 23 Logs",
-      "footerTip": "Filter by Buff, Adjust, or Rework or search any card to check why numbers moved."
+      id: 'systems',
+      label: 'Heroes & Rules',
+      sub: 'Roster, Events & Fixes',
     },
     {
-      "id": "app",
-      "pageLabel": "P. 03",
-      "label": "Jadwal-In App",
-      "sub": "app.jadwalin.xyz",
-      "footerTip": "Hit app.jadwalin.xyz for the free, zero-ad student planner built for real campus life."
-    }
+      id: 'cards',
+      label: 'Card Logs',
+      sub: 'New Drops & Tweaks',
+    },
+    {
+      id: 'app',
+      label: 'Jadwal-In App',
+      sub: 'app.jadwalin.xyz',
+    },
   ],
-  "latest": {
-    "badge": "LIVE PATCH · V2.6",
-    "subtitle": "New Character Karsa (Theatre Arts), 7 Sin Masks & Time-Frozen Finale Performance",
-    "headline": "Patch 2.6 Drop: Karsa Hits Stage with 7 Sin Masks, Custom Card Art & Finale Mode!",
-    "summary": "Patch 2.6 drops Theatre Arts powerhouse Karsa! Juggle Id, Superego, and Ego while wearing 7 Deadly Sins masks that rewrite the rules every turn—then freeze the clock for Finale Performance with zero drawbacks.",
-    "pillarHeader": "V2.6 HEADLINE CHANGES",
-    "highlights": [
+  latest: {
+    subtitle: 'Patch 2.6 Spotlight',
+    headline: 'Karsa Hits the Stage with 7 Sin Masks & Finale Performance!',
+    summary:
+      'Patch 2.6 drops Theatre Arts powerhouse Karsa! Juggle Id, Superego, and Ego with 7 Sin Masks that flip the rules every turn—then freeze the clock for Finale Performance with zero downsides.',
+    highlightsTitle: '3 Big Drops in Patch 2.6',
+    highlights: [
       {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "New Drop",
-        "badgeBg": "bg-[#DCFCE7]",
-        "badgeText": "text-[#166534]",
-        "badgeBorder": "border-[#86EFAC]",
-        "title": "New Character Karsa (Seven Deadly Sins)",
-        "desc": "Theatre major rocking 6 courses (23 SKS), 20 custom quests, and 7 wild rule-bending Sin Masks."
+        tag: 'New Hero',
+        title: 'Karsa · Theatre Arts',
+        desc: 'Rocks 6 courses (23 credits), 20 custom quests, and a wild Id, Superego, and Ego stage meter.',
       },
       {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "Finale",
-        "badgeBg": "bg-[#FEF3C7]",
-        "badgeText": "text-[#B45309]",
-        "badgeBorder": "border-[#FCD34D]",
-        "title": "FP Counter & Downside-Free Finale",
-        "desc": "Hit 20 FP (Superego + Id - Ego) for 4 frozen-time Finale moves with zero catches and a massive Hype Meter blast."
+        tag: 'Core Mode',
+        title: '7 Sin Masks & Finale Performance',
+        desc: 'Max out the stage meter to unlock bonus Finale turns outside normal time with zero penalties.',
       },
       {
-        "categoryKey": "UX",
-        "badgeLabel": "UI & Mobile",
-        "badgeBg": "bg-[#DBEAFE]",
-        "badgeText": "text-[#1D4ED8]",
-        "badgeBorder": "border-[#93C5FD]",
-        "title": "7 Custom Mask Frames & Mobile Playbill HUD",
-        "desc": "Masked cards keep technique illustrations inside custom sin frames, plus a slick right-side Playbill tray tuned for phones too."
+        tag: 'UI & Mobile',
+        title: 'Custom Mask Frames & Phone Layout',
+        desc: 'Masked cards rock custom frames while keeping technique art, plus smoother spacing for phone screens.',
       },
-      {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "V2.5 Base",
-        "badgeBg": "bg-[#F3E8FF]",
-        "badgeText": "text-[#6B21A8]",
-        "badgeBorder": "border-[#D8B4FE]",
-        "title": "V2.5 Balance & 8 Events Still Rolling",
-        "desc": "All 17 card tweaks, uncapped multipliers, 8 spicy Campus Events, equalized chem reactions, and cooldown chips remain active."
-      }
     ],
-    "changesHeader": "V2.6 FULL PATCH LIST & V2.5 ARCHIVE:",
-    "filterAllLabel": "All",
-    "changes": [
+    detailsTitle: 'How the New Stuff Works',
+    details: [
       {
-        "title": "New Character Drop: Karsa (Theatre Arts · Seven Deadly Sins)",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "New Character",
-        "desc": "Cards roll a 21% mask chance (35% when triggered). Masked plays equip that sin (+1 Id), clean cards add +1 Superego, and Chill/Class gives +1 Ego. Equipped masks stick until swapped."
+        title: 'The 7 Deadly Sins Masks (Id, Superego & Ego)',
+        tag: 'Hand Rules',
+        desc: 'Cards in hand have a 21% chance (35% when triggered) to roll 1 of 7 Sin Masks. Masked plays give +2 Id, clean cards give +1 Superego, and Chill or Class gives +1 Ego. Equipped masks stick around until swapped.',
       },
       {
-        "title": "Frozen-Clock Finale Performance & Hype Meter Blast",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Core Mechanic",
-        "desc": "Reaching 20 FP—or guaranteed before Day 16—kicks off a 4-move Finale outside normal time! Pick any 1 downside-free mask and pump all Grind Meter & Brain Juice into the Finale Bar to detonate onto every required task."
+        title: 'Frozen-Clock Finale Performance',
+        tag: 'Bonus Stage Act',
+        desc: 'Once the stage meter fills up, the next day transition kicks off Finale Performance without burning any days. Pick any 1 Mask completely penalty-free and pump all your Grind Meter & Brain Juice into your required tasks.',
       },
       {
-        "title": "Custom 7-Sin Card Frames, Playbill Tray & Mobile Polish",
-        "categoryKey": "UX",
-        "categoryLabel": "UI & Cards",
-        "desc": "In gameplay, masked cards slip into custom 7-Sin frames while keeping your study card art; in the Gallery, all 7 Mask cards rock full animal-mask illustrations. Added responsive 5-card hand spacing & touch tooltips for mobile."
+        title: 'Cleaner Desk HUD & Gallery',
+        tag: 'UI & Mobile',
+        desc: 'In the Card Gallery, all 7 Mask cards show full animal-mask art. Top-left counters and 5-card hand spacing are tuned so everything stays crisp and easy to tap on phones too.',
       },
-      {
-        "title": "New Character Drop: Senja (Film & TV · Memoire)",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "New Character",
-        "desc": "Roll with Senja's 35mm Analog Camera (5 rolls, 3 Album savepoints, glowing NOSTALGIA time-leap button on Panic 10 x2, Vibe 0 x2, or both kicking off 4-phase Rumination), zero High-Panic penalties, Resilience (+1% Grind / +0.5% Brain Juice, cap +80%), Iceberg (+2 Flat per Burnt card), locked 85% Rule, 5 bans, and 5 Dark Thought cards."
-      },
-      {
-        "title": "New Character Drop: Seruni (Music Major · Magical Melody)",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "New Character",
-        "desc": "Take the stage as Seruni with her permanent Sarasvati buff (+1/note & +3/explosion = 10 stacks/cycle vs Panic), 7-slot Do-Si beat score with zero duds (~60% note chance), +1 Stamina & +1 Vibe per fresh note, instant 7→1 symphony cascade on note #7 with boosted note rewards, Perfect Scale, Si improv rolls, Vibe Shield, and back-to-back Recitals (100 & 250 Brain Juice)."
-      },
-      {
-        "title": "Top-Bar Card Cooldown Chips",
-        "categoryKey": "UX",
-        "categoryLabel": "HUD",
-        "desc": "1 card = 1 chip showing days left until unlock (or permanent X), cleanly separated from buffs/debuffs."
-      },
-      {
-        "title": "Uncapped Combos & 17 Card Tweaks",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Cards",
-        "desc": "Zero multiplier ceiling! Rebalanced Rule of 85, Ivy Lee, Prime Time, All-Nighter, Ulysses Pact, SQ3R, Feynman, Seinfeld, Leitner, and Side Hustle."
-      },
-      {
-        "title": "Spaced Echo Delayed Return Fix",
-        "categoryKey": "FIX",
-        "categoryLabel": "Bug Fix",
-        "desc": "Deferred cards always return after 2 full days even if Morning was skipped."
-      },
-      {
-        "title": "Celyn, Sheva, Raden Buffs & Regular Tuning",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Roster",
-        "desc": "Celyn gets +10% Brain Juice on 10+ Grind cards & +0.05 GPA on Thesis; Sheva holds Zone for 3 phases; Raden gets 2x Hangout frequency."
-      },
-      {
-        "title": "All 10 Pia Reactions Balanced to Parity",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Chem Lab",
-        "desc": "10,000-run tested: recoverable Le Chatelier, Morning-only Hydroxide cap, locked-Night Fractional, and adjusted Fischer/Alkaline/Grignard/Ziegler all score within +-10%."
-      },
-      {
-        "title": "Smooth Grade Tiers & Over-Cap Bonus",
-        "categoryKey": "UX",
-        "categoryLabel": "Grades",
-        "desc": "Split the 26-90 cliff into 6 smooth bands and added +50 Final Score per 10 Brain Juice over 100."
-      },
-      {
-        "title": "Zone, Calm Noon, Task Freeze & Headache Tuning",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Conditions",
-        "desc": "The Zone triggers at Vibe >= 7 & Panic <= 4 (+5 Grind); Calm Noon has a 1-day cooldown (-3 Panic, +4 Night); Headache > 6 nerfs Grind -10%/pt (max -40%, Nindya immune)."
-      },
-      {
-        "title": "Rest Pool Rebalancing",
-        "categoryKey": "UX",
-        "categoryLabel": "Rest",
-        "desc": "Power Nap Noon (+3 Energy), Deep Sleep Night (+1 Vibe), Doomscrolling (40% +1 Vibe), and Food Coma (-10% Grind)."
-      },
-      {
-        "title": "8 Fresh Campus Events",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "Events",
-        "desc": "Sick Bestie Notes, Dead Wi-Fi, Pop-Up Scholarship (-1 Panic/day), Squad Chaos (+1 Juice/play), Pop Quiz (>=50% bonus), Extension (+4 phases), Webinar, and 50/50 Advisor Switch."
-      },
-      {
-        "title": "3 Classic Event Option B Fixes",
-        "categoryKey": "FIX",
-        "categoryLabel": "Events",
-        "desc": "Tightened free/skewed B options on Library War, Health Warning, and Internship."
-      }
-    ]
-  },
-  "cards": {
-    "filterPrefix": "Filter:",
-    "filterLabels": {
-      "ALL": "All",
-      "NEW": "New",
-      "BUFF": "Buffs",
-      "ADJUST": "Adjusts",
-      "REWORK": "Reworks"
-    },
-    "typeBadges": {
-      "NEW": "NEW DROP",
-      "BUFF": "BUFF",
-      "ADJUST": "ADJUST",
-      "REWORK": "REWORK"
-    },
-    "searchPlaceholder": "Search cards (e.g. Rule of 85, Ivy Lee)...",
-    "emptyTemplate": "Zero card notes matching \"{query}\".",
-    "paramPrefix": "Focus:",
-    "notes": [
-      {
-        "name": "Mask of Wrath",
-        "type": "NEW",
-        "param": "Karsa Sin Mask (Boosted: Panic = 10)",
-        "after": "Buff: 2x Grind Meter (+100%) · Catch: 2x Panic & +2 Stamina cost (muted in Finale)",
-        "reason": "Gives an explosive double-progress rush when Panic spikes up to 10."
-      },
-      {
-        "name": "Mask of Pride",
-        "type": "NEW",
-        "param": "Karsa Sin Mask (Boosted: Right After Turn-In)",
-        "after": "Buff: Solo 1 task -> +20 Grind, +20 Brain Juice, 15% drawer splash · Catch: No Fresh Draws, bad Chill, >1 tasks +3 Panic",
-        "reason": "Pays off huge for locked-in solo focus and claps back if you clutter the desk."
-      },
-      {
-        "name": "Mask of Greed",
-        "type": "NEW",
-        "param": "Karsa Sin Mask (Boosted: Vibe >= 8)",
-        "after": "Buff: 5-card hand & 2x Brain Juice · Catch: Bans Chill & Fresh Draws; Stamina stays welded at 4",
-        "reason": "Floods your hand with 6 options and double mastery in exchange for zero rest breaks."
-      },
-      {
-        "name": "Mask of Sloth",
-        "type": "NEW",
-        "param": "Karsa Sin Mask (Boosted: Stamina <= 3)",
-        "after": "Buff: 0 Stamina card plays & 2x Chill Stamina/Vibe heals · Catch: Grind Meter chopped by -60%",
-        "reason": "Clutch safety mask when Stamina craters so you can bounce back for free."
-      },
-      {
-        "name": "Mask of Gluttony",
-        "type": "NEW",
-        "param": "Karsa Sin Mask (Boosted: Right After Fresh Draw)",
-        "after": "Buff: 1 play pops up to 3 cards together (2 companions go safely to draw pile) · Catch: Worst hand Stamina/Panic/Vibe apply",
-        "reason": "Turns one card play into a triple-card burst while charging the steepest combo cost in hand."
-      },
-      {
-        "name": "Mask of Envy",
-        "type": "NEW",
-        "param": "Karsa Sin Mask (Boosted: Task at 0%)",
-        "after": "Buff: 2x Grind (0-25%) & +50% (26-50%) · Catch: Drops to 0.5x (51-75%) & freezes at 0 past 75%",
-        "reason": "Rockets ahead on fresh tasks, forcing you to pivot masks before the final stretch."
-      },
-      {
-        "name": "Mask of Lust",
-        "type": "NEW",
-        "param": "Karsa Sin Mask (Boosted: All Tasks on Desk)",
-        "after": "Buff: +25% Grind & +25% Brain Juice (+1 Vibe/play) per Vibe · Catch: Remaining Stamina wipes to 0 after playing",
-        "reason": "Turns top-tier Vibe into an all-out nuke that empties your Stamina bar."
-      },
-      {
-        "name": "Memorabilia",
-        "type": "REWORK",
-        "param": "Senja Dark Thought Card (Normal & Rumination)",
-        "after": "Normal (20%): -3 Vibe & hand frozen 2 phases · Rumination (100%): Memory tag forever (EVERY card hits 3x; Panic > Cost = Cursed 3x + Burnt to Exhaust)",
-        "reason": "Makes Dark Memory act like a double-edged curse: even at high panic you still get triple power before the card burns away."
-      },
-      {
-        "name": "Claustrophobia",
-        "type": "NEW",
-        "param": "Senja Dark Thought Card (Normal & Rumination)",
-        "after": "Normal (20%): Next phase 1 clean study card · Rumination (100%): Claustrum burns all study & Fallacy cards in hand to Exhaust",
-        "reason": "Squeezes your options tight mid-semester while fairly burning any Fallacies caught in your hand too."
-      },
-      {
-        "name": "Learned Helplessness",
-        "type": "NEW",
-        "param": "Senja Dark Thought Card (Normal & Rumination)",
-        "after": "Normal (20%): Stamina locked at 3 for 2 phases · Rumination (100%): Stamina 10 + 1 forced pick (Fight-back -> 0 Stamina)",
-        "reason": "Pushes a tough call between playing along with coercion or taking a full stamina crash to rebel."
-      },
-      {
-        "name": "Avoidant",
-        "type": "ADJUST",
-        "param": "Senja Dark Thought Card (Normal & Rumination)",
-        "after": "Normal (20%): Zero study cards next turn · Rumination (100%): Clears desk pins, +2 Panic, & -20 Grind on up to 2 regular tasks (Final Project safe)",
-        "reason": "Makes dodging regular tasks sting harder (-20 Grind) while keeping your Final Project safely shielded."
-      },
-      {
-        "name": "Titled",
-        "type": "NEW",
-        "param": "Senja Dark Thought Card (Normal & Rumination)",
-        "after": "Normal (20%): Special effects muted 2 phases · Rumination (100%): Permanent Negative Title scar",
-        "reason": "Brings internalized childhood labels straight into gameplay as permanent stat scars during Rumination."
-      },
-      {
-        "name": "Ivy Lee Method",
-        "type": "REWORK",
-        "param": "Cost, Morning Discount & Target",
-        "before": "0 E · +2 Vibe · -2 Panic · -50% E tomorrow · +10P all",
-        "after": "-2 E · +1 Vibe · -1 Panic · -1 E tomorrow · +6P on chosen task",
-        "reason": "Stops free zero-energy loops and locks the Morning buff onto your target grind."
-      },
-      {
-        "name": "Biological Prime Time",
-        "type": "REWORK",
-        "param": "Usage Limit & Circadian Tuning",
-        "before": "0 Stamina unlimited plays",
-        "after": "1x per Chapter · Very Low rarity · Tuned across all 4 phases",
-        "reason": "Keeps the 0-cost body-clock flex while preventing spam every single day."
-      },
-      {
-        "name": "All-Nighter Cramming",
-        "type": "ADJUST",
-        "param": "Task & Thesis Burst",
-        "before": "Regular +100 Prog · Thesis (<85%) +40",
-        "after": "Regular +70 Prog · Thesis (<85%) +30 (1x/semester)",
-        "reason": "Still a clutch emergency nuke without erasing massive projects in one click."
-      },
-      {
-        "name": "Ulysses Pact",
-        "type": "ADJUST",
-        "param": "Night Multiplier",
-        "before": "Night Progress x2.5",
-        "after": "Night Progress x2.0 — still completely uncapped stacking",
-        "reason": "Keeps crazy multiplier combos alive while smoothing the base spike."
-      },
-      {
-        "name": "Rule of 85",
-        "type": "ADJUST",
-        "param": "Name & Core Stats",
-        "before": "The 85% Rule · +25 Prog · +3 Panic",
-        "after": "Rule of 85 · +22 Prog · +4 Panic · 1x/Chapter",
-        "reason": "Clean name split from the 85% Thesis rule plus fairer burst numbers."
-      },
-      {
-        "name": "SQ3R Method",
-        "type": "ADJUST",
-        "param": "Drop Rate & Grind",
-        "before": "Medium rarity · +18 Prog",
-        "after": "Low rarity · +15 Prog",
-        "reason": "Balances late-night double stats against drop rate."
-      },
-      {
-        "name": "Study Group",
-        "type": "ADJUST",
-        "param": "Gains & Yapping Risk",
-        "before": "+7 Juice · +12 Prog · 20%/35% yap",
-        "after": "+6 Juice · +10 Prog · 25%/40% yap",
-        "reason": "Keeps squad sessions from completely outclassing solo cards."
-      },
-      {
-        "name": "Rubber Duck Debugging",
-        "type": "ADJUST",
-        "param": "Stamina & Panic",
-        "before": "-4 Stamina · 0 Panic",
-        "after": "-5 Stamina · +1 Panic",
-        "reason": "Fair price for straight-up doubling Brain Juice."
-      },
-      {
-        "name": "Seinfeld Strategy",
-        "type": "BUFF",
-        "param": "Cost, Vibe & Streak",
-        "before": "-3 E · -2 Vibe · +2 Panic",
-        "after": "-2 E · 0 Vibe · +1 Panic · +2 Prog on 2+ streak",
-        "reason": "Zero Vibe loss lets you actually keep the streak rolling smoothly."
-      },
-      {
-        "name": "Metode Feynman",
-        "type": "BUFF",
-        "param": "Cheaper Cost & Chill Perk",
-        "before": "-6 Stamina",
-        "after": "-5 Stamina · +2 instant Brain Juice at Panic <= 3",
-        "reason": "Cheaper play plus a clean reward for keeping cool."
-      },
-      {
-        "name": "Zeigarnik Effect",
-        "type": "BUFF",
-        "param": "Burst & Stress",
-        "before": "+10 Prog · +4 Panic",
-        "after": "+12 Prog · +3 Panic",
-        "reason": "Better opener when Brain Juice is still low."
-      },
-      {
-        "name": "Task Chunking",
-        "type": "BUFF",
-        "param": "Vibe Cost",
-        "before": "-2 Vibe",
-        "after": "-1 Vibe",
-        "reason": "Less tilt when slicing big tasks into mini chunks."
-      },
-      {
-        "name": "Leitner System",
-        "type": "BUFF",
-        "param": "Flashcard Scaling",
-        "before": "+8/+13/+18 Brain Juice",
-        "after": "+11/+16/+21 Brain Juice",
-        "reason": "Better Brain Juice climb across all 3 boxes."
-      },
-      {
-        "name": "Blurting",
-        "type": "BUFF",
-        "param": "Panic Cost",
-        "before": "+4 Panic",
-        "after": "+3 Panic",
-        "reason": "Slightly less stress for fast recall splashes."
-      },
-      {
-        "name": "Premortem",
-        "type": "BUFF",
-        "param": "Vibe Cost",
-        "before": "-4 Vibe",
-        "after": "-3 Vibe",
-        "reason": "Easier on your Vibe bar when gambling at Panic 9."
-      },
-      {
-        "name": "Side Hustle",
-        "type": "REWORK",
-        "param": "Hustle Rolls & Limit",
-        "before": "Zero bad rolls + rare free A-",
-        "after": "Mild -1 Vibe roll added · Free A- removed · 1x/Chapter",
-        "reason": "Removes weird RNG A- cheese and aligns with Chapter limits."
-      },
-      {
-        "name": "Spaced Echo",
-        "type": "ADJUST",
-        "param": "Echo Return Fix",
-        "before": "Could desync if Morning was skipped",
-        "after": "Always returns cleanly after 2 days + shown on lock badge",
-        "reason": "Fixes skipped-Morning return bug cleanly."
-      },
-      {
-        "name": "The 10-Minute Rule, Eat That Frog!, Interleaving, Leitner, Prime Time, Adapt, Revival & The Devil Himself",
-        "type": "ADJUST",
-        "param": "Card Face Blurb (1 Sentence)",
-        "before": "Base ID card faces held 2 sentences on these 8 cards",
-        "after": "Cleaned up to 1 crisp formula-free sentence per card",
-        "reason": "Keeps card faces super clean to scan while deep math stays in the inspector."
-      }
-    ]
-  },
-  "app": {
-    "leftBadge": "REAL-WORLD TOOL",
-    "leftTag": "FREE · NO ADS · LOCAL DATA",
-    "leftHeadline": "Take Your Anti-Procrastination Moves IRL with the Jadwal-In App!",
-    "leftSummary": "Beyond the game, we built a zero-ad web companion that keeps your data right on your device to help you stay on top of real classes and deadlines.",
-    "features": [
-      {
-        "title": "01 · CLASS & DEADLINE TRACKER",
-        "badge": "CLEAN VIEW",
-        "desc": "Keep lecture times, rooms, and assignment due dates in one quick daily board."
-      },
-      {
-        "title": "02 · ANTI-PANIC TASK CHUNKING",
-        "badge": "NO FREEZE",
-        "desc": "Break giant papers or theses into bite-sized steps just like Task Chunking in-game."
-      },
-      {
-        "title": "03 · FAST, PRIVATE & PLAYER-DRIVEN",
-        "badge": "LOCAL FIRST",
-        "desc": "Runs smooth on phone or laptop with zero trackers, zero ads, and updates shaped by player feedback."
-      }
     ],
-    "rightBadge": "OFFICIAL COMPANION APP",
-    "rightHeadline": "Jadwal-In Web App",
-    "rightSubheadline": "Real-Life Student Time Companion",
-    "rightQuote": "“Stay ahead of real classes and chip away at heavy deadlines early using the exact same habits.”",
-    "rightTipLabel": "TRANSPARENCY & ACCESS",
-    "rightTipText": "100% Free · Zero Ads · Opens straight in your browser with no bloat.",
-    "rightCta": "LAUNCH JADWAL-IN APP",
-    "rightUrlLabel": "app.jadwalin.xyz"
-  }
+  },
+  systems: {
+    headline: 'Other Heroes, Campus Events & Rule Tweaks',
+    summary:
+      'All updates for Senja, Seruni, regular roster buffs, Campus Events, and grading rules—split cleanly by topic.',
+    filterAllLabel: 'All Topics',
+    categoryLabels: {
+      CHARACTER: 'Heroes',
+      EVENT: 'Events & Chill',
+      RULE: 'Rules & Grades',
+      FIX: 'Fixes',
+    },
+    items: [
+      {
+        title: 'New Hero: Senja (Film & TV)',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'Heroes',
+        desc: 'Rolls with an Analog Camera (5 film rolls, 3 Album savepoints, and a Nostalgia time-leap during crises that sparks 4-phase Rumination). Zero High-Panic penalties, Resilience passive, 5 bans, and 5 Negative Thought cards.',
+      },
+      {
+        title: 'New Hero: Seruni (Music Major)',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'Heroes',
+        desc: 'Takes the stage with her permanent Sarasvati buff and a 7-slot Do-Si music sheet with zero duds. Fresh notes give +1 Stamina and +1 Vibe; hitting note 7 triggers an instant boosted 7-to-1 cascade and back-to-back Recitals.',
+      },
+      {
+        title: 'Celyn, Sheva, Raden & Regular Buffs',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'Heroes',
+        desc: 'Celyn gets +10% Brain Juice on big Grind cards and +0.05 GPA on Thesis. Sheva holds The Zone for 3 phases. Raden gets 2x Hangout frequency; Fabian, Nirmala, and Divan got tuned too.',
+      },
+      {
+        title: 'All 10 Pia Lab Reactions Balanced',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'Heroes',
+        desc: 'Tested across 10,000 runs: all 10 chem lab combos (including recoverable Le Chatelier and Morning/Night rules) now hit solid A-tier parity.',
+      },
+      {
+        title: '8 Fresh Campus Events',
+        categoryKey: 'EVENT',
+        categoryLabel: 'Events & Chill',
+        desc: 'Added 8 spicy dilemmas: Sick Bestie Notes, Dead Wi-Fi, Pop-Up Scholarship (-1 Panic daily), Squad Chaos, Pop Quiz, Deadline Extension (+4 phases), Career Webinar, and Advisor Switch.',
+      },
+      {
+        title: 'Chill / Rest Pool Balancing',
+        categoryKey: 'EVENT',
+        categoryLabel: 'Events & Chill',
+        desc: 'Power Nap at Noon gives +3 Stamina, Deep Sleep at Night gives +1 Vibe, Doomscrolling has a 40% shot at +1 Vibe, and Food Coma trims 10% Grind Meter.',
+      },
+      {
+        title: '3 Classic Event Option B Fixes',
+        categoryKey: 'EVENT',
+        categoryLabel: 'Events & Chill',
+        desc: 'Tightened Option B tradeoffs on Library War, Stomach Alarm, and Internship so no choice is an automatic freebie.',
+      },
+      {
+        title: 'Zone, Calm Noon & Mental Burden Tweaks',
+        categoryKey: 'RULE',
+        categoryLabel: 'Rules & Grades',
+        desc: 'The Zone kicks in at Vibe 7+ and Panic 4 or under (+5 Grind Meter). Calm Noon gives -3 Panic and +4 Night Grind with a 1-day cooldown. Mental Burden over 6 cuts Grind by 10% per point (max -40%, Nindya immune).',
+      },
+      {
+        title: 'Smooth Grade Tiers & Over-100 Score Bonus',
+        categoryKey: 'RULE',
+        categoryLabel: 'Rules & Grades',
+        desc: 'Split the 26–90 cliff into 6 smoother bands and added +50 Final Score per 10 Brain Juice over 100.',
+      },
+      {
+        title: 'Top-Bar Cooldown Chips & Spaced Echo Fix',
+        categoryKey: 'FIX',
+        categoryLabel: 'Fixes',
+        desc: 'Shows 1 clean chip per locked card with days left until unlock. Fixed Spaced Echo so deferred cards always return after 2 full days even if Morning was skipped.',
+      },
+    ],
+  },
+  cards: {
+    headline: 'New Drops & Card Tweaks',
+    filterLabels: {
+      ALL: 'All',
+      NEW: 'New',
+      BUFF: 'Buffs',
+      ADJUST: 'Tweaks',
+      REWORK: 'Reworks',
+    },
+    typeBadges: {
+      NEW: 'NEW',
+      BUFF: 'BUFF',
+      ADJUST: 'TWEAK',
+      REWORK: 'REWORK',
+    },
+    searchPlaceholder: 'Search cards (e.g. Rule of 85, Ivy Lee)...',
+    emptyTemplate: 'No card logs match "{query}".',
+    beforeLabel: 'Before',
+    afterLabel: 'After',
+    notes: [
+      {
+        name: 'Task Chunking',
+        type: 'ADJUST',
+        scope: 'Tier Up: Common → Epic',
+        before: 'Common Tier · Splits 1 task into 3 mini-tasks',
+        after: 'Epic Tier · Splits 1 task into 3 mini-tasks',
+        reason: 'Splitting tasks is way too cracked for Common.',
+      },
+      {
+        name: 'Interleaving Method',
+        type: 'ADJUST',
+        scope: 'Tier Up: Rare → Epic',
+        before: 'Rare Tier · Escalating Brain Juice & Grind Meter on subject switch',
+        after: 'Epic Tier · Escalating Brain Juice & Grind Meter on subject switch',
+        reason: 'That combo engine belongs in Epic.',
+      },
+      {
+        name: 'Temptation Bundling',
+        type: 'ADJUST',
+        scope: 'Tier Up: Common → Rare',
+        before: 'Common Tier · +3 Vibe, -2 Panic, 2-phase Vibe shield',
+        after: 'Rare Tier · +3 Vibe, -2 Panic, 2-phase Vibe shield',
+        reason: 'Prevents free Vibe-shield spam in Common.',
+      },
+      {
+        name: 'The Zeigarnik Effect',
+        type: 'ADJUST',
+        scope: 'Common Card (Anytime)',
+        before: '+20 extra Brain Juice when subject < 30',
+        after: '+12 extra Brain Juice when subject < 30',
+        reason: 'Smooths out early-game Brain Juice spikes.',
+      },
+      {
+        name: 'Nature Break',
+        type: 'ADJUST',
+        scope: 'Common Card (Anytime)',
+        before: '+1 Stamina, +3 Vibe, -3 Panic (+4/-5 after study) + 1 Reroll',
+        after: '+1 Stamina, +2 Vibe, -2 Panic (+3/-3 after study) + 1 Reroll',
+        reason: 'Keeps it balanced against Epic chill cards.',
+      },
+      {
+        name: 'Action Method Sprint',
+        type: 'ADJUST',
+        scope: 'Common Card (Anytime)',
+        before: '+10 Grind Meter bonus at Stamina >= 8',
+        after: '+6 Grind Meter bonus at Stamina >= 8',
+        reason: 'Right-sized for Common.',
+      },
+      {
+        name: 'The 10-Minute Rule',
+        type: 'ADJUST',
+        scope: 'Rare Card (Anytime)',
+        before: '50% chance (+30 Grind Meter OR +25 Brain Juice)',
+        after: '50% chance (+20 Grind Meter OR +18 Brain Juice)',
+        reason: 'Less extreme RNG swings for -2 Stamina.',
+      },
+      {
+        name: 'Sleep Consolidation',
+        type: 'REWORK',
+        scope: 'GOAT Card (Night · 1x/Chapter)',
+        before: '+3 Stamina, +1 Vibe, -3 Panic · only clears Sleep Debt · morning Brain Juice 6–18 (halved at Panic >= 8)',
+        after: '+5 Stamina, +3 Vibe, -5 Panic · wipes all active debuffs · Clear Mind (+25% Brain Juice & Grind Meter) · morning Brain Juice 12–24 with zero panic penalty',
+        reason: 'Makes this GOAT card a real emergency comeback button.',
+      },
+      {
+        name: 'Biological Prime Time',
+        type: 'REWORK',
+        scope: 'GOAT Card (Anytime · 1x/Chapter)',
+        before: 'Random flat targets in Morning/Afternoon · Evening +4 Stamina/-3 Panic · Night -3 Vibe/-6 Panic',
+        after: 'Morning (+3 Vibe, +15 target Brain Juice, +35% gains for 2 phases) · Afternoon (+1 Stamina, +18 Grind Meter, +12 Brain Juice) · Evening (+6 Stamina, +2 Vibe, -4 Panic) · Night (+4 Stamina, +2 Vibe, -7 Panic, +8 Grind Meter)',
+        reason: 'Turns this 0-Stamina card into an actual clutch support pick in every phase.',
+      },
+      {
+        name: 'Deliberate Practice',
+        type: 'BUFF',
+        scope: 'GOAT Card (Anytime · 1x/Semester)',
+        before: '60% Brain Juice req · -8 Stamina, -4 Vibe, +4 Panic · +22 Brain Juice, +10 Grind Meter',
+        after: '50% Brain Juice req · -7 Stamina, -3 Vibe, +3 Panic · +10 Brain Juice, +38 Grind Meter (+57 with Office Hours, Veteran +15% U/P)',
+        reason: 'Makes it a true late-game task closer.',
+      },
+      {
+        name: 'Kanban Focus',
+        type: 'ADJUST',
+        scope: 'Epic Card (Anytime)',
+        before: '+13 base Grind Meter + (6 × active tasks) across all tasks',
+        after: '+10 base Grind Meter + (4 × active tasks) across all tasks',
+        reason: 'Tones down AoE spam so GOAT cards stay on top.',
+      },
+      {
+        name: 'Mind Mapping',
+        type: 'ADJUST',
+        scope: 'Tier Up: Common → Rare',
+        before: 'Common Tier · +5 Brain Juice, +12 Grind Meter (+33% Grind Meter 3 phases)',
+        after: 'Rare Tier · +4 Brain Juice, +10 Grind Meter (+33% Grind Meter 3 phases)',
+        reason: 'Matches its strong 3-phase buff with Rare draft odds.',
+      },
+      {
+        name: 'Freewriting Sprint',
+        type: 'ADJUST',
+        scope: 'Tier Up: Common → Rare',
+        before: 'Common Tier · -4 Stamina, +1 Vibe, -2 Panic, +14 Grind Meter',
+        after: 'Rare Tier · -4 Stamina, +1 Vibe, -2 Panic, +14 Grind Meter',
+        reason: 'Too efficient for Common, moved up to Rare.',
+      },
+      {
+        name: 'Mask of Wrath',
+        type: 'NEW',
+        scope: 'Karsa Sin Mask (Triggers at 10 Panic)',
+        after: '2x Grind Meter (+100%) · 2x Panic gain and +2 Stamina cost per card (downside gone in Finale)',
+        reason: 'Gives a huge high-risk push when Karsa powers through max Panic.',
+      },
+      {
+        name: 'Mask of Pride',
+        type: 'NEW',
+        scope: 'Karsa Sin Mask (Triggers after turn-in)',
+        after: 'With 1 task on desk: +20 Grind, +20 Brain Juice, and 15% splash to drawer · No Reroll, negative Chill, and >1 task adds +3 Panic',
+        reason: 'Rewards laser focus on one priority and punishes a messy desk.',
+      },
+      {
+        name: 'Mask of Greed',
+        type: 'NEW',
+        scope: 'Karsa Sin Mask (Triggers at Vibe 8+)',
+        after: '5-card hand and 2x Brain Juice · No Chill, no Reroll, and Stamina locked at 4',
+        reason: 'Floods your hand with options and Brain Juice when you skip recovery.',
+      },
+      {
+        name: 'Mask of Sloth',
+        type: 'NEW',
+        scope: 'Karsa Sin Mask (Triggers at Stamina 3 or less)',
+        after: '0 Stamina card costs and 2x Chill recovery · Grind Meter gain cut by 60%',
+        reason: 'Acts as a clutch safety net so Karsa can bounce back when Stamina is low.',
+      },
+      {
+        name: 'Mask of Gluttony',
+        type: 'NEW',
+        scope: 'Karsa Sin Mask (Triggers after Reroll)',
+        after: 'Playing 1 card fires up to 3 cards at once · Combined Stamina cost, max Panic, and worst Vibe in hand apply',
+        reason: 'Unlocks wild three-card combos while charging the full hand tab.',
+      },
+      {
+        name: 'Mask of Envy',
+        type: 'NEW',
+        scope: 'Karsa Sin Mask (Triggers with a 0% task)',
+        after: '2x Grind (0–25%) and +50% (26–50%) · Drops to 0.5x (51–75%) and 0 above 75%',
+        reason: 'Supercharges fresh tasks early and dares you to swap masks before the finish line.',
+      },
+      {
+        name: 'Mask of Lust',
+        type: 'NEW',
+        scope: 'Karsa Sin Mask (Triggers when all tasks are on desk)',
+        after: '+25% Grind and +25% Brain Juice (+1 Vibe per card) per Vibe point · Drains leftover Stamina to 0 after play',
+        reason: 'Turns good vibes into massive output at the cost of burning your whole tank.',
+      },
+      {
+        name: 'Memorabilia',
+        type: 'REWORK',
+        scope: 'Senja Negative Thought Card',
+        after: 'Normal: -3 Vibe and hand locked 2 phases · Rumination: permanent Memory tag (3x effect, but if Panic beats Stamina cost it burns forever after play)',
+        reason: 'Makes dark memories feel like high-octane curses that burn away after one big play.',
+      },
+      {
+        name: 'Claustrophobia',
+        type: 'NEW',
+        scope: 'Senja Negative Thought Card',
+        after: 'Normal: only 1 clean card next phase · Rumination: immediately burns all study and Fallacy cards in hand',
+        reason: 'Captures tunnel-vision panic while fairly sweeping Fallacy clutter out of hand.',
+      },
+      {
+        name: 'Learned Helplessness',
+        type: 'NEW',
+        scope: 'Senja Negative Thought Card',
+        after: 'Normal: Stamina locked at 3 for 2 phases · Rumination: 10 Stamina next phase with 1 forced card (fighting back sets Stamina to 0)',
+        reason: 'Tests whether you ride out the slump or swing back at full Stamina cost.',
+      },
+      {
+        name: 'Avoidant',
+        type: 'ADJUST',
+        scope: 'Senja Negative Thought Card',
+        after: 'Normal: 0 study cards next phase · Rumination: boots desk tasks to drawer, +2 Panic, and -20 Grind on up to 2 regular tasks (Thesis safe)',
+        reason: 'Makes dodging daily work hurt while keeping your Final Project fair.',
+      },
+      {
+        name: 'Titled',
+        type: 'NEW',
+        scope: 'Senja Negative Thought Card',
+        after: 'Normal: mutes special card effects for 2 phases · Rumination: slaps on 1 of 5 permanent negative labels',
+        reason: 'Shows how old labels stick around when Senja spirals into rumination.',
+      },
+      {
+        name: 'Ivy Lee Method',
+        type: 'REWORK',
+        scope: 'Stamina Cost, Morning Discount & Target',
+        before: '0 Stamina · +2 Vibe · -2 Panic · next day 50% Stamina discount · +10 Grind to all tasks',
+        after: '2 Stamina · +1 Vibe · -1 Panic · next day -1 Stamina cost · +6 Grind to 1 chosen task',
+        reason: 'Stops endless zero-cost loops and lets you focus the boost on one priority.',
+      },
+      {
+        name: 'Biological Prime Time',
+        type: 'REWORK',
+        scope: 'Usage Cap & 4-Phase Balance',
+        before: '0 Stamina with unlimited plays all semester',
+        after: '1 play per Chapter · Very Low rarity · Balanced output across Morning, Noon, Afternoon, and Night',
+        reason: 'Keeps this zero-cost favorite from being spammed nonstop.',
+      },
+      {
+        name: 'All-Nighter Cramming',
+        type: 'ADJUST',
+        scope: 'Regular Task & Thesis Output',
+        before: 'Regular Task +100 Grind · Final Project (<85%) +40 Grind',
+        after: 'Regular Task +70 Grind · Final Project (<85%) +30 Grind (still once per semester)',
+        reason: 'Keeps this panic-button strong without auto-clearing a whole task.',
+      },
+      {
+        name: 'Ulysses Pact',
+        type: 'ADJUST',
+        scope: 'Night Grind Multiplier',
+        before: 'All Night Grind multiplied by 2.5x (+150%)',
+        after: 'All Night Grind multiplied by 2.0x (+100%) — still stacks with zero cap',
+        reason: 'Lines up the base multiplier with other cards while keeping uncapped combos.',
+      },
+      {
+        name: 'Rule of 85',
+        type: 'ADJUST',
+        scope: 'Card Name & Base Stats',
+        before: 'Named The 85% Rule · +25 Grind · +3 Panic',
+        after: 'Renamed to Rule of 85 · +22 Grind · +4 Panic · Once per Chapter',
+        reason: 'Clears up confusion with the 85% Thesis turn-in rule and tunes its efficiency.',
+      },
+      {
+        name: 'SQ3R Method',
+        type: 'ADJUST',
+        scope: 'Rarity & Base Grind',
+        before: 'Medium rarity · +18 base Grind',
+        after: 'Low rarity · +15 base Grind (+8 Brain Juice unchanged)',
+        reason: 'Matches this Night card’s numbers to its rarity tier.',
+      },
+      {
+        name: 'Study Group',
+        type: 'ADJUST',
+        scope: 'Output & Chat Chance',
+        before: '+7 Brain Juice · +12 Grind · Chat chance 20% / 35%',
+        after: '+6 Brain Juice · +10 Grind · Chat chance 25% / 40%',
+        reason: 'Keeps group study balanced next to solo grind cards.',
+      },
+      {
+        name: 'Rubber Duck Debugging',
+        type: 'ADJUST',
+        scope: 'Stamina & Panic Cost',
+        before: '4 Stamina · 0 Panic · 2x Brain Juice',
+        after: '5 Stamina · +1 Panic · 2x Brain Juice',
+        reason: 'Adds a fair cost for doubling Brain Juice gains.',
+      },
+      {
+        name: 'Seinfeld Strategy',
+        type: 'BUFF',
+        scope: 'Cost, Vibe & Streak Bonus',
+        before: '3 Stamina · -2 Vibe · +2 Panic',
+        after: '2 Stamina · 0 Vibe · +1 Panic · Playing 2+ times in a row adds +2 bonus Grind',
+        reason: 'Drops the Vibe tax so daily streak builds feel good to run.',
+      },
+      {
+        name: 'Metode Feynman',
+        type: 'BUFF',
+        scope: 'Stamina Discount & Calm Bonus',
+        before: '6 Stamina cost',
+        after: '5 Stamina cost · Instant +2 Brain Juice if Panic is 3 or lower',
+        reason: 'Makes Feynman easier to play and rewards staying chill.',
+      },
+      {
+        name: 'Zeigarnik Effect',
+        type: 'BUFF',
+        scope: 'Opening Grind & Panic',
+        before: '+10 base Grind · +4 Panic',
+        after: '+12 base Grind · +3 Panic',
+        reason: 'Gives a stronger opener when course Brain Juice is still low.',
+      },
+      {
+        name: 'Task Chunking',
+        type: 'BUFF',
+        scope: 'Vibe Cost',
+        before: '-2 Vibe when splitting a task into 3 chunks',
+        after: '-1 Vibe when splitting a task',
+        reason: 'Makes breaking down huge tasks feel way lighter for new players.',
+      },
+      {
+        name: 'Leitner System',
+        type: 'BUFF',
+        scope: 'Boxes 1–3 Brain Juice',
+        before: '+8 base Brain Juice (Boxes 1/2/3: +8, +13, +18)',
+        after: '+9 base Brain Juice (Boxes 1/2/3: +11, +16, +21)',
+        reason: 'Gives early spaced repetition a nicer payoff.',
+      },
+      {
+        name: 'Blurting',
+        type: 'BUFF',
+        scope: 'Panic Reduction',
+        before: '+4 Panic',
+        after: '+3 Panic',
+        reason: 'Takes the edge off fast-recall grind sessions.',
+      },
+      {
+        name: 'Premortem',
+        type: 'BUFF',
+        scope: 'Vibe Cost',
+        before: '-4 Vibe',
+        after: '-3 Vibe',
+        reason: 'Makes this Panic-9 safety card much easier to grab.',
+      },
+      {
+        name: 'Side Hustle',
+        type: 'REWORK',
+        scope: 'Random Rolls & Usage Limit',
+        before: 'All positive rolls plus a rare A- boost',
+        after: 'Can roll a light -1 Vibe · Instant A- boost removed · Once per Chapter',
+        reason: 'Cuts extreme grade-luck swings and matches other exclusive card caps.',
+      },
+      {
+        name: 'Spaced Echo',
+        type: 'ADJUST',
+        scope: 'Delayed Return Reliability',
+        before: 'Could miss its return if Morning phase was skipped',
+        after: 'Guaranteed to return after 2 full days even if Morning is skipped',
+        reason: 'Keeps return timers accurate and visible in the top bar.',
+      },
+      {
+        name: 'Card Face Copy Cleanup',
+        type: 'ADJUST',
+        scope: '8 Technique Cards (10-Minute Rule, Eat That Frog!, Interleaving, Leitner, Prime Time, Adapt, Revival & The Devil Himself)',
+        before: 'Some cards had two long sentences on the card face',
+        after: 'Trimmed to 1 crisp, formula-free sentence on the physical card',
+        reason: 'Lets you scan cards in a second while keeping full numbers in the Inspector.',
+      },
+    ],
+  },
+  app: {
+    headline: 'Take Anti-Procrastination Habits Into Real Campus Life',
+    summary:
+      'Outside this game, we built a free, zero-ad companion web app that keeps all your classes and deadlines saved locally on your device.',
+    features: [
+      {
+        title: 'Credit Calendar & Class Schedule',
+        desc: 'Keep your class hours, rooms, and assignment deadlines in one clean daily view.',
+      },
+      {
+        title: 'Panic-Free Task Breakdown',
+        desc: 'Chop theses or huge projects into small steps just like Task Chunking so you never freeze up.',
+      },
+      {
+        title: 'Fast & Local Privacy',
+        desc: 'Runs straight in your phone or laptop browser with no sign-up walls, no trackers, and no ads.',
+      },
+    ],
+    cardTitle: 'Jadwal-In Web App',
+    cardSub: 'Real-Life Student Planner',
+    quote:
+      '“Stay ahead of real classes and chip away at big deadlines early with the exact same study habits from the game.”',
+    transparencyText: '100% Free · Zero Ads · Opens right in your browser with zero setup.',
+    ctaLabel: 'Open Jadwal-In App',
+    urlLabel: 'app.jadwalin.xyz',
+  },
 };

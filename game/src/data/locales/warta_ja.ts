@@ -2,458 +2,532 @@
 import type { WartaLocaleContent } from './wartaTypes';
 
 export const WARTA_JA: WartaLocaleContent = {
-  "shell": {
-    "buttonLabel": "お知らせ",
-    "mastheadBadge": "開発者公式アップデートノート",
-    "mastheadLine": "Jadwal-In! 透明な開発日誌 · V2.6 · 新キャラ Karsa・七つの大罪の仮面＆フィナーレ公演",
-    "title": "アップデート情報",
-    "activeVersionPill": "VERSION 2.6 配信中",
-    "prevPageTitle": "前のページ",
-    "nextPageTitle": "次のページ",
-    "closeTitle": "閉じる",
-    "footerBadge": "開発ノート",
-    "closeButton": "ノートを閉じる"
+  shell: {
+    buttonLabel: 'お知らせ',
+    title: 'アップデート情報',
+    versionTag: 'バージョン 2.6',
+    prevLabel: '前へ',
+    nextLabel: '次へ',
+    pageCounterTemplate: '{current} / {total} ページ',
+    closeTitle: '閉じる',
+    closeButton: 'お知らせを閉じる',
   },
-  "tabs": [
+  tabs: [
     {
-      "id": "latest",
-      "pageLabel": "P. 01",
-      "label": "V2.6 更新",
-      "sub": "Karsa＆七つの仮面",
-      "footerTip": "Karsa の七つの大罪の仮面を操り、FP カウンター 20 到達でペナルティ無しのフィナーレ公演を開幕しよう！"
+      id: 'latest',
+      label: 'V2.6 更新',
+      sub: 'Karsaと7つの仮面',
     },
     {
-      "id": "cards",
-      "pageLabel": "P. 02",
-      "label": "カード情報 V2.6",
-      "sub": "新仮面7種 + 全23件",
-      "footerTip": "フィルターや検索ボックスを使って、各カードの調整前後と開発意図を確認できます。"
+      id: 'systems',
+      label: 'キャラとルール',
+      sub: 'イベント・評価調整',
     },
     {
-      "id": "app",
-      "pageLabel": "P. 03",
-      "label": "Jadwal-In アプリ",
-      "sub": "app.jadwalin.xyz",
-      "footerTip": "実際の大学の時間割と課題管理ができる無料・広告なしの Web アプリ app.jadwalin.xyz もぜひお試しください。"
-    }
+      id: 'cards',
+      label: 'カード調整',
+      sub: '新カードと変更点',
+    },
+    {
+      id: 'app',
+      label: 'Jadwal-In アプリ',
+      sub: 'app.jadwalin.xyz',
+    },
   ],
-  "latest": {
-    "badge": "最新リリース · V2.6",
-    "subtitle": "新キャラクター Karsa（演劇芸術学科）・七つの大罪の仮面＆時間停止フィナーレ公演",
-    "headline": "大型アップデート V2.6：新キャラ Karsa 参戦！7種の大罪フレーム＆フィナーレ公演開幕！",
-    "summary": "V2.6 では人文学部演劇学科の新キャラ「Karsa」がついに実装！エス・超自我・自我のバランスを取りながら手札のルールを覆す七つの大罪の仮面を纏い、FP 達成でペナルティ無しの「フィナーレ公演」へ突入しよう！",
-    "pillarHeader": "V2.6 アップデートの柱",
-    "highlights": [
+  latest: {
+    subtitle: '大型アップデート V2.6',
+    headline: '新キャラ Karsa、7つの大罪の仮面＆フィナーレ公演が登場！',
+    summary:
+      'V2.6 では演劇学科のエキスパートキャラ「Karsa」が参戦。エス・超自我・自我のバランスを取りながら手札のルールを変える7つの仮面を使いこなし、ペナルティ無しの「フィナーレ公演」で舞台を締めくくりましょう。',
+    highlightsTitle: '今回の3大注目ポイント',
+    highlights: [
       {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "新キャラ",
-        "badgeBg": "bg-[#DCFCE7]",
-        "badgeText": "text-[#166534]",
-        "badgeBorder": "border-[#86EFAC]",
-        "title": "新エキスパートキャラ Karsa（七つの大罪）",
-        "desc": "演劇学科の6科目（23単位）・専用課題20種・ゲームルールを激変させる7つの大罪の仮面を搭載。"
+        tag: '新キャラ',
+        title: 'Karsa・演劇芸術学科',
+        desc: '6科目（23単位）、専用課題20種、そしてエス・超自我・自我を操る舞台システムを搭載。',
       },
       {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "フィナーレ",
-        "badgeBg": "bg-[#FEF3C7]",
-        "badgeText": "text-[#B45309]",
-        "badgeBorder": "border-[#FCD34D]",
-        "title": "精神力動 FP ＆ フィナーレ公演",
-        "desc": "FP 20到達（超自我+エス-自我）で時間外4行動のペナルティ無し公演が発動し、全必須課題へ成果を一斉解放！"
+        tag: '主要システム',
+        title: '7つの大罪の仮面＆フィナーレ公演',
+        desc: 'ステージカウンターが貯まると、日数を消費しないデメリット無しのボーナス行動が解放されます。',
       },
       {
-        "categoryKey": "UX",
-        "badgeLabel": "カード・UI",
-        "badgeBg": "bg-[#DBEAFE]",
-        "badgeText": "text-[#1D4ED8]",
-        "badgeBorder": "border-[#93C5FD]",
-        "title": "7仮面専用カード枠 ＆ モバイル最適化",
-        "desc": "試合中は技術イラストを保ったまま仮面専用フレームに変化。右上の台本トレイと5枚手札もスマホ操作に対応。"
+        tag: 'デザイン・スマホ対応',
+        title: '仮面フレーム＆モバイル最適化',
+        desc: '仮面付きカードは元イラストを保ったまま専用枠に変化し、スマホ画面でも押しやすく調整しました。',
       },
-      {
-        "categoryKey": "FEATURE",
-        "badgeLabel": "V2.5 基盤",
-        "badgeBg": "bg-[#F3E8FF]",
-        "badgeText": "text-[#6B21A8]",
-        "badgeBorder": "border-[#D8B4FE]",
-        "title": "V2.5 バランス調整 ＆ 8イベント継続",
-        "desc": "カード17枚調整・倍率無制限・新キャンパスイベント8種・Pia 反応均等化・上部待機バッジも完全継承。"
-      }
     ],
-    "changesHeader": "V2.6 詳細変更リスト ＆ V2.5 アーカイブ：",
-    "filterAllLabel": "すべて",
-    "changes": [
+    detailsTitle: 'V2.6 新要素のしくみ',
+    details: [
       {
-        "title": "新プレイアブルキャラ：Karsa（演劇芸術学科 · 七つの大罪）",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "新キャラ",
-        "desc": "手札の学習カードが21%（トリガー達成時35%）で七つの大罪の仮面を帯び、使用で仮面装着＆エス+1、無印カードで超自我+1、休憩・講義で自我+1を獲得します。"
+        title: '7つの大罪の仮面（エス・超自我・自我）',
+        tag: '手札ルール',
+        desc: '手札の学習カードは 21%（条件達成時は 35%）の確率で7つの仮面のいずれかを帯びます。仮面付きを使うとエス+1、通常カードで超自我+1、休憩や講義で自我+1を獲得。装着した仮面は別の仮面に替えるまで持続します。',
       },
       {
-        "title": "時間外の「フィナーレ公演」＆ 公演バー一斉解放",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "主要システム",
-        "desc": "FP カウンター 20 到達（または15日目まで）で通常時間を止めた4行動のフィナーレが開幕！デメリット完全無効の仮面を1つ選び、貯めた進捗と理解度を全必須課題へ一斉解放します。"
+        title: '日数を消費しない「フィナーレ公演」',
+        tag: '特別ステージ',
+        desc: 'ステージカウンターが満タンになると、次の日の切り替わりで日数を減らさずにフィナーレ公演が始まります。マイナス効果が一切ない状態の仮面を1つ選び、貯めた進捗と理解度をすべての必須課題へ一気に届けましょう。',
       },
       {
-        "title": "7仮面カスタム枠・舞台台本トレイ ＆ モバイル最適化",
-        "categoryKey": "UX",
-        "categoryLabel": "UI・カード",
-        "desc": "プレイ中は技術カードのイラストを活かした1:1大罪フレームを描画し、図鑑ではフルの動物仮面アートを表示。右側の台本トレイやGreed時の5枚手札間隔もスマホ画面に最適化しました。"
+        title: '見やすくなった画面とカード図鑑',
+        tag: 'UI・モバイル',
+        desc: 'カード図鑑では7種類の動物仮面アートをフル表示。左上の仮面カウンターや手札5枚の配置も、スマホとPCの両方で読みやすくタップしやすい間隔へ整えました。',
       },
-      {
-        "title": "新プレイアブルキャラ：Senja（映画学科 · Memoire）",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "新キャラ",
-        "desc": "5本フィルム＆3枠アルバムのアナログカメラで現在を撮影し、危機条件（ストレス10×2、やる気0×2、または同時発生）で輝く「ノスタルジア」から過去へ帰還（反芻4フェーズ発生）！高ストレス無効、レジリエンス（+1%進捗/+0.5%理解、上限+80%）、氷山（消耗毎+2固定）、ネガティブ思考カード5種を搭載。"
-      },
-      {
-        "title": "新プレイアブルキャラ：Seruni（音楽専攻 · Magical Melody）",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "新キャラ",
-        "desc": "新固有パッシブ「サラスヴァティ」（音符+1層＆バースト+3層＝1周10層、ストレス連動で永続強化）、不発ゼロの7音階楽譜（約60%確率）、新規音種ごとの体力+1＆やる気+1、7音目で7→1即自動バースト（音符効果大幅UP）、完璧な音階、Si即興、二段階リサイタル（理解100＆250）を搭載！"
-      },
-      {
-        "title": "上部バーにカード待機日数バッジを実装",
-        "categoryKey": "UX",
-        "categoryLabel": "UI改善",
-        "desc": "ロック中のカードごとに復帰までの残り日数を独立チップで表示し、解除されると自動で消えます。"
-      },
-      {
-        "title": "進捗倍率の無制限維持とカード17枚の調整",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "カード",
-        "desc": "Rule of 85、Ivy Lee、Prime Time、All-Nighter、Ulysses Pact、SQ3R、Feynman、Seinfeld、Leitner、Side Hustle 等を再設計。"
-      },
-      {
-        "title": "Spaced Echo の遅延復帰不具合を修正",
-        "categoryKey": "FIX",
-        "categoryLabel": "修正",
-        "desc": "朝フェーズがスキップされても丸2日後に確実に手札へ復帰するよう修正しました。"
-      },
-      {
-        "title": "Celyn・Sheva・Raden 強化とレギュラー調整",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "キャラ",
-        "desc": "Celyn に高進捗時理解+10%＆卒論GPA+0.05追加、Sheva ゾーン3ターン、Raden カフェ休憩出現率2倍。Fabian/Nirmala/Divan も調整。"
-      },
-      {
-        "title": "Pia 実験反応10種を1万回シミュレーションで均衡化",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "実験室",
-        "desc": "Le Chatelier の自動復帰、Hydroxide 朝限定2枚、Fractional の夜制限維持＆強化など全10種が平均±10%以内で均等化。"
-      },
-      {
-        "title": "成績判定帯の細分化と100超えスコア加算",
-        "categoryKey": "UX",
-        "categoryLabel": "評価",
-        "desc": "26〜90帯を6段階へ滑らかに分割し、理解度100超過分は10ptごとに+50スコアを加算します。"
-      },
-      {
-        "title": "The Zone・Calm Noon・Task Freeze・頭脳負担の刷新",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "状態",
-        "desc": "Zone 条件をメンタル>=7＆ストレス<=4（+5進捗）へ。Calm Noon は1日クールダウン制。頭脳負担6超は1ptごと進捗-10%（最大-40%、Nindya 無効）。"
-      },
-      {
-        "title": "休憩アクションの調整",
-        "categoryKey": "UX",
-        "categoryLabel": "休憩",
-        "desc": "Power Nap 昼+3E、熟睡 夜+1メンタル、SNSスクロールに40%で+1メンタル、満腹眠気を-10%進捗（中レア）へ調整。"
-      },
-      {
-        "title": "新キャンパスイベント8種を追加",
-        "categoryKey": "FEATURE",
-        "categoryLabel": "新イベント",
-        "desc": "奨学金応募（毎日ストレス-1）、班会議（理解+1/回）、抜打ちテスト、締切+4延長、就活講座、50/50 教員交代などが登場。"
-      },
-      {
-        "title": "既存イベント3件の選択肢Bを調整",
-        "categoryKey": "FIX",
-        "categoryLabel": "イベント",
-        "desc": "図書館予約待ち・腹痛通学・インターン辞退の B 選択肢数値をバランス修正。"
-      }
-    ]
-  },
-  "cards": {
-    "filterPrefix": "絞込:",
-    "filterLabels": {
-      "ALL": "すべて",
-      "NEW": "新規",
-      "BUFF": "強化",
-      "ADJUST": "調整",
-      "REWORK": "刷新"
-    },
-    "typeBadges": {
-      "NEW": "新カード",
-      "BUFF": "強化",
-      "ADJUST": "調整",
-      "REWORK": "刷新"
-    },
-    "searchPlaceholder": "カード名で検索（例: Rule of 85, Ivy Lee）...",
-    "emptyTemplate": "「{query}」に一致するカード変更履歴はありません。",
-    "paramPrefix": "対象:",
-    "notes": [
-      {
-        "name": "Mask of Wrath",
-        "type": "NEW",
-        "param": "Karsa 専用仮面（発動上昇：ストレス = 10）",
-        "after": "恩恵：進捗2倍（+100%） · 負荷：ストレス上昇2倍 ＆ カード体力コスト +2（フィナーレ中無効）",
-        "reason": "極限のストレス下で行き詰まりを一気に突破するハイリスク加速を提供します。"
-      },
-      {
-        "name": "Mask of Pride",
-        "type": "NEW",
-        "param": "Karsa 専用仮面（発動上昇：課題提出直後）",
-        "after": "恩恵：机1件のみ -> 進捗+20・理解+20・引き出し15%波及 · 負荷：引き直し不可・休憩悪化・2件以上でストレス+3",
-        "reason": "単一課題への一点集中を高く評価し、机の上の散漫な並列作業に罰則を与えます。"
-      },
-      {
-        "name": "Mask of Greed",
-        "type": "NEW",
-        "param": "Karsa 専用仮面（発動上昇：メンタル >= 8）",
-        "after": "恩恵：手札5枚化 ＆ 理解度獲得2倍 · 負荷：休憩・引き直し禁止 ＆ 体力 4 固定",
-        "reason": "回復手段を封じる代わりに豊富な手札選択肢と高速な理解度習得を解放します。"
-      },
-      {
-        "name": "Mask of Sloth",
-        "type": "NEW",
-        "param": "Karsa 専用仮面（発動上昇：体力 <= 3）",
-        "after": "恩恵：カードの体力消費 0 ＆ 休憩回復2倍 · 負荷：課題進捗の獲得量 -60%",
-        "reason": "体力枯渇時にコスト無しで立て直せる安全弁として機能します。"
-      },
-      {
-        "name": "Mask of Gluttony",
-        "type": "NEW",
-        "param": "Karsa 専用仮面（発動上昇：引き直し直後）",
-        "after": "恩恵：1枚で最大3枚同時発動（残り2枚は山札へ保護） · 負荷：手札内の最大コスト・最大ストレス・最低メンタルが適用",
-        "reason": "3枚分の成果を一瞬で叩き出す代わりに手札最重の代償を引き受けます。"
-      },
-      {
-        "name": "Mask of Envy",
-        "type": "NEW",
-        "param": "Karsa 専用仮面（発動上昇：0%の課題がある）",
-        "after": "恩恵：0-25%で進捗2倍、26-50%で+50% · 負荷：51-75%で0.5倍、75%超で0停止",
-        "reason": "立ち上がりの追い上げを強力に後押ししつつ、終盤前の仮面切替を促します。"
-      },
-      {
-        "name": "Mask of Lust",
-        "type": "NEW",
-        "param": "Karsa 専用仮面（発動上昇：全課題が机上）",
-        "after": "恩恵：現在メンタル1につき進捗+15%＆理解+15% · 負荷：プレイ後に残存体力が即座に0になる",
-        "reason": "高揚したメンタルを全エネルギー消費と引き換えの大出力へ変換します。"
-      },
-      {
-        "name": "Memorabilia",
-        "type": "REWORK",
-        "param": "Senja専用ネガティブ思考カード（通常・反芻）",
-        "after": "通常(20%)：やる気-3＆手札2回固定 · 反芻(100%)：永続記憶タグ（全カード3倍発動；ストレス>コストは呪い3倍＋使用後即消耗）",
-        "reason": "ネガティブ記憶を呪いの祝福として刷新：高ストレス消耗時でも3倍の威力だけはしっかり発揮されます。"
-      },
-      {
-        "name": "Claustrophobia",
-        "type": "NEW",
-        "param": "Senja専用ネガティブ思考カード（通常・反芻）",
-        "after": "通常(20%)：次フェーズ安全な勉強カード1枚のみ · 反芻(100%)：閉鎖空間で手札の勉強札と誤謬カードがすべて消耗札へ",
-        "reason": "重圧による注意の狭窄と息苦しい閉塞感を表現し、手札の誤謬カードにも公平に作用します。"
-      },
-      {
-        "name": "Learned Helplessness",
-        "type": "NEW",
-        "param": "Senja専用ネガティブ思考カード（通常・反芻）",
-        "after": "通常(20%)：体力3固定（2回） · 反芻(100%)：体力10＋強制1枚指定（逆らうと次フェーズ体力0）",
-        "reason": "強制された流れに従うか、大きな代償を払ってでも抗うかの心理的葛藤を描きます。"
-      },
-      {
-        "name": "Avoidant",
-        "type": "ADJUST",
-        "param": "Senja専用ネガティブ思考カード（通常・反芻）",
-        "after": "通常(20%)：次フェーズ勉強カード0枚 · 反芻(100%)：机上の課題を引き出しへ戻し、ストレス+2＆通常課題最大2件の進捗-20減少（卒業制作は除外）",
-        "reason": "回避行動による通常課題の進捗後退を-20へ強めつつ、卒業制作の進捗は保護して理不尽さをなくしました。"
-      },
-      {
-        "name": "Titled",
-        "type": "NEW",
-        "param": "Senja専用ネガティブ思考カード（通常・反芻）",
-        "after": "通常(20%)：カード特殊効果2回無効 · 反芻(100%)：5種の永続レッテル称号から1つを付与",
-        "reason": "過去の心ないレッテルが反芻を通じて消えない傷跡（永続デバフ）として残る体験を再現しました。"
-      },
-      {
-        "name": "Ivy Lee Method",
-        "type": "REWORK",
-        "param": "コスト・翌朝割引・対象",
-        "before": "E0・メンタル+2・ストレス-2・翌朝消費半減・全課題+10",
-        "after": "E-2・メンタル+1・ストレス-1・翌朝E-1・選択課題+6",
-        "reason": "ゼロコストのループを防ぎ、翌朝バフを優先課題に集中。"
-      },
-      {
-        "name": "Biological Prime Time",
-        "type": "REWORK",
-        "param": "使用上限と4時間帯調整",
-        "before": "コスト0で無制限に使用可能",
-        "after": "チャプター毎1回・極低レア・朝昼夕夜を均等調整",
-        "reason": "ゼロコストの柔軟性を残しつつ連発を抑止。"
-      },
-      {
-        "name": "All-Nighter Cramming",
-        "type": "ADJUST",
-        "param": "通常課題・卒論の推進量",
-        "before": "通常 +100・卒論(<85%) +40",
-        "after": "通常 +70・卒論(<85%) +30（学期1回継続）",
-        "reason": "切り札としての存在感を残しつつ過剰な一撃を抑制。"
-      },
-      {
-        "name": "Ulysses Pact",
-        "type": "ADJUST",
-        "param": "夜フェーズ倍率",
-        "before": "夜の進捗獲得 x2.5",
-        "after": "夜の進捗獲得 x2.0（無制限重複は維持）",
-        "reason": "無制限コンボの楽しさを維持したまま基礎倍率を調整。"
-      },
-      {
-        "name": "Rule of 85",
-        "type": "ADJUST",
-        "param": "カード名変更と基礎値",
-        "before": "旧名 The 85% Rule・進捗+25・ストレス+3",
-        "after": "新名 Rule of 85・進捗+22・ストレス+4・章1回",
-        "reason": "85%卒論ルールとの混同を避け、爆発力を調整。"
-      },
-      {
-        "name": "SQ3R Method",
-        "type": "ADJUST",
-        "param": "出現率と進捗",
-        "before": "中レア・進捗+18",
-        "after": "低レア・進捗+15（理解+8維持）",
-        "reason": "夜間の優秀な両立性能に合わせて出現頻度を調整。"
-      },
-      {
-        "name": "Study Group",
-        "type": "ADJUST",
-        "param": "獲得量と雑談率",
-        "before": "理解+7・進捗+12・雑談 20%/35%",
-        "after": "理解+6・進捗+10・雑談 25%/40%",
-        "reason": "複数科目同時進行の効率をソロ学習と均衡化。"
-      },
-      {
-        "name": "Rubber Duck Debugging",
-        "type": "ADJUST",
-        "param": "体力・ストレスコスト",
-        "before": "体力-4・ストレス0・理解度2倍",
-        "after": "体力-5・ストレス+1・理解度2倍",
-        "reason": "強力な理解度2倍効果に見合うコストへ調整。"
-      },
-      {
-        "name": "Seinfeld Strategy",
-        "type": "BUFF",
-        "param": "コスト・メンタル・連続ボーナス",
-        "before": "体力-3・メンタル-2・ストレス+2",
-        "after": "体力-2・メンタル0・ストレス+1・2連続以上で進捗+2",
-        "reason": "毎日の継続チェーンが組みやすいよう消耗を大幅緩和。"
-      },
-      {
-        "name": "Metode Feynman",
-        "type": "BUFF",
-        "param": "コスト軽減と冷静ボーナス",
-        "before": "体力-6",
-        "after": "体力-5・ストレス3以下なら即時理解度+2",
-        "reason": "使いやすさを上げ、落ち着き状態へのご褒美を追加。"
-      },
-      {
-        "name": "Zeigarnik Effect",
-        "type": "BUFF",
-        "param": "進捗増・ストレス減",
-        "before": "進捗+10・ストレス+4",
-        "after": "進捗+12・ストレス+3",
-        "reason": "理解度が低い序盤の着手カードとして信頼性を向上。"
-      },
-      {
-        "name": "Task Chunking",
-        "type": "BUFF",
-        "param": "メンタル消耗軽減",
-        "before": "分割時メンタル-2",
-        "after": "分割時メンタル-1",
-        "reason": "大課題を細かく分けるハードルを緩和。"
-      },
-      {
-        "name": "Leitner System",
-        "type": "BUFF",
-        "param": "ボックス1〜3理解度強化",
-        "before": "基本+8（+8/+13/+18）",
-        "after": "基本+9（+11/+16/+21）",
-        "reason": "ボックス育成による見返りを全段階で強化。"
-      },
-      {
-        "name": "Blurting",
-        "type": "BUFF",
-        "param": "ストレス軽減",
-        "before": "ストレス+4",
-        "after": "ストレス+3",
-        "reason": "思い出し学習による負荷を少し緩和。"
-      },
-      {
-        "name": "Premortem",
-        "type": "BUFF",
-        "param": "メンタル消耗軽減",
-        "before": "メンタル-4",
-        "after": "メンタル-3",
-        "reason": "ハイリスク戦略を選びやすく調整。"
-      },
-      {
-        "name": "Side Hustle",
-        "type": "REWORK",
-        "param": "抽選結果と章制限",
-        "before": "全てプラス結果＋低確率でA-確定",
-        "after": "軽い-1メンタル結果を追加・A-確定削除・章1回限定",
-        "reason": "不自然な一発A-を廃し他の専用カードと歩調を統一。"
-      },
-      {
-        "name": "Spaced Echo",
-        "type": "ADJUST",
-        "param": "遅延復帰タイミング修正",
-        "before": "朝スキップ時に復帰がズレる場合あり",
-        "after": "丸2日後に確実復帰＆待機バッジで残日数を正確表示",
-        "reason": "スキップ時の復帰漏れを修正しバッジと完全連動。"
-      },
-      {
-        "name": "The 10-Minute Rule・Eat That Frog!・Interleaving・Leitner・Prime Time・Adapt・Revival・The Devil Himself",
-        "type": "ADJUST",
-        "param": "カード表面テキスト（1文統一）",
-        "before": "一部カードのベース解説が2文構成",
-        "after": "数式なし・簡潔な1文ルールへ統一整理",
-        "reason": "カード表面の視認性を高め、詳細仕様はインスペクターに集約するため。"
-      }
-    ]
-  },
-  "app": {
-    "leftBadge": "現実の学習サポート",
-    "leftTag": "無料 · 広告なし · ローカル保存",
-    "leftHeadline": "ゲームで学んだ先延ばし対策を、現実のアプリ Jadwal-In でも実践！",
-    "leftSummary": "シミュレーションゲームに加えて、広告なし・端末内ローカル保存で現実の時間割や課題締切を管理できるWeb連携アプリも提供しています。",
-    "features": [
-      {
-        "title": "01 · 講義時間割＆締切カレンダー",
-        "badge": "すっきり整理",
-        "desc": "講義時間、教室、課題の締切を1日のシンプルな画面でまとめて管理できます。"
-      },
-      {
-        "title": "02 · 焦り防止の課題分割（チャンク化）",
-        "badge": "行き詰まり解消",
-        "desc": "卒論や大きなプロジェクトも、ゲーム内のTask Chunkingのように小さな手順へ分解できます。"
-      },
-      {
-        "title": "03 · 軽量＆プレイヤーの声で進化",
-        "badge": "ローカル重視",
-        "desc": "スマホやPCのブラウザで軽快に動作し、追跡や広告は一切なし。皆様のフィードバックで改善を続けます。"
-      }
     ],
-    "rightBadge": "公式連携Webアプリ",
-    "rightHeadline": "Jadwal-In Web App",
-    "rightSubheadline": "大学生向けリアル時間管理ツール",
-    "rightQuote": "「同じ科学的習慣で、現実の講義や重い課題も余裕を持って進めよう。」",
-    "rightTipLabel": "透明性とアクセス方法",
-    "rightTipText": "完全無料・広告なし・面倒なインストール不要でブラウザからすぐ使えます。",
-    "rightCta": "JADWAL-IN アプリを開く",
-    "rightUrlLabel": "app.jadwalin.xyz"
-  }
+  },
+  systems: {
+    headline: '他キャラクター・イベント・ゲームルール更新',
+    summary:
+      '他キャラクターの実装や強化、キャンパスイベント、休憩、評価ルールの変更をテーマごとに整理しました。',
+    filterAllLabel: 'すべて',
+    categoryLabels: {
+      CHARACTER: 'キャラクター',
+      EVENT: 'イベント・休憩',
+      RULE: 'ルール・評価',
+      FIX: '修正',
+    },
+    items: [
+      {
+        title: 'エキスパートキャラ：Senja（映画学科）',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'キャラクター',
+        desc: 'アナログカメラ（フィルム5本、アルバム3枠、危機時に「ノスタルジア」で過去へ戻り4フェーズの反芻を発動）で戦います。高ストレス無効、レジリエンス、禁止カード5種、ネガティブ思考カード5種を搭載。',
+      },
+      {
+        title: 'エキスパートキャラ：Seruni（音楽専攻）',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'キャラクター',
+        desc: '固有パッシブ「サラスヴァティ」と空振りなしの7音階楽譜（ド〜シ）を使用。新しい音符ごとに体力+1・メンタル+1を得て、7音目が埋まると強化された音符が連続発動し、2段階のリサイタル課題へ挑みます。',
+      },
+      {
+        title: 'Celyn・Sheva・Raden などのバランス調整',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'キャラクター',
+        desc: 'Celyn は高進捗カードで理解度+10%・卒論完了でGPA+0.05を獲得。Sheva は The Zone を3フェーズ維持。Raden はカフェ休憩の出現率が2倍になり、Fabian・Nirmala・Divan も調整されました。',
+      },
+      {
+        title: 'Pia の化学反応10種を均等化',
+        categoryKey: 'CHARACTER',
+        categoryLabel: 'キャラクター',
+        desc: '1万回のシミュレーション検証により、自動回復する Le Chatelier や朝夜ルールを含む全10種類の実験反応が、どれもAランク帯の実力に揃いました。',
+      },
+      {
+        title: '新キャンパスイベント 8種を追加',
+        categoryKey: 'EVENT',
+        categoryLabel: 'イベント・休憩',
+        desc: '体調不良の友人へのノート貸出、学内Wi-Fi停止、奨学金通知（毎日ストレス-1）、混乱した会議、抜打ちテスト、締切延長（+4フェーズ）、就活ウェビナー、50/50 指導教員変更を追加。',
+      },
+      {
+        title: '休憩アクションの調整',
+        categoryKey: 'EVENT',
+        categoryLabel: 'イベント・休憩',
+        desc: '昼の Power Nap で体力+3、夜の熟睡でメンタル+1を獲得。SNSスクロールは40%でメンタル+1、満腹眠気は進捗-10%に調整しました。',
+      },
+      {
+        title: '既存イベント3件の選択肢Bを調整',
+        categoryKey: 'EVENT',
+        categoryLabel: 'イベント・休憩',
+        desc: '図書館戦争・胃痛アラーム・インターンの選択肢Bを見直し、ノーリスクや極端な損得が起きないよう調整しました。',
+      },
+      {
+        title: 'The Zone・Calm Noon・頭脳負担のルール刷新',
+        categoryKey: 'RULE',
+        categoryLabel: 'ルール・評価',
+        desc: 'The Zone はメンタル7以上かつストレス4以下で発動（進捗+5）。Calm Noon は1日クールダウン制でストレス-3＆夜進捗+4。頭脳負担が6を超えると1ptごとに進捗-10%（最大-40%、Nindyaは無効）となります。',
+      },
+      {
+        title: '評価帯の細分化と理解度100超えボーナス',
+        categoryKey: 'RULE',
+        categoryLabel: 'ルール・評価',
+        desc: '26〜90の評価帯を6段階へ滑らかに分割し、理解度が100を超えるごとに10pt単位で最終スコア+50点を加算します。',
+      },
+      {
+        title: '上部待機バッジと Spaced Echo の修正',
+        categoryKey: 'FIX',
+        categoryLabel: '修正',
+        desc: 'ロック中カードの残り日数を上部バーへ1枚ずつ分かりやすく表示。Spaced Echo も朝フェーズを飛ばした場合でも丸2日後に確実に手札へ戻るよう修正しました。',
+      },
+    ],
+  },
+  cards: {
+    headline: '新カード・バランス調整ノート',
+    filterLabels: {
+      ALL: 'すべて',
+      NEW: '新規',
+      BUFF: '強化',
+      ADJUST: '調整',
+      REWORK: '再設計',
+    },
+    typeBadges: {
+      NEW: '新規',
+      BUFF: '強化',
+      ADJUST: '調整',
+      REWORK: '再設計',
+    },
+    searchPlaceholder: 'カード名で検索（例: Rule of 85, Ivy Lee）...',
+    emptyTemplate: '「{query}」に一致するカード記録はありません。',
+    beforeLabel: '変更前',
+    afterLabel: '変更後',
+    notes: [
+      {
+        name: 'Task Chunking',
+        type: 'ADJUST',
+        scope: 'レア度上昇：コモン → エピック',
+        before: 'コモン · 課題1つを3つの小課題へ分割',
+        after: 'エピック · 課題1つを3つの小課題へ分割',
+        reason: '課題構造を変える効果が強力なためエピックへ昇格。',
+      },
+      {
+        name: 'Interleaving Method',
+        type: 'ADJUST',
+        scope: 'レア度上昇：レア → エピック',
+        before: 'レア · 科目切替ごとに理解・進捗が増加（4フェーズ）',
+        after: 'エピック · 科目切替ごとに理解・進捗が増加（4フェーズ）',
+        reason: '高いコンボ上限に合わせエピックへ昇格。',
+      },
+      {
+        name: 'Temptation Bundling',
+        type: 'ADJUST',
+        scope: 'レア度上昇：コモン → レア',
+        before: 'コモン · メンタル +3、ストレス -2、2フェーズメンタル減少無効',
+        after: 'レア · メンタル +3、ストレス -2、2フェーズメンタル減少無効',
+        reason: '序盤からメンタル保護が過剰に揃わないよう調整。',
+      },
+      {
+        name: 'The Zeigarnik Effect',
+        type: 'ADJUST',
+        scope: 'コモンカード（いつでも）',
+        before: '理解度 30 未満で理解度 +20 追加',
+        after: '理解度 30 未満で理解度 +12 追加',
+        reason: '序盤の突出した理解度獲得を適正化。',
+      },
+      {
+        name: 'Nature Break',
+        type: 'ADJUST',
+        scope: 'コモンカード（いつでも）',
+        before: '体力 +1、メンタル +3、ストレス -3（学習後 +4/-5）+ リロール1回',
+        after: '体力 +1、メンタル +2、ストレス -2（学習後 +3/-3）+ リロール1回',
+        reason: 'エピック回復カードを上回らないよう調整。',
+      },
+      {
+        name: 'Action Method Sprint',
+        type: 'ADJUST',
+        scope: 'コモンカード（いつでも）',
+        before: '体力 8 以上で進捗 +10 追加（合計 +21）',
+        after: '体力 8 以上で進捗 +6 追加（合計 +17）',
+        reason: 'コモン帯の適正値に調整。',
+      },
+      {
+        name: 'The 10-Minute Rule',
+        type: 'ADJUST',
+        scope: 'レアカード（いつでも）',
+        before: '50%で進捗 +30 または 理解度 +25',
+        after: '50%で進捗 +20 または 理解度 +18',
+        reason: '体力 -2 カードの過度な上振れを抑制。',
+      },
+      {
+        name: 'Sleep Consolidation',
+        type: 'REWORK',
+        scope: 'マスターカード（夜 · 各章1回）',
+        before: '体力 +3、メンタル +1、ストレス -3 · 睡眠負債のみ解除 · 翌朝理解度 6–18（ストレス>=8で半減）',
+        after: '体力 +5、メンタル +3、ストレス -5 · すべての負の状態を浄化 · 冴えわたる頭脳（理解度・進捗 +25%）· 翌朝理解度 12–24（ペナルティなし）',
+        reason: 'マスターカードとして窮地を覆せる性能へ強化しました。',
+      },
+      {
+        name: 'Biological Prime Time',
+        type: 'REWORK',
+        scope: 'マスターカード（いつでも · 各章1回）',
+        before: '朝・昼はランダム対象の固定値 · 夕は体力 +4/ストレス -3 · 夜はメンタル -3/ストレス -6',
+        after: '朝（メンタル +3、対象理解 +15、2フェーズ +35%）· 昼（体力 +1、進捗 +18、理解 +12）· 夕（体力 +6、メンタル +2、ストレス -4）· 夜（体力 +4、メンタル +2、ストレス -7、進捗 +8）',
+        reason: '0コストの強力なサポートカードとして全時間帯で機能するように調整。',
+      },
+      {
+        name: 'Deliberate Practice',
+        type: 'BUFF',
+        scope: 'マスターカード（いつでも · 1学期1回）',
+        before: '理解度 60% 必須 · 体力 -8、メンタル -4、ストレス +4 · 理解 +22、進捗 +10',
+        after: '理解度 50% 必須 · 体力 -7、メンタル -3、ストレス +3 · 理解 +10、進捗 +38（Office Hours 連携で進捗 +57、歴戦経験 +15%）',
+        reason: '高理解度を活かした強力な課題フィニッシャーへ調整。',
+      },
+      {
+        name: 'Kanban Focus',
+        type: 'ADJUST',
+        scope: 'エピックカード（いつでも）',
+        before: '基本進捗 +13 + (6 × 進行中タスク数) を全タスクへ',
+        after: '基本進捗 +10 + (4 × 進行中タスク数) を全タスクへ',
+        reason: 'マスターカードを上回らないよう全体進捗量を調整。',
+      },
+      {
+        name: 'Mind Mapping',
+        type: 'ADJUST',
+        scope: 'レア度上昇：コモン → レア',
+        before: 'コモン · 理解 +5、進捗 +12（3フェーズ進捗 +33%）',
+        after: 'レア · 理解 +4、進捗 +10（3フェーズ進捗 +33%）',
+        reason: '強力な3フェーズ倍率に見合うレア度へ調整。',
+      },
+      {
+        name: 'Freewriting Sprint',
+        type: 'ADJUST',
+        scope: 'レア度上昇：コモン → レア',
+        before: 'コモン · 体力 -4、メンタル +1、ストレス -2、進捗 +14',
+        after: 'レア · 体力 -4、メンタル +1、ストレス -2、進捗 +14',
+        reason: '高い進捗効率とストレス軽減効果に合わせレアへ昇格。',
+      },
+      {
+        name: 'Mask of Wrath',
+        type: 'NEW',
+        scope: 'Karsa 専用仮面（ストレス10で発動）',
+        after: '進捗が2倍（+100%） · ストレス上昇2倍＆カードの体力コスト+2（フィナーレ中はデメリット無効）',
+        reason: '限界のプレッシャーの中で強引に突破口を開くハイリスクな加速手段として追加しました。',
+      },
+      {
+        name: 'Mask of Pride',
+        type: 'NEW',
+        scope: 'Karsa 専用仮面（課題提出後に発動）',
+        after: '机の課題が1つだけなら進捗+20・理解度+20・引き出しへ15%波及 · 引き直し不可、休憩が必ずマイナス、課題2つ以上でストレス+3',
+        reason: '1つの優先課題への一点集中を報い、机を散らかすプレイを抑止します。',
+      },
+      {
+        name: 'Mask of Greed',
+        type: 'NEW',
+        scope: 'Karsa 専用仮面（メンタル8以上で発動）',
+        after: '手札が5枚に増え理解度2倍 · 休憩不可、引き直し不可、体力は4に固定',
+        reason: '回復の余地を削る代わりに豊富な手札と高い理解度を得られる仮面です。',
+      },
+      {
+        name: 'Mask of Sloth',
+        type: 'NEW',
+        scope: 'Karsa 専用仮面（体力3以下で発動）',
+        after: 'カードの体力コストが0になり、休憩時の体力・メンタル回復が2倍 · 獲得進捗が60%減少',
+        reason: 'スタミナ切れの窮地で立て直すための安全弁として機能します。',
+      },
+      {
+        name: 'Mask of Gluttony',
+        type: 'NEW',
+        scope: 'Karsa 専用仮面（引き直し後に発動）',
+        after: 'カード1枚で手札を最大3枚同時に実行 · 合算体力コストと手札内の最大ストレス・最悪メンタルが適用',
+        reason: '3連続コンボの爽快感と手札全体の重みを両立させました。',
+      },
+      {
+        name: 'Mask of Envy',
+        type: 'NEW',
+        scope: 'Karsa 専用仮面（進捗0%の課題がある時）',
+        after: '進捗が0〜25%で2倍、26〜50%で+50% · 51〜75%で半分になり、75%超で0になる',
+        reason: '新しい課題のロケットスタートを促し、完了前の仮面切り替えを促します。',
+      },
+      {
+        name: 'Mask of Lust',
+        type: 'NEW',
+        scope: 'Karsa 専用仮面（全課題が机上にある時）',
+        after: 'メンタル1点ごとに進捗+25%＆理解度+25%（カード毎にメンタル+1） · 使用後に残り体力がすべて0になる',
+        reason: '好調な気分を圧倒的な成果へ変換する代わりに体力をすべて使い切ります。',
+      },
+      {
+        name: 'Memorabilia',
+        type: 'REWORK',
+        scope: 'Senja 専用ネガティブ思考カード',
+        after: '通常：メンタル-3＆2フェーズ手札固定 · 反芻時：永久メモリー化（効果3倍、ただしストレスが体力コストを超えると使用後に永久消滅）',
+        reason: '負の記憶を「高火力だが使うと燃え尽きる呪い」として際立たせました。',
+      },
+      {
+        name: 'Claustrophobia',
+        type: 'NEW',
+        scope: 'Senja 専用ネガティブ思考カード',
+        after: '通常：次フェーズはクリーンなカード1枚のみ · 反芻時：手札の学習カードと誤謬カードを即座に全消滅',
+        reason: '閉塞感による視野狭窄を表しつつ、手札の誤謬カードも公平に整理します。',
+      },
+      {
+        name: 'Learned Helplessness',
+        type: 'NEW',
+        scope: 'Senja 専用ネガティブ思考カード',
+        after: '通常：2フェーズ体力を3に固定 · 反芻時：次フェーズ体力10で強制カード1枚（抗うと体力0）',
+        reason: '無力感を受け入れるか、全力を振り絞って抗うかの選択を迫ります。',
+      },
+      {
+        name: 'Avoidant',
+        type: 'ADJUST',
+        scope: 'Senja 専用ネガティブ思考カード',
+        after: '通常：次フェーズ学習カード0枚 · 反芻時：机の課題を戻しストレス+2、通常課題最大2件の進捗-20（卒論は対象外）',
+        reason: '日常課題の回避ペナルティを明確にしつつ卒論の公平性を保ちました。',
+      },
+      {
+        name: 'Titled',
+        type: 'NEW',
+        scope: 'Senja 専用ネガティブ思考カード',
+        after: '通常：2フェーズ特殊効果無効 · 反芻時：5種類の永久ネガティブ称号のうち1つを付与',
+        reason: '過去のレッテルが反芻によって長く尾を引く重みを表現しています。',
+      },
+      {
+        name: 'Ivy Lee Method',
+        type: 'REWORK',
+        scope: '体力コスト・翌朝割引・対象',
+        before: '体力0 · メンタル+2 · ストレス-2 · 翌日体力50%割引 · 全課題に進捗+10',
+        after: '体力2 · メンタル+1 · ストレス-1 · 翌日体力コスト-1 · 選んだ1課題に進捗+6',
+        reason: 'コスト0の無限ループを防ぎ、最優先課題へボーナスを集中させるためです。',
+      },
+      {
+        name: 'Biological Prime Time',
+        type: 'REWORK',
+        scope: '使用上限と4フェーズ配分',
+        before: '体力0で学期中無制限に使用可能',
+        after: '1チャプターにつき1回 · 出現率とても低い · 朝・昼・夕・夜の出力を均等化',
+        reason: '無料カードの連打を抑えつつ体内リズムの個性を残しました。',
+      },
+      {
+        name: 'All-Nighter Cramming',
+        type: 'ADJUST',
+        scope: '通常課題と卒論の出力',
+        before: '通常課題 進捗+100 · 卒論（85%未満）+40',
+        after: '通常課題 進捗+70 · 卒論（85%未満）+30（学期1回制限は継続）',
+        reason: '非常手段としての強さを保ちつつ、一撃で課題が終わらないようにしました。',
+      },
+      {
+        name: 'Ulysses Pact',
+        type: 'ADJUST',
+        scope: '夜の進捗倍率',
+        before: '夜の全進捗が2.5倍（+150%）',
+        after: '夜の全進捗が2.0倍（+100%）——上限なしの重ね掛けはそのまま維持',
+        reason: 'コンボ上限を設けずに基礎倍率のみ他カードと揃えました。',
+      },
+      {
+        name: 'Rule of 85',
+        type: 'ADJUST',
+        scope: 'カード名と基礎値',
+        before: '旧名 The 85% Rule · 進捗+25 · ストレス+3',
+        after: '名称を Rule of 85 に変更 · 進捗+22 · ストレス+4 · チャプター1回',
+        reason: '卒論の85%提出ルールとの混同を防ぎ、効率を調整しました。',
+      },
+      {
+        name: 'SQ3R Method',
+        type: 'ADJUST',
+        scope: '希少度と基礎進捗',
+        before: '出現率 中 · 基礎進捗+18',
+        after: '出現率 低 · 基礎進捗+15（理解度+8は据え置き）',
+        reason: '夜用学習カードとしての希少度と出力を釣り合わせました。',
+      },
+      {
+        name: 'Study Group',
+        type: 'ADJUST',
+        scope: '成果と雑談率',
+        before: '理解度+7 · 進捗+12 · 雑談率 20% / 35%',
+        after: '理解度+6 · 進捗+10 · 雑談率 25% / 40%',
+        reason: '単独学習カードより強くなりすぎないよう調整しました。',
+      },
+      {
+        name: 'Rubber Duck Debugging',
+        type: 'ADJUST',
+        scope: '体力・ストレスコスト',
+        before: '体力4 · ストレス0 · 理解度2倍',
+        after: '体力5 · ストレス+1 · 理解度2倍',
+        reason: '理解度2倍効果に見合うコストを追加しました。',
+      },
+      {
+        name: 'Seinfeld Strategy',
+        type: 'BUFF',
+        scope: 'コスト・メンタル・連続ボーナス',
+        before: '体力3 · メンタル-2 · ストレス+2',
+        after: '体力2 · メンタル0 · ストレス+1 · 2回以上連続使用で追加進捗+2',
+        reason: 'メンタル減少をなくし、毎日の継続戦略を扱いやすくしました。',
+      },
+      {
+        name: 'Metode Feynman',
+        type: 'BUFF',
+        scope: '体力軽減と冷静ボーナス',
+        before: '体力6消費',
+        after: '体力5消費 · ストレス3以下なら即座に理解度+2',
+        reason: '使いやすくしつつ落ち着いた状態での学習を後押しします。',
+      },
+      {
+        name: 'Zeigarnik Effect',
+        type: 'BUFF',
+        scope: '初動進捗とストレス',
+        before: '基礎進捗+10 · ストレス+4',
+        after: '基礎進捗+12 · ストレス+3',
+        reason: '理解度が低い序盤の足掛かりとして頼りやすくしました。',
+      },
+      {
+        name: 'Task Chunking',
+        type: 'BUFF',
+        scope: 'メンタル負担軽減',
+        before: '課題を3分割する際にメンタル-2',
+        after: '課題分割時のメンタル消費を -1 に軽減',
+        reason: '初心者が大きな課題を分解する戦略を取りやすくするためです。',
+      },
+      {
+        name: 'Leitner System',
+        type: 'BUFF',
+        scope: 'ボックス1〜3の理解度',
+        before: '基礎理解度+8（ボックス1/2/3：+8, +13, +18）',
+        after: '基礎理解度+9（ボックス1/2/3：+11, +16, +21）',
+        reason: '分散学習の序盤リターンを底上げしました。',
+      },
+      {
+        name: 'Blurting',
+        type: 'BUFF',
+        scope: 'ストレス軽減',
+        before: 'ストレス+4',
+        after: 'ストレス+3',
+        reason: '高速アウトプット練習の精神的負担を和らげました。',
+      },
+      {
+        name: 'Premortem',
+        type: 'BUFF',
+        scope: 'メンタルコスト軽減',
+        before: 'メンタル-4',
+        after: 'メンタル-3',
+        reason: '高ストレス時の保険カードとして選びやすくしました。',
+      },
+      {
+        name: 'Side Hustle',
+        type: 'REWORK',
+        scope: 'ランダム結果と使用制限',
+        before: 'すべてプラス結果に加え稀にA-確定効果',
+        after: '軽いメンタル-1の可能性を追加 · 即時A-効果を削除 · チャプター1回制限',
+        reason: '極端な運要素を抑え、他の専用カードと使用上限を揃えました。',
+      },
+      {
+        name: 'Spaced Echo',
+        type: 'ADJUST',
+        scope: '遅延復帰の安定化',
+        before: '朝フェーズが飛ばされると戻らない場合があった',
+        after: '朝を飛ばしても丸2日後に必ず手札へ戻るよう修正',
+        reason: '上部バーの表示と実際の復帰タイミングを一致させました。',
+      },
+      {
+        name: 'カード表面テキストの整理',
+        type: 'ADJUST',
+        scope: '技術カード8種（10-Minute Rule, Eat That Frog!, Interleaving, Leitner, Prime Time, Adapt, Revival, The Devil Himself）',
+        before: '一部のカード表面に長い2文の説明が載っていた',
+        after: '数式のないシンプルな1文に統一',
+        reason: 'プレイ中に一目で意味を掴めるようにし、詳細数値はインスペクターへ集約しました。',
+      },
+    ],
+  },
+  app: {
+    headline: 'ゲームで学んだ先延ばし対策を実際の大学生活へ',
+    summary:
+      'このゲームとあわせて、広告なし・無料で使える Web アプリ「Jadwal-In」も公開しています。時間割や課題データはすべてお使いの端末内に保存されます。',
+    features: [
+      {
+        title: '履修科目カレンダー＆時間割',
+        desc: '授業時間や教室、課題の締切を1日のシンプルな画面でまとめて管理できます。',
+      },
+      {
+        title: '大きな課題を小さく分解',
+        desc: 'ゲーム内の Task Chunking のように卒論や大型課題を手順ごとに分けて焦りを防ぎます。',
+      },
+      {
+        title: '軽快動作＆ローカル保存',
+        desc: 'スマホでもPCでもブラウザからすぐ使え、登録不要・追跡なし・広告ゼロで安心です。',
+      },
+    ],
+    cardTitle: 'Jadwal-In Web App',
+    cardSub: '学生向け時間割・課題管理ツール',
+    quote:
+      '「ゲームと同じ学習リズムで、現実の授業管理や重い課題にも余裕をもって取り組めます。」',
+    transparencyText: '完全無料 · 広告なし · インストール不要でブラウザからすぐ利用できます。',
+    ctaLabel: 'Jadwal-In アプリを開く',
+    urlLabel: 'app.jadwalin.xyz',
+  },
 };

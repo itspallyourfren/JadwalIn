@@ -110,9 +110,18 @@ export type UnderstandingChange = {
   newUnderstanding: number
 }
 
+export type RestValence = 'Positif' | 'Netral' | 'Negatif'
+export type MbtiLetter = 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P'
+export type RestActivityCategory =
+  | 'Sosial & Luar Ruang'
+  | 'Reflektif & Imajinatif'
+  | 'Teratur & Pemulihan Fisik'
+  | 'Spontan & Pelepasan Penat'
+
 export type RestResult = {
   id?: string
   name: string
+  valence?: RestValence
   energy: number
   joy: number
   stress: number
@@ -774,6 +783,9 @@ export type RestData = {
   id: RestId
   name: string
   rarity: Rarity
+  valence?: RestValence
+  activityCategory?: RestActivityCategory
+  mbtiAffinity?: MbtiLetter[]
   understanding: number
   energy: number
   joy: number

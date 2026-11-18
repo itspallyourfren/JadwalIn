@@ -154,7 +154,11 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     buff_sleep_clarity: {
       title: 'Clear Mind (Sleep Consolidation)',
-      desc: 'Brain refreshed by restorative sleep: Total Mental Burden is locked at 1 regardless of how many active tasks are on your desk.',
+      desc: 'Brain refreshed by restorative sleep: Total Mental Burden is locked at 1, and all Understanding & Progress gains increase by +25%.',
+    },
+    buff_prime_focus: {
+      title: 'Prime Focus (Biological Peak)',
+      desc: 'Circadian rhythm at morning peak: All Understanding & Progress gains increase by +35% for the next 2 phases.',
     },
     buff_novel_reading: {
       title: 'Refreshed Mind (Novel Reading)',
@@ -190,7 +194,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     jam_terbang: {
       title: 'Semester Experience',
-      desc: 'Veteran campus rhythm: Study cards gain +15% Progress efficiency and cost 1 less Energy.',
+      desc: 'Veteran campus rhythm: All study card Understanding & Progress gains increase by +15% for the rest of the semester.',
     },
   },
   'en-slang': {
@@ -324,7 +328,11 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     buff_sleep_clarity: {
       title: 'Clear Mind (Sleep Consolidation)',
-      desc: 'Brain refreshed from sleep: Total Mental Burden is locked at 1 no matter how stacked your desk is.',
+      desc: 'Brain refreshed from sleep: Total Mental Burden is locked at 1 and all Brain Juice & Grind Meter gains get +25%.',
+    },
+    buff_prime_focus: {
+      title: 'Prime Focus (Peak Rhythm)',
+      desc: 'Body clock locked in: All Brain Juice & Grind Meter gains get +35% for the next 2 phases.',
     },
     buff_novel_reading: {
       title: 'Refreshed Mind (Novel Reading)',
@@ -360,7 +368,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     jam_terbang: {
       title: 'Campus Veteran',
-      desc: 'Seasoned student: Study cards gain +15% Progress efficiency and save 1 Stamina.',
+      desc: 'Seasoned student: All study cards gain +15% Brain Juice & Grind Meter for the rest of the semester.',
     },
   },
   zh: {
@@ -494,7 +502,11 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     buff_sleep_clarity: {
       title: '头脑清晰（睡眠巩固）',
-      desc: '深度睡眠后的清醒头脑：无论书桌上有多少进行中任务，心理负荷总数均被锁定为 1。',
+      desc: '深度睡眠后的清醒头脑：心理负荷总数锁定为 1，且所有理解度与进度获取提升 +25%。',
+    },
+    buff_prime_focus: {
+      title: '巅峰专注（生物节律）',
+      desc: '处于晨间生理巅峰：接下来 2 个时段的所有理解度与进度获取提升 +35%。',
     },
     buff_novel_reading: {
       title: '精神愉悦（小说阅毕）',
@@ -530,7 +542,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     jam_terbang: {
       title: '资深老生历练',
-      desc: '对大学节奏驾轻就熟：学习卡获得 +15% 进度加成并节省 1 点体力消耗。',
+      desc: '对大学节奏驾轻就熟：本学期剩余时间内，学习卡理解度与进度获取提升 +15%。',
     },
   },
   ja: {
@@ -664,7 +676,11 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     buff_sleep_clarity: {
       title: '冴えわたる頭脳（睡眠定着）',
-      desc: '熟睡によるリフレッシュ：机上の課題数にかかわらず、頭脳負担の合計が 1 に固定されます。',
+      desc: '熟睡によるリフレッシュ：頭脳負担が 1 に固定され、すべての理解度と進捗獲得が +25% 上昇します。',
+    },
+    buff_prime_focus: {
+      title: 'プライムフォーカス（生体リズム）',
+      desc: '朝の生体リズムが最高潮：次の2フェーズの間、理解度と進捗の獲得量が +35% 上昇します。',
     },
     buff_novel_reading: {
       title: '気分爽快（読書リラックス）',
@@ -700,7 +716,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     jam_terbang: {
       title: '歴戦の学生経験',
-      desc: 'キャンパスのリズムを熟知：学習カードの進捗効率が +15% 向上し、体力消費が 1 軽減。',
+      desc: 'キャンパスのリズムを熟知：学期終了まで学習カードの理解度と進捗獲得が +15% 上昇。',
     },
   },
   'es-MX': {
@@ -834,7 +850,11 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     buff_sleep_clarity: {
       title: 'Mente Despejada (Consolidación)',
-      desc: 'Cerebro fresco tras descansar bien: La Carga Mental total se fija en 1 sin importar cuántas tareas tengas.',
+      desc: 'Cerebro fresco tras descansar bien: La Carga Mental se fija en 1 y todo Entendimiento y Avance sube +25%.',
+    },
+    buff_prime_focus: {
+      title: 'Enfoque Óptimo (Ritmo Biológico)',
+      desc: 'Ritmo circadiano al máximo: Todo Entendimiento y Avance sube +35% durante las próximas 2 fases.',
     },
     buff_novel_reading: {
       title: 'Mente Fresca (Lectura de Novela)',
@@ -870,7 +890,7 @@ export const STATIC_CONDITION_LOCALES: Record<NonIdLocale, Record<string, Condit
     },
     jam_terbang: {
       title: 'Experiencia Veterana',
-      desc: 'Ritmo universitario dominado: Las cartas de estudio ganan +15% de Progreso y ahorran 1 de Energía.',
+      desc: 'Ritmo universitario dominado: Todas las cartas de estudio ganan +15% de Entendimiento y Avance por el resto del semestre.',
     },
   },
 };

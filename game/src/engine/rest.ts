@@ -1,7 +1,8 @@
-// src/engine/rest.ts - Pure RNG Rest Roller with Character Traits verbatim from sheet
+// src/engine/rest.ts - Pure RNG Rest Roller with Character Traits & MBTI Affinity
 import { RADEN_NONGKRONG_WEIGHT_MULT } from '../data/constants'
 import istirahatJson from '../data/istirahat.json'
 import type { CharacterId, KarsaSinId, Phase, RestData } from '../data/types'
+import { getCharacterMbti } from './mbtiAffinity'
 import { applySeruniPostConcertRestCap } from './seruniMechanics'
 
 export type RestResolution = {
@@ -20,6 +21,32 @@ const RARITY_WEIGHTS: Record<string, number> = {
   Rendah: 10,
 }
 
+const NEGATIVE_REST_IDS = new Set([
+  'IST_03',
+  'IST_05',
+  'IST_07',
+  'IST_09',
+  'IST_10',
+  'IST_11',
+  'IST_12',
+])
+
+const isNegativeRest = (rest: Pick<RestData, 'id' | 'valence'>): boolean =>
+  rest.valence === 'Negatif' || NEGATIVE_REST_IDS.has(rest.id)
+
+export const calcRestMbtiMultiplier = (
+  rest: Pick<RestData, 'mbtiAffinity'>,
+  characterId?: CharacterId
+): number => {
+  if (!characterId || !rest.mbtiAffinity?.length) return 1
+  const mbti = getCharacterMbti(characterId)
+  if (!mbti) return 1
+  const matches = rest.mbtiAffinity.filter((letter) => mbti.includes(letter)).length
+  if (matches >= 2) return 1.55
+  if (matches === 1) return 1.25
+  return 1
+}
+
 export const getRestWeight = (
   rest: RestData,
   phase: Phase,
@@ -33,24 +60,17 @@ export const getRestWeight = (
   else if (rest.id === 'IST_07') base = 20
   else if (rest.id === 'IST_03') base = 20
 
-  if (characterId === 'CHR-01' && (rest.id === 'IST_06' || rest.id === 'IST_07')) {
-    return base * RADEN_NONGKRONG_WEIGHT_MULT
-  }
-  if (characterId === 'CHR-24' && hasSub50Task && NEGATIVE_REST_IDS.has(rest.id)) {
-    return Math.round(base * 1.75)
-  }
-  return base
-}
+  const mbtiMult = calcRestMbtiMultiplier(rest, characterId)
+  let weight = Math.round(base * mbtiMult)
 
-const NEGATIVE_REST_IDS = new Set([
-  'IST_03',
-  'IST_05',
-  'IST_07',
-  'IST_09',
-  'IST_10',
-  'IST_11',
-  'IST_12',
-])
+  if (characterId === 'CHR-01' && (rest.id === 'IST_06' || rest.id === 'IST_07')) {
+    weight *= RADEN_NONGKRONG_WEIGHT_MULT
+  }
+  if (characterId === 'CHR-24' && hasSub50Task && isNegativeRest(rest)) {
+    weight = Math.round(weight * 1.75)
+  }
+  return weight
+}
 
 export const rollRandomRest = (
   phase: Phase,
@@ -61,15 +81,17 @@ export const rollRandomRest = (
   hasSub50Task: boolean = false,
   seruniPostConcertFatigueTurns: number = 0,
   karsaActiveMask?: KarsaSinId | null,
-  karsaIsInFinale: boolean = false
+  karsaIsInFinale: boolean = false,
+  currentEnergy?: number,
+  currentJoy?: number
 ): RestResolution => {
   const allRests = istirahatJson as RestData[]
   const forceNegativeByKarsaPride =
     characterId === 'CHR-15' && karsaActiveMask === 'pride' && !karsaIsInFinale
   const rests = allRests.filter((r) => {
     if (r.id === 'IST_07' && phase !== 'Malam') return false
-    if (forceNegativeByKarsaPride) return NEGATIVE_REST_IDS.has(r.id)
-    if (isClosingPhase && NEGATIVE_REST_IDS.has(r.id)) return false
+    if (forceNegativeByKarsaPride) return isNegativeRest(r)
+    if (isClosingPhase && isNegativeRest(r)) return false
     return true
   })
   const totalWeight = rests.reduce((sum, r) => sum + getRestWeight(r, phase, characterId, hasSub50Task), 0)
@@ -120,6 +142,47 @@ export const rollRandomRest = (
     bonusNote = 'Makan Berat & Food Coma: Kenyang bertenaga (+2 Energi), tapi kantuk menurunkan efisiensi progres belajar -10%!'
   } else if (chosen.id === 'IST_12') {
     bonusNote = 'Bersih-bersih Kamar Impulsif: Lelah fisik beres-beres (-4 Energi), kamar rapi (+3 Joy) tapi tugas kuliah terabaikan!'
+  } else if (chosen.id === 'IST_13') {
+    if (phase === 'Pagi' || phase === 'Sore') {
+      deltaEnergy += 2
+      bonusNote = 'Olahraga Segar (Pagi/Sore): +2 Energi ekstra & +10% Progres babak berikutnya!'
+    } else {
+      bonusNote = 'Olahraga Ringan: Tubuh lebih bugar dan pikiran kembali segar!'
+    }
+  } else if (chosen.id === 'IST_14') {
+    if (currentStress !== undefined && currentStress >= 5) {
+      deltaStress -= 2
+      bonusNote = 'Refleksi Terurai (Stres ≥ 5): -2 Stres ekstra & +3 Pemahaman acak!'
+    } else {
+      bonusNote = 'Menulis Jurnal & Refleksi: +3 Pemahaman pada 1 materi acak!'
+    }
+  } else if (chosen.id === 'IST_15') {
+    if (phase === 'Pagi' || phase === 'Malam') {
+      deltaStress -= 1
+      bonusNote = 'Teh Hangat (Pagi/Malam): -1 Stres ekstra!'
+    } else {
+      bonusNote = 'Menyeduh Teh Hangat: Jeda tenang yang menghangatkan suasana hati.'
+    }
+  } else if (chosen.id === 'IST_16') {
+    bonusNote = 'Jeda Taman: Pikiran lebih tenang tanpa efek samping.'
+  } else if (chosen.id === 'IST_17') {
+    if (currentEnergy !== undefined && currentEnergy < 4) {
+      deltaEnergy += 1
+      bonusNote = 'Otot Rileks (Energi < 4): +1 Energi ekstra!'
+    } else {
+      bonusNote = 'Peregangan Badan: Otot bahu dan punggung kembali kendur.'
+    }
+  } else if (chosen.id === 'IST_18') {
+    if (currentJoy !== undefined && currentJoy < 4) {
+      deltaJoy += 1
+      bonusNote = 'Sapaan Hangat (Joy < 4): +1 Joy ekstra!'
+    } else {
+      bonusNote = 'Ngobrol Singkat di Selasar: Rehat sosial ringan tanpa menyita waktu.'
+    }
+  } else if (chosen.id === 'IST_19') {
+    bonusNote = 'Camilan Ringan: Segar kembali tanpa rasa kantuk.'
+  } else if (chosen.id === 'IST_20') {
+    bonusNote = 'Meja Rapi: +2 Pemahaman pada 1 materi acak!'
   }
 
   // Character Traits during Rest

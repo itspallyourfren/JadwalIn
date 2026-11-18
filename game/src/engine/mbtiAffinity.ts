@@ -8,8 +8,8 @@ const ALL_CHARACTERS: CharacterData[] = [
   ...EXPERT_CHARACTERS,
 ];
 
-const SOCIAL_REST_IDS = new Set(['IST_02', 'IST_04', 'IST_06', 'IST_11']);
-const SOLO_REST_IDS = new Set(['IST_01', 'IST_05', 'IST_07', 'IST_09']);
+const SOCIAL_REST_IDS = new Set(['IST_02', 'IST_04', 'IST_06', 'IST_11', 'IST_13', 'IST_18', 'IST_19']);
+const SOLO_REST_IDS = new Set(['IST_01', 'IST_05', 'IST_07', 'IST_09', 'IST_14', 'IST_15', 'IST_16', 'IST_17', 'IST_20']);
 
 export interface MbtiAffinityOutcome {
   deltaJoy: number;

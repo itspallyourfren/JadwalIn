@@ -748,12 +748,12 @@ export function getInteractivePracticeStepText(
                isEnSlang ? 'Practice 7/7: Turn In That 100% Assignment!' :
                isEn ? 'Practice 7/7: Submit 100% Finished Task!' :
                'Praktik 7/7: Kumpulkan Tugas 100%!',
-        description: isZh ? '“期刊综述”进度已达100%！点击右上角通知横幅中的“立即提交！”将其上交授课导师。' :
-                     isJa ? '「ジャーナルレビュー」の進捗が100%になりました！右上の通知バナーにある「今すぐ提出！」をクリックして教授に提出しましょう。' :
-                     isEs ? '¡La Reseña de Artículo ya está al 100%! Pícale a "¡Entregar Ahora!" en la notificación arriba a la derecha para mandársela al profe.' :
-                     isEnSlang ? 'Journal Review just hit 100%! Tap "Turn In Now!" on the top-right notification toast to hand it over to the professor.' :
-                     isEn ? 'Journal Review has hit 100% progress! Click "Turn In Now!" on the top-right notification banner to submit it to your professor.' :
-                     'Tugas Review Jurnal telah mencapai progres 100%! Klik tombol "Kumpulkan Sekarang!" pada notifikasi di pojok kanan atas untuk menyerahkannya ke dosen.',
+        description: isZh ? '“期刊综述”进度已达100%！点击提示弹窗或任务卡旁边的“立即提交！”将其上交授课导师。' :
+                     isJa ? '「ジャーナルレビュー」の進捗が100%になりました！通知ポップアップまたは課題カードの「今すぐ提出！」をクリックして教授に提出しましょう。' :
+                     isEs ? '¡La Reseña de Artículo ya está al 100%! Pícale a "¡Entregar Ahora!" en la notificación o en la tarjeta para mandársela al profe.' :
+                     isEnSlang ? 'Journal Review just hit 100%! Tap "Turn In Now!" on the notification popup or task tab to hand it over to the professor.' :
+                     isEn ? 'Journal Review has hit 100% progress! Click "Turn In Now!" on the notification popup or task card to submit it to your professor.' :
+                     'Tugas Review Jurnal telah mencapai progres 100%! Klik tombol "Kumpulkan Sekarang!" pada notifikasi atau klip kartu tugas untuk menyerahkannya ke dosen.',
       };
 
     case 'CONFIRM_TURN_IN':

@@ -1222,7 +1222,7 @@ export function getExpertConditionText(
 
     case 'karsa_freud_fp': {
       const fp = p.fp ?? 0;
-      const thr = p.threshold ?? 49;
+      const thr = p.threshold ?? 60;
       const id = p.id ?? 0;
       const sup = p.superego ?? 0;
       const ego = p.ego ?? 0;
@@ -1233,42 +1233,42 @@ export function getExpertConditionText(
         en: {
           title: isFinale
             ? `Final Performance (${prog}P / ${und}U)`
-            : `Final Performance (FP ${fp}/${thr})`,
+            : `Final Performance (${fp}/${thr} Stack)`,
           desc: isFinale
             ? `Running outside normal time. All Progress (${prog}) & Understanding (${und}) bank into the Performance Bar to burst randomly + Overcharge.`
-            : `Id: ${id} · Superego: ${sup} · Ego: ${ego}. FP Counter = Id + Superego + Ego (${fp}/${thr}).`,
+            : `Id: ${id} · Superego: ${sup} · Ego: ${ego}. Total Final Performance Stacks = Id + Superego + Ego (${fp}/${thr} Stack).`,
         },
         'en-slang': {
           title: isFinale
             ? `Final Performance (${prog}P / ${und}U)`
-            : `Final Performance (FP ${fp}/${thr})`,
+            : `Final Performance (${fp}/${thr} Stack)`,
           desc: isFinale
             ? `Time paused for your solo act. Grind (${prog}) & Brain Juice (${und}) charge the Stage Bar to burst randomly + Overcharge.`
-            : `Id: ${id} · Superego: ${sup} · Ego: ${ego}. FP = Id + Superego + Ego (${fp}/${thr}).`,
+            : `Id: ${id} · Superego: ${sup} · Ego: ${ego}. Total Final Performance Stacks = Id + Superego + Ego (${fp}/${thr} Stack).`,
         },
         zh: {
           title: isFinale
             ? `Final Performance（${prog} 进度 / ${und} 理解）`
-            : `Final Performance（FP ${fp}/${thr}）`,
+            : `Final Performance（${fp}/${thr} 层）`,
           desc: isFinale
             ? `正在常规时间之外演出。所有进度 (${prog}) 与理解度 (${und}) 将注入终幕能量条，并在落幕时随机引爆与过载。`
-            : `本我: ${id} · 超我: ${sup} · 自我: ${ego}。FP = 本我 + 超我 + 自我 (${fp}/${thr})。`,
+            : `本我: ${id} · 超我: ${sup} · 自我: ${ego}。Final Performance 总层数 = 本我 + 超我 + 自我 (${fp}/${thr} 层)。`,
         },
         ja: {
           title: isFinale
             ? `Final Performance（${prog}進捗 / ${und}理解）`
-            : `Final Performance（FP ${fp}/${thr}）`,
+            : `Final Performance（${fp}/${thr} スタック）`,
           desc: isFinale
             ? `通常時間の外で上演中。獲得した進捗 (${prog}) と理解度 (${und}) はすべて公演バーに溜まり、終演後にランダム放出＆オーバーチャージされます。`
-            : `エス: ${id} · 超自我: ${sup} · 自我: ${ego}。FP = エス + 超自我 + 自我 (${fp}/${thr})。`,
+            : `エス: ${id} · 超自我: ${sup} · 自我: ${ego}。Final Performance 合計スタック = エス + 超自我 + 自我 (${fp}/${thr})。`,
         },
         'es-MX': {
           title: isFinale
             ? `Final Performance (${prog}A / ${und}E)`
-            : `Final Performance (FP ${fp}/${thr})`,
+            : `Final Performance (${fp}/${thr} Stack)`,
           desc: isFinale
             ? `Transcurre fuera del reloj. Todo Avance (${prog}) y Entendimiento (${und}) cargan la Barra para detonar al azar + Overcharge.`
-            : `Ello: ${id} · Superyó: ${sup} · Yo: ${ego}. FP = Ello + Superyó + Yo (${fp}/${thr}).`,
+            : `Ello: ${id} · Superyó: ${sup} · Yo: ${ego}. Total de Stacks Final Performance = Ello + Superyó + Yo (${fp}/${thr}).`,
         },
       };
       return map[locale];

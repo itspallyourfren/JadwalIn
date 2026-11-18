@@ -49,7 +49,7 @@ describe('CHR-15 Karsa UI, Figma Mask Rendering, & Mobile/Locale Parity', () => 
       />
     );
     expect(htmlNormal).toContain('/assets/cards/masks/mask_icon_wrath.webp');
-    expect(htmlNormal).toMatch(/15(?:<!-- -->)?\/(?:<!-- -->)?49/);
+    expect(htmlNormal).toMatch(/15(?:<!-- -->)?\/(?:<!-- -->)?60/);
     expect(htmlNormal).not.toMatch(/\bkarsa\./);
 
     const htmlFinale = renderToString(
@@ -86,7 +86,7 @@ describe('CHR-15 Karsa UI, Figma Mask Rendering, & Mobile/Locale Parity', () => 
       />
     );
     expect(htmlOverflow).toContain('/assets/cards/masks/mask_icon_wrath.webp');
-    expect(htmlOverflow).toMatch(/15(?:<!-- -->)?\/(?:<!-- -->)?49/);
+    expect(htmlOverflow).toMatch(/15(?:<!-- -->)?\/(?:<!-- -->)?60/);
 
     // Verify all karsa.* UI strings resolve non-empty in all 6 locales
     for (const loc of ALL_LOCALES) {

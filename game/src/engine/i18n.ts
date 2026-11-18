@@ -425,6 +425,62 @@ const REST_SPECIAL_EFFECTS: Record<string, Partial<Record<LocaleId, string>>> = 
     zh: '富有成效的拖延：精力都花在了整理房间上，而非真正动手写作业。',
     'es-MX': 'Procrastinación productiva: Gastas energía limpiando el cuarto en vez de ponerte a hacer la tarea.',
   },
+  IST_13: {
+    en: 'If triggered during Morning or Afternoon, restores an extra +2 Energy and boosts study Progress efficiency by +10% in the next phase.',
+    'en-slang': 'If hit during Morning or Afternoon, restores +2 extra Stamina and buffs next-phase grind efficiency by +10%.',
+    ja: '朝または夕方フェーズに発動した場合、追加で体力+2を回復し、次フェーズの課題進捗効率が+10%アップします。',
+    zh: '若在早晨或傍晚回合触发，额外恢复+2体力，并在下个回合提升+10%学习进度效率。',
+    'es-MX': 'Si ocurre en la Mañana o Tarde, recupera +2 de Energía extra y aumenta +10% la eficiencia de avance en la siguiente fase.',
+  },
+  IST_14: {
+    en: 'Understanding (+3) is allocated to 1 random course. If current Stress is 5 or higher, lowers Stress by an extra -2.',
+    'en-slang': 'Brain Juice (+3) goes to 1 random course. If Panic is 5 or higher, drops an extra -2 Panic.',
+    ja: 'ランダムな1科目に理解度+3を付与。現在のストレスが5以上の場合、さらにストレスを-2軽減します。',
+    zh: '随机为1门课程分配+3理解度。若当前压力达到5或以上，额外降低-2压力。',
+    'es-MX': 'Otorga +3 de Entendimiento a 1 materia al azar. Si tu Estrés actual es 5 o más, reduce -2 de Estrés extra.',
+  },
+  IST_15: {
+    en: 'If triggered during Morning or Night, lowers Stress by an extra -1 thanks to the soothing warmth.',
+    'en-slang': 'If hit in Morning or Night, drops -1 extra Panic from the cozy tea vibes.',
+    ja: '朝または夜フェーズに発動した場合、温かいお茶の癒やし効果でさらにストレス-1。',
+    zh: '若在早晨或夜晚回合触发，热茶的舒缓感将额外降低-1压力。',
+    'es-MX': 'Si ocurre en la Mañana o Noche, reduce -1 de Estrés adicional gracias al calor reconfortante.',
+  },
+  IST_16: {
+    en: 'Provides a quiet breather away from screens and textbooks with zero side effects on the next phase.',
+    'en-slang': 'Gives you a peaceful screen-free breather with zero debuffs on the next phase.',
+    ja: '画面や教科書から離れて静かに一息つき、次フェーズへのデメリットは一切ありません。',
+    zh: '远离屏幕与课本片刻，享受宁静喘息，对下个回合没有任何负面影响。',
+    'es-MX': 'Te da un respiro tranquilo lejos de pantallas y libros, sin efectos secundarios en la siguiente fase.',
+  },
+  IST_17: {
+    en: 'If current Energy is below 4, restores an extra +1 Energy as stiff muscles relax.',
+    'en-slang': 'If Stamina is under 4, gives +1 extra Stamina as your stiff shoulders loosen up.',
+    ja: '現在の体力が4未満の場合、筋肉がほぐれて追加で体力+1を回復します。',
+    zh: '若当前体力低于4点，随着肌肉放松额外恢复+1体力。',
+    'es-MX': 'Si tu Energía actual es menor a 4, recupera +1 de Energía extra al relajar los músculos.',
+  },
+  IST_18: {
+    en: 'A brief friendly chat without eating into study time; if current Joy is below 4, restores +1 extra Joy.',
+    'en-slang': 'Quick hallway banter without wasting grind time; if Vibes are under 4, grants +1 extra Vibes.',
+    ja: '学習時間を削らない気軽な挨拶。現在のやる気(Joy)が4未満なら追加で+1回復します。',
+    zh: '不耽误学习的简短寒暄；若当前心情低于4点，额外恢复+1心情。',
+    'es-MX': 'Una charla rápida sin quitarte tiempo de estudio; si tu Ánimo es menor a 4, recupera +1 extra.',
+  },
+  IST_19: {
+    en: 'Refreshes your mood with a light street snack without causing heavy food-coma drowsiness.',
+    'en-slang': 'Refreshes your mood with a light snack without catching a food coma debuff.',
+    ja: '軽いおやつで気分をリフレッシュ。食べ過ぎによる眠気ペナルティは発生しません。',
+    zh: '用轻便小食提振心情，且不会引发饱腹犯困的负面效果。',
+    'es-MX': 'Refresca tu ánimo con un antojito ligero sin provocar pesadez ni sueño.',
+  },
+  IST_20: {
+    en: 'Understanding (+2) is allocated randomly to 1 course while organizing scattered study notes.',
+    'en-slang': 'Brain Juice (+2) goes to 1 random course while sorting out your messy notes.',
+    ja: '散らばったノートを整理する過程で、ランダムな1科目に理解度+2が付与されます。',
+    zh: '在整理散落笔记的同时，随机为1门课程增加+2理解度。',
+    'es-MX': 'Otorga +2 de Entendimiento a 1 materia al azar mientras ordenas tus apuntes.',
+  },
 };
 
 export function tRestSpecialEffect(restId: string, locale: LocaleId = activeLocale): string | undefined {

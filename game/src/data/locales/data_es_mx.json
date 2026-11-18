@@ -18,7 +18,7 @@
     "TEK_04": {
       "name": "The Zeigarnik Effect",
       "description": "Abres la primera página y lees tantito para que a tu cerebro le den ganas de acabarlo todo.",
-      "specialEffect": "Chispa de curiosidad: Si la Comprensión de la materia es menor a 30 pts, otorga de inmediato +20 Puntos de Comprensión."
+      "specialEffect": "Detonante de curiosidad: Si el Entendimiento de esta materia es menor a 30, ganas al instante +12 de Entendimiento extra."
     },
     "TEK_05": {
       "name": "Seinfeld Strategy",
@@ -38,7 +38,7 @@
     "TEK_08": {
       "name": "The 10-Minute Rule",
       "description": "Te sientas a darle solo 10 minutos para quitarte la hueva y luego ya agarras ritmo.",
-      "specialEffect": "Catalizador contra el bajón (Activo si Joy > 3): 50% de probabilidad de dar +30 Avance a una tarea activa o +25 Comprensión."
+      "specialEffect": "Arranque antipereza (Activo si Ánimo > 3): 50% de probabilidad de activar una sorpresa:\n• Opción A: +20 de Avance a 1 tarea activa al azar en tu mesa, O\n• Opción B: +18 de Entendimiento a 1 materia al azar."
     },
     "TEK_09": {
       "name": "Eat That Frog!",
@@ -133,7 +133,7 @@
     "TEK_27": {
       "name": "Action Method Sprint",
       "description": "Conviertes ideas enredadas en una lista de acciones concretas con verbos claros.",
-      "specialEffect": "Ejecución relámpago: Suma +12 de Avance de inmediato sin requerir una comprensión profunda previa."
+      "specialEffect": "Sprint de alta energía: Si tu Energía actual es de al menos 8, obtienes +6 de Avance relámpago (¡+17 en total!)."
     },
     "TEK_28": {
       "name": "Ivy Lee Method",
@@ -148,7 +148,7 @@
     "TEK_30": {
       "name": "Kanban Focus",
       "description": "Mueves tus notas adhesivas de 'Por Hacer' a 'En Proceso' y luego a 'Completado'.",
-      "specialEffect": "Impulso visual Kanban: Cada vez que se completa una tarea activa en esta fase, roba de inmediato 1 carta extra."
+      "specialEffect": "Empuje de tablero Kanban: Otorga Avance adicional a todas las tareas activas en tu mesa igual a 4x el total de tareas activas (1 tarea: +4, 2 tareas: +8, 3 tareas: +12)."
     },
     "TEK_31": {
       "name": "5-Second Rule",
@@ -163,7 +163,7 @@
     "TEK_33": {
       "name": "Biological Prime Time",
       "description": "Haces la tarea más pesada en las horas del día en que tu mente está al tiro y con más pila.",
-      "specialEffect": "Ritmo biológico (1x por Capítulo, 0⚡):\n• Mañana: +3 Ánimo y +10 Entendimiento.\n• Mediodía: +10 Avance y +12 Entendimiento.\n• Tarde: +4 Pilas y -3 Estrés.\n• Noche: -6 Estrés, -3 Ánimo y +4 Pilas."
+      "specialEffect": "Ritmo biológico estudiantil (1x por Capítulo, Costo 0 de Energía):\n• Mañana: +3 Ánimo, +15 Entendimiento (materia objetivo) y Enfoque Óptimo (+35% Entendimiento y Avance por 2 Fases).\n• Tarde: +18 Avance (tarea objetivo), +12 Entendimiento (materia objetivo) y +1 Energía.\n• Vespertino: Recupera +6 Energía, +2 Ánimo y -4 Estrés.\n• Noche: -7 Estrés, +4 Energía, +2 Ánimo y +8 Avance (tarea objetivo)."
     },
     "TEK_34": {
       "name": "Parkinson's Law",
@@ -193,7 +193,7 @@
     "TEK_39": {
       "name": "Sleep Consolidation",
       "description": "Te vas a dormir temprano después de repasar para que tu cerebro guarde todo en la noche.",
-      "specialEffect": "Consolidación nocturna: El aprendizaje madura durante el sueño y se desbloquea con +15 de Comprensión al amanecer."
+      "specialEffect": "Consolidación de Memoria al Dormir (1x por Capítulo):\n• Otorga +5 Energía, +3 Ánimo y -5 Estrés al instante, limpiando todas las condiciones negativas activas.\n• Mente Despejada: Durante todo el día siguiente (4 Fases), la Carga Mental se fija en 1 y todo Entendimiento y Avance sube +25%.\n• Efecto Diferido en la Mañana: Suma Entendimiento a la materia más estudiada hoy (12 + 4 por sesión de estudio, máx. 24) sin penalización por estrés."
     },
     "TEK_40": {
       "name": "Power Nap",
@@ -208,7 +208,7 @@
     "TEK_42": {
       "name": "Nature Break",
       "description": "Sales a dar la vuelta entre los árboles del campus para despejar la vista y respirar aire fresco.",
-      "specialEffect": "Pausa en la naturaleza: Reduce el Estrés en -3 y restaura +2 de Joy sin consumir horas de estudio."
+      "specialEffect": "Restauración Natural de Atención:\n• Otorga al instante +1 Energía, +2 Ánimo y -2 Estrés.\n• Si tu acción anterior fue Estudiar: La calma extra mejora la recuperación a -3 Estrés y +3 Ánimo.\n• Cola de Siguiente Fase: Te da 1 Cambio de Cartas [R] gratis sin gastar tu cuota del ciclo."
     },
     "TEK_43": {
       "name": "Peer Teaching",
@@ -240,7 +240,7 @@
       "description": "Evalúas con sinceridad qué tanto entendiste para no engañarte creyendo que te lo sabes todo.",
       "specialEffect": "Calibración metacognitiva: Evalúa tu propia precisión de aprendizaje; acertar otorga gran cantidad de Joy y +15 Comprensión."
     },
-    "TEK_49": {
+    "TEK_60": {
       "name": "If-Then Plan",
       "description": "Fijas una regla clara: 'Si dan las dos de la tarde, de inmediato me pongo a escribir la tesis'.",
       "specialEffect": "Plan Si-Entonces: Ejecuta automáticamente la bonificación de estudio prometida en cuanto se cumplan las condiciones."
@@ -288,7 +288,7 @@
     "TEK_58": {
       "name": "Deliberate Practice",
       "description": "Te clavas practicando justo la parte que peor se te da hasta que la domines por completo.",
-      "specialEffect": "Práctica deliberada magistral: Práctica avanzada de máximo nivel que aporta +22 de Avance y +18 de Comprensión."
+      "specialEffect": "Práctica Deliberada de Alto Nivel (1x por Semestre):\n• Requisito Estricto: El Entendimiento de la materia seleccionada debe ser al menos del 50%.\n• Otorga +10 Entendimiento, +38 Avance, -7 Energía, -3 Ánimo y +3 Estrés.\n• Sinergia con Office Hours: Si usaste Office Hours en el último Ciclo, los resultados se multiplican x1.5 (+15 Entendimiento y +57 Avance) y ganas Experiencia Veterana (+15% Entendimiento y Avance todo el semestre)."
     },
     "FAL_01": {
       "name": "Ad Hominem",
@@ -538,6 +538,38 @@
     "IST_12": {
       "name": "Limpieza Impulsiva",
       "description": "Te pones a trapear y ordenar tu cuarto con tal de no hacer la tarea."
+    },
+    "IST_13": {
+      "name": "Trote Ligero por el Campus",
+      "description": "Sales a trotar o andar en bici por las áreas verdes del campus para soltar los músculos."
+    },
+    "IST_14": {
+      "name": "Diario y Autorreflexión",
+      "description": "Escribes lo que traes en la cabeza y ordenas tus prioridades con calma en tu libreta."
+    },
+    "IST_15": {
+      "name": "Preparar un Té Calentito",
+      "description": "Te preparas una taza de té caliente en la cocina y te la tomas con calma antes de volver."
+    },
+    "IST_16": {
+      "name": "Sentarse en el Parque",
+      "description": "Te sientas un rato en una banca del campus a despejar la mente viendo los árboles."
+    },
+    "IST_17": {
+      "name": "Estiramiento Corporal",
+      "description": "Te levantas de la silla un momento para estirar hombros, cuello y espalda entumidos."
+    },
+    "IST_18": {
+      "name": "Plática Breve en el Pasillo",
+      "description": "Te topas con una amistad en el pasillo y echan una platicada rápida de diez minutos."
+    },
+    "IST_19": {
+      "name": "Tomar Aire y Antojito",
+      "description": "Caminas tantito a la entrada del campus por una botana ligera y a ver el movimiento."
+    },
+    "IST_20": {
+      "name": "Ordenar el Escritorio",
+      "description": "Acomodas libros, apuntes sueltos y plumas en tu mesa para sentir la mente más despejada."
     }
   },
   "characters": {
@@ -2621,52 +2653,52 @@
   },
   "endings": {
     "END_01": {
-      "title": "El Graduado de Oro (Cum Laude con Honores)",
+      "title": "Ser el Mejor Graduado",
       "description": "El día de la graduación tu nombre resuena con honores Cum Laude entre aplausos de toda la banda. Subes al estrado con calificaciones impecables, una sonrisa sincera, cuerpo sano y tus mejores compas festejando en las gradas.",
       "conditionDescription": "\"Demostraste que llegar a la cima académica no tiene que costarte la cordura.\""
     },
     "END_02": {
-      "title": "La Victoria Hueca (Triunfador Vacío)",
+      "title": "La Graduación Tan Esperada",
       "description": "El diploma de honor está en tus manos temblorosas, pero tu mirada está clavada en el suelo del auditorio. Tu cuerpo tiembla por meses de desvelo y te das cuenta de que olvidaste cómo reír con ganas.",
       "conditionDescription": "\"Conquistaste la cima, pero pagaste el precio con la mitad de tu alma.\""
     },
     "END_03": {
-      "title": "El Camino Equilibrado (Buena Vida y Buenas Notas)",
+      "title": "Alcanzar la Libertad",
       "description": "Calificaciones chidas y vida en paz. La noche de la defensa celebraron comiendo maruchan hasta la madrugada en los cuartos, riéndose de cómo se apoyaron en las buenas y en las malas.",
       "conditionDescription": "\"No se trata de ser perfecto, sino de salir adelante con el corazón entero.\""
     },
     "END_04": {
-      "title": "El Sobreviviente Pragmático (Pisar en Firme)",
+      "title": "Una Graduación Sencilla",
       "description": "Un título es un título. Nunca buscaste ser el consentido de los profes; para ti lo importante era cumplir sin arruinarte la existencia. Sales tranquilito por las puertas de la facultad.",
       "conditionDescription": "\"La vida real no sólo pide números en un papel, premia tu aguante para levantarte tras la tormenta.\""
     },
     "END_05": {
-      "title": "Salvada al Último Minuto (La Jugada del 85%)",
+      "title": "Al Borde del Precipicio",
       "description": "El reloj marcaba las 23:59 cuando le diste clic a enviar con el corazón en la garganta. La tesis no estaba perfecta, pero tu valor de aceptar el compromiso salvó tu carrera.",
       "conditionDescription": "\"El perfeccionismo te mata el tiempo, pero la audacia de soltar a tiempo te salva la vida.\""
     },
     "END_06": {
-      "title": "Apenas Pasaste (De Panzazo)",
+      "title": "El Invencible",
       "description": "Tus calificaciones quedaron rayando la línea de flotación del reglamento. Fue un semestre de ojeras y sustos, pero una cosa es segura: no te rajaste hasta escribir la última línea.",
       "conditionDescription": "\"Pasar de panzazo sigue siendo pasar. Arranca el próximo ciclo con un ritmo más sabio.\""
     },
     "END_07": {
-      "title": "Tronado Total (Colapso por Estrés)",
+      "title": "Presión Insoportable",
       "description": "Una noche en tu cuarto oscuro, tus dedos se trabaron en el teclado. Pecho apretado, vista borrosa y tu cuerpo te apagó el switch. Despertaste en la clínica con reposo médico obligatorio.",
       "conditionDescription": "\"Cuerpo y mente tienen límites que no se negocian. Si tú no paras, tu cuerpo te frenará en seco.\""
     },
     "END_08": {
-      "title": "El Alma Congelada (Deserción por Apatía)",
+      "title": "Un Corazón Entumecido",
       "description": "La laptop prendida muestra el documento en blanco, pero ya no sientes nada. El miedo se volvió apatía pura. Bajaste la pantalla, te cobijaste y dejaste pasar el límite del semestre.",
       "conditionDescription": "\"Perder la motivación y la alegría es mucho más peligroso para un estudiante que reprobar una materia.\""
     },
     "END_09": {
-      "title": "La Trampa de las Faltas (Reprobado por Asistencia)",
+      "title": "Repetir el Mismo Error",
       "description": "Abriste el portal de la uni y viste tu nombre tachado con una 'F' roja por faltas. Para ti tenía sentido quedarte a avanzar tareas, pero el sistema no perdona las inasistencias.",
       "conditionDescription": "\"Estar presente es el compromiso más básico; el ingenio solo jamás podrá reemplazarlo.\""
     },
     "END_10": {
-      "title": "El Semestre Inconcluso (A Repetir)",
+      "title": "El Fracaso Inevitable",
       "description": "El semestre cerró hoy y tu proyecto final se quedó en borrador a medias. Tu asesor te negó la prórroga. Te va a tocar recursar el próximo ciclo con la generación de abajo.",
       "conditionDescription": "\"Procrastinar no resuelve la chamba; el calendario escolar jamás va a esperar a que estés listo.\""
     }
@@ -2912,7 +2944,7 @@
       "desc": "Completa el semestre obteniendo el rango de graduación Tier A.",
       "hint": "Mantén un rendimiento constante y entrega tus proyectos para asegurar un gran promedio."
     },
-    "ACH_049": {
+    "ACH_060": {
       "name": "Defensa Exitosa de Tesis",
       "desc": "Completa la Tesis de Grado al 100% de progreso y entrégala formalmente.",
       "hint": "Divide el gran proyecto en etapas y avanza con constancia hasta cruzar la meta."
@@ -3412,7 +3444,7 @@
       "desc": "Juega Spaced Echo en capítulos distintos para repasar temas previos según la curva del olvido.",
       "hint": "El esfuerzo de recordar espaciadamente es lo que fija la memoria a largo plazo."
     },
-    "ACH_149": {
+    "ACH_160": {
       "name": "Dificultad Deseable Vencida",
       "desc": "Juega Desirable Difficulty y completa tareas complejas sin recurrir a atajos fáciles.",
       "hint": "Aprender con un poco de fricción y esfuerzo crea conexiones neuronales mucho más fuertes."

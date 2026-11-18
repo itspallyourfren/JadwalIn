@@ -375,6 +375,15 @@ export function localizeFloatingBadgeTextImpl(
       'es-MX': '⚡ Alerta NSDR (Entendimiento ×1.2)',
     });
   }
+  if (text.includes('Fokus Olahraga (+10% Progres)')) {
+    return pick(locale, {
+      en: '🏃 Exercise Focus (+10% Progress)',
+      'en-slang': '🏃 Workout Pump (+10% Grind)',
+      zh: '🏃 运动专注（进度 +10%）',
+      ja: '🏃 運動集中（進捗 +10%）',
+      'es-MX': '🏃 Enfoque de Ejercicio (+10% Avance)',
+    });
+  }
   if (text.includes('Fokus Olahraga')) {
     return pick(locale, {
       en: '🏃 Exercise Focus (+1 Hand Card & +10% Progress)',
@@ -1864,15 +1873,15 @@ export function localizeFloatingBadgeTextImpl(
   }
 
   // Karsa (CHR-15 Seven Deadly Sins & Finale Performance) Floating Badges
-  const karsaMaskOnMatch = text.match(/Topeng\s+(\w+)\s+Aktif\s*\(\+1 Id\s*·\s*(\d+)\)/i);
+  const karsaMaskOnMatch = text.match(/Topeng\s+(\w+)\s+Aktif\s*\(\+(\d+)\s*Id\s*·\s*(\d+)\)/i);
   if (karsaMaskOnMatch) {
-    const [, sin, idVal] = karsaMaskOnMatch;
+    const [, sin, addAmt, idVal] = karsaMaskOnMatch;
     return pick(locale, {
-      en: `🎭 ${sin} Mask Active (+1 Id · ${idVal})`,
-      'en-slang': `🎭 ${sin} Mask On (+1 Id · ${idVal})`,
-      zh: `🎭 ${sin} 面具激活（+1 本我 · ${idVal}）`,
-      ja: `🎭 ${sin} の仮面発動（+1 エス · ${idVal}）`,
-      'es-MX': `🎭 Máscara ${sin} Activa (+1 Ello · ${idVal})`,
+      en: `🎭 ${sin} Mask Active (+${addAmt} Id · ${idVal})`,
+      'en-slang': `🎭 ${sin} Mask On (+${addAmt} Id · ${idVal})`,
+      zh: `🎭 ${sin} 面具激活（+${addAmt} 本我 · ${idVal}）`,
+      ja: `🎭 ${sin} の仮面発動（+${addAmt} エス · ${idVal}）`,
+      'es-MX': `🎭 Máscara ${sin} Activa (+${addAmt} Ello · ${idVal})`,
     });
   }
   const karsaPolosMatch = text.match(/Kartu Polos\s*\(\+1 Superego\s*·\s*(\d+)\)/i);
@@ -1952,13 +1961,13 @@ export function localizeFloatingBadgeTextImpl(
       'es-MX': `🎭 Barra Final: +${gv} Vitalidad`,
     });
   }
-  if (text.includes('FP Counter 49/49!')) {
+  if (text.includes('60/60 Stack Final Performance Siap!')) {
     return pick(locale, {
-      en: '🔥 FP Counter 49/49! Final Performance Ready on Cycle Flip!',
-      'en-slang': '🔥 FP Counter 49/49! Final Performance Locked for Next Day!',
-      zh: '🔥 FP 计数 49/49！Final Performance 将于日夜更替时开启！',
-      ja: '🔥 FP カウンター 49/49！次のサイクル切替で Final Performance 開幕！',
-      'es-MX': '🔥 ¡Contador FP 49/49! Final Performance listo al cambiar de día',
+      en: '🔥 60/60 Final Performance Stacks Ready!',
+      'en-slang': '🔥 60/60 Final Performance Stacks Locked In!',
+      zh: '🔥 60/60 层 Final Performance 已就绪！',
+      ja: '🔥 60/60 スタック Final Performance 準備完了！',
+      'es-MX': '🔥 ¡60/60 Stacks de Final Performance listos!',
     });
   }
   const karsaEgoLecMatch = text.match(/Hadir Kuliah\s*\(\+1 Ego\s*·\s*(\d+)\)/i);
@@ -2914,6 +2923,13 @@ const REST_EFFECT_TRANSLATIONS: Array<[string, Record<Exclude<ActionLogLocale, '
     zh: '伪勤奋拖延：打扫房间耗尽了全部体力',
     ja: '生産的先延ばし：部屋の片付けで体力をすべて使い切った',
     'es-MX': 'Procrastinación Productiva: Pilas agotadas limpiando el cuarto',
+  }],
+  ['Olahraga Ringan: Aliran darah segar', {
+    en: 'Light Campus Jog: Fresh circulation boosts next phase study Progress by +10%',
+    'en-slang': 'Light Campus Jog: Fresh blood flow buffs next phase study Grind by +10%',
+    zh: '校园轻松慢跑：舒活筋骨使下阶段学习进度效率提升 +10%',
+    ja: '学内ライトジョギング：血行促進により次フェーズの課題進捗効率 +10%',
+    'es-MX': 'Trote Ligero por el Campus: Mejor circulación sube +10% tu Avance en la siguiente fase',
   }],
   ['Tidur Cukup: Terhindar', {
     en: 'Enough Sleep: Avoided All-Nighter penalty at Night',

@@ -305,10 +305,17 @@ const CONDITION_META: Record<string, ConditionMeta> = {
   },
   buff_sleep_clarity: {
     title: 'Pikiran Jernih (Konsolidasi Tidur)',
-    desc: 'Otak segar sehabis tidur nyenyak berkualitas: Total Beban Mental dikunci menjadi 1 berapapun banyaknya tugas aktif di mejamu.',
+    desc: 'Otak segar sehabis tidur nyenyak berkualitas: Total Beban Mental dikunci menjadi 1, serta seluruh perolehan Pemahaman & Progres meningkat +25%.',
     type: 'BUFF',
     icon: Moon,
     colorClass: 'text-emerald-900 border-emerald-400 bg-emerald-100',
+  },
+  buff_prime_focus: {
+    title: 'Prime Focus (Ritme Biologis Puncak)',
+    desc: 'Jam biologis berada di puncak kejernihan pagi: Seluruh perolehan Pemahaman & Progres meningkat +35% selama 2 Babak ke depan.',
+    type: 'BUFF',
+    icon: Sun,
+    colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
   },
   buff_novel_reading: {
     title: 'Pikiran Segar (Sehabis Baca Novel)',
@@ -368,7 +375,7 @@ const CONDITION_META: Record<string, ConditionMeta> = {
   },
   jam_terbang: {
     title: 'Jam Terbang Mahasiswa',
-    desc: 'Pengalaman matang menghadapi ritme semester: Efisiensi kartu belajar meningkat +15% Progres dan hemat 1 Energi.',
+    desc: 'Pengalaman matang menghadapi ritme semester: Seluruh perolehan Pemahaman & Progres kartu belajar meningkat +15% sampai akhir semester.',
     type: 'BUFF',
     icon: Crown,
     colorClass: 'text-amber-900 border-amber-400 bg-amber-100',
@@ -2173,10 +2180,10 @@ export const ConditionTray: React.FC<ConditionTrayProps> = ({
         'karsa_freud_fp',
         isFinale
           ? `Final Performance (${run.karsaFinalePoolProgress ?? 0}P / ${run.karsaFinalePoolUnderstanding ?? 0}U)`
-          : `Final Performance (FP ${fp}/${KARSA_FP_THRESHOLD})`,
+          : `Final Performance (${fp}/${KARSA_FP_THRESHOLD} Stack)`,
         isFinale
           ? `Berjalan di luar waktu normal. Semua Progres & Pemahaman (${(run.karsaFinalePoolProgress ?? 0) + (run.karsaFinalePoolUnderstanding ?? 0)}) serta Vitalitas (${run.karsaFinalePoolVitality ?? 0}) ditampung eksitu untuk diledakkan acak + Overcharge!`
-          : `Id: ${idStacks} · Superego: ${superegoStacks} · Ego: ${egoStacks}. FP Counter = Id + Superego + Ego (${fp}/${KARSA_FP_THRESHOLD}).`,
+          : `Id: ${idStacks} · Superego: ${superegoStacks} · Ego: ${egoStacks}. Total Stack Final Performance = Id + Superego + Ego (${fp}/${KARSA_FP_THRESHOLD} Stack).`,
         {
           fp,
           threshold: KARSA_FP_THRESHOLD,

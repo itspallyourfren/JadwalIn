@@ -27,7 +27,7 @@ describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
     it('renders all 12 rest action names from istirahat.json', () => {
       const html = cleanHtml(renderToString(React.createElement(RestCatalogView)));
 
-      expect(istirahatJson).toHaveLength(12);
+      expect(istirahatJson).toHaveLength(20);
       for (const item of istirahatJson) {
         expect(html).toContain(item.name);
       }
@@ -155,7 +155,7 @@ describe('Fase 17: Catalog Expansion & Differentiation Test Suite', () => {
         )
       );
 
-      expect(htmlRest).toContain('Katalog Ragam Istirahat (12 Opsi & Efek Vitalitas)');
+      expect(htmlRest).toContain('Katalog Ragam Istirahat (20 Opsi & Efek Vitalitas)');
       expect(htmlRest).toContain('Power Nap');
 
       // 2. Initial tab EVENT_CATALOG

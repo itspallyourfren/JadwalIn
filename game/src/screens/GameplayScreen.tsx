@@ -976,13 +976,13 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
         return (
           <>
-            <div className={`transition-opacity duration-300 ${isKarsaFinaleStage ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
-              <GameplayTopBar
-                run={run} targetTask={targetTask} chapter={chapter} mentalBurden={mentalBurden}
-                isTutorialMode={isTutorialMode} previewDeltas={previewDeltas} onSelectTaskId={handleSelectTask}
-                onOpenSidebar={handleOpenSidebar} onOpenPause={handleOpenPause} onTurnInClick={handleTurnInClick}
-              />
+            <GameplayTopBar
+              run={run} targetTask={targetTask} chapter={chapter} mentalBurden={mentalBurden}
+              isTutorialMode={isTutorialMode} isKarsaFinale={isKarsaFinaleStage} previewDeltas={previewDeltas} onSelectTaskId={handleSelectTask}
+              onOpenSidebar={handleOpenSidebar} onOpenPause={handleOpenPause} onTurnInClick={handleTurnInClick}
+            />
 
+            <div className={`transition-opacity duration-300 ${isKarsaFinaleStage ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
               <PinnedTasksDocket
                 run={run} isTutorialMode={isTutorialMode}
                 previewUnderstandingDelta={previewTaskDeltas.understanding}
@@ -1218,7 +1218,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
       {/* 6. Lecture Pop-up if Active (Wrapped with AnimatePresence & Unique Session Key) */}
       <AnimatePresence>
-        {run.lectureActive && !isLectureTransitioning && !isPiaLabActive && !(run.activeStoryId && run.gameState === 'STATE_CHAPTER_TRANSITION') && (
+        {run.lectureActive && !(run.characterId === 'CHR-15' && run.karsaIsInFinale) && !isLectureTransitioning && !isPiaLabActive && !(run.activeStoryId && run.gameState === 'STATE_CHAPTER_TRANSITION') && (
           <div
             id="tutorial-lecture"
             key={`lecture-slot-${run.cycle}-${run.phase}-${run.scheduledLectureCourse}`}

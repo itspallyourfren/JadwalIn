@@ -22,6 +22,7 @@ export interface GameplayTopBarProps {
   chapter: number;
   mentalBurden: number;
   isTutorialMode?: boolean;
+  isKarsaFinale?: boolean;
   previewDeltas?: { energy?: number; joy?: number; stress?: number };
   onSelectTaskId: (taskId: TaskId) => void;
   onOpenSidebar: () => void;
@@ -35,6 +36,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
   chapter,
   mentalBurden,
   isTutorialMode: _isTutorialMode = false,
+  isKarsaFinale = false,
   previewDeltas,
   onSelectTaskId: _onSelectTaskId,
   onOpenSidebar: _onOpenSidebar,
@@ -66,7 +68,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
       {/* 1. Floating Asymmetric RPG HUD: Left Character Crest & Right Vitality Cluster */}
       <div className="flex items-start justify-between gap-3 w-full min-w-0">
         {/* Kluster Kiri: Character Crest */}
-        <div className="pointer-events-auto min-w-0 shrink">
+        <div className={`min-w-0 shrink transition-opacity duration-300 ${isKarsaFinale ? 'hidden sm:block sm:opacity-0 pointer-events-none' : 'pointer-events-auto'}`}>
           <GlassPanel
             shape="cutTR"
             tone="glass-strong"
@@ -136,12 +138,12 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
         </div>
 
         {/* Kluster Tengah: Kartu Terkunci / Jeda (terpisah dari Kondisi) */}
-        <div className="flex-1 min-w-0 flex items-center justify-center px-2 pointer-events-none">
+        <div className={`flex-1 min-w-0 items-center justify-center px-2 pointer-events-none ${isKarsaFinale ? 'hidden sm:flex sm:opacity-0' : 'flex'}`}>
           <CardLockBadges run={run} />
         </div>
 
         {/* Kluster Kanan: Vitality Gauges */}
-        <div id="tutorial-vitals" className="pointer-events-auto shrink-0">
+        <div id="tutorial-vitals" className={`pointer-events-auto shrink-0 ${isKarsaFinale ? 'w-full sm:w-auto flex justify-end' : ''}`}>
           <GlassPanel
             shape="cutBL"
             tone="glass-strong"
@@ -176,9 +178,11 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                 dangerBadge={run.stats.stress >= 10 ? t('topBar.dangerBurnout', { streak: Math.min(run.burnoutStreak + 1, 3) }, locale) : undefined}
               />
             </div>
-            <div id="tutorial-stat-burden" className="w-42">
-              <StatGauge label={t('common.mentalBurden', undefined, locale)} value={mentalBurden} max={6} type="burden" />
-            </div>
+            {!isKarsaFinale && (
+              <div id="tutorial-stat-burden" className="w-42">
+                <StatGauge label={t('common.mentalBurden', undefined, locale)} value={mentalBurden} max={6} type="burden" />
+              </div>
+            )}
           </GlassPanel>
         </div>
       </div>

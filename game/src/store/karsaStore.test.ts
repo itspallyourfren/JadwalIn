@@ -209,4 +209,28 @@ describe('Karsa (CHR-15) Store & Finale Lifecycle', () => {
     useGameStore.getState().rerollHandAction()
     expect(useGameStore.getState().currentRun!.rerollsLeft).toBe(1)
   })
+
+  it('postpones/suppresses scheduled lectures while inside out-of-time Final Performance', () => {
+    useGameStore.getState().initRun('CHR-15', 606)
+    const base = useGameStore.getState().currentRun!
+    // Cycle 1 Siang has a scheduled lecture for CHR-15 normally, but during Final Performance it must NOT appear
+    useGameStore.setState({
+      currentRun: {
+        ...base,
+        cycle: 1,
+        phase: 'Siang',
+        lectureActive: false,
+        scheduledLectureCourse: null,
+        karsaIsInFinale: true,
+        karsaFinaleTurnsLeft: 5,
+        karsaActiveMask: 'lust',
+        stats: { energy: 5, joy: 5, stress: 5 },
+      },
+    })
+    useGameStore.getState().drawPhaseHand()
+    const afterDraw = useGameStore.getState().currentRun!
+    expect(afterDraw.karsaIsInFinale).toBe(true)
+    expect(afterDraw.lectureActive).toBe(false)
+    expect(afterDraw.scheduledLectureCourse).toBeNull()
+  })
 })

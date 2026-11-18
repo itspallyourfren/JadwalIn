@@ -476,6 +476,8 @@ export function handleKarsaFinalePhaseAdvance(params: {
         cycle: prevRun.cycle,
         phase: targetPhase,
         activeTasks: prevRun.activeTasks,
+        lectureActive: false,
+        scheduledLectureCourse: null,
         karsaIsInFinale: true,
         karsaFinaleTurnsLeft: remaining,
         karsaFinalePoolProgress: prevRun.karsaFinalePoolProgress ?? 0,
@@ -594,6 +596,8 @@ export function handleKarsaFinalePhaseAdvance(params: {
       stats: { ...baseRunWithStatsAndTasks.stats, stress: entryStress },
       // Do not consume deadline timers during transition into Finale
       activeTasks: prevRun.activeTasks,
+      lectureActive: false,
+      scheduledLectureCourse: null,
       karsaFpTriggered: true,
       karsaIsInFinale: true,
       karsaFinaleTurnsLeft: KARSA_FINALE_TURNS,

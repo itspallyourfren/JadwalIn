@@ -22,6 +22,7 @@ export interface GameplayBottomControlsProps {
   onExecute: () => void;
   onCancelSelection: () => void;
   onToggleRest: () => void;
+  onHoverRestChange?: (isHovered: boolean) => void;
 }
 
 const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = ({
@@ -40,6 +41,7 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
   onExecute,
   onCancelSelection,
   onToggleRest,
+  onHoverRestChange,
 }) => {
   const isRestDisabled = isRestDisabledProp ?? false;
   const isRerollDisabled = (isRerollDisabledProp ?? false) || rerollsLeft <= 0;
@@ -200,6 +202,8 @@ const GameplayBottomControlsComponent: React.FC<GameplayBottomControlsProps> = (
           whileTap={!isRestDisabled ? { scale: 0.94 } : {}}
           disabled={isRestDisabled}
           onClick={onToggleRest}
+          onMouseEnter={() => { if (!isRestDisabled) onHoverRestChange?.(true); }}
+          onMouseLeave={() => onHoverRestChange?.(false)}
           className={`w-21 h-21 rounded-full flex items-center justify-center transition-all select-none border-2 flat-sheen ${
             isRestDisabled
               ? 'bg-[var(--color-paper-card)] border-[var(--color-coffee-roast)]/30 opacity-40 cursor-not-allowed text-[var(--color-ink-subtle)]'

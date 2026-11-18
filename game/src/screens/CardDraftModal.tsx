@@ -6,6 +6,7 @@ import { soundManager } from '../components/AudioPlayer';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { modalVariants } from '../components/motion';
 import { FigmaCardView } from '../prototype/card_lab/FigmaCardView';
+import teknikJson from '../data/teknik.json';
 import type { TechniqueData, TechniqueId } from '../data/types';
 import { generateDraftOptions, getCardTier, getCardTierBadgeStyle } from '../engine/deck';
 import { getChapter } from '../engine/formula';
@@ -36,6 +37,20 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
     [draftOptions, selectedCardId]
   );
   const selectedCard = rawSelectedCard ? localizeTechnique(rawSelectedCard, locale) : null;
+
+  const deckPhaseStats = useMemo(() => {
+    const counts = { Bebas: 0, Pagi: 0, Siang: 0, Sore: 0, Malam: 0, total: 0 };
+    if (!currentRun?.deck) return counts;
+    const allTek = teknikJson as TechniqueData[];
+    for (const id of currentRun.deck) {
+      const c = allTek.find((t) => t.id === id);
+      if (!c) continue;
+      counts.total++;
+      const req = c.timeRequirement ?? 'Bebas';
+      if (req in counts) counts[req as keyof typeof counts]++;
+    }
+    return counts;
+  }, [currentRun?.deck]);
 
   if (!isOpen || !currentRun) return null;
 
@@ -108,9 +123,31 @@ export const CardDraftModal: React.FC<CardDraftModalProps> = ({ isOpen, onClose 
                 {t('draftModal.title', undefined, locale)}
               </h2>
             </div>
-            <p className="text-xs text-[var(--color-ink-muted)] font-bold max-w-sm text-right">
-              {t('draftModal.hint', undefined, locale)}
-            </p>
+            <div className="flex flex-col items-end gap-1.5">
+              <p className="text-xs text-[var(--color-ink-muted)] font-bold max-w-sm text-right">
+                {t('draftModal.hint', undefined, locale)}
+              </p>
+              <div className="flex items-center gap-1.5 flex-wrap justify-end px-3 py-1 rounded-xl bg-[var(--color-paper-warm)] border border-[var(--color-coffee-roast)]/25 text-xs font-black text-[var(--color-ink)]">
+                <span className="text-[var(--color-leather-cedar)]">
+                  {t('docket.deckSummaryLabel', { total: deckPhaseStats.total }, locale)}
+                </span>
+                <span className="px-1.5 py-0.5 rounded bg-[var(--color-paper-white)] border border-[var(--color-coffee-roast)]/20">
+                  🕒 {t('common.anytime', undefined, locale)}: {deckPhaseStats.Bebas}
+                </span>
+                <span className="px-1.5 py-0.5 rounded bg-[var(--color-paper-white)] border border-[var(--color-coffee-roast)]/20">
+                  🌅 {tPhase('Pagi', locale)}: {deckPhaseStats.Pagi}
+                </span>
+                <span className="px-1.5 py-0.5 rounded bg-[var(--color-paper-white)] border border-[var(--color-coffee-roast)]/20">
+                  ☀️ {tPhase('Siang', locale)}: {deckPhaseStats.Siang}
+                </span>
+                <span className="px-1.5 py-0.5 rounded bg-[var(--color-paper-white)] border border-[var(--color-coffee-roast)]/20">
+                  🌇 {tPhase('Sore', locale)}: {deckPhaseStats.Sore}
+                </span>
+                <span className="px-1.5 py-0.5 rounded bg-[var(--color-paper-white)] border border-[var(--color-coffee-roast)]/20">
+                  🌙 {tPhase('Malam', locale)}: {deckPhaseStats.Malam}
+                </span>
+              </div>
+            </div>
           </div>
 
           {/* Split-View: Kiri (3 Kartu Opsi) + Kanan (Panel Detail & Konfirmasi) */}

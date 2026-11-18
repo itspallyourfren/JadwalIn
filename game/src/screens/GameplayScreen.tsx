@@ -7,6 +7,7 @@ import { CardFan } from '../components/CardFan';
 import { CardInspectorPanel } from '../components/CardInspectorPanel';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { CrystalEdgeDock } from '../components/CrystalEdgeDock';
+import { DrawerSplashPopup, type DrawerSplashItem } from '../components/DrawerSplashPopup';
 import { FloatingNumbersFx, type FloatingItem } from '../components/FloatingNumbersFx';
 import { startGameplayHelpTour } from '../components/GameplayHelpTour';
 import { GameplayBottomControls } from '../components/GameplayBottomControls';
@@ -89,6 +90,9 @@ export const GameplayScreen: React.FC<{
   const [hoveredCardId, setHoveredCardId] = useState<TechniqueId | null>(null);
   const [hoveredCardIndex, setHoveredCardIndex] = useState<number | null>(null);
   const [isRestSelected, setIsRestSelected] = useState(false);
+  const [isRestHovered, setIsRestHovered] = useState(false);
+  const [drawerSplashItems, setDrawerSplashItems] = useState<DrawerSplashItem[]>([]);
+  const prevDrawerTasksRef = useRef<{ seed: number; progressById: Map<TaskId, number> } | null>(null);
   const [turnInTaskTarget, setTurnInTaskTarget] = useState<TaskRunState | null>(null);
   const [floatingItems, setFloatingItems] = useState<FloatingItem[]>([]);
   const [isLectureTransitioning, setIsLectureTransitioning] = useState(false);
@@ -201,13 +205,26 @@ export const GameplayScreen: React.FC<{
 
   const hasTa = Boolean(run?.activeTasks?.some((t) => t.scale === 'Tugas Akhir'));
   const isStudyPrevAction = Boolean(run && checkIsPreviousActionStudy(run));
+  const activeDeskTasks = useMemo(() => {
+    if (!run) return [];
+    return (run.pinnedTaskIds ?? [])
+      .map((pid) => run.activeTasks.find((t) => t.id === pid && t.status === 'ACTIVE'))
+      .filter((t): t is TaskRunState => Boolean(t));
+  }, [run?.pinnedTaskIds, run?.activeTasks]);
   const hasAnyLowProgressTask = Boolean(
-    run?.activeTasks?.some((t) => t.status === 'ACTIVE' && t.targetProgress > 0 && t.progress / t.targetProgress < 0.25)
+    activeDeskTasks.some((t) => t.targetProgress > 0 && t.progress / t.targetProgress < 0.25)
   );
   const hasPlayableCard = useMemo(() => {
     if (!run?.hand) return false;
     const allTek = teknikJson as TechniqueData[];
     const allowed = isTutorialMode ? 'TEK_01' : null;
+    const isCourtOrFinale =
+      Boolean(run.karsaIsInFinale) ||
+      Boolean(run.isTheCourt || (run.courtCards && run.courtCards.length > 0));
+    const selectedTask =
+      (run.selectedTaskId && (run.pinnedTaskIds ?? []).includes(run.selectedTaskId)
+        ? run.activeTasks.find((t) => t.id === run.selectedTaskId && t.status === 'ACTIVE')
+        : undefined) ?? activeDeskTasks[0];
     return run.hand.some((id, idx) => {
       const c = allTek.find((t) => t.id === id) ?? getFallacyCard(id) ?? getClosingPhaseCard(id);
       const isFree =
@@ -215,21 +232,21 @@ export const GameplayScreen: React.FC<{
         (id === 'TEK_31' && hasAnyLowProgressTask) ||
         (run.characterId === 'CHR-09' && id === 'TEK_38') ||
         id === 'TEK_36';
-      const selectedTask = run.activeTasks.find((t) => t.id === run.selectedTaskId) ?? run.activeTasks.find((t) => t.status === 'ACTIVE');
       const targetCourseUnderstanding = selectedTask ? (run.courseUnderstanding[selectedTask.course] ?? 0) : undefined;
       const cardContext = {
         targetTaskScale: selectedTask?.scale,
         targetCourseUnderstanding,
         targetCourseName: selectedTask?.course,
+        hasNoDeskTask: !isCourtOrFinale && activeDeskTasks.length === 0 && id !== 'TEK_38',
       };
       const karsaMaskOverride =
         run.characterId === 'CHR-15' && !run.karsaIsInFinale
           ? (run.karsaHandMasks?.[idx] ?? null)
           : null;
-      const effE = c ? calcEffectiveCardEnergy(c, run, run.selectedTaskId, isFree, karsaMaskOverride) : undefined;
+      const effE = c ? calcEffectiveCardEnergy(c, run, selectedTask?.id ?? null, isFree, karsaMaskOverride) : undefined;
       return c ? isTechniquePlayable(c, run.stats.energy, run.phase, hasTa, allowed, run.characterId, isFree, effE, cardContext) : false;
     });
-  }, [run, hasTa, isTutorialMode, isStudyPrevAction, hasAnyLowProgressTask]);
+  }, [run, hasTa, isTutorialMode, isStudyPrevAction, hasAnyLowProgressTask, activeDeskTasks]);
 
   useEffect(() => {
     setSelectedCardId(null);
@@ -237,7 +254,47 @@ export const GameplayScreen: React.FC<{
     setHoveredCardId(null);
     setHoveredCardIndex(null);
     setIsRestSelected(false);
+    setIsRestHovered(false);
   }, [run?.phase, run?.cycle]);
+
+  // Detect splash progress gains on tasks sitting inside the Task Drawer (not on the desk)
+  useEffect(() => {
+    if (!run) return;
+    const curMap = new Map<TaskId, number>();
+    for (const t of run.activeTasks) {
+      curMap.set(t.id, t.progress);
+    }
+    const prev = prevDrawerTasksRef.current;
+    if (!prev || prev.seed !== run.seed) {
+      prevDrawerTasksRef.current = { seed: run.seed, progressById: curMap };
+      setDrawerSplashItems([]);
+      return;
+    }
+    const deskSet = new Set<TaskId>([
+      ...(run.pinnedTaskIds ?? []),
+      ...(run.aiSlotTaskId ? [run.aiSlotTaskId] : []),
+    ]);
+    const splashedDrawer: DrawerSplashItem[] = [];
+    for (const t of run.activeTasks) {
+      if (t.status !== 'ACTIVE' || t.isCourseStudyTask || deskSet.has(t.id)) continue;
+      const prevProg = prev.progressById.get(t.id);
+      if (prevProg !== undefined && t.progress > prevProg) {
+        splashedDrawer.push({
+          taskId: t.id,
+          name: t.name,
+          course: t.course,
+          scale: t.scale,
+          prevProgress: prevProg,
+          newProgress: t.progress,
+          targetProgress: t.targetProgress,
+        });
+      }
+    }
+    prevDrawerTasksRef.current = { seed: run.seed, progressById: curMap };
+    if (splashedDrawer.length > 0) {
+      setDrawerSplashItems(splashedDrawer);
+    }
+  }, [run?.seed, run?.activeTasks, run?.pinnedTaskIds, run?.aiSlotTaskId]);
 
   const draftTriggeredCycleRef = useRef<number | null>(null);
   useEffect(() => {
@@ -301,7 +358,9 @@ export const GameplayScreen: React.FC<{
     };
   }, []);
 
-  const targetTask = selectedTaskId && run ? run.activeTasks.find((t) => t.id === selectedTaskId && t.status === 'ACTIVE') : undefined;
+  const targetTask = (selectedTaskId && run && (run.pinnedTaskIds ?? []).includes(selectedTaskId))
+    ? run.activeTasks.find((t) => t.id === selectedTaskId && t.status === 'ACTIVE')
+    : activeDeskTasks[0];
   const isTargetTaskLowProgress = Boolean(targetTask && targetTask.targetProgress > 0 && targetTask.progress / targetTask.targetProgress < 0.25);
   const isTek31Free = targetTask ? isTargetTaskLowProgress : hasAnyLowProgressTask;
   const chapter = run ? getChapter(run.cycle) : 1;
@@ -346,18 +405,32 @@ export const GameplayScreen: React.FC<{
   }, []);
 
   const handleCardPlayInitiate = useCallback((id: TechniqueId, handIndex?: number) => {
-    if (id === 'TEK_38' || id === 'TEK_59' || id === 'TEK_60') {
-      soundManager.playSfx('card');
-      setSelectedCardId(id);
-      setSelectedCardIndex(handIndex ?? null);
-      setHoveredCardId(null);
-      setHoveredCardIndex(null);
-      setIsRestSelected(false);
+    if (!run) return;
+    const rawCard =
+      (teknikJson as TechniqueData[]).find((t) => t.id === id) ??
+      getFallacyCard(id) ??
+      getClosingPhaseCard(id) ??
+      getSenjaNegativeThoughtCard(id);
+    if (!rawCard || isFallacyCard(id) || isSenjaNegativeThoughtCard(id) || rawCard.isPlayable === false) {
+      soundManager.playCue('close');
       return;
     }
-    let sTaskId = useGameStore.getState().currentRun?.selectedTaskId;
-    const isTaskActive = sTaskId && run?.activeTasks.some((t) => t.id === sTaskId && t.status === 'ACTIVE');
-    if (!isTaskActive && run) {
+    const isTargetless =
+      id === 'TEK_36' ||
+      id === 'TEK_37' ||
+      id === 'TEK_38' ||
+      id === 'TEK_59' ||
+      id === 'TEK_60' ||
+      (run.characterId === 'CHR-15' && Boolean(run.karsaIsInFinale)) ||
+      Boolean(run.isTheCourt || (run.courtCards && run.courtCards.length > 0));
+
+    let sTaskId = useGameStore.getState().currentRun?.selectedTaskId ?? null;
+    const isTaskOnDesk = Boolean(
+      sTaskId &&
+      (run.pinnedTaskIds ?? []).includes(sTaskId) &&
+      run.activeTasks.some((t) => t.id === sTaskId && t.status === 'ACTIVE')
+    );
+    if (!isTaskOnDesk) {
       const activePinned = (run.pinnedTaskIds ?? [])
         .map((pId) => run.activeTasks.find((t) => t.id === pId && t.status === 'ACTIVE'))
         .filter((t): t is TaskRunState => Boolean(t))
@@ -365,18 +438,56 @@ export const GameplayScreen: React.FC<{
       sTaskId = activePinned[0]?.id ?? null;
       if (sTaskId) setSelectedTaskIdStore(sTaskId);
     }
-    if (!sTaskId) {
-      setPendingCardIdToPlay(id);
-      setTargetModalOpen(true);
+
+    if (!isTargetless && !sTaskId) {
+      soundManager.playCue('warning');
+      setInterludeMessage(t('docket.emptyDeskPlayWarn', undefined, locale));
       return;
     }
+
+    const deskTarget = sTaskId ? run.activeTasks.find((t) => t.id === sTaskId && t.status === 'ACTIVE') : undefined;
+    const isSenjaTitled =
+      run.characterId === 'CHR-14' &&
+      (run.senjaRuminationTurnsLeft ?? 0) === 0 &&
+      (run.senjaTitledFlatOnlyTurns ?? 0) > 0;
+    const isFree =
+      (!isSenjaTitled && id === 'TEK_32' && isStudyPrevAction) ||
+      (!isSenjaTitled && id === 'TEK_31' && isTek31Free) ||
+      (run.characterId === 'CHR-09' && id === 'TEK_38') ||
+      id === 'TEK_36';
+    const karsaMask =
+      run.characterId === 'CHR-15' && !run.karsaIsInFinale && handIndex !== undefined
+        ? (run.karsaHandMasks?.[handIndex] ?? null)
+        : null;
+    const effE = calcEffectiveCardEnergy(rawCard, run, deskTarget?.id ?? null, isFree, karsaMask);
+    const playable = isTechniquePlayable(
+      rawCard,
+      run.stats.energy,
+      run.phase,
+      hasTa,
+      isTutorialMode ? (selectedCardId === 'TEK_01' ? null : 'TEK_01') : undefined,
+      run.characterId,
+      isFree,
+      effE,
+      {
+        targetTaskScale: deskTarget?.scale,
+        targetCourseUnderstanding: deskTarget ? (run.courseUnderstanding[deskTarget.course] ?? 0) : undefined,
+        targetCourseName: deskTarget?.course,
+        hasNoDeskTask: !isTargetless && !deskTarget,
+      }
+    );
+    if (!playable) {
+      soundManager.playCue('close');
+      return;
+    }
+
     soundManager.playSfx('card');
     setSelectedCardId(id);
     setSelectedCardIndex(handIndex ?? null);
     setHoveredCardId(null);
     setHoveredCardIndex(null);
     setIsRestSelected(false);
-  }, [run, setSelectedTaskIdStore]);
+  }, [run, locale, setSelectedTaskIdStore, isStudyPrevAction, isTek31Free, hasTa, isTutorialMode, selectedCardId]);
 
   const handleCancelCard = useCallback(() => {
     if (isTutorialMode) return;
@@ -411,7 +522,9 @@ export const GameplayScreen: React.FC<{
     soundManager.playCue('select');
     setIsRestSelected((prev) => !prev);
     setSelectedCardId(null);
+    setSelectedCardIndex(null);
     setHoveredCardId(null);
+    setHoveredCardIndex(null);
   }, []);
 
   const isSenjaTitledActive =
@@ -419,36 +532,47 @@ export const GameplayScreen: React.FC<{
     (run?.senjaRuminationTurnsLeft ?? 0) === 0 &&
     (run?.senjaTitledFlatOnlyTurns ?? 0) > 0;
 
-  // Preview Task Objectives (Understanding & Progress) for PinnedTasksDocket
-  const selectedKarsaMaskOverride =
-    run?.characterId === 'CHR-15' && !run?.karsaIsInFinale && selectedCardIndex !== null && selectedCardIndex !== undefined
-      ? (run.karsaHandMasks?.[selectedCardIndex] ?? null)
+  // Live Consequence Preview (responds to both Selected Card on table AND Hovered Card in hand)
+  const activePreviewCard = useMemo(() => {
+    if (selectedCard) return selectedCard;
+    if (validHoveredCardId && inspectedCard && !isFallacyCard(inspectedCard.id) && !isSenjaNegativeThoughtCard(inspectedCard.id) && inspectedCard.isPlayable !== false) {
+      return inspectedCard;
+    }
+    return null;
+  }, [selectedCard, validHoveredCardId, inspectedCard]);
+
+  const activePreviewIndex = selectedCard ? selectedCardIndex : hoveredCardIndex;
+
+  const previewKarsaMaskOverride =
+    run?.characterId === 'CHR-15' && !run?.karsaIsInFinale && activePreviewIndex !== null && activePreviewIndex !== undefined
+      ? (run.karsaHandMasks?.[activePreviewIndex] ?? null)
       : null;
 
   const previewTaskDeltas = useMemo(() => {
-    if (!selectedCard || !run || (run.characterId === 'CHR-15' && run.karsaIsInFinale)) {
+    if (!activePreviewCard || !run || (run.characterId === 'CHR-15' && run.karsaIsInFinale) || !targetTask) {
       return { understanding: undefined, progress: undefined };
     }
-    const isFree = (!isSenjaTitledActive && selectedCard.id === 'TEK_32' && isStudyPrevAction) ||
-      (!isSenjaTitledActive && selectedCard.id === 'TEK_31' && isTek31Free) ||
-      (run.characterId === 'CHR-09' && selectedCard.id === 'TEK_38') ||
-      selectedCard.id === 'TEK_36';
-    const effective = calcEffectiveCardStats(selectedCard, run, run.selectedTaskId, isFree, selectedKarsaMaskOverride, selectedCardIndex ?? undefined);
+    const isFree = (!isSenjaTitledActive && activePreviewCard.id === 'TEK_32' && isStudyPrevAction) ||
+      (!isSenjaTitledActive && activePreviewCard.id === 'TEK_31' && isTek31Free) ||
+      (run.characterId === 'CHR-09' && activePreviewCard.id === 'TEK_38') ||
+      activePreviewCard.id === 'TEK_36';
+    const effective = calcEffectiveCardStats(activePreviewCard, run, targetTask.id, isFree, previewKarsaMaskOverride, activePreviewIndex ?? undefined);
     return {
       understanding: effective.understanding > 0 ? effective.understanding : undefined,
       progress: effective.progress > 0 ? effective.progress : undefined,
     };
-  }, [selectedCard, run, isStudyPrevAction, isTek31Free, isSenjaTitledActive, selectedKarsaMaskOverride]);
+  }, [activePreviewCard, run, targetTask, isStudyPrevAction, isTek31Free, isSenjaTitledActive, previewKarsaMaskOverride, activePreviewIndex]);
+
   const previewDeltas = useMemo(() => {
-    if (selectedCard) {
-      if (selectedCard.id === 'TEK_38') return undefined;
+    if (activePreviewCard) {
+      if (activePreviewCard.id === 'TEK_38') return undefined;
       if (run) {
         const isFreeCard =
-          (!isSenjaTitledActive && selectedCard.id === 'TEK_32' && isStudyPrevAction) ||
-          (!isSenjaTitledActive && selectedCard.id === 'TEK_31' && isTek31Free) ||
-          (run.characterId === 'CHR-09' && selectedCard.id === 'TEK_38') ||
-          selectedCard.id === 'TEK_36';
-        const effective = calcEffectiveCardStats(selectedCard, run, run.selectedTaskId, isFreeCard, selectedKarsaMaskOverride, selectedCardIndex ?? undefined);
+          (!isSenjaTitledActive && activePreviewCard.id === 'TEK_32' && isStudyPrevAction) ||
+          (!isSenjaTitledActive && activePreviewCard.id === 'TEK_31' && isTek31Free) ||
+          (run.characterId === 'CHR-09' && activePreviewCard.id === 'TEK_38') ||
+          activePreviewCard.id === 'TEK_36';
+        const effective = calcEffectiveCardStats(activePreviewCard, run, targetTask?.id ?? null, isFreeCard, previewKarsaMaskOverride, activePreviewIndex ?? undefined);
         return {
           energy: effective.energy !== 0 ? effective.energy : undefined,
           joy: effective.joy !== 0 ? effective.joy : undefined,
@@ -456,19 +580,19 @@ export const GameplayScreen: React.FC<{
         };
       }
       return {
-        energy: selectedCard.energy !== 0 ? selectedCard.energy : undefined,
-        joy: selectedCard.joy !== 0 ? selectedCard.joy : undefined,
-        stress: selectedCard.stress !== 0 ? selectedCard.stress : undefined,
+        energy: activePreviewCard.energy !== 0 ? activePreviewCard.energy : undefined,
+        joy: activePreviewCard.joy !== 0 ? activePreviewCard.joy : undefined,
+        stress: activePreviewCard.stress !== 0 ? activePreviewCard.stress : undefined,
       };
     }
-    if (isRestSelected && run) {
+    if ((isRestSelected || isRestHovered) && run) {
       let restEng = 3;
       if (run.activeConditions?.some((c) => c.key === 'buff_135_rule')) restEng = 6;
       else if (run.activeConditions?.some((c) => c.key === 'buff_time_blocking')) restEng = 2;
       return { energy: Math.min(restEng, 10 - run.stats.energy), stress: -2 };
     }
     return undefined;
-  }, [selectedCard, isRestSelected, run, isStudyPrevAction, isTek31Free, isSenjaTitledActive, selectedKarsaMaskOverride]);
+  }, [activePreviewCard, isRestSelected, isRestHovered, run, targetTask, isStudyPrevAction, isTek31Free, isSenjaTitledActive, previewKarsaMaskOverride, activePreviewIndex]);
 
   const floatBatchSeqRef = useRef(0);
   const floatTimeoutsRef = useRef<number[]>([]);
@@ -816,14 +940,18 @@ export const GameplayScreen: React.FC<{
 
       if (matchKey(keys.cancelOrPause) || e.key === 'Escape') {
         e.preventDefault();
+        if (drawerSplashItems.length > 0) {
+          setDrawerSplashItems([]);
+          return;
+        }
         const s = stateRef.current;
         if (s.run?.lastRestResult) { useGameStore.getState().clearLastRestResult(); return; }
         if (s.selectedCardId !== null || s.isRestSelected) {
           soundManager.playSfx('click');
-          setSelectedCardId(null); setHoveredCardId(null); setIsRestSelected(false);
+          setSelectedCardId(null); setSelectedCardIndex(null); setHoveredCardId(null); setHoveredCardIndex(null); setIsRestSelected(false);
           return;
         }
-        if (hoveredCardId !== null) { setHoveredCardId(null); return; }
+        if (hoveredCardId !== null) { setHoveredCardId(null); setHoveredCardIndex(null); return; }
         if (s.isSidebarOpen) return setSidebarOpen(false);
         if (s.isDeckOpen) return setDeckOpen(false);
         if (s.isLogOpen) return setLogOpen(false);
@@ -833,7 +961,7 @@ export const GameplayScreen: React.FC<{
         return;
       }
 
-      // Shortcut: Pilih Kartu Tangan (1, 2, 3)
+      // Shortcut: Pilih Kartu Tangan (1..5)
       if (matchKey(keys.selectCard1) || e.key === '1') {
         e.preventDefault();
         const currentHand = stateRef.current.run?.hand ?? [];
@@ -850,6 +978,35 @@ export const GameplayScreen: React.FC<{
         e.preventDefault();
         const currentHand = stateRef.current.run?.hand ?? [];
         if (currentHand[2]) handleCardPlayInitiate(currentHand[2], 2);
+        return;
+      }
+      if (e.key === '4') {
+        e.preventDefault();
+        const currentHand = stateRef.current.run?.hand ?? [];
+        if (currentHand[3]) handleCardPlayInitiate(currentHand[3], 3);
+        return;
+      }
+      if (e.key === '5') {
+        e.preventDefault();
+        const currentHand = stateRef.current.run?.hand ?? [];
+        if (currentHand[4]) handleCardPlayInitiate(currentHand[4], 4);
+        return;
+      }
+
+      // Shortcut: Putar Fokus Tugas di Meja Belajar (Q)
+      if (e.key === 'q' || e.key === 'Q') {
+        e.preventDefault();
+        const curRun = stateRef.current.run;
+        if (!curRun || curRun.characterId === 'CHR-10' || (curRun.characterId === 'CHR-15' && curRun.karsaIsInFinale)) return;
+        const pins = (curRun.pinnedTaskIds ?? []).filter((pid) =>
+          curRun.activeTasks.some((t) => t.id === pid && t.status === 'ACTIVE')
+        );
+        if (pins.length > 1) {
+          const curIdx = curRun.selectedTaskId ? pins.indexOf(curRun.selectedTaskId) : -1;
+          const nextId = pins[(curIdx + 1) % pins.length];
+          soundManager.playCue('select');
+          setSelectedTaskIdStore(nextId);
+        }
         return;
       }
 
@@ -1005,6 +1162,7 @@ export const GameplayScreen: React.FC<{
                 run={run} isTutorialMode={isTutorialMode}
                 previewUnderstandingDelta={previewTaskDeltas.understanding}
                 previewProgressDelta={previewTaskDeltas.progress}
+                previewCourseName={targetTask?.course}
                 onSelectTaskId={handleSelectTask}
                 onOpenSidebar={handleOpenSidebar} onTurnInClick={handleTurnInClick}
               />
@@ -1170,6 +1328,7 @@ export const GameplayScreen: React.FC<{
                   rerollDisabledHint={rerollHint}
                   restDisabledHint={restHint}
                   onReroll={handleReroll} onExecute={handleExecute} onCancelSelection={handleCancelSelection} onToggleRest={handleToggleRest}
+                  onHoverRestChange={setIsRestHovered}
                 />
               );
             })()}
@@ -1461,6 +1620,12 @@ export const GameplayScreen: React.FC<{
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* 7.4 Pop-up Efek Splash Progres pada Tugas di Laci (Klik di mana saja untuk tutup) */}
+      <DrawerSplashPopup
+        items={drawerSplashItems}
+        onDismiss={() => setDrawerSplashItems([])}
+      />
 
       {/* 7.5 In-Game Emergency Help & Guidebook Modal */}
       <TutorialModal

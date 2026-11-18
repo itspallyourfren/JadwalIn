@@ -19,6 +19,7 @@ export interface AnnaSpeechEntry {
     | 'apathy'
     | 'exhausted'
     | 'attendance'
+    | 'lecture_reminder'
     | 'chapter_eve'
     | 'final_project'
     | 'character_tip'

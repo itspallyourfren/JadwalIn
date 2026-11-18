@@ -103,8 +103,8 @@ export const advanceNightTransition = (
   const cleanedPins = (run.pinnedTaskIds ?? []).filter((id) => activeIds.has(id))
   const cleanedAiSlotId = run.aiSlotTaskId && activeIds.has(run.aiSlotTaskId) ? run.aiSlotTaskId : null
   let cleanedSelectedId = run.selectedTaskId
-  if (cleanedSelectedId && !activeIds.has(cleanedSelectedId)) {
-    cleanedSelectedId = cleanedPins[0] ?? updatedTasks.find((t) => t.status === 'ACTIVE')?.id ?? null
+  if (!cleanedSelectedId || !cleanedPins.includes(cleanedSelectedId)) {
+    cleanedSelectedId = cleanedPins[0] ?? null
   }
 
   const burdenEffectText =

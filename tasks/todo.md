@@ -354,3 +354,12 @@
 - [x] 39.3 Slice 3 — Pusat Bantuan Darurat & Guidebook In-Game pada Tombol `BANTUAN [H]` (`GameplayScreen.tsx`, `TutorialModal.tsx`, 6 file `ui_*.ts`): Hubungkan tombol `BANTUAN` di meja belajar ke `TutorialModal` mode in-game dengan Banner Diagnosa Darurat kontekstual, pintasan panduan karakter aktif, & tombol pemicu **"Tunjuk Fungsi Tombol di Layar (Tur Spotlight)"**.
 - [x] 39.4 Slice 4 — Tutorial & Spotlight Khusus 9 Karakter Mahir `CHR-07`–`CHR-15` (`GameplayHelpTour.ts`, `GameplayScreen.tsx`): Tambahkan ID elemen HUD (`#tutorial-seruni-tray`, `#tutorial-senja-tray`) & step spotlight ke-5 dinamis per Karakter Mahir (`Bhumi`, `Mahika`, `Rendra`, `Rasheed`, `Nindya`, `Pia`, `Seruni`, `Senja`, `Karsa`) dalam 6 bahasa (`id`, `en`, `en-slang`, `zh`, `ja`, `es-MX`).
 - [x] 39.5 Slice 5 — Verifikasi DoD & Audit 6 Bahasa (`npm test -- --run` 78/78 file 1001/1001 tests lulus, `npm run build` bersih 0 error).
+
+## [Fase 40: Paket Lightweight UX/QoL, Guardrail Otonomi Meja-Laci, Pengingat Kuliah Anna, & Pop-up Splash Laci]
+
+- [x] 40.1 Slice 1 — Guardrail Otonomi Meja vs Laci & Kunci Kartu Saat Meja Kosong (`useGameStore.ts`, `gameActionsHelper.ts`, `taskV2ActionsHelper.ts`, `gameNight.ts`, `gameTurn.ts`, `deck.ts`, `GameplayScreen.tsx`, `CardFan.tsx`)
+- [x] 40.2 Slice 2 — Penarikan Kartu ke Tangan Saat Klik Istirahat, Live Hover Preview WYSIWYG, & Shortcut `1`–`5` + `Q` (`GameplayScreen.tsx`, `GameplayBottomControls.tsx`, `PinnedTasksDocket.tsx`)
+- [x] 40.3 Slice 3 — Mini Deck Summary Strip di `CardDraftModal.tsx` (`PG-05`) dalam 6 Bahasa
+- [x] 40.4 Slice 4 — Dialog Pengingat Kuliah Terdekat pada Anna (`annaCompanion.ts`, `annaCompanionData.ts`) dalam 6 Bahasa
+- [x] 40.5 Slice 5 — Komponen Pop-up Efek Splash Tugas Laci (`DrawerSplashPopup.tsx` & integrasi `GameplayScreen.tsx`)
+- [x] 40.6 Slice 6 — Unit Test & Quality Gate (`npm test -- --run` 100% lulus & `npm run build` 0 error)

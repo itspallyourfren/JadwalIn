@@ -3,9 +3,17 @@ import { driver, type Driver, type DriveStep } from 'driver.js';
 import 'driver.js/dist/driver.css';
 import { soundManager } from './AudioPlayer';
 import type { LocaleId } from '../data/locales/types';
+import type { CharacterId } from '../data/types';
 import { getActiveLocale } from '../engine/i18n';
 
 export type TutorialModalView = 'NONE' | 'CHAR_MODAL' | 'LECTURE_PREVIEW' | 'DOSSIER';
+
+export function getDriverStageConfig(): { stagePadding: number; stageRadius: number } {
+  if (typeof window !== 'undefined' && (window.innerHeight < 540 || window.innerWidth < 960)) {
+    return { stagePadding: 4, stageRadius: 8 };
+  }
+  return { stagePadding: 8, stageRadius: 12 };
+}
 
 export interface InteractiveTutorialStepDef {
   element: string;
@@ -311,7 +319,135 @@ const LOCALIZED_TOUR_STEPS: Record<LocaleId, {
  * 3. Kartu Belajar & Tombol Aksi (Bawah)
  * 4. Dokumen & Kontrol Samping (Kanan)
  */
-export const startGameplayHelpTour = (onClose?: () => void, locale: LocaleId = getActiveLocale()): Driver => {
+function getExpertCharacterSpotlightStep(
+  characterId: CharacterId | undefined,
+  locale: LocaleId
+): { element: string; side: 'top' | 'bottom' | 'left' | 'right'; align: 'start' | 'center' | 'end'; title: string; desc: string } | null {
+  if (!characterId) return null;
+  const isEn = locale === 'en' || locale === 'en-slang';
+  const isZh = locale === 'zh';
+  const isJa = locale === 'ja';
+  const isEs = locale === 'es-MX';
+
+  switch (characterId) {
+    case 'CHR-07':
+      return {
+        element: '#tutorial-vitals',
+        side: 'bottom',
+        align: 'center',
+        title: isZh ? '5. Bhumi 专属：超限体力储备' : isJa ? '5. Bhumi専用：過剰スタミナ貯蔵' : isEs ? '5. Especial Bhumi: Reserva de Energía' : isEn ? '5. Bhumi Special: Over-Cap Energy Reserve' : '5. Mekanik Khusus Bhumi: Tabungan Energi',
+        desc: isZh ? 'Bhumi 可以将超出10点的能量自动存入紫色储备条，并在高压下把压力转化为精力。但若压力爆表触发精神力竭，储备会瞬间清零！' :
+              isJa ? 'Bhumiは上限10を超えたエネルギーを予備タンクに貯蓄し、ストレスをエネルギーに変換できます。ただし精神疲労が発動すると貯蔵がゼロになります！' :
+              isEs ? 'Bhumi guarda la energía extra sobre 10 en una reserva y convierte el estrés en impulso. ¡Cuidado con el agotamiento mental repentino!' :
+              isEn ? 'Bhumi stores excess Energy above 10 into a backup reserve and converts Stress into drive. Watch out for sudden Mental Exhaustion!' :
+              'Bhumi menyimpan kelebihan Energi di atas 10 ke tabungan cadangan & mengubah Stres menjadi dorongan. Waspadai kelelahan mental yang menguras tabungan!',
+      };
+    case 'CHR-08':
+      return {
+        element: '#tutorial-active-tasks',
+        side: 'right',
+        align: 'start',
+        title: isZh ? '5. Mahika 专属：临床加速与 OSCE' : isJa ? '5. Mahika専用：臨床加速とOSCE' : isEs ? '5. Especial Mahika: Ritmo Clínico' : isEn ? '5. Mahika Special: Clinical Acceleration' : '5. Mekanik Khusus Mahika: Ritme Klinis & OSCE',
+        desc: isZh ? '每完成一份任务，Mahika 后续的推进速度都会加快！但必须先完成前置临床见习任务才能解锁最终 OSCE 考核，且要严防高压触发 Code Blue。' :
+              isJa ? '課題を完了するほど次の作業スピードが加速します！ただしOSCE受験には前提課題のクリアが必須で、極限の圧力によるCode Blueに注意が必要です。' :
+              isEs ? 'Cada tarea completada acelera las siguientes. Completa los reportes clínicos previos para desbloquear el examen OSCE y evita el Code Blue.' :
+              isEn ? 'Each finished task boosts your speed on the next ones! Complete prerequisite ward reports to unlock OSCE and avoid triggering Code Blue.' :
+              'Makin banyak tugas selesai, makin kencang progres tugas berikutnya! Selesaikan syarat stase sebelum OSCE dan jaga kondisi agar tidak memicu Code Blue.',
+      };
+    case 'CHR-09':
+      return {
+        element: '#tutorial-hand-cards',
+        side: 'top',
+        align: 'center',
+        title: isZh ? '5. Rendra 专属：夜间翻牌与法庭辩论' : isJa ? '5. Rendra専用：夜の裏返しと法廷' : isEs ? '5. Especial Rendra: Cartas Nocturnas y Corte' : isEn ? '5. Rendra Special: Night Flip & The Court' : '5. Mekanik Khusus Rendra: Kartu Malam & Sidang',
+        desc: isZh ? '夜晚降临时 Rendra 的手牌会触发高风险博弈效果！积累过多违法/违规风险会触发“法庭 (The Court)”强制辩护，注意保留体力应对。' :
+              isJa ? '夜になるとRendraの手札はハイリスク・ハイリターンの裏効果に変化します！リスクを溜めすぎると法廷イベントが発生するので要注意。' :
+              isEs ? 'De noche, las cartas de Rendra activan apuestas de alto riesgo. Si acumulas demasiadas faltas, enfrentarás el juicio en The Court.' :
+              isEn ? 'At Night, Rendra’s cards flip into high-stakes gambits! Pushing too far triggers The Court trial, so manage your risks wisely.' :
+              'Saat Malam tiba, kartu Rendra membalikkan efek berisiko tinggi! Jika terlalu nekat bermain kotor, kamu akan diseret ke Sidang (The Court).',
+      };
+    case 'CHR-10':
+      return {
+        element: '#tutorial-active-tasks',
+        side: 'right',
+        align: 'start',
+        title: isZh ? '5. Rasheed 专属：AI 助手槽与 4×4 排障' : isJa ? '5. Rasheed専用：AIスロットと4×4修復' : isEs ? '5. Especial Rasheed: Asistente IA y Sudoku' : isEn ? '5. Rasheed Special: AI Co-Pilot & 4×4 Debug' : '5. Mekanik Khusus Rasheed: Slot AI & Sudoku 4×4',
+        desc: isZh ? '带有 [AI] 标签的任务可交给第2槽位 AI 自动推进至 75%（最后 25% 需手动收尾）。若 Drift 风险超过 40% 导致 AI 死机，必须解开 4×4 数独修复（消耗2回合）！' :
+              isJa ? '[AI]タスクはスロット2のAIに75%まで自動委任できます（残り25%は手動）。Drift率が40%を超えてクラッシュすると4×4数独での修復（2フェーズ消費）が必要です！' :
+              isEs ? 'Delega tareas [AI] al Slot 2 hasta el 75% (el 25% final es manual). Si el Drift supera el 40% y colapsa, deberás resolver un Sudoku 4×4.' :
+              isEn ? 'Delegate [AI] tasks in Slot 2 up to 75% progress (finish the last 25% manually). If Drift exceeds 40% and crashes, you must solve a 4×4 Sudoku!' :
+              'Tugas berlabel [AI] bisa dicicil otomatis di Slot 2 hingga 75% (sisa 25% wajib manual). Jika Drift > 40% dan AI crash, kamu wajib menyelesaikan Sudoku 4×4!',
+      };
+    case 'CHR-11':
+      return {
+        element: '#tutorial-active-tasks',
+        side: 'right',
+        align: 'start',
+        title: isZh ? '5. Nindya 专属：规模锁定与导师辅导' : isJa ? '5. Nindya専用：規模ロックと教員指導' : isEs ? '5. Especial Nindya: Escala y Asesoría' : isEn ? '5. Nindya Special: Scale Lock & Assistance' : '5. Mekanik Khusus Nindya: Kunci Skala & Asistensi',
+        desc: isZh ? '桌面上堆积的任务越多，Nindya 的能量效率反而越高！但大作业需要先完成3个小任务解锁，且大型项目必须通过导师辅导（Asistensi）才能提交。' :
+              isJa ? '机に課題が溜まるほどNindyaの効率が上がります！ただし大型課題は小課題3つ完了で解放され、提出には教員の指導チェックが必須です。' :
+              isEs ? 'Mientras más tareas tengas en mesa, mayor eficiencia tiene Nindya. Completa 3 tareas pequeñas para desbloquear escalas mayores y pasa asesoría.' :
+              isEn ? 'The fuller your desk, the more Energy-efficient Nindya becomes! Finish 3 Small tasks to unlock larger scales and pass Lecturer Assistance.' :
+              'Makin penuh meja tugas, makin hemat Energi Nindya! Namun skala Besar/TA terkunci hingga 3 tugas kecil selesai, dan wajib lolos Asistensi Dosen.',
+      };
+    case 'CHR-12':
+      return {
+        element: '#tutorial-cycle-phase',
+        side: 'bottom',
+        align: 'center',
+        title: isZh ? '5. Pia 专属：化学试剂合成实验室' : isJa ? '5. Pia専用：試薬調合ラボ' : isEs ? '5. Especial Pia: Laboratorio de Reactivos' : isEn ? '5. Pia Special: Chemical Reagent Lab' : '5. Mekanik Khusus Pia: Lab Sintesis Reagen',
+        desc: isZh ? '每个新阶段开始时，Pia 会调配酸、碱、催化剂三种试剂！不同的配方会赋予整章强力增益与对应的等价代价。' :
+              isJa ? '各チャプター開始時、Piaは酸・塩基・触媒の3種の試薬を調合します！組み合わせに応じて強力なバフと等価交換の代償が発生します。' :
+              isEs ? 'Al inicio de cada capítulo, Pia mezcla 3 reactivos (Ácido, Base, Catalizador) para obtener bonos poderosos a cambio de un costo equivalente.' :
+              isEn ? 'At the start of each Chapter, Pia mixes Acid, Base, and Catalyst reagents for strong buffs—always carrying an equal chemical trade-off!' :
+              'Di awal tiap Chapter, Pia meracik 3 reagen (Asam, Basa, Katalis) untuk efek belajar kuat yang selalu menuntut imbalan setara!',
+      };
+    case 'CHR-13':
+      return {
+        element: '#tutorial-seruni-tray',
+        side: 'left',
+        align: 'start',
+        title: isZh ? '5. Seruni 专属：7格音符谱表与连爆' : isJa ? '5. Seruni専用：7音符譜面＆バースト' : isEs ? '5. Especial Seruni: Partitura de 7 Notas' : isEn ? '5. Seruni Special: 7-Note Staff & Sarasvati' : '5. Mekanik Khusus Seruni: Partitur 7 Nada & Sarasvati',
+        desc: isZh ? '打出带音符的卡牌填充右侧7格谱表！新音符奖励 +1 体力/+1 兴致；凑齐第7个音符将触发 7→1 连环爆发并叠加 Sarasvati 永久加成。注意压力满10会引发怯场！' :
+              isJa ? '音符付きカードで右の7スロット譜面を埋めよう！新音符で体力/メンタル+1、7個目で7→1連鎖バースト発動！ストレス10の舞台恐怖症に注意。' :
+              isEs ? 'Llena los 7 espacios del pentagrama con cartas con notas. ¡La 7.ª nota detona una cascada 7→1! Evita llegar a Estrés 10 o sufrirás pánico escénico.' :
+              isEn ? 'Fill the 7-slot musical staff on the right using noted cards! The 7th note triggers a 7→1 cascade & Sarasvati stacks. Avoid Stress 10 stage fright!' :
+              'Kumpulkan 7 not dari kartu ber-nada ke partitur kanan! Not baru beri +1 Energi/+1 Joy, dan not ke-7 memicu Ledakan 7→1 + stack Sarasvati. Hindari Stres 10 (Gugup Panggung)!',
+      };
+    case 'CHR-14':
+      return {
+        element: '#tutorial-senja-tray',
+        side: 'left',
+        align: 'start',
+        title: isZh ? '5. Senja 专属：胶片相机与怀旧回溯' : isJa ? '5. Senja専用：フィルムカメラとノスタルジア' : isEs ? '5. Especial Senja: Cámara y Nostalgia' : isEn ? '5. Senja Special: Analog Camera & Nostalgia' : '5. Mekanik Khusus Senja: Kamera Analog & Nostalgia',
+        desc: isZh ? '趁状态健康时点击右侧“拍摄”保存记忆底片（共5卷胶片）！陷入危机时点击“怀旧”即可回到过去而不重置任务进度，但之后会陷入4回合反刍状态。' :
+              isJa ? '元気なうちに右の「撮影」で良好な状態を保存しよう（フィルム5本）！危機時に「ノスタルジア」で過去へ戻れます（課題進捗は維持、4ターン反芻状態に）。' :
+              isEs ? 'Usa "Capturar" cuando estés estable (5 rollos). En crisis, activa "Nostalgia" para volver atrás sin perder avance de tareas, aunque sufrirás 4 turnos de Rumiación.' :
+              isEn ? 'Use "Snap" on the right while healthy (5 film rolls)! During a crisis, trigger "Nostalgia" to rewind without resetting task progress—followed by 4 Rumination turns.' :
+              'Gunakan tombol Potret di kanan saat kondisimu sehat (5 Roll Film)! Saat krisis, aktifkan Nostalgia untuk kembali ke masa lalu tanpa me-reset progres tugas (berisiko 4 babak Ruminasi).',
+      };
+    case 'CHR-15':
+      return {
+        element: '#tutorial-hand-cards',
+        side: 'top',
+        align: 'center',
+        title: isZh ? '5. Karsa 专属：七宗罪面具与终场演出' : isJa ? '5. Karsa専用：7つの大罪仮面とフィナーレ' : isEs ? '5. Especial Karsa: Máscaras de los 7 Pecados' : isEn ? '5. Karsa Special: Seven Deadly Sins Masks' : '5. Mekanik Khusus Karsa: Topeng 7 Dosa & Finale',
+        desc: isZh ? '每张手牌都附带不同的七宗罪面具！观察面具的强力增益与严苛代价，平衡 Id / Ego / Superego 倾向，为终场演出积蓄力量。' :
+              isJa ? '手札には7つの大罪の仮面が宿ります！強力な効果と重い代償を見極め、Id / Ego / Superego のバランスを保ってフィナーレに備えましょう。' :
+              isEs ? 'Cada carta porta una Máscara de los 7 Pecados con bonos extremos y costos duros. Equilibra tu Id / Ego / Superego rumbo al Finale.' :
+              isEn ? 'Cards carry Seven Deadly Sins Masks with extreme buffs and heavy penalties! Balance your Id / Ego / Superego alignment toward the Finale Performance.' :
+              'Kartu di tanganmu membawa Topeng 7 Dosa dengan efek ekstrem positif & negatif! Seimbangkan Id / Ego / Superego sebelum panggung Finale Performance.',
+      };
+    default:
+      return null;
+  }
+}
+
+export const startGameplayHelpTour = (
+  onClose?: () => void,
+  locale: LocaleId = getActiveLocale(),
+  characterId?: CharacterId
+): Driver => {
   const tourData = LOCALIZED_TOUR_STEPS[locale] ?? LOCALIZED_TOUR_STEPS.id;
   const elements = [
     { el: '#tutorial-vitals', side: 'bottom' as const, align: 'center' as const },
@@ -330,6 +466,20 @@ export const startGameplayHelpTour = (onClose?: () => void, locale: LocaleId = g
     },
   }));
 
+  const expertStep = getExpertCharacterSpotlightStep(characterId, locale);
+  if (expertStep && document.querySelector(expertStep.element)) {
+    steps.push({
+      element: expertStep.element,
+      popover: {
+        title: expertStep.title,
+        description: expertStep.desc,
+        side: expertStep.side,
+        align: expertStep.align,
+      },
+    });
+  }
+
+  const { stagePadding, stageRadius } = getDriverStageConfig();
   const driverObj = driver({
     animate: true,
     allowClose: true,
@@ -337,8 +487,8 @@ export const startGameplayHelpTour = (onClose?: () => void, locale: LocaleId = g
     allowScroll: false,
     smoothScroll: false,
     overlayOpacity: 0.75,
-    stagePadding: 8,
-    stageRadius: 12,
+    stagePadding,
+    stageRadius,
     popoverClass: 'crystal-driver-popover',
     nextBtnText: tourData.nextBtn,
     prevBtnText: tourData.prevBtn,

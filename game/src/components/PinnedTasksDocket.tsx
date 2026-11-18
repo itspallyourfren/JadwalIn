@@ -11,6 +11,7 @@ import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, localizeTask, tCourse, tPhase, tOptionalCategory, tCompetitionTier } from '../engine/i18n';
 import { TaskScaleBadge } from './TaskScaleBadge';
+import { LivingBinderOverlay } from './LivingBinderOverlay';
 
 export interface PinnedTasksDocketProps {
   run: ActiveRunState;
@@ -253,18 +254,18 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                 soundManager.playCue('select');
                 onSelectTaskId(task.id);
               }}
-              className={`rounded-xl p-3 flex flex-col justify-between transition-all duration-150 select-none cursor-pointer relative group border-2 ${
+              className={`rounded-xl py-3 pr-3 ${isAiSlot ? 'pl-3.5' : 'pl-7'} flex flex-col justify-between transition-all duration-200 select-none cursor-pointer relative group border-2 ${
                 isAiSlot && run.isAiCatastrophicCrash
                   ? 'bg-rose-50/90 border-rose-500 shadow-sm'
                   : isAiSlot
                   ? 'bg-[#F0F9FF] border-[#0284C7] shadow-sm'
                   : isSelected
-                  ? 'bg-[var(--color-paper-white)] border-[#B45309] shadow-md ring-2 ring-[#B45309]/25 translate-x-1'
+                  ? 'bg-[var(--color-paper-white)] border-[#B45309] border-l-[6px] border-l-[#B45309] shadow-lg ring-2 ring-[#B45309]/25 translate-x-1.5'
                   : isReady
-                  ? 'bg-emerald-50 border-emerald-600 shadow-xs'
+                  ? 'bg-emerald-50/90 border-emerald-600 shadow-xs opacity-85 hover:opacity-100'
                   : isTA
-                  ? 'bg-[var(--color-paper-warm)] border-[var(--color-accent-amber)]/60 shadow-xs'
-                  : 'bg-[var(--color-paper-cream)] border-[#D4C3A3] hover:border-[#8C6D53] shadow-xs'
+                  ? 'bg-[var(--color-paper-warm)] border-[var(--color-accent-amber)]/60 shadow-xs opacity-85 hover:opacity-100'
+                  : 'bg-[var(--color-paper-cream)] border-[#D4C3A3] hover:border-[#8C6D53] shadow-xs opacity-85 hover:opacity-100'
               }`}
               title={
                 isAiSlot
@@ -276,6 +277,13 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                   : t('docket.activeFocusHint', undefined, locale)
               }
             >
+              {!isClosingStudy && (
+                <LivingBinderOverlay
+                  progressPct={Math.min(100, progressPercent)}
+                  understanding={currentUnderstanding}
+                  variant={isAiSlot ? 'ai' : 'manual'}
+                />
+              )}
               {/* Sticky Note Penanda Fokus / AI Co-Pilot */}
               {isAiSlot ? (
                 <div

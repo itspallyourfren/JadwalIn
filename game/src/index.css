@@ -372,6 +372,65 @@ button, [role="button"], a, input, select, textarea {
   display: none !important;
 }
 
+/* Mobile & Compact Viewport Scaling for Driver.js Popover (e.g. 814x366 landscape) */
+@media (max-height: 540px), (max-width: 960px) {
+  .driver-popover.crystal-driver-popover {
+    max-width: min(340px, 46vw) !important;
+    min-width: 220px !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    border-width: 2px !important;
+  }
+  .driver-popover.crystal-driver-popover .driver-popover-title {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    padding-right: 16px !important;
+  }
+  .driver-popover.crystal-driver-popover .driver-popover-description {
+    font-size: 11.5px !important;
+    line-height: 1.4 !important;
+    margin-top: 5px !important;
+  }
+  .driver-popover.crystal-driver-popover .driver-popover-progress-text {
+    font-size: 10.5px !important;
+  }
+  .driver-popover.crystal-driver-popover .driver-popover-footer {
+    margin-top: 8px !important;
+    gap: 6px !important;
+  }
+  .driver-popover.crystal-driver-popover .driver-popover-footer button {
+    font-size: 11px !important;
+    padding: 4px 10px !important;
+    border-radius: 6px !important;
+  }
+  .driver-popover.crystal-driver-popover .driver-popover-close-btn {
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 14px !important;
+  }
+}
+
+/* Flat Caution / Police-Line Hazard Border Strips (0% blur/glow, GPU light) */
+.hazard-police-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #DC2626 0px,
+    #DC2626 14px,
+    #FACC15 14px,
+    #FACC15 28px
+  );
+}
+
+.hazard-caution-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #D97706 0px,
+    #D97706 14px,
+    #FEF3C7 14px,
+    #FEF3C7 28px
+  );
+}
+
 /* Prevent accidental click-through on game desk elements during driver.js walkthrough */
 body.driver-active:not(.driver-interactive-sandbox) #tutorial-hand-cards,
 body.driver-active:not(.driver-interactive-sandbox) #tutorial-quick-actions,

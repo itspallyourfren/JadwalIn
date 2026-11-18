@@ -23,7 +23,9 @@ import {
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, tPhase } from '../engine/i18n';
 import { ResearchConsentModal } from '../components/ResearchConsentModal';
+import { WelcomeOrientationModal } from '../components/WelcomeOrientationModal';
 import { flushResearchOutbox } from '../engine/researchSync';
+import type { CharacterId } from '../data/types';
 
 declare const __APP_VERSION__: string | undefined;
 declare const __GIT_BRANCH__: string | undefined;
@@ -32,6 +34,7 @@ interface MainMenuScreenProps {
   onStartNewRun: () => void;
   onResumeRun: () => void;
   onStartInteractiveTutorial?: () => void;
+  onSelectRecommendedChar?: (charId: CharacterId) => void;
   onOpenPrototype?: () => void;
   onOpenStoryPrototype?: () => void;
 }
@@ -210,11 +213,14 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   onStartNewRun,
   onResumeRun,
   onStartInteractiveTutorial,
+  onSelectRecommendedChar,
 }) => {
   const currentRun = useGameStore((s) => s.currentRun);
   const archive = useGameStore((s) => s.archive);
   const locale = useSettingsStore((s) => s.locale);
   const researchConsent = useSettingsStore((s) => s.researchConsent);
+  const hasSeenFirstTimeTutorialPrompt = useSettingsStore((s) => s.hasSeenFirstTimeTutorialPrompt);
+  const markFirstTimeTutorialPromptSeen = useSettingsStore((s) => s.markFirstTimeTutorialPromptSeen);
 
   useEffect(() => {
     if (researchConsent === 'GRANTED') {
@@ -226,6 +232,24 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
   const [showGallery, setShowGallery] = useState(false);
   const [showTutorial, setShowTutorial] = useState(false);
   const [showGuideChoice, setShowGuideChoice] = useState(false);
+  const [showFirstTimeOrientation, setShowFirstTimeOrientation] = useState(false);
+  const [showSkipTutorialNotice, setShowSkipTutorialNotice] = useState(false);
+
+  useEffect(() => {
+    const isPreviewFirstTutorial =
+      typeof window !== 'undefined' && window.location.search.includes('preview=first-tutorial');
+    if (isPreviewFirstTutorial) {
+      setShowFirstTimeOrientation(true);
+      return;
+    }
+    if (
+      researchConsent !== 'UNSET' &&
+      !hasSeenFirstTimeTutorialPrompt &&
+      archive.completedRuns.length === 0
+    ) {
+      setShowFirstTimeOrientation(true);
+    }
+  }, [researchConsent, hasSeenFirstTimeTutorialPrompt, archive.completedRuns.length]);
   const [showCatalogModal, setShowCatalogModal] = useState(false);
   const [catalogInitialTab, setCatalogInitialTab] = useState<TabType>('CATALOG');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
@@ -785,11 +809,42 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
       <TutorialChoiceModal
         isOpen={showGuideChoice}
         onClose={() => setShowGuideChoice(false)}
-        onSelectQuickGuide={() => { setShowGuideChoice(false); setShowTutorial(true); }}
+        onSelectQuickGuide={() => {
+          setShowGuideChoice(false);
+          setShowTutorial(true);
+        }}
         onSelectInteractive={() => {
           setShowGuideChoice(false);
           useGameStore.getState().startTutorialRun();
           onStartInteractiveTutorial?.();
+        }}
+      />
+      <WelcomeOrientationModal
+        isOpen={showFirstTimeOrientation}
+        onSkip={() => {
+          markFirstTimeTutorialPromptSeen();
+          setShowFirstTimeOrientation(false);
+          setShowSkipTutorialNotice(true);
+        }}
+        onStartInteractiveTutorial={() => {
+          markFirstTimeTutorialPromptSeen();
+          setShowFirstTimeOrientation(false);
+          useGameStore.getState().startTutorialRun();
+          onStartInteractiveTutorial?.();
+        }}
+        onOpenGuidebook={() => {
+          markFirstTimeTutorialPromptSeen();
+          setShowFirstTimeOrientation(false);
+          setShowTutorial(true);
+        }}
+        onStartWithCharacter={(charId) => {
+          markFirstTimeTutorialPromptSeen();
+          setShowFirstTimeOrientation(false);
+          if (onSelectRecommendedChar) {
+            onSelectRecommendedChar(charId);
+          } else {
+            onStartNewRun();
+          }
         }}
       />
       <TutorialModal isOpen={showTutorial} onClose={() => setShowTutorial(false)} />
@@ -802,7 +857,37 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         </Suspense>
       )}
       {researchConsent === 'UNSET' && (
-        <ResearchConsentModal onComplete={() => {}} />
+        <ResearchConsentModal
+          onComplete={() => {
+            if (!hasSeenFirstTimeTutorialPrompt && archive.completedRuns.length === 0) {
+              setShowFirstTimeOrientation(true);
+            }
+          }}
+        />
+      )}
+
+      {/* Pemberitahuan saat pemain baru memilih melewati tutorial pertama kali */}
+      {showSkipTutorialNotice && (
+        <ModalBackdrop zIndex="z-[120]" onClose={() => setShowSkipTutorialNotice(false)}>
+          <div className="w-[520px] max-w-[95%] bg-[#FAF6EE] border-2 border-[#8C6D53] rounded-2xl p-6 text-center select-none shadow-xl">
+            <h4 className="text-xl font-black text-[#3D2614] mb-2">
+              {t('tutorialV2.skipNoticeTitle', undefined, locale)}
+            </h4>
+            <p className="text-sm font-medium text-[#5C3D24] leading-relaxed mb-6">
+              {t('tutorialV2.skipNoticeDesc', undefined, locale)}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                soundManager.playCue('select');
+                setShowSkipTutorialNotice(false);
+              }}
+              className="px-6 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D24] text-[#FAF6EE] text-sm font-black tracking-wide cursor-pointer transition-colors flat-sheen"
+            >
+              {t('tutorialV2.skipNoticeOk', undefined, locale)}
+            </button>
+          </div>
+        </ModalBackdrop>
       )}
 
       {/* Modal Konfirmasi Reset Semester */}

@@ -1,41 +1,32 @@
 # Jadwal-In! — Project Constitution (Always On)
 
-Game: Deckbuilding · Roguelike · Story · Single Player · Multiple Choice · Multiple Ending · RPG Mahasiswa.
-Tujuan Proyek: Media **pelatihan / intervensi psikologis & manajemen waktu** (mengatasi prokrastinasi akademik) untuk **khalayak umum & mahasiswa usia 17–25 tahun**.
-Profil Audiens: Mayoritas **non-gamer** (terutama banyak pemain perempuan non-gamer).
+Deckbuilding · Roguelike · Story · Single Player · Multiple Choice · Multiple Ending · RPG Mahasiswa.
+Tujuan: Media **pelatihan/intervensi psikologi & manajemen waktu** (anti-prokrastinasi) untuk mahasiswa/umum usia 17–25 tahun (mayoritas **non-gamer**, banyak perempuan).
 Stack terkunci: **Vite + React + TypeScript (.tsx) + Tailwind CSS + Framer Motion + Zustand (persist)**.
-Visual: **Modern Anime Game UI (School Utility & Student Notebook)** — ini GAME, bukan website.
+Visual: **Modern Anime Game UI (School Utility & Student Notebook)** — GAME, bukan web app.
 
-Detail aturan ada di `.agents/rules/`:
-- `01-architecture.md` — struktur folder, batas file, dependency, state.
-- `02-naming-glossary.md` — nama variabel, ID, tipe, konstanta, aturan bahasa ramah awam.
-- `03-game-ui.md` — guardrail visual anime game UI & student notebook aesthetic.
-- `04-warta-update-notes.md` — aturan, template 3 halaman, dan SOP multi-bahasa Warta Kampus (termasuk **wajib update Warta Kartu** tiap ada perubahan mekanik, cara kerja, stat, atau narasi kartu).
-- `05-i18n-l10n-protocol.md` — protokol arsitektur i18n 6 bahasa, SOP konten baru, dan persiapan L10n.
+Rujukan detail di `.agents/rules/`: `01-architecture.md`, `02-naming-glossary.md`, `03-game-ui.md`, `04-warta-update-notes.md` (wajib update Warta Kartu tiap mekanik/stat/narasi kartu berubah), `05-i18n-l10n-protocol.md`.
 
 ## 19 Hukum Tidak Bisa Ditawar
-
-1. **Sumber kebenaran = Google Sheets + Spesifikasi V2 Resmi (`docs/SPEC_*.md`)**. Jangan mengarang angka/mekanik. Untuk mekanik generasi baru (Karakter Expert, Kartu V2, Fallacy, MAPS-15, Achievement), patuhi spesifikasi resmi di `docs/` dan `src/data/`. Ambigu/kontradiktif → TANYA user.
-2. **Ambang Peringatan Kondisional 1.000 Baris (YAGNI, Bukan Batas Mutlak).** Angka 1.000 baris pada file kode produksi (`.ts`/`.tsx`/`.css`) adalah **ambang peringatan (*warning range*)**, bukan larangan mutlak (*absolute hard stop*). Hindari over-splitting prematur maupun memadatkan baris demi mengakali angka. Jika sebuah file kohesif mendekati atau perlu melewati 1.000 baris, **minta konfirmasi/izin kepada user** agar terpantau file mana yang berukuran panjang; setelah diizinkan, file tersebut boleh melewati 1.000 baris dan dicatat di daftar modul berizin. **Dikecualikan otomatis**: file test (`*.test.ts/tsx`), data (`.json`), copywriting/narasi, dokumentasi, `src/prototype/`, serta modul kohesif berizin (`expertActionsHelper.ts`, `ConditionTray.tsx`, `cardEffects.ts`, `ArchiveRunDetailModal.tsx`, `i18nActionLog.ts`, `GameplayScreen.tsx`, `gameTurn.ts`, `AudioSettingsModal.tsx`, `useGameStore.ts`, `expertMechanics.ts`, `types.ts`).
-3. **Nama Domain = Glossary (`02-naming-glossary.md`).** Identifier domain utama, ID entitas, union types, konstanta, dan state store wajib memakai nama di glossary. Fungsi helper lokal atau sub-komponen internal boleh mengikuti camelCase/PascalCase standar tanpa memblokir eksekusi.
-4. **Logika game = fungsi murni di `src/engine/`.** Komponen React tidak boleh menghitung formula game.
-5. **Dilarang UI ala web**: dashboard, glassmorphism/blur, gradasi, neobrutalism, minimalist flat, tabel HTML, halaman scroll.
-6. **Tidak ada dependency baru** di luar stack tanpa persetujuan eksplisit user.
-7. **YAGNI (Ponytail)**: tidak ada abstraksi, wrapper, factory, barrel file (`index.ts`), atau file sampah (`.bak`/`.tmp`) di `src/`.
-8. **Edit > buat baru.** Cek file/fungsi yang sudah ada sebelum membuat yang baru.
-9. **RNG Gameplay Deterministik (`src/engine/rng.ts`)**: Seluruh outcome gameplay wajib lewat seeded RNG. `Math.random()` hanya untuk ID kosmetik/log atau visual non-gameplay.
-10. **Definition of Done**: `npm run build` bersih, `npm test -- --run` lulus 100%, mematuhi ambang kondisional baris (atau memiliki izin user) dan glossary.
-11. **Git 3-Tier Workflow & Atomic Staging**: Kerja harian di `prototype`, staging bersih di `development`, dan **DILARANG KERAS** menyentuh `main` tanpa perintah eksplisit user. Stage hanya file relevan (`git add <spesifik>`) beserta aset barunya (detail di `01-architecture.md`).
-12. **Bahasa Ramah Non-Gamer & Bebas Aljabar**: Wajib memakai istilah kehidupan kampus nyata dan dilarang menampilkan rumus/jargon teknis gamer (daftar padanan di `02-naming-glossary.md`).
-13. **Larangan Mutlak Simbol Kode di Seluruh UI Pemain & Kata "Ending" di Narasi**: DILARANG KERAS menampilkan kode/ID sistem internal apa pun (`TEK_nn`, `FAL_nn`, `CHR-nn`, `END_nn`, `TSK-cctt`, `ACH_nn`, `IST_nn`, `ACT_nn`, `EVT_nn`), baik secara telanjang maupun di dalam tanda kurung seperti `(TEK_15)`, `(CHR-01)`, `(FAL_01)`, `ID: ACH_001` pada seluruh teks yang dapat dilihat pemain (judul, deskripsi kartu, piagam capaian/achievement, dialog balon, narasi cerita, pop-up, tooltip, dan footer inspektor). Gunakan nama asli kartu/karakter/fitur ramah awam secara langsung (contoh: tuliskan "Metode Feynman" bukan "Metode Feynman (TEK_15)", tuliskan "Raden" bukan "Raden (CHR-01)", tuliskan "Ad Hominem" bukan "Ad Hominem (FAL_01)"). Dilarang menyebut kata "Ending" di narasi cerita/dialog; di Galeri wajib gunakan **`Ending 1`** s.d. **`Ending 10`**.
-14. **Tipografi Anti-Mikro & Freeze Layout Lama**: Dilarang memakai `text-[8px]`..`text-[11px]` pada fitur baru (patuhi matriks di `03-game-ui.md`). Jangan mengubah ukuran font komponen lama secara sepihak saat bugfix; sub-elemen baru di dalam container lama boleh menyesuaikan proporsi induknya agar tidak pecah.
-15. **Driver.js & Tutorial Modal Guardrail**: Target spotlight Driver.js wajib memiliki `onClick`, `cursor-pointer`, dan `pointer-events-auto` langsung pada elemen ber-ID, serta ditangani via *capturing listener* (`window.addEventListener(..., true)`).
-16. **Protokol Kartu Teknik Fisik (Maks 1 Kalimat & WYSIWYG 5-Stat)**: Deskripsi pada `FigmaCardView` wajib **maksimal 1 kalimat** bebas rumus matematika (detail teknis hanya di `CardInspectorPanel`). Angka 5-stat wajib murni WYSIWYG (`calcEffectiveCardStats`) dengan *Soft Breathing Pulse* (1.8s).
-17. **Status Pensiun & Arsip Modul Pelatihan (`trainingCode.ts`, `researchSync.ts`, LK-01/LK-02, MAPS-15)**: Kegiatan pelatihan lapangan telah selesai dan proyek kini masuk ke fase **Pengembangan Game Penuh (Full Standalone Game)**. Fitur input Kode Sesi Pelatihan (`JI-01-1`), penguncian karakter kelompok, serta lembar kerja pelatihan (LK-01, LK-02, `MapsReflectionPanel`, `MapsCommitmentPage3`, `researchSync.ts`) dicabut dari alur UI aktif menjadi arsip repositori semata dan **dikecualikan dari lokalisasi multi-bahasa** maupun pengembangan fitur baru.
-18. **Umpan Balik Visual Float Badge Wajib (`FloatingNumbersFx`)**: Setiap modifikasi state gameplay (kartu Kesesatan Logika/LF menyusup ke deck, hasil interaktif pop-up pilihan kartu, pencairan efek tertunda di babak baru, dan perubahan kondisi penting) WAJIB memicu notifikasi visual berupa **Float Badge** (`FloatingNumbersFx`) di stage permainan.
-19. **Protokol Multi-Bahasa & L10n (`05-i18n-l10n-protocol.md`)**: Dilarang hardcode teks UI atau `locale === 'id' ? ... : ...` di komponen/layar. State internal tetap kanonik Bahasa Indonesia, sedangkan seluruh teks UI, kartu, log, efek istirahat, dan float badge wajib tersedia lengkap di 6 locale aktif (`id`, `en`, `en-slang`, `zh`, `ja`, `es-MX`) serta terverifikasi lewat `i18nAudit.test.ts` dan `tsc -b`.
+1. **Sumber Kebenaran = Google Sheets + `docs/SPEC_*.md` & `src/data/`**. Jangan mengarang angka/mekanik; jika ambigu/kontradiktif → TANYA user.
+2. **Ambang Peringatan Kondisional 1.000 Baris**: 1.000 baris pada file produksi (`.ts`/`.tsx`/`.css`) adalah *warning range*, bukan hard stop. Hindari over-splitting atau memadatkan baris demi mengakali angka. Minta izin user sebelum melewati 1.000 baris lalu catat di `01-architecture.md`. Dikecualikan: `*.test.*`, `.json`, copywriting/narasi, docs, `src/prototype/`, serta modul kohesif berizin (lihat `01-architecture.md`).
+3. **Nama Domain = `02-naming-glossary.md`**: Identifier domain, ID entitas, union types, konstanta, & state store wajib sesuai glossary (helper lokal/sub-komponen bebas pakai camelCase/PascalCase standar).
+4. **Logika Game = Fungsi Murni di `src/engine/`**: Komponen React & store dilarang menghitung formula game.
+5. **Dilarang UI Web**: Tanpa dashboard, glassmorphism/blur, gradasi, neobrutalism, minimalist flat, tabel HTML, atau scroll halaman (`03-game-ui.md`).
+6. **Tanpa Dependency Baru** di luar stack tanpa izin eksplisit user.
+7. **YAGNI**: Tanpa abstraksi spekulatif, wrapper, factory, barrel file (`index.ts`), atau file sampah (`.bak`/`.tmp`) di `src/`.
+8. **Edit > Buat Baru**: Cek fungsi/file yang sudah ada sebelum membuat baru.
+9. **RNG Deterministik (`src/engine/rng.ts`)**: Semua outcome gameplay wajib seeded RNG; `Math.random()` hanya untuk ID log/kosmetik/visual non-gameplay.
+10. **Definition of Done**: `npm run build` (`tsc -b && vite build`) bersih, `npm test -- --run` lulus 100%, patuh glossary & ambang baris.
+11. **Git 3-Tier Workflow**: Kerja harian di `prototype`, staging bersih di `development`, **DILARANG KERAS** menyentuh `main` tanpa perintah eksplisit user. Atomic staging (`git add <spesifik>`) beserta aset barunya.
+12. **Bahasa Ramah Non-Gamer & Bebas Aljabar**: Pakai istilah kehidupan kampus nyata; dilarang rumus/jargon gamer (`02-naming-glossary.md`).
+13. **Bebas Kode Internal & Kata "Ending"**: DILARANG menampilkan kode internal (`TEK_nn`, `FAL_nn`, `CHR-nn`, `END_nn`, `TSK-cctt`, `ACH_nn`, `IST_nn`, `ACT_nn`, `EVT_nn`) di seluruh UI pemain; pakai nama asli ramah awam. Dilarang menyebut "Ending" di narasi/dialog; di Galeri wajib **`Ending 1`** s.d. **`Ending 10`**.
+14. **Anti-Mikro & Freeze Layout Lama**: Dilarang `text-[8px]`..`text-[11px]` pada fitur baru (`03-game-ui.md`). Jangan ubah font komponen lama secara sepihak saat bugfix; sub-elemen baru menyesuaikan proporsi induknya.
+15. **Driver.js Spotlight Guardrail**: Target spotlight wajib memiliki `onClick`, `cursor-pointer`, dan `pointer-events-auto` langsung pada elemen ber-ID + *capturing listener* di `window` (`03-game-ui.md`).
+16. **Kartu Teknik Fisik**: `description` di `FigmaCardView` maks **1 kalimat** bebas rumus (detail formula hanya di `CardInspectorPanel`); 5-stat murni WYSIWYG (`calcEffectiveCardStats`) + *Soft Breathing Pulse* (1.8s).
+17. **Arsip Modul Pelatihan (Pensiun)**: Fitur kode sesi (`JI-01-1`), kunci karakter kelompok, LK-01/LK-02, `MapsReflectionPanel`, `MapsCommitmentPage3`, `trainingCode.ts`, `researchSync.ts` resmi pensiun sebagai arsip pasif dan dikecualikan dari UI aktif, fitur baru, & i18n.
+18. **Float Badge Wajib (`FloatingNumbersFx`)**: Modifikasi state signifikan (LF masuk malam hari, hasil `TechniqueChoiceModal`, pencairan efek tertunda, kondisi penting) wajib memunculkan float badge (`03-game-ui.md`).
+19. **Protokol i18n 6 Bahasa (`05-i18n-l10n-protocol.md`)**: Dilarang hardcode UI atau `locale === 'id' ? ... : ...`. State tetap kanonik Indonesia; seluruh UI, kartu, log, efek istirahat, & badge wajib lengkap di 6 locale (`id`, `en`, `en-slang`, `zh`, `ja`, `es-MX`) dan lulus `i18nAudit.test.ts`.
 
 ## Bahasa
-- Identifier kode: **English camelCase** (lihat glossary).
-- Nilai data/enum dari sheet: **verbatim** (mis. `'Pagi'`, `'Tugas Akhir'`) — jangan diterjemahkan.
-- Teks UI pemain: **Bahasa Indonesia santai khas mahasiswa ramah non-gamer**.
+Identifier kode: **English camelCase** · Nilai data/enum sheet: **verbatim** (mis. `'Pagi'`, `'Tugas Akhir'`) · Teks UI pemain: **Bahasa Indonesia santai mahasiswa ramah non-gamer** (via i18n).

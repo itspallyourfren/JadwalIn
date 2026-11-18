@@ -344,3 +344,13 @@
 - [x] 38.3 Rebalance Efek Pasif, Tugas Non-TA, & Dialog Anna: Resiliensi dipotong setengah (`+1%` Progres / `+0.5%` Pemahaman per babak, `+1.5%`+ ulangan, maks `+80%`, aditif terhadap Memori 3×), Iceberg (`+2` Flat/Exhaust), kenaikan target 25 tugas non-TA `TSK-1401`–`TSK-1425` (TA tetap `300U / 250P`), serta dialog Anna saran `[POTRET]` (`annaCompanion.ts`).
 - [x] 38.4 Epilog Visual Novel Kekalahan Senja (`END_07`–`END_10` varian A & B): Seluruh 8 epilog gagal diisi oleh percakapan/gosip mahasiswa lain & NPC tanpa kehadiran maupun dialog Senja (`StoryDialoguePlayer.tsx`), ditutup Narator dalam gaya bahasa natural di 6 bahasa.
 - [x] 38.5 Verifikasi Akhir Ready Deploy: `npm run build` (`tsc -b && vite build`) bersih & `npm test -- --run` lulus **74/74 file (957/957 tests)**.
+
+
+## [Fase 39: Sistem Tutorial V2, Bantuan Darurat In-Game, Anna Multi-Varian, & Bingkai Hazard (`docs/SPEC_TUTORIAL_V2.md`)]
+
+- [x] 39.1 Slice 1 — Perbaikan Ukuran Driver.js di Mobile (`src/index.css`, `TutorialGuide.tsx`, `GameplayHelpTour.ts`): Media query `.crystal-driver-popover` untuk layar mobile/kompak (`max-height: 540px` / `max-width: 960px` → `max-width: min(340px, 46vw)`, font & padding kompak) serta `stagePadding`/`stageRadius` adaptif.
+- [x] 39.2A Slice 2A — Bingkai Layar Hazard / Police-Line (`GameplayScreen.tsx`, `src/index.css`): Ganti border tipis lama dengan Flat Caution & Police-Line Hazard Frame (`.hazard-police-stripe`) tanpa blur/glow berat.
+- [x] 39.2B Slice 2B — Preview Varian Bubble Chat Anna (`src/prototype/AnnaBubblePreviewScreen.tsx`, `App.tsx` `?preview=anna`): Sandbox preview 4 tema visual Bubble Anna (`normal`, `tip`, `warning`, `danger`) + simulasi Police-Line Border (belum disambungkan ke engine utama `annaCompanion.ts` / `AnnaFloatingCompanion.tsx`, menunggu review user).
+- [x] 39.3 Slice 3 — Pusat Bantuan Darurat & Guidebook In-Game pada Tombol `BANTUAN [H]` (`GameplayScreen.tsx`, `TutorialModal.tsx`, 6 file `ui_*.ts`): Hubungkan tombol `BANTUAN` di meja belajar ke `TutorialModal` mode in-game dengan Banner Diagnosa Darurat kontekstual, pintasan panduan karakter aktif, & tombol pemicu **"Tunjuk Fungsi Tombol di Layar (Tur Spotlight)"**.
+- [x] 39.4 Slice 4 — Tutorial & Spotlight Khusus 9 Karakter Mahir `CHR-07`–`CHR-15` (`GameplayHelpTour.ts`, `GameplayScreen.tsx`): Tambahkan ID elemen HUD (`#tutorial-seruni-tray`, `#tutorial-senja-tray`) & step spotlight ke-5 dinamis per Karakter Mahir (`Bhumi`, `Mahika`, `Rendra`, `Rasheed`, `Nindya`, `Pia`, `Seruni`, `Senja`, `Karsa`) dalam 6 bahasa (`id`, `en`, `en-slang`, `zh`, `ja`, `es-MX`).
+- [x] 39.5 Slice 5 — Verifikasi DoD & Audit 6 Bahasa (`npm test -- --run` 78/78 file 1001/1001 tests lulus, `npm run build` bersih 0 error).

@@ -1,7 +1,7 @@
 // src/store/useSettingsStore.ts - Audio & Preferences Store
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { AmbiencePreset } from '../data/types'
+import type { AmbiencePreset, CharacterId } from '../data/types'
 import type { LocaleId } from '../data/locales/types'
 import { setActiveLocale, getActiveLocale } from '../engine/i18n'
 
@@ -101,6 +101,8 @@ export type SettingsState = {
   anonymousUserId: string
   researchDemographics: ResearchDemographics | null
   completedResearchRuns: number
+  hasSeenFirstTimeTutorialPrompt: boolean
+  recommendedStarterCharId: CharacterId | null
   setLocale: (locale: LocaleId) => void
   setMasterVolume: (val: number) => void
   setBgmVolume: (val: number) => void
@@ -123,6 +125,8 @@ export type SettingsState = {
   declineResearchConsent: () => void
   resetAnonymousUserId: () => void
   incrementCompletedResearchRuns: () => void
+  markFirstTimeTutorialPromptSeen: () => void
+  setRecommendedStarterCharId: (charId: CharacterId | null) => void
   resetToDefaults: () => void
 }
 
@@ -145,6 +149,8 @@ const DEFAULT_SETTINGS = {
   anonymousUserId: generateAnonymousUserId(),
   researchDemographics: null as ResearchDemographics | null,
   completedResearchRuns: 0,
+  hasSeenFirstTimeTutorialPrompt: false,
+  recommendedStarterCharId: null as CharacterId | null,
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -225,6 +231,10 @@ export const useSettingsStore = create<SettingsState>()(
         set((state) => ({
           completedResearchRuns: (state.completedResearchRuns ?? 0) + 1,
         })),
+      markFirstTimeTutorialPromptSeen: () =>
+        set({ hasSeenFirstTimeTutorialPrompt: true }),
+      setRecommendedStarterCharId: (charId) =>
+        set({ recommendedStarterCharId: charId }),
       resetToDefaults: () => {
         try {
           if (typeof globalThis !== 'undefined' && 'localStorage' in globalThis) {
@@ -237,6 +247,7 @@ export const useSettingsStore = create<SettingsState>()(
           anonymousUserId: state.anonymousUserId,
           researchDemographics: state.researchDemographics,
           completedResearchRuns: state.completedResearchRuns,
+          hasSeenFirstTimeTutorialPrompt: state.hasSeenFirstTimeTutorialPrompt,
         }))
       },
     }),
@@ -254,6 +265,7 @@ export const useSettingsStore = create<SettingsState>()(
           researchConsent: s.researchConsent === 'GRANTED' || s.researchConsent === 'DECLINED' ? s.researchConsent : 'UNSET',
           researchDemographics: s.researchDemographics ?? null,
           completedResearchRuns: typeof s.completedResearchRuns === 'number' ? s.completedResearchRuns : 0,
+          hasSeenFirstTimeTutorialPrompt: typeof s.hasSeenFirstTimeTutorialPrompt === 'boolean' ? s.hasSeenFirstTimeTutorialPrompt : false,
         }
       },
       onRehydrateStorage: () => (state) => {

@@ -13,7 +13,7 @@
     "TEK_03": {
       "name": "Temptation Bundling",
       "description": "お気に入りの音楽や温かいコーヒーを課題のお供にして、退屈な作業を楽しく進める。",
-      "specialEffect": "メンタル（Joy）+3を即時獲得し、ストレスを-2軽減。さらに2フェーズの間、勉強カード使用時のJoy減少を無効化します。"
+      "specialEffect": "メンタル（Joy）+2を即時獲得し、ストレスを-1軽減。さらに2フェーズの間、勉強カード使用時のJoy減少を無効化します。"
     },
     "TEK_04": {
       "name": "The Zeigarnik Effect",

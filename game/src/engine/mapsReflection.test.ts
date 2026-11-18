@@ -681,4 +681,18 @@ describe('evaluateMaps15 & Telemetry', () => {
     expect(resPin.status).toBe('PINNED')
     expect(resPin.runs.find((r) => r.runId === 'RUN-6')?.isPinned).toBe(true)
   })
+
+  it('classifies V2 study technique cards into MAPS-15 init, plan, and shield categoryCounts', () => {
+    const run = createMockRun({
+      actionHistory: [
+        { id: 'v1', cycle: 1, phase: 'Pagi', type: 'CARD', techniqueId: 'TEK_40', title: 'Time-Boxing', description: '' },
+        { id: 'v2', cycle: 1, phase: 'Siang', type: 'CARD', techniqueId: 'TEK_49', title: 'If-Then Plan', description: '' },
+        { id: 'v3', cycle: 1, phase: 'Sore', type: 'CARD', techniqueId: 'TEK_53', title: 'Self-Compassion', description: '' },
+      ],
+    })
+    const evalData = evaluateMaps15(run)
+    expect(evalData.categoryCounts.init).toBe(1)
+    expect(evalData.categoryCounts.plan).toBe(1)
+    expect(evalData.categoryCounts.shield).toBe(1)
+  })
 })

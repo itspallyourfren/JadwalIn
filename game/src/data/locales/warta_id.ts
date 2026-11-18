@@ -189,10 +189,10 @@ export const WARTA_ID: WartaLocaleContent = {
       {
         name: 'Temptation Bundling',
         type: 'ADJUST',
-        scope: 'Naik Tingkat: Biasa → Langka',
-        before: 'Tingkat Biasa · +3 Joy, -2 Stres, kebal hilang Joy 2 babak',
-        after: 'Tingkat Langka · +3 Joy, -2 Stres, kebal hilang Joy 2 babak',
-        reason: 'Menjaga keseimbangan agar kekebalan Joy tidak terlalu mudah didapat di awal.',
+        scope: 'Penyeimbangan Kartu (Tingkat Langka)',
+        before: '+8 Progres, +3 Pemahaman, +3 Joy, -2 Stres, kebal hilang Joy 2 babak',
+        after: '+6 Progres, +2 Pemahaman, +2 Joy, -1 Stres, kebal hilang Joy 2 babak',
+        reason: 'Merapikan output agar tetap kuat sebagai pelindung Joy tanpa mendominasi kartu fokus nugas maupun pemulihan stres.',
       },
       {
         name: 'The Zeigarnik Effect',

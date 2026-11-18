@@ -30,12 +30,12 @@
     "name": "Temptation Bundling",
     "timeRequirement": "Bebas",
     "rarity": "Sedang",
-    "understanding": 3,
-    "progress": 8,
+    "understanding": 2,
+    "progress": 6,
     "energy": -3,
-    "joy": 3,
-    "stress": -2,
-    "specialEffect": "Menikmati kopi & playlist favorit: Memberikan +3 Joy & menurunkan -2 Stres seketika. Selama 2 Babak ke depan, kamu kebal dari pengurangan Joy saat memainkan kartu nugas atau belajar apa pun.",
+    "joy": 2,
+    "stress": -1,
+    "specialEffect": "Menikmati kopi & playlist favorit: Memberikan +2 Joy & menurunkan -1 Stres seketika. Selama 2 Babak ke depan, kamu kebal dari pengurangan Joy saat memainkan kartu nugas atau belajar apa pun.",
     "description": "Memasang playlist musik favorit sambil memesan kopi susu kesukaan agar kamu tetap betah duduk menyelesaikan tugas yang membosankan."
   },
   {
@@ -929,7 +929,7 @@
       {
         "kind": "requires",
         "type": "poolMin",
-        "threshold": 0.6
+        "threshold": 0.5
       },
       {
         "kind": "exhaust",

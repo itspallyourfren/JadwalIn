@@ -109,7 +109,7 @@ const GameplayTopBarComponent: React.FC<GameplayTopBarProps> = ({
                       soundManager.playSfx('click');
                       setShowCharModal(true);
                     }}
-                    className="p-1 rounded hover:bg-[var(--color-paper-card)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
+                    className="w-8 h-8 rounded-lg hover:bg-[var(--color-paper-card)] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] flex items-center justify-center transition-colors cursor-pointer"
                     title={t('topBar.charModalTitle', undefined, locale)}
                   >
                     <Info size={17} />

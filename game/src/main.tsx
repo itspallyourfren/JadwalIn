@@ -2,6 +2,8 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
 import './index.css'
+import { getActiveLocale, preloadLocaleBundle } from './engine/i18n'
+import { preloadStoryLocale } from './engine/storyTranslationHelper'
 
 // Register Service Worker for Cache-First offline asset performance on mobile (production only)
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
@@ -30,8 +32,16 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
   }
 }
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-)
+async function bootstrap() {
+  const activeLocale = getActiveLocale()
+  if (activeLocale !== 'id') {
+    await Promise.all([preloadLocaleBundle(activeLocale), preloadStoryLocale(activeLocale)])
+  }
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  )
+}
+
+void bootstrap()

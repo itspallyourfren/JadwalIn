@@ -212,6 +212,7 @@ export const CardFan: React.FC<CardFanProps> = ({
         const cardContext = {
           targetTaskScale: selectedTask?.scale,
           targetCourseUnderstanding,
+          targetCourseName: selectedTask?.course,
         };
         const isPlayable = isTechniquePlayable(
           card,

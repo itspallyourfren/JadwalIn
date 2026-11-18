@@ -17,7 +17,9 @@ const GameplayScreen = lazy(() =>
 const EndingScreen = lazy(() =>
   import('./screens/EndingScreen').then((m) => ({ default: m.EndingScreen }))
 )
-import { StoryDialoguePlayer } from './components/StoryDialoguePlayer'
+const StoryDialoguePlayer = lazy(() =>
+  import('./components/StoryDialoguePlayer').then((m) => ({ default: m.StoryDialoguePlayer }))
+)
 import { AchievementToast } from './components/AchievementToast'
 import { useGameStore } from './store/useGameStore'
 import { useSettingsStore } from './store/useSettingsStore'
@@ -164,13 +166,12 @@ export function App() {
   useEffect(() => {
     const preloadAssets = [
       '/assets/bg/tabletop_game.webp',
-      '/assets/cards/tek_01_pomodoro.webp',
-      '/assets/cards/tek_02_task_chunking.webp',
-      '/assets/cards/tek_03_temptation_bundling.webp',
-      '/assets/cards/tek_04_zeigarnik.webp',
-      '/assets/cards/tek_05_seinfeld.webp',
-      '/assets/cards/tek_06_85_rule.webp',
-      '/assets/cards/tek_07_ulysses.webp',
+      '/assets/cards/templates/frame_standar.webp',
+      '/assets/cards/templates/frame_logical_fallacy.webp',
+      '/assets/cards/illustrations/tek (1).webp',
+      '/assets/cards/illustrations/tek (2).webp',
+      '/assets/cards/illustrations/tek (3).webp',
+      '/assets/cards/illustrations/tek (4).webp',
     ]
     const prefetch = () => {
       for (const src of preloadAssets) {

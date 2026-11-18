@@ -20,59 +20,11 @@ import { BulletinPageSystems } from './bulletin/BulletinPageSystems';
 import { BulletinPageCards } from './bulletin/BulletinPageCards';
 import { BulletinPageApp } from './bulletin/BulletinPageApp';
 import { useSettingsStore } from '../store/useSettingsStore';
-import { t } from '../engine/i18n';
 
 export type BulletinTab = BulletinTabId;
 
 // =========================================================================
-// 1A. TRIGGER BUTTON (Kiri Atas Meja Belajar)
-// =========================================================================
-export interface CampusBulletinButtonProps {
-  onClick: () => void;
-}
-
-export const CampusBulletinButton: React.FC<CampusBulletinButtonProps> = ({ onClick }) => {
-  const locale = useSettingsStore((s) => s.locale);
-
-  return (
-    <motion.div
-      whileHover={{ y: -2 }}
-      whileTap={{ scale: 0.97 }}
-      className="relative group select-none pointer-events-auto"
-    >
-      <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#3D2614] rounded-2xl -z-10" />
-
-      <button
-        type="button"
-        onClick={() => {
-          soundManager.playSfx('click');
-          onClick();
-        }}
-        className="flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-[#FAF6EE] hover:bg-[#FFFDF9] border-2 border-[#3D2614] text-[#3D2614] shadow-md cursor-pointer transition-colors flat-sheen"
-      >
-        <div className="w-11 h-11 rounded-xl bg-[#3D2614] flex items-center justify-center text-[#FAF6EE] shrink-0">
-          <Newspaper size={22} />
-        </div>
-        <div className="flex flex-col text-left pr-1">
-          <div className="flex items-center gap-2">
-            <span className="text-base font-black tracking-wide uppercase text-[#3D2614]">
-              {t('mainMenu.bulletinTitle', undefined, locale)}
-            </span>
-            <span className="px-2 py-0.5 rounded-md bg-[#B45309] text-[#FAF6EE] text-xs font-black uppercase">
-              {t('mainMenu.bulletinEdition', undefined, locale)}
-            </span>
-          </div>
-          <span className="text-sm font-bold text-[#7A583A] mt-0.5">
-            {t('mainMenu.bulletinSub', undefined, locale)} →
-          </span>
-        </div>
-      </button>
-    </motion.div>
-  );
-};
-
-// =========================================================================
-// 1B. FULL POP-UP MODAL (Single Clean Notebook Sheet)
+// 1. FULL POP-UP MODAL (Single Clean Notebook Sheet)
 // =========================================================================
 export interface CampusBulletinModalProps {
   isOpen: boolean;

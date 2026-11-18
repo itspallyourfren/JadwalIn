@@ -13,7 +13,7 @@
     "TEK_03": {
       "name": "Temptation Bundling",
       "description": "Pairing your favorite playlist and warm iced coffee with boring homework to make the grind fun.",
-      "specialEffect": "Instant +3 Joy & drops -2 Stress. Makes you immune to Joy drain from studying for 2 full phases."
+      "specialEffect": "Instant +2 Vibe & drops -1 Panic. Makes you immune to Vibe drain from studying for 2 full phases."
     },
     "TEK_04": {
       "name": "The Zeigarnik Effect",

@@ -1,10 +1,10 @@
 {
-  "timestamp": "2026-11-13T02:47:11.135Z",
+  "timestamp": "2026-11-18T05:51:09.291Z",
   "suites": {
     "cards": {
       "totalCardsTested": 58,
-      "passedCardsCount": 58,
-      "failedCardsCount": 0,
+      "passedCardsCount": 51,
+      "failedCardsCount": 7,
       "results": [
         {
           "id": "TEK_01",
@@ -27,19 +27,21 @@
         {
           "id": "TEK_03",
           "name": "Temptation Bundling",
-          "passed": true,
+          "passed": false,
           "assertionsCount": 5,
           "notes": [
-            "Resolved cleanly. Delta: +11 prog, 3 und"
+            "TEK_03 joy loss immunity buff failed",
+            "Resolved cleanly. Delta: +8 prog, 2 und"
           ]
         },
         {
           "id": "TEK_04",
           "name": "The Zeigarnik Effect",
-          "passed": true,
+          "passed": false,
           "assertionsCount": 5,
           "notes": [
-            "Resolved cleanly. Delta: +14 prog, 3 und"
+            "TEK_04 <30 understanding bonus failed",
+            "Resolved cleanly. Delta: +17 prog, 3 und"
           ]
         },
         {
@@ -53,11 +55,12 @@
         },
         {
           "id": "TEK_06",
-          "name": "The 85% Rule",
-          "passed": true,
+          "name": "Rule of 85",
+          "passed": false,
           "assertionsCount": 5,
           "notes": [
-            "Resolved cleanly. Delta: +20 prog, 4 und"
+            "TEK_06 was not moved to discardPile",
+            "Resolved cleanly. Delta: +31 prog, 4 und"
           ]
         },
         {
@@ -75,7 +78,7 @@
           "passed": true,
           "assertionsCount": 5,
           "notes": [
-            "Resolved cleanly. Delta: +41 prog, 3 und"
+            "Resolved cleanly. Delta: +31 prog, 3 und"
           ]
         },
         {
@@ -138,7 +141,7 @@
           "passed": true,
           "assertionsCount": 5,
           "notes": [
-            "Resolved cleanly. Delta: +6 prog, 10 und"
+            "Resolved cleanly. Delta: +6 prog, 12 und"
           ]
         },
         {
@@ -156,7 +159,7 @@
           "passed": true,
           "assertionsCount": 5,
           "notes": [
-            "Resolved cleanly. Delta: +25 prog, 8 und"
+            "Resolved cleanly. Delta: +21 prog, 8 und"
           ]
         },
         {
@@ -183,7 +186,7 @@
           "passed": true,
           "assertionsCount": 5,
           "notes": [
-            "Resolved cleanly. Delta: +7 prog, 10 und"
+            "Resolved cleanly. Delta: +7 prog, 11 und"
           ]
         },
         {
@@ -192,7 +195,7 @@
           "passed": true,
           "assertionsCount": 5,
           "notes": [
-            "Resolved cleanly. Delta: +17 prog, 5 und"
+            "Resolved cleanly. Delta: +14 prog, 4 und"
           ]
         },
         {
@@ -207,9 +210,10 @@
         {
           "id": "TEK_23",
           "name": "Side Hustle",
-          "passed": true,
+          "passed": false,
           "assertionsCount": 5,
           "notes": [
+            "TEK_23 was not moved to discardPile",
             "Resolved cleanly. Delta: +14 prog, 0 und"
           ]
         },
@@ -219,7 +223,7 @@
           "passed": true,
           "assertionsCount": 5,
           "notes": [
-            "Resolved cleanly. Delta: +39 prog, 0 und"
+            "Resolved cleanly. Delta: +70 prog, 0 und"
           ]
         },
         {
@@ -243,10 +247,11 @@
         {
           "id": "TEK_27",
           "name": "Action Method Sprint",
-          "passed": true,
+          "passed": false,
           "assertionsCount": 5,
           "notes": [
-            "Resolved cleanly. Delta: +25 prog, 0 und"
+            "TEK_27 >=8 energy sprint bonus failed",
+            "Resolved cleanly. Delta: +21 prog, 0 und"
           ]
         },
         {
@@ -273,7 +278,7 @@
           "passed": true,
           "assertionsCount": 5,
           "notes": [
-            "Resolved cleanly. Delta: +24 prog, 2 und"
+            "Resolved cleanly. Delta: +18 prog, 2 und"
           ]
         },
         {
@@ -297,9 +302,10 @@
         {
           "id": "TEK_33",
           "name": "Biological Prime Time",
-          "passed": true,
+          "passed": false,
           "assertionsCount": 5,
           "notes": [
+            "TEK_33 was not moved to discardPile",
             "Resolved cleanly. Delta: +0 prog, 15 und"
           ]
         },
@@ -399,7 +405,7 @@
           "passed": true,
           "assertionsCount": 4,
           "notes": [
-            "Resolved cleanly. Preview: +21 prog, +7 und"
+            "Resolved cleanly. Preview: +17 prog, +6 und"
           ]
         },
         {
@@ -477,9 +483,10 @@
         {
           "id": "TEK_53",
           "name": "Self-Compassion Break",
-          "passed": true,
+          "passed": false,
           "assertionsCount": 4,
           "notes": [
+            "TEK_53 was not moved to discardPile",
             "Resolved cleanly. Preview: +0 prog, +0 und"
           ]
         },
@@ -525,18 +532,18 @@
           "passed": true,
           "assertionsCount": 4,
           "notes": [
-            "Resolved cleanly. Preview: +17 prog, +22 und"
+            "Resolved cleanly. Preview: +65 prog, +10 und"
           ]
         }
       ],
-      "buffTestsPassed": true,
-      "specialMechanicsPassed": true,
+      "buffTestsPassed": false,
+      "specialMechanicsPassed": false,
       "extremeLockPassed": true
     },
     "events": {
-      "totalEventsTested": 12,
-      "passedEventsCount": 12,
-      "failedEventsCount": 0,
+      "totalEventsTested": 20,
+      "passedEventsCount": 19,
+      "failedEventsCount": 1,
       "results": [
         {
           "id": "EVT_01",
@@ -765,10 +772,164 @@
             "conditionRegistered": true,
             "notes": []
           }
+        },
+        {
+          "id": "EVT_13",
+          "title": "Teman Sakit Minta Catatan",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Rapikan & Kirim Catatan Lengkap!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Kirim Foto Mentah, Fokus Nugas Dulu!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_14",
+          "title": "Wifi Mati Total di Kos",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Bergegas Pindah ke Perpus/Kafe!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Buka Buku Cetak & Catatan Offline!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_15",
+          "title": "Pengumuman Seleksi Beasiswa",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Kumpulkan Berkas & Daftar Sekarang!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Lewati Dulu, Jaga Ritme Tugas!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_16",
+          "title": "Rapat Kerja Kelompok Kacau",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Ambil Alih & Susun Pembagian Tugas Tegas!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Ajak Diskusi Santai Sambil Bedah Materi!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_17",
+          "title": "Kuis Kejutan di Awal Kelas",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Kerjakan Serius & Maksimalkan Konsep!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Isi Sepahamnya Tanpa Panik!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_18",
+          "title": "Dosen Beri Perpanjangan Tenggat",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Ambil Tambahan Waktu 4 Babak!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Tolak, Kebut Selesai Sesuai Jadwal Awal!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_19",
+          "title": "Webinar Karier & Tips Skripsi Gratis",
+          "passed": true,
+          "choiceA": {
+            "choiceLabel": "Ikut Sesi Penuh & Tanya Jawab!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          },
+          "choiceB": {
+            "choiceLabel": "Putar Rekaman Sambil Tetap Nugas!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
+        },
+        {
+          "id": "EVT_20",
+          "title": "Dosen Pembimbing Mendadak Diganti",
+          "passed": false,
+          "choiceA": {
+            "choiceLabel": "Adaptasi Cepat Ikuti Gaya Baru!",
+            "statsOk": false,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": [
+              "Stats mismatch: got (5,6,3) vs expected (7,6,3)"
+            ]
+          },
+          "choiceB": {
+            "choiceLabel": "Konsultasi Bertahap & Aman Saja!",
+            "statsOk": true,
+            "taskProgressOk": true,
+            "conditionRegistered": true,
+            "notes": []
+          }
         }
       ],
-      "totalStatusModifiersTested": 28,
-      "passedStatusModifiersCount": 24,
+      "totalStatusModifiersTested": 30,
+      "passedStatusModifiersCount": 26,
       "modifierResults": [
         {
           "key": "evt_shortcut_master",
@@ -909,13 +1070,23 @@
           "key": "evt_fokus_kelulusan",
           "passed": true,
           "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_beasiswa_terdaftar",
+          "passed": true,
+          "note": "Passed modifier calculation"
+        },
+        {
+          "key": "evt_disegani",
+          "passed": true,
+          "note": "Passed modifier calculation"
         }
       ]
     },
     "traits": {
       "totalCharactersTested": 12,
-      "passedCharactersCount": 12,
-      "failedCharactersCount": 0,
+      "passedCharactersCount": 11,
+      "failedCharactersCount": 1,
       "characterResults": [
         {
           "characterId": "CHR-04",
@@ -966,12 +1137,12 @@
         {
           "characterId": "CHR-03",
           "name": "Celyn",
-          "passed": true,
+          "passed": false,
           "assertionsCount": 4,
           "details": [
             "Celyn +1 stress on high progress (>10) card verified",
             "Celyn TA progress -5% reduction verified",
-            "Celyn prohibition of 85% Rule and TA clutch submit verified"
+            "Celyn prohibition check failed"
           ]
         },
         {
@@ -1090,7 +1261,7 @@
           "targetEnding": "END_03",
           "achieved": true,
           "characterId": "CHR-02",
-          "gpa": 3.86,
+          "gpa": 3.71,
           "stats": {
             "energy": 7,
             "joy": 6,
@@ -1103,7 +1274,7 @@
           "targetEnding": "END_04",
           "achieved": true,
           "characterId": "CHR-05",
-          "gpa": 3.41,
+          "gpa": 3.09,
           "stats": {
             "energy": 6,
             "joy": 5,
@@ -1116,7 +1287,7 @@
           "targetEnding": "END_05",
           "achieved": true,
           "characterId": "CHR-06",
-          "gpa": 3.4,
+          "gpa": 3.2,
           "stats": {
             "energy": 5,
             "joy": 5,
@@ -1129,7 +1300,7 @@
           "targetEnding": "END_06",
           "achieved": true,
           "characterId": "CHR-01",
-          "gpa": 3.08,
+          "gpa": 2.71,
           "stats": {
             "energy": 3,
             "joy": 2,
@@ -1181,7 +1352,7 @@
           "targetEnding": "END_10",
           "achieved": true,
           "characterId": "CHR-05",
-          "gpa": 0.48,
+          "gpa": 0.19,
           "stats": {
             "energy": 5,
             "joy": 5,
@@ -1194,11 +1365,11 @@
         "totalRuns": 10,
         "scoreRange": {
           "min": 1350,
-          "max": 12875
+          "max": 4665
         },
         "gpaRange": {
           "min": 0,
-          "max": 3.25
+          "max": 2.38
         },
         "cyclesRange": {
           "min": 1,
@@ -1206,208 +1377,190 @@
         },
         "endingsDistribution": {
           "END_10": 6,
-          "END_08": 1,
-          "END_03": 1,
+          "END_06": 1,
           "END_07": 1,
-          "END_09": 1
+          "END_09": 2
         }
       }
     }
   },
   "matrix": {
-    "totalRuns": 120,
-    "victories": 37,
-    "defeats": 83,
-    "winRate": "30.8%",
+    "totalRuns": 180,
+    "victories": 16,
+    "defeats": 164,
+    "winRate": "8.9%",
     "gpaStats": {
       "min": 0,
-      "max": 3.98,
-      "mean": 1.92,
-      "median": 2.26
+      "max": 4,
+      "mean": 1.66,
+      "median": 1.64
     },
     "scoreStats": {
       "min": 0,
-      "max": 21156,
-      "mean": 6516.08,
-      "median": 4661.5
+      "max": 18463,
+      "mean": 3849.95,
+      "median": 2533.5
     },
-    "averageCyclesSurvived": 11.6,
-    "averageTasksCompleted": 4.7,
+    "averageCyclesSurvived": 11.1,
+    "averageTasksCompleted": 3.1,
     "averageTasksDropped": 0,
     "endingDistribution": {
-      "END_10": 36,
-      "END_07": 12,
+      "END_10": 71,
+      "END_07": 50,
+      "END_08": 9,
+      "END_09": 31,
+      "END_03": 7,
       "END_01": 3,
-      "END_06": 15,
-      "END_05": 5,
-      "END_08": 12,
-      "END_09": 20,
-      "END_03": 12,
       "UNKNOWN": 3,
-      "END_04": 2
+      "END_06": 4,
+      "END_04": 1,
+      "END_05": 1
     },
     "characterBreakdown": [
       {
         "characterId": "CHR-01",
         "name": "Raden",
         "runs": 10,
-        "wins": 2,
-        "winRate": "20.0%",
+        "wins": 1,
+        "winRate": "10.0%",
         "avgGpa": 1.66,
-        "avgScore": 4762,
+        "avgScore": 4382,
         "endings": {
-          "END_10": 3,
-          "END_08": 3,
+          "END_10": 4,
           "END_09": 2,
-          "END_03": 1,
-          "END_04": 1
+          "END_07": 3,
+          "END_03": 1
         }
       },
       {
         "characterId": "CHR-02",
         "name": "Nirmala",
         "runs": 10,
-        "wins": 4,
-        "winRate": "40.0%",
-        "avgGpa": 2.43,
-        "avgScore": 7662,
+        "wins": 1,
+        "winRate": "10.0%",
+        "avgGpa": 1.97,
+        "avgScore": 3972,
         "endings": {
-          "END_07": 4,
-          "END_06": 2,
-          "END_03": 1,
-          "END_10": 1,
-          "END_08": 1,
-          "END_05": 1
+          "END_10": 3,
+          "END_07": 6,
+          "END_06": 1
         }
       },
       {
         "characterId": "CHR-03",
         "name": "Celyn",
         "runs": 10,
-        "wins": 4,
-        "winRate": "40.0%",
-        "avgGpa": 2.04,
-        "avgScore": 6596,
+        "wins": 1,
+        "winRate": "10.0%",
+        "avgGpa": 1.59,
+        "avgScore": 3450,
         "endings": {
-          "END_01": 1,
-          "END_06": 2,
           "END_10": 2,
+          "END_07": 5,
           "END_09": 2,
-          "END_03": 1,
-          "END_07": 1,
-          "END_08": 1
+          "END_06": 1
         }
       },
       {
         "characterId": "CHR-04",
         "name": "Fabian",
         "runs": 10,
-        "wins": 4,
-        "winRate": "40.0%",
-        "avgGpa": 2.41,
-        "avgScore": 7470,
+        "wins": 0,
+        "winRate": "0.0%",
+        "avgGpa": 1.75,
+        "avgScore": 2635,
         "endings": {
-          "END_06": 2,
-          "END_09": 2,
-          "END_10": 4,
-          "END_03": 2
+          "END_07": 4,
+          "END_10": 5,
+          "END_09": 1
         }
       },
       {
         "characterId": "CHR-05",
         "name": "Divan",
         "runs": 10,
-        "wins": 5,
-        "winRate": "50.0%",
-        "avgGpa": 2.03,
-        "avgScore": 7947,
+        "wins": 0,
+        "winRate": "0.0%",
+        "avgGpa": 1.55,
+        "avgScore": 2751,
         "endings": {
-          "END_05": 2,
-          "END_07": 2,
-          "END_09": 2,
-          "END_10": 1,
-          "END_03": 2,
-          "END_04": 1
+          "END_10": 5,
+          "END_07": 3,
+          "END_09": 2
         }
       },
       {
         "characterId": "CHR-06",
         "name": "Sheva",
         "runs": 10,
-        "wins": 4,
-        "winRate": "40.0%",
-        "avgGpa": 2.69,
-        "avgScore": 9744,
+        "wins": 0,
+        "winRate": "0.0%",
+        "avgGpa": 1.74,
+        "avgScore": 3653,
         "endings": {
-          "END_01": 1,
-          "END_07": 1,
           "END_10": 4,
-          "END_03": 3,
-          "END_09": 1
+          "END_09": 2,
+          "END_07": 4
         }
       },
       {
         "characterId": "CHR-07",
         "name": "Bhumi",
         "runs": 10,
-        "wins": 3,
-        "winRate": "30.0%",
-        "avgGpa": 1.31,
-        "avgScore": 4482,
+        "wins": 0,
+        "winRate": "0.0%",
+        "avgGpa": 1.07,
+        "avgScore": 1286,
         "endings": {
-          "END_08": 2,
+          "END_08": 1,
+          "END_10": 6,
           "END_09": 2,
-          "END_06": 2,
-          "END_10": 2,
-          "UNKNOWN": 1,
-          "END_05": 1
+          "UNKNOWN": 1
         }
       },
       {
         "characterId": "CHR-08",
         "name": "Mahika",
         "runs": 10,
-        "wins": 1,
-        "winRate": "10.0%",
-        "avgGpa": 1.81,
-        "avgScore": 6088,
+        "wins": 0,
+        "winRate": "0.0%",
+        "avgGpa": 1.1,
+        "avgScore": 2004,
         "endings": {
-          "END_09": 2,
-          "END_10": 4,
-          "END_08": 1,
-          "END_07": 2,
-          "END_06": 1
+          "END_09": 3,
+          "END_10": 5,
+          "END_08": 2
         }
       },
       {
         "characterId": "CHR-09",
         "name": "Rendra",
         "runs": 10,
-        "wins": 5,
-        "winRate": "50.0%",
-        "avgGpa": 1.56,
-        "avgScore": 8903,
+        "wins": 3,
+        "winRate": "30.0%",
+        "avgGpa": 1.38,
+        "avgScore": 4615,
         "endings": {
           "END_09": 2,
-          "END_03": 2,
-          "END_05": 1,
-          "END_07": 2,
-          "END_06": 2,
-          "UNKNOWN": 1
+          "END_07": 3,
+          "UNKNOWN": 2,
+          "END_06": 1,
+          "END_01": 1,
+          "END_05": 1
         }
       },
       {
         "characterId": "CHR-10",
         "name": "Rasheed",
         "runs": 10,
-        "wins": 1,
-        "winRate": "10.0%",
-        "avgGpa": 2.43,
-        "avgScore": 7044,
+        "wins": 0,
+        "winRate": "0.0%",
+        "avgGpa": 2.41,
+        "avgScore": 5291,
         "endings": {
-          "END_10": 8,
-          "END_01": 1,
-          "END_09": 1
+          "END_10": 6,
+          "END_09": 2,
+          "END_07": 2
         }
       },
       {
@@ -1416,319 +1569,430 @@
         "runs": 10,
         "wins": 0,
         "winRate": "0.0%",
-        "avgGpa": 0.77,
-        "avgScore": 817,
+        "avgGpa": 1.29,
+        "avgScore": 1921,
         "endings": {
-          "END_10": 5,
-          "END_08": 2,
-          "UNKNOWN": 1,
-          "END_09": 2
+          "END_10": 4,
+          "END_09": 2,
+          "END_07": 3,
+          "END_08": 1
         }
       },
       {
         "characterId": "CHR-12",
         "name": "Pia",
         "runs": 10,
+        "wins": 0,
+        "winRate": "0.0%",
+        "avgGpa": 1.52,
+        "avgScore": 1725,
+        "endings": {
+          "END_10": 7,
+          "END_07": 2,
+          "END_09": 1
+        }
+      },
+      {
+        "characterId": "CHR-13",
+        "name": "Seruni",
+        "runs": 10,
+        "wins": 2,
+        "winRate": "20.0%",
+        "avgGpa": 2.03,
+        "avgScore": 6856,
+        "endings": {
+          "END_10": 4,
+          "END_03": 2,
+          "END_09": 2,
+          "END_08": 1,
+          "END_07": 1
+        }
+      },
+      {
+        "characterId": "CHR-14",
+        "name": "Senja",
+        "runs": 10,
+        "wins": 0,
+        "winRate": "0.0%",
+        "avgGpa": 0.63,
+        "avgScore": 895,
+        "endings": {
+          "END_10": 4,
+          "END_07": 4,
+          "END_09": 2
+        }
+      },
+      {
+        "characterId": "CHR-15",
+        "name": "Karsa",
+        "runs": 10,
+        "wins": 0,
+        "winRate": "0.0%",
+        "avgGpa": 1.17,
+        "avgScore": 1390,
+        "endings": {
+          "END_10": 5,
+          "END_09": 2,
+          "END_07": 3
+        }
+      },
+      {
+        "characterId": "CHR-22",
+        "name": "Bhumi",
+        "runs": 10,
+        "wins": 0,
+        "winRate": "0.0%",
+        "avgGpa": 2.5,
+        "avgScore": 5581,
+        "endings": {
+          "END_10": 5,
+          "END_07": 3,
+          "END_09": 1,
+          "END_08": 1
+        }
+      },
+      {
+        "characterId": "CHR-23",
+        "name": "Rasheed",
+        "runs": 10,
         "wins": 4,
         "winRate": "40.0%",
-        "avgGpa": 1.89,
-        "avgScore": 6677,
+        "avgGpa": 2.05,
+        "avgScore": 8568,
         "endings": {
-          "END_08": 2,
-          "END_06": 4,
+          "END_08": 1,
+          "END_07": 2,
+          "END_03": 2,
+          "END_04": 1,
           "END_09": 2,
-          "END_10": 2
+          "END_06": 1,
+          "END_10": 1
+        }
+      },
+      {
+        "characterId": "CHR-24",
+        "name": "Nindya",
+        "runs": 10,
+        "wins": 4,
+        "winRate": "40.0%",
+        "avgGpa": 2.48,
+        "avgScore": 8325,
+        "endings": {
+          "END_09": 1,
+          "END_01": 2,
+          "END_07": 2,
+          "END_08": 2,
+          "END_03": 2,
+          "END_10": 1
         }
       }
     ],
     "cardFrequency": [
       {
-        "id": "TEK_03",
-        "name": "Temptation Bundling",
-        "count": 269,
-        "percentage": "11.4%"
-      },
-      {
-        "id": "TEK_01",
-        "name": "Pomodoro Technique",
-        "count": 172,
-        "percentage": "7.3%"
-      },
-      {
-        "id": "TEK_21",
-        "name": "Mind Mapping",
-        "count": 126,
-        "percentage": "5.3%"
-      },
-      {
         "id": "TEK_41",
         "name": "Exercise Snack",
-        "count": 123,
-        "percentage": "5.2%"
+        "count": 166,
+        "percentage": "7.0%"
       },
       {
         "id": "TEK_08",
         "name": "The 10-Minute Rule",
+        "count": 145,
+        "percentage": "6.1%"
+      },
+      {
+        "id": "TEK_51",
+        "name": "Cornell Notes",
         "count": 119,
         "percentage": "5.0%"
       },
       {
         "id": "TEK_44",
         "name": "Study Group",
+        "count": 117,
+        "percentage": "5.0%"
+      },
+      {
+        "id": "TEK_03",
+        "name": "Temptation Bundling",
         "count": 114,
         "percentage": "4.8%"
       },
       {
-        "id": "TEK_51",
-        "name": "Cornell Notes",
-        "count": 91,
-        "percentage": "3.8%"
+        "id": "TEK_01",
+        "name": "Pomodoro Technique",
+        "count": 107,
+        "percentage": "4.5%"
       },
       {
         "id": "TEK_32",
         "name": "Rubber Duck Debugging",
-        "count": 89,
-        "percentage": "3.8%"
-      },
-      {
-        "id": "TEK_52",
-        "name": "Freewriting Sprint",
-        "count": 86,
-        "percentage": "3.6%"
+        "count": 104,
+        "percentage": "4.4%"
       },
       {
         "id": "TEK_26",
         "name": "Structured Procrastination",
-        "count": 79,
-        "percentage": "3.3%"
-      },
-      {
-        "id": "TEK_43",
-        "name": "Peer Teaching",
-        "count": 75,
-        "percentage": "3.2%"
-      },
-      {
-        "id": "TEK_19",
-        "name": "Interleaving Method",
-        "count": 73,
-        "percentage": "3.1%"
-      },
-      {
-        "id": "TEK_42",
-        "name": "Nature Break",
-        "count": 66,
-        "percentage": "2.8%"
-      },
-      {
-        "id": "TEK_22",
-        "name": "Dual Coding",
-        "count": 62,
-        "percentage": "2.6%"
-      },
-      {
-        "id": "TEK_06",
-        "name": "The 85% Rule",
-        "count": 60,
-        "percentage": "2.5%"
-      },
-      {
-        "id": "TEK_10",
-        "name": "Pareto Principle (80/20)",
-        "count": 60,
-        "percentage": "2.5%"
+        "count": 103,
+        "percentage": "4.4%"
       },
       {
         "id": "TEK_20",
         "name": "Leitner System",
-        "count": 58,
-        "percentage": "2.5%"
+        "count": 93,
+        "percentage": "3.9%"
       },
       {
-        "id": "TEK_45",
-        "name": "Office Hours",
-        "count": 56,
-        "percentage": "2.4%"
-      },
-      {
-        "id": "TEK_16",
-        "name": "Active Recall & Flashcard",
-        "count": 51,
-        "percentage": "2.2%"
-      },
-      {
-        "id": "TEK_27",
-        "name": "Action Method Sprint",
-        "count": 47,
-        "percentage": "2.0%"
+        "id": "TEK_42",
+        "name": "Nature Break",
+        "count": 85,
+        "percentage": "3.6%"
       },
       {
         "id": "TEK_15",
         "name": "Feynman Technique",
-        "count": 42,
-        "percentage": "1.8%"
+        "count": 83,
+        "percentage": "3.5%"
       },
       {
-        "id": "TEK_05",
-        "name": "Seinfeld Strategy",
-        "count": 35,
-        "percentage": "1.5%"
+        "id": "TEK_43",
+        "name": "Peer Teaching",
+        "count": 82,
+        "percentage": "3.5%"
       },
       {
-        "id": "TEK_53",
-        "name": "Self-Compassion Break",
-        "count": 32,
-        "percentage": "1.4%"
+        "id": "TEK_16",
+        "name": "Active Recall & Flashcard",
+        "count": 72,
+        "percentage": "3.0%"
+      },
+      {
+        "id": "TEK_27",
+        "name": "Action Method Sprint",
+        "count": 69,
+        "percentage": "2.9%"
+      },
+      {
+        "id": "TEK_10",
+        "name": "Pareto Principle (80/20)",
+        "count": 68,
+        "percentage": "2.9%"
+      },
+      {
+        "id": "TEK_52",
+        "name": "Freewriting Sprint",
+        "count": 67,
+        "percentage": "2.8%"
       },
       {
         "id": "TEK_04",
         "name": "The Zeigarnik Effect",
-        "count": 30,
-        "percentage": "1.3%"
+        "count": 64,
+        "percentage": "2.7%"
       },
       {
-        "id": "TEK_25",
-        "name": "Eisenhower Matrix",
+        "id": "TEK_05",
+        "name": "Seinfeld Strategy",
+        "count": 59,
+        "percentage": "2.5%"
+      },
+      {
+        "id": "TEK_06",
+        "name": "Rule of 85",
+        "count": 56,
+        "percentage": "2.4%"
+      },
+      {
+        "id": "TEK_22",
+        "name": "Dual Coding",
+        "count": 56,
+        "percentage": "2.4%"
+      },
+      {
+        "id": "TEK_19",
+        "name": "Interleaving Method",
+        "count": 55,
+        "percentage": "2.3%"
+      },
+      {
+        "id": "TEK_21",
+        "name": "Mind Mapping",
+        "count": 49,
+        "percentage": "2.1%"
+      },
+      {
+        "id": "TEK_45",
+        "name": "Office Hours",
+        "count": 49,
+        "percentage": "2.1%"
+      },
+      {
+        "id": "TEK_11",
+        "name": "The 1-3-5 Rule",
+        "count": 35,
+        "percentage": "1.5%"
+      },
+      {
+        "id": "TEK_46",
+        "name": "Error Log",
         "count": 29,
         "percentage": "1.2%"
       },
       {
         "id": "TEK_29",
         "name": "Flow State Sprint",
-        "count": 26,
-        "percentage": "1.1%"
-      },
-      {
-        "id": "TEK_31",
-        "name": "5-Second Rule",
         "count": 25,
         "percentage": "1.1%"
       },
       {
-        "id": "TEK_34",
-        "name": "Parkinson's Law",
-        "count": 25,
-        "percentage": "1.1%"
-      },
-      {
-        "id": "TEK_18",
-        "name": "The Blurting Method",
-        "count": 24,
+        "id": "TEK_25",
+        "name": "Eisenhower Matrix",
+        "count": 23,
         "percentage": "1.0%"
-      },
-      {
-        "id": "TEK_11",
-        "name": "The 1-3-5 Rule",
-        "count": 22,
-        "percentage": "0.9%"
       },
       {
         "id": "TEK_02",
         "name": "Task Chunking",
-        "count": 20,
+        "count": 22,
+        "percentage": "0.9%"
+      },
+      {
+        "id": "TEK_31",
+        "name": "5-Second Rule",
+        "count": 22,
+        "percentage": "0.9%"
+      },
+      {
+        "id": "TEK_34",
+        "name": "Parkinson's Law",
+        "count": 21,
+        "percentage": "0.9%"
+      },
+      {
+        "id": "TEK_33",
+        "name": "Biological Prime Time",
+        "count": 19,
+        "percentage": "0.8%"
+      },
+      {
+        "id": "TEK_56",
+        "name": "Incubation Walk",
+        "count": 18,
         "percentage": "0.8%"
       },
       {
         "id": "TEK_12",
         "name": "Time Blocking",
-        "count": 20,
-        "percentage": "0.8%"
+        "count": 16,
+        "percentage": "0.7%"
       },
       {
-        "id": "TEK_17",
-        "name": "SQ3R Method",
-        "count": 18,
-        "percentage": "0.8%"
+        "id": "TEK_18",
+        "name": "The Blurting Method",
+        "count": 12,
+        "percentage": "0.5%"
       },
       {
         "id": "TEK_40",
         "name": "Power Nap (NSDR)",
-        "count": 17,
-        "percentage": "0.7%"
-      },
-      {
-        "id": "TEK_24",
-        "name": "All-Nighter Cramming",
-        "count": 14,
-        "percentage": "0.6%"
-      },
-      {
-        "id": "TEK_46",
-        "name": "Error Log",
-        "count": 13,
+        "count": 12,
         "percentage": "0.5%"
       },
       {
         "id": "TEK_23",
         "name": "Side Hustle",
+        "count": 11,
+        "percentage": "0.5%"
+      },
+      {
+        "id": "TEK_35",
+        "name": "Habit Stacking",
         "count": 10,
         "percentage": "0.4%"
       },
       {
-        "id": "TEK_33",
-        "name": "Biological Prime Time",
+        "id": "TEK_49",
+        "name": "If-Then Plan",
         "count": 10,
         "percentage": "0.4%"
       },
       {
-        "id": "TEK_38",
-        "name": "The Devil Himself",
+        "id": "TEK_53",
+        "name": "Self-Compassion Break",
+        "count": 10,
+        "percentage": "0.4%"
+      },
+      {
+        "id": "TEK_57",
+        "name": "Elaborative Interrogation",
+        "count": 10,
+        "percentage": "0.4%"
+      },
+      {
+        "id": "TEK_14",
+        "name": "Premortem Analysis",
         "count": 9,
         "percentage": "0.4%"
       },
       {
-        "id": "TEK_13",
-        "name": "WOOP Framework",
-        "count": 8,
-        "percentage": "0.3%"
-      },
-      {
-        "id": "TEK_56",
-        "name": "Incubation Walk",
-        "count": 8,
-        "percentage": "0.3%"
+        "id": "TEK_17",
+        "name": "SQ3R Method",
+        "count": 9,
+        "percentage": "0.4%"
       },
       {
         "id": "TEK_09",
         "name": "Eat That Frog!",
-        "count": 7,
+        "count": 8,
         "percentage": "0.3%"
       },
       {
-        "id": "TEK_50",
-        "name": "Environment Design",
+        "id": "TEK_13",
+        "name": "WOOP Framework",
         "count": 7,
         "percentage": "0.3%"
       },
       {
         "id": "TEK_30",
         "name": "Kanban Focus",
-        "count": 6,
-        "percentage": "0.3%"
-      },
-      {
-        "id": "TEK_35",
-        "name": "Habit Stacking",
-        "count": 6,
+        "count": 7,
         "percentage": "0.3%"
       },
       {
         "id": "TEK_36",
         "name": "Adapt",
+        "count": 6,
+        "percentage": "0.3%"
+      },
+      {
+        "id": "TEK_38",
+        "name": "The Devil Himself",
+        "count": 6,
+        "percentage": "0.3%"
+      },
+      {
+        "id": "TEK_48",
+        "name": "Judgment of Learning",
+        "count": 5,
+        "percentage": "0.2%"
+      },
+      {
+        "id": "TEK_50",
+        "name": "Environment Design",
         "count": 5,
         "percentage": "0.2%"
       },
       {
         "id": "TEK_07",
         "name": "Ulysses Pact",
-        "count": 4,
-        "percentage": "0.2%"
+        "count": 3,
+        "percentage": "0.1%"
       },
       {
-        "id": "TEK_48",
-        "name": "Judgment of Learning",
-        "count": 4,
-        "percentage": "0.2%"
+        "id": "TEK_24",
+        "name": "All-Nighter Cramming",
+        "count": 3,
+        "percentage": "0.1%"
       },
       {
         "id": "TEK_28",
@@ -1737,26 +2001,14 @@
         "percentage": "0.1%"
       },
       {
-        "id": "TEK_47",
-        "name": "Practice Test",
-        "count": 3,
-        "percentage": "0.1%"
-      },
-      {
-        "id": "TEK_57",
-        "name": "Elaborative Interrogation",
-        "count": 3,
-        "percentage": "0.1%"
-      },
-      {
         "id": "TEK_55",
         "name": "Desirable Difficulty",
-        "count": 2,
+        "count": 3,
         "percentage": "0.1%"
       },
       {
-        "id": "TEK_14",
-        "name": "Premortem Analysis",
+        "id": "TEK_47",
+        "name": "Practice Test",
         "count": 1,
         "percentage": "0.0%"
       },
@@ -1769,12 +2021,6 @@
       {
         "id": "TEK_39",
         "name": "Sleep Consolidation",
-        "count": 0,
-        "percentage": "0.0%"
-      },
-      {
-        "id": "TEK_49",
-        "name": "If-Then Plan",
         "count": 0,
         "percentage": "0.0%"
       },

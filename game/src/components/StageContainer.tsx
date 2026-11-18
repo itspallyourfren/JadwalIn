@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { soundManager } from './AudioPlayer';
 import { toggleFullscreen } from '../engine/fullscreen';
 import { useSettingsStore } from '../store/useSettingsStore';
+import { t } from '../engine/i18n';
 import {
   evaluateViewport,
   type ViewportStatus,
@@ -183,28 +184,13 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
           </div>
 
           <span className="text-xs font-black tracking-widest uppercase mb-3 text-[#B45309]">
-            {locale === 'id' ? 'ORIENTASI PORTRAIT TERDETEKSI' :
-             locale === 'en-slang' ? 'PORTRAIT MODE DETECTED' :
-             locale === 'zh' ? '检测到竖屏方向' :
-             locale === 'ja' ? '縦画面を検出しました' :
-             locale === 'es-MX' ? 'MODO VERTICAL DETECTADO' :
-             'PORTRAIT ORIENTATION DETECTED'}
+            {t('stage.portraitBadge', undefined, locale)}
           </span>
           <h1 className="text-2xl font-black text-[#3D2614] mb-3">
-            {locale === 'id' ? 'PUTAR KE MODE LANDSCAPE' :
-             locale === 'en-slang' ? 'FLIP TO LANDSCAPE' :
-             locale === 'zh' ? '请旋转至横屏模式' :
-             locale === 'ja' ? '横画面に回転してください' :
-             locale === 'es-MX' ? 'GIRA A MODO HORIZONTAL' :
-             'ROTATE TO LANDSCAPE'}
+            {t('stage.portraitTitle', undefined, locale)}
           </h1>
           <p className="text-xs text-[#5C3D24] leading-relaxed mb-5">
-            {locale === 'id' ? 'Jadwal-In! menggunakan format panggung 16:9 meja belajar. Silakan miringkan layar gawai Anda ke posisi horizontal atau mainkan di PC / Laptop.' :
-             locale === 'en-slang' ? 'Jadwal-In! runs on a 16:9 student desk stage. Flip your screen horizontal or run it on a PC / Laptop for the best vibe.' :
-             locale === 'zh' ? '《Jadwal-In!》专为16:9书桌舞台设计。请将设备横屏放置，或在电脑上畅享最佳游戏体验。' :
-             locale === 'ja' ? 'Jadwal-In! は16:9の学習机ステージ専用です。端末を横向きにするか、PC/ノートPCでプレイしてください。' :
-             locale === 'es-MX' ? '¡Jadwal-In! usa un escenario 16:9 de escritorio de estudio. Gira tu pantalla en horizontal o juega en PC / Laptop.' :
-             'Jadwal-In! uses a 16:9 student desk stage. Please rotate your device to landscape or play on a PC / Laptop.'}
+            {t('stage.portraitDesc', undefined, locale)}
           </p>
 
           <button
@@ -218,24 +204,11 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
             <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0 0l-5-5m-6 16H4m0 0v-4m0 0l5 5m11-5v4m0 0h-4m0 0l5-5" />
             </svg>
-            <span>
-              {locale === 'id' ? 'Buka Layar Penuh & Putar' :
-               locale === 'en-slang' ? 'Go Fullscreen & Flip' :
-               locale === 'zh' ? '全屏并旋转' :
-               locale === 'ja' ? '全画面表示＆回転' :
-               locale === 'es-MX' ? 'Pantalla Completa y Girar' :
-               'Fullscreen & Rotate'}
-            </span>
+            <span>{t('stage.fullscreenRotateBtn', undefined, locale)}</span>
           </button>
 
           <div className="w-full bg-[#F4EBE1] border border-[#D4C3A3] rounded-lg p-2.5 text-xs text-[#5C3D24] flex justify-between">
-            <span>
-              {locale === 'id' ? 'Resolusi Layar:' :
-               locale === 'zh' ? '屏幕分辨率：' :
-               locale === 'ja' ? '画面解像度：' :
-               locale === 'es-MX' ? 'Resolución de pantalla:' :
-               'Screen Resolution:'}
-            </span>
+            <span>{t('stage.screenResLabel', undefined, locale)}</span>
             <span className="text-[#3D2614] font-bold">
               {viewport.width} × {viewport.height} px
             </span>
@@ -266,47 +239,23 @@ export const StageContainer: React.FC<StageContainerProps> = ({ children }) => {
           </div>
 
           <span className="text-xs font-black tracking-widest uppercase mb-3 text-[#5C3D24]">
-            {locale === 'id' ? 'PERINGATAN RESOLUSI' :
-             locale === 'zh' ? '分辨率警告' :
-             locale === 'ja' ? '解像度警告' :
-             locale === 'es-MX' ? 'AVISO DE RESOLUCIÓN' :
-             'RESOLUTION WARNING'}
+            {t('stage.smallBadge', undefined, locale)}
           </span>
           <h1 className="text-2xl font-black text-[#3D2614] mb-3">
-            {locale === 'id' ? 'LAYAR TERLALU KECIL' :
-             locale === 'zh' ? '屏幕尺寸过小' :
-             locale === 'ja' ? '画面が小さすぎます' :
-             locale === 'es-MX' ? 'PANTALLA DEMASIADO PEQUEÑA' :
-             'SCREEN TOO SMALL'}
+            {t('stage.smallTitle', undefined, locale)}
           </h1>
           <p className="text-xs text-[#5C3D24] leading-relaxed mb-5">
-            {locale === 'id' ? 'Jendela layar saat ini terlalu sempit untuk tata letak panggung game. Silakan perbesar jendela atau gunakan resolusi horizontal minimal.' :
-             locale === 'zh' ? '当前窗口过窄，无法完整展示游戏书桌舞台。请最大化窗口或提升横向分辨率。' :
-             locale === 'ja' ? '現在の画面ウィンドウが狭すぎるため表示できません。ウィンドウを拡大するか解像度を上げてください。' :
-             locale === 'es-MX' ? 'La ventana actual es demasiado pequeña para el escenario del juego. Maximiza la ventana o aumenta la resolución horizontal.' :
-             'The current screen window is too narrow for the 16:9 stage layout. Please maximize your window or use a wider resolution.'}
+            {t('stage.smallDesc', undefined, locale)}
           </p>
           <div className="w-full bg-[#F4EBE1] border border-[#D4C3A3] rounded-lg p-2.5 text-xs text-[#5C3D24] flex flex-col gap-1 text-left">
             <div className="flex justify-between">
-              <span>
-                {locale === 'id' ? 'Resolusi Saat Ini:' :
-                 locale === 'zh' ? '当前分辨率：' :
-                 locale === 'ja' ? '現在の解像度：' :
-                 locale === 'es-MX' ? 'Resolución Actual:' :
-                 'Current Resolution:'}
-              </span>
+              <span>{t('stage.curResLabel', undefined, locale)}</span>
               <span className="text-[#991B1B] font-bold">
                 {viewport.width} × {viewport.height} px
               </span>
             </div>
             <div className="flex justify-between">
-              <span>
-                {locale === 'id' ? 'Batas Minimum:' :
-                 locale === 'zh' ? '最低限制：' :
-                 locale === 'ja' ? '最小要件：' :
-                 locale === 'es-MX' ? 'Mínimo Requerido:' :
-                 'Minimum Requirement:'}
-              </span>
+              <span>{t('stage.minResLabel', undefined, locale)}</span>
               <span className="text-[#3D2614] font-bold">480 × 270 px</span>
             </div>
           </div>

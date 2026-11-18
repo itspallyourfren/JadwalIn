@@ -3,7 +3,7 @@ import type { CharacterData, RunSummary } from '../data/types';
 import type { LocaleId } from '../data/locales/types';
 import karakterJson from '../data/karakter.json';
 import { EXPERT_CHARACTERS } from '../data/expertCharacters';
-import { getActiveLocale } from './i18n';
+import { getActiveLocale, t } from './i18n';
 
 export interface PlayStyleDimension {
   key: string;
@@ -269,82 +269,53 @@ export const evaluatePlayStyle = (
   const description = categoryStrings.description;
 
   // Dimensi Rapor
-  const tempoLabel = locale === 'id' ? 'Ritme & Pemulihan' : locale === 'zh' ? '节奏与休整' : locale === 'ja' ? 'ペースと回復' : locale === 'es-MX' ? 'Ritmo y Descanso' : 'Pace & Recovery';
-  const tempoValue = isHighRest
-    ? (locale === 'id' ? 'Santai & Sehat' : locale === 'zh' ? '轻松健康' : locale === 'ja' ? 'リラックス' : locale === 'es-MX' ? 'Tranquilo y Sano' : 'Chill & Healthy')
-    : isLowRest
-    ? (locale === 'id' ? 'Intensif Tanpa Jeda' : locale === 'zh' ? '高强无休' : locale === 'ja' ? 'ノンストップ' : locale === 'es-MX' ? 'Intenso Sin Pausa' : 'Non-Stop Intensive')
-    : (locale === 'id' ? 'Teratur Berimbang' : locale === 'zh' ? '规律平衡' : locale === 'ja' ? '規則正しい調和' : locale === 'es-MX' ? 'Equilibrado' : 'Steady & Balanced');
+  const tempoLabel = t('playStyle.dimTempoLabel', undefined, locale);
+  const tempoValue = t(
+    isHighRest ? 'playStyle.dimTempoHighRest' : isLowRest ? 'playStyle.dimTempoLowRest' : 'playStyle.dimTempoBalanced',
+    undefined,
+    locale
+  );
 
-  const timingLabel = locale === 'id' ? 'Zona Efektivitas' : locale === 'zh' ? '黄金时段' : locale === 'ja' ? 'ピーク時間帯' : locale === 'es-MX' ? 'Zona Pico' : 'Peak Power Hours';
-  const timingValue = isNightOwl
-    ? (locale === 'id' ? 'Nokturnal (Malam Hari)' : locale === 'zh' ? '夜猫子专注' : locale === 'ja' ? '夜型集中' : locale === 'es-MX' ? 'Nocturno' : 'Night Owl')
-    : (locale === 'id' ? 'Pagi & Siang Aktif' : locale === 'zh' ? '早起高效' : locale === 'ja' ? '朝昼集中' : locale === 'es-MX' ? 'Diurno Activo' : 'Daylight Hustler');
+  const timingLabel = t('playStyle.dimTimingLabel', undefined, locale);
+  const timingValue = t(isNightOwl ? 'playStyle.dimTimingNight' : 'playStyle.dimTimingDay', undefined, locale);
 
-  const decisionLabel = locale === 'id' ? 'Kecepatan Mengambil Keputusan' : locale === 'zh' ? '决策速度' : locale === 'ja' ? '決断スピード' : locale === 'es-MX' ? 'Velocidad de Decisión' : 'Decision Velocity';
-  const decisionValue = isIntuitive
-    ? (locale === 'id' ? 'Intuitif & Kilat' : locale === 'zh' ? '直觉闪电' : locale === 'ja' ? '直感派' : locale === 'es-MX' ? 'Intuitivo y Rápido' : 'Intuitive & Snappy')
-    : isContemplative
-    ? (locale === 'id' ? 'Teliti & Penuh Taktik' : locale === 'zh' ? '深谋缜密' : locale === 'ja' ? '熟考派' : locale === 'es-MX' ? 'Detallista y Táctico' : 'Deliberate & Tactical')
-    : (locale === 'id' ? 'Ponderasi Wajar' : locale === 'zh' ? '适度权衡' : locale === 'ja' ? '標準的' : locale === 'es-MX' ? 'Ponderado' : 'Measured & Steady');
+  const decisionLabel = t('playStyle.dimDecisionLabel', undefined, locale);
+  const decisionValue = t(
+    isIntuitive ? 'playStyle.dimDecisionFast' : isContemplative ? 'playStyle.dimDecisionDeliberate' : 'playStyle.dimDecisionSteady',
+    undefined,
+    locale
+  );
 
-  const focusLabel = locale === 'id' ? 'Prioritas Akademik' : locale === 'zh' ? '学业重心' : locale === 'ja' ? '学業の重点' : locale === 'es-MX' ? 'Prioridad Académica' : 'Academic Focus';
-  const focusValue = totalUndChange > totalProgChange
-    ? (locale === 'id' ? 'Penguasaan Materi (Pemahaman)' : locale === 'zh' ? '融会贯通 (知识点)' : locale === 'ja' ? '理解重視' : locale === 'es-MX' ? 'Comprensión Profunda' : 'Subject Mastery (Theory)')
-    : (locale === 'id' ? 'Tuntas Tugas (Progres)' : locale === 'zh' ? '任务清空 (进度)' : locale === 'ja' ? '課題消化重視' : locale === 'es-MX' ? 'Avance de Tareas' : 'Task Completion (Output)');
-
-  const restDesc =
-    locale === 'id' ? 'rehat dari total aksi.' :
-    locale === 'zh' ? '总行动中的休息占比。' :
-    locale === 'ja' ? '全行動における休息の割合。' :
-    locale === 'es-MX' ? 'de proporción de descanso.' :
-    'rest ratio.';
-  const nightDesc =
-    locale === 'id' ? 'aksi kartu di babak malam.' :
-    locale === 'zh' ? '夜间阶段卡牌行动占比。' :
-    locale === 'ja' ? '夜間フェーズのカード行動率。' :
-    locale === 'es-MX' ? 'de acciones en fase nocturna.' :
-    'night phase actions.';
-  const decisionDesc =
-    locale === 'id' ? 'rata-rata waktu pikir.' :
-    locale === 'zh' ? '平均决策思考时间。' :
-    locale === 'ja' ? '平均選択時間。' :
-    locale === 'es-MX' ? 'tiempo promedio de decisión.' :
-    'avg decision time.';
-  const focusDesc =
-    locale === 'id' ? 'Keseimbangan pemahaman materi vs progres tugas.' :
-    locale === 'zh' ? '课程理解度与任务进度的平衡比。' :
-    locale === 'ja' ? '講義理解度と課題進捗のバランス。' :
-    locale === 'es-MX' ? 'Equilibrio entre comprensión y avance de tareas.' :
-    'Balance of comprehension vs assignment output.';
+  const focusLabel = t('playStyle.dimFocusLabel', undefined, locale);
+  const focusValue = t(totalUndChange > totalProgChange ? 'playStyle.dimFocusTheory' : 'playStyle.dimFocusOutput', undefined, locale);
 
   const dimensions: PlayStyleDimension[] = [
     {
       key: 'tempo',
       label: tempoLabel,
       value: tempoValue,
-      description: `${Math.round(restRatio * 100)}% ${restDesc}`,
+      description: t('playStyle.descRest', { pct: Math.round(restRatio * 100) }, locale),
       score: Math.min(100, Math.round(restRatio * 200)),
     },
     {
       key: 'timing',
       label: timingLabel,
       value: timingValue,
-      description: `${Math.round(nightRatio * 100)}% ${nightDesc}`,
+      description: t('playStyle.descNight', { pct: Math.round(nightRatio * 100) }, locale),
       score: Math.min(100, Math.round(nightRatio * 100)),
     },
     {
       key: 'decision',
       label: decisionLabel,
       value: decisionValue,
-      description: avgDecision > 0 ? `${(avgDecision / 1000).toFixed(1)}s ${decisionDesc}` : '-',
+      description: avgDecision > 0 ? t('playStyle.descDecision', { sec: (avgDecision / 1000).toFixed(1) }, locale) : '-',
       score: Math.min(100, Math.max(10, Math.round((avgDecision / 6000) * 100))),
     },
     {
       key: 'focus',
       label: focusLabel,
       value: focusValue,
-      description: focusDesc,
+      description: t('playStyle.descFocus', undefined, locale),
       score: totalUndChange + totalProgChange > 0 ? Math.round((totalUndChange / (totalUndChange + totalProgChange)) * 100) : 50,
     },
   ];
@@ -420,27 +391,11 @@ export const evaluateRunMbtiMirror = (
   }
   const syncPercent = matches * 25;
 
-  const mirrorNote =
-    syncPercent >= 75
-      ? (locale === 'id' ? 'Kamu menyatu penuh dengan ritme alami karakter ini!' :
-         locale === 'zh' ? '你的打法与该角色的天生节奏高度契合！' :
-         locale === 'ja' ? 'このキャラ本来のリズムと完璧にシンクロしています！' :
-         locale === 'es-MX' ? '¡Sincronizaste casi por completo con el ritmo natural del personaje!' :
-         locale === 'en-slang' ? 'Total mind-meld with this character’s natural vibe!' :
-         'You played in close harmony with this character’s natural rhythm!')
-      : syncPercent === 50
-      ? (locale === 'id' ? 'Perpaduan unik antara watak bawaan dan gaya adaptasimu sendiri.' :
-         locale === 'zh' ? '角色本性与你个人临场策略的奇妙平衡。' :
-         locale === 'ja' ? 'キャラの気質とあなた自身の戦略が絶妙に混ざり合っています。' :
-         locale === 'es-MX' ? 'Una mezcla equilibrada entre el carácter del personaje y tu propio estilo.' :
-         locale === 'en-slang' ? 'Half-canon, half your own custom plot twist!' :
-         'A balanced blend of the character’s nature and your own adaptation.')
-      : (locale === 'id' ? 'Gaya mainmu bertolak belakang—kamu menaklukkan semester dengan caramu sendiri!' :
-         locale === 'zh' ? '反差感拉满！你用完全属于自己的方式通关了这学期！' :
-         locale === 'ja' ? '真逆のスタイル！完全にあなた独自のやり方で学期を乗り切りました！' :
-         locale === 'es-MX' ? '¡Estilo opuesto! Conquistaste el semestre totalmente a tu manera.' :
-         locale === 'en-slang' ? 'Complete plot-twist playstyle—you broke the mold and did it your way!' :
-         'A striking contrast—you conquered the semester completely on your own terms!');
+  const mirrorNote = t(
+    syncPercent >= 75 ? 'playStyle.mbtiSyncHigh' : syncPercent === 50 ? 'playStyle.mbtiSyncMid' : 'playStyle.mbtiSyncLow',
+    undefined,
+    locale
+  );
 
   return {
     characterMbti,

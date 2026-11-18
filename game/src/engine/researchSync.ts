@@ -1,11 +1,17 @@
 // src/engine/researchSync.ts - Pure Engine & API Client for Research Data Sync (Google Apps Script Webhook)
+import karakterJson from '../data/karakter.json'
+import { EXPERT_CHARACTERS } from '../data/expertCharacters'
 import type {
+  ActionLogEntry,
   ActiveRunState,
+  CharacterData,
   Maps15Evaluation,
+  Phase,
   RunSummary,
   TrainingRunBackup,
 } from '../data/types'
 import { clampStat } from './formula'
+import { PLANNING_TECHNIQUES } from './mapsReflection'
 
 const getEnvWebhookUrl = (): string => {
   if (typeof import.meta !== 'undefined' && import.meta.env?.VITE_RESEARCH_WEBHOOK_URL) {
@@ -324,9 +330,17 @@ const encodeUtf8Base64 = (text: string): string => {
 const truncateCellSafe = (text: string, maxLen = 45000): string =>
   text.length <= maxLen ? text : `${text.slice(0, maxLen - 15)}...[TRUNCATED]`
 
-const PLANNING_CARD_IDS = new Set([
-  'TEK_02', 'TEK_10', 'TEK_11', 'TEK_12', 'TEK_25', 'TEK_28', 'TEK_30',
-])
+const PHASE_ORDER: Record<Phase, number> = { Pagi: 0, Siang: 1, Sore: 2, Malam: 3 }
+
+const toChronologicalHistory = (history: ActionLogEntry[]): ActionLogEntry[] => {
+  if (history.length <= 1) return history
+  const first = history[0]
+  const last = history[history.length - 1]
+  const firstKey = (first.cycle ?? 1) * 4 + (PHASE_ORDER[first.phase] ?? 0)
+  const lastKey = (last.cycle ?? 1) * 4 + (PHASE_ORDER[last.phase] ?? 0)
+  // Store records newest-first; reverse unless explicitly pre-sorted oldest-first
+  return firstKey < lastKey ? history : [...history].reverse()
+}
 
 export const buildOpenResearchPayload = (
   run: ActiveRunState,
@@ -335,6 +349,7 @@ export const buildOpenResearchPayload = (
   runIdOverride?: string
 ): OpenResearchPayload => {
   const history = run.actionHistory ?? []
+  const chronologicalHistory = toChronologicalHistory(history)
   const tasks = run.activeTasks ?? []
   const completedTasks = tasks.filter((t) => t.status === 'COMPLETED')
   const totalCyclesCompleted = Math.max(1, run.cycle ?? 1)
@@ -342,7 +357,7 @@ export const buildOpenResearchPayload = (
   // 1. SRL (Self-Regulated Learning): Planning & Monitoring
   const cardActions = history.filter((h) => h.type === 'CARD')
   const planningCardCount = cardActions.filter(
-    (h) => h.techniqueId && PLANNING_CARD_IDS.has(h.techniqueId)
+    (h) => h.techniqueId && PLANNING_TECHNIQUES.has(h.techniqueId)
   ).length
   const srlPlanningRatio =
     cardActions.length > 0
@@ -350,9 +365,12 @@ export const buildOpenResearchPayload = (
       : 0
 
   // Monitoring: proactive rests before energy hits 0 or stress >= 9
-  let runningEnergy = 10
-  let runningStress = 0
-  let runningJoy = 6
+  const charData =
+    (karakterJson as CharacterData[]).find((c) => c.id === run.characterId) ??
+    EXPERT_CHARACTERS.find((c) => c.id === run.characterId)
+  let runningEnergy = charData?.initialEnergy ?? 10
+  let runningStress = charData?.initialStress ?? 0
+  let runningJoy = charData?.initialJoy ?? 6
   let highStressBabak = 0
   let lowJoyBabak = 0
   let proactiveRests = 0
@@ -360,7 +378,7 @@ export const buildOpenResearchPayload = (
   let problemFocusedUnderStress = 0
   let avoidantUnderStress = 0
 
-  for (const entry of history) {
+  for (const entry of chronologicalHistory) {
     const isUnderStress = runningStress >= 7
     if (entry.type === 'REST') {
       totalRests += 1
@@ -370,7 +388,10 @@ export const buildOpenResearchPayload = (
       if (isUnderStress) avoidantUnderStress += 1
     } else if (entry.type === 'CARD') {
       if (isUnderStress) problemFocusedUnderStress += 1
-    } else if (entry.type === 'LECTURE' && entry.title.toLowerCase().includes('bolos')) {
+    } else if (
+      entry.type === 'LECTURE' &&
+      (entry.title.toLowerCase().includes('bolos') || entry.title.toLowerCase().includes('skip'))
+    ) {
       if (isUnderStress) avoidantUnderStress += 1
     }
 

@@ -1,7 +1,7 @@
 // src/screens/MainMenuScreen.tsx - PG-01 Main Menu Screen with School Utility & Student Notebook UI
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence, useAnimationControls } from 'framer-motion';
-import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy } from 'lucide-react';
+import { Play, BookMarked, Layers, HelpCircle, Settings, Trophy, Newspaper } from 'lucide-react';
 import { soundManager } from '../components/AudioPlayer';
 import { CrystalBackdrop } from '../components/CrystalBackdrop';
 import { TutorialModal } from '../components/TutorialModal';
@@ -11,7 +11,9 @@ import { DeckViewerModal, type TabType } from '../components/DeckViewerModal';
 import { ModalBackdrop } from '../components/ModalBackdrop';
 import { useGameStore } from '../store/useGameStore';
 import { AudioSettingsModal } from './AudioSettingsModal';
-import { CampusBulletinButton, CampusBulletinModal } from '../components/CampusBulletinModal';
+const CampusBulletinModal = lazy(() =>
+  import('../components/CampusBulletinModal').then((m) => ({ default: m.CampusBulletinModal }))
+);
 import { type AnnaPose, ANNA_SPRITES } from '../data/annaSprites';
 import {
   getAnnaDialogues,
@@ -523,7 +525,38 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
 
       {/* LAYER 1.5: Papan Mading Kampus (Kiri Atas) */}
       <div className="absolute left-8 top-7 z-30 pointer-events-auto flex items-center gap-3">
-        <CampusBulletinButton onClick={() => setShowBulletinModal(true)} />
+        <motion.div
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.97 }}
+          className="relative group select-none pointer-events-auto"
+        >
+          <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 bg-[#3D2614] rounded-2xl -z-10" />
+          <button
+            type="button"
+            onClick={() => {
+              soundManager.playSfx('click');
+              setShowBulletinModal(true);
+            }}
+            className="flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-[#FAF6EE] hover:bg-[#FFFDF9] border-2 border-[#3D2614] text-[#3D2614] shadow-md cursor-pointer transition-colors flat-sheen"
+          >
+            <div className="w-11 h-11 rounded-xl bg-[#3D2614] flex items-center justify-center text-[#FAF6EE] shrink-0">
+              <Newspaper size={22} />
+            </div>
+            <div className="flex flex-col text-left pr-1">
+              <div className="flex items-center gap-2">
+                <span className="text-base font-black tracking-wide uppercase text-[#3D2614]">
+                  {t('mainMenu.bulletinTitle', undefined, locale)}
+                </span>
+                <span className="px-2 py-0.5 rounded-md bg-[#B45309] text-[#FAF6EE] text-xs font-black uppercase">
+                  {t('mainMenu.bulletinEdition', undefined, locale)}
+                </span>
+              </div>
+              <span className="text-sm font-bold text-[#7A583A] mt-0.5">
+                {t('mainMenu.bulletinSub', undefined, locale)} →
+              </span>
+            </div>
+          </button>
+        </motion.div>
       </div>
 
       {/* LAYER 3: Clean Notebook Action Buttons & Logo Cluster (Right Side) */}
@@ -760,10 +793,14 @@ export const MainMenuScreen: React.FC<MainMenuScreenProps> = ({
         }}
       />
       <TutorialModal isOpen={showTutorial} onClose={() => setShowTutorial(false)} />
-      <CampusBulletinModal
-        isOpen={showBulletinModal}
-        onClose={() => setShowBulletinModal(false)}
-      />
+      {showBulletinModal && (
+        <Suspense fallback={null}>
+          <CampusBulletinModal
+            isOpen={showBulletinModal}
+            onClose={() => setShowBulletinModal(false)}
+          />
+        </Suspense>
+      )}
       {researchConsent === 'UNSET' && (
         <ResearchConsentModal onComplete={() => {}} />
       )}

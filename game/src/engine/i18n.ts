@@ -1,19 +1,5 @@
 // src/engine/i18n.ts - Pure TypeScript Multi-Language Engine
 import { UI_ID } from '../data/locales/ui_id';
-import { UI_EN } from '../data/locales/ui_en';
-import { UI_EN_SLANG } from '../data/locales/ui_en_slang';
-import { UI_ZH } from '../data/locales/ui_zh';
-import { UI_JA } from '../data/locales/ui_ja';
-import { UI_ES_MX } from '../data/locales/ui_es_mx';
-import dataEn from '../data/locales/data_en.json';
-import dataEnSlang from '../data/locales/data_en_slang.json';
-import dataZh from '../data/locales/data_zh.json';
-import dataJa from '../data/locales/data_ja.json';
-import dataEsMx from '../data/locales/data_es_mx.json';
-import realWorldEn from '../data/locales/real_world_en.json';
-import realWorldJa from '../data/locales/real_world_ja.json';
-import realWorldZh from '../data/locales/real_world_zh.json';
-import realWorldEs from '../data/locales/real_world_es.json';
 import {
   tAchievementCategory,
   tAchievementSubCategory,
@@ -58,12 +44,14 @@ function getInitialLocale(): LocaleId {
 
 let activeLocale: LocaleId = getInitialLocale();
 if (activeLocale !== 'id') {
+  void preloadLocaleBundle(activeLocale);
   void preloadStoryLocale(activeLocale);
 }
 
 export function setActiveLocale(locale: LocaleId): void {
   activeLocale = locale;
   if (locale !== 'id') {
+    void preloadLocaleBundle(locale);
     void preloadStoryLocale(locale);
   }
 }
@@ -72,14 +60,8 @@ export function getActiveLocale(): LocaleId {
   return activeLocale;
 }
 
-// In-memory registry for loaded data overlays
-const dataOverlays: Partial<Record<LocaleId, LocaleDataOverlay>> = {
-  en: dataEn as LocaleDataOverlay,
-  'en-slang': dataEnSlang as LocaleDataOverlay,
-  zh: dataZh as LocaleDataOverlay,
-  ja: dataJa as LocaleDataOverlay,
-  'es-MX': dataEsMx as LocaleDataOverlay,
-};
+// In-memory registry for loaded data overlays (non-ID locales load dynamically)
+const dataOverlays: Partial<Record<LocaleId, LocaleDataOverlay>> = {};
 
 export function registerDataOverlay(locale: LocaleId, overlay: LocaleDataOverlay): void {
   const current = dataOverlays[locale];
@@ -101,14 +83,48 @@ export function getDataOverlay(locale: LocaleId): LocaleDataOverlay | undefined 
   return dataOverlays[locale];
 }
 
-const UI_DICTIONARIES: Record<LocaleId, Record<string, unknown>> = {
+const UI_DICTIONARIES: Partial<Record<LocaleId, Record<string, unknown>>> = {
   id: UI_ID as unknown as Record<string, unknown>,
-  en: UI_EN as unknown as Record<string, unknown>,
-  'en-slang': UI_EN_SLANG as unknown as Record<string, unknown>,
-  zh: UI_ZH as unknown as Record<string, unknown>,
-  ja: UI_JA as unknown as Record<string, unknown>,
-  'es-MX': UI_ES_MX as unknown as Record<string, unknown>,
 };
+
+type RealWorldOverlayMap = Record<string, Record<string, Record<string, string>>>;
+const realWorldOverlays: RealWorldOverlayMap = {};
+const localeBundlePromises: Partial<Record<LocaleId, Promise<void>>> = {};
+
+async function loadLocaleParts(
+  locale: Exclude<LocaleId, 'id'>,
+  uiImport: Promise<Record<string, unknown>>,
+  uiExportKey: string,
+  dataImport: Promise<{ default: unknown }>,
+  rwImport: Promise<{ default: unknown }>
+): Promise<void> {
+  const [uiMod, dataMod, rwMod] = await Promise.all([uiImport, dataImport, rwImport]);
+  UI_DICTIONARIES[locale] = uiMod[uiExportKey] as Record<string, unknown>;
+  registerDataOverlay(locale, dataMod.default as LocaleDataOverlay);
+  realWorldOverlays[locale] = rwMod.default as RealWorldOverlayMap[string];
+}
+
+export function preloadLocaleBundle(locale: LocaleId): Promise<void> {
+  if (locale === 'id' || (UI_DICTIONARIES[locale] && dataOverlays[locale])) return Promise.resolve();
+  if (localeBundlePromises[locale]) return localeBundlePromises[locale]!;
+
+  const loader =
+    locale === 'en'
+      ? loadLocaleParts('en', import('../data/locales/ui_en'), 'UI_EN', import('../data/locales/data_en.json'), import('../data/locales/real_world_en.json'))
+      : locale === 'en-slang'
+      ? Promise.all([
+          loadLocaleParts('en-slang', import('../data/locales/ui_en_slang'), 'UI_EN_SLANG', import('../data/locales/data_en_slang.json'), import('../data/locales/real_world_en.json')),
+          !UI_DICTIONARIES.en ? import('../data/locales/ui_en').then((m) => { UI_DICTIONARIES.en = m.UI_EN as unknown as Record<string, unknown>; }) : Promise.resolve(),
+        ]).then(() => undefined)
+      : locale === 'zh'
+      ? loadLocaleParts('zh', import('../data/locales/ui_zh'), 'UI_ZH', import('../data/locales/data_zh.json'), import('../data/locales/real_world_zh.json'))
+      : locale === 'ja'
+      ? loadLocaleParts('ja', import('../data/locales/ui_ja'), 'UI_JA', import('../data/locales/data_ja.json'), import('../data/locales/real_world_ja.json'))
+      : loadLocaleParts('es-MX', import('../data/locales/ui_es_mx'), 'UI_ES_MX', import('../data/locales/data_es_mx.json'), import('../data/locales/real_world_es.json'));
+
+  localeBundlePromises[locale] = loader;
+  return loader;
+}
 
 function getNestedValue(obj: Record<string, unknown>, path: string): string | undefined {
   const parts = path.split('.');
@@ -761,27 +777,6 @@ const REAL_WORLD_YEAR_LOCALES: Record<string, Partial<Record<LocaleId, string>>>
     ja: '臨床心理学',
     'es-MX': 'Psicología Clínica',
   },
-};
-
-const realWorldOverlays: Record<
-  string,
-  Record<
-    string,
-    {
-      realDefinition?: string;
-      cognitiveMechanism?: string;
-      practicalApplication?: string;
-      gameplayContext?: string;
-      creator?: string;
-      originYear?: string;
-    }
-  >
-> = {
-  en: realWorldEn,
-  'en-slang': realWorldEn,
-  ja: realWorldJa,
-  zh: realWorldZh,
-  'es-MX': realWorldEs,
 };
 
 export function localizeRealWorldTechnique(

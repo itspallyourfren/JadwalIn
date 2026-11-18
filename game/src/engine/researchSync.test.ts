@@ -544,5 +544,73 @@ describe('Research Sync Engine', () => {
       expect(decoded.actionHistory).toHaveLength(100)
       expect(decoded.actionHistory[0].techniqueId).toBe('TEK_01')
     })
+
+    it('reconstructs stress/energy/joy chronologically (oldest-first) using character initial stats and counts V2 planning cards', () => {
+      const store = useGameStore.getState()
+      // Celyn CHR-03 starts with initialEnergy: 9, initialJoy: 5, initialStress: 3
+      store.initRun('CHR-03')
+      const baseRun = useGameStore.getState().currentRun!
+
+      // actionHistory is stored newest-first in the store!
+      // Chronological sequence:
+      // 1) Cycle 1 Pagi: CARD TEK_49 (+4 stress -> runningStress becomes 7)
+      // 2) Cycle 1 Siang: CARD TEK_46 (runningStress is 7 >= 7 -> counts as problemFocusedUnderStress)
+      // 3) Cycle 1 Sore: REST (runningStress is 7 >= 7 -> counts as avoidantUnderStress, proactiveRest)
+      const newestFirstHistory = [
+        {
+          id: 'act-3',
+          cycle: 1,
+          phase: 'Sore' as const,
+          type: 'REST' as const,
+          title: 'Istirahat Sejenak',
+          description: 'Rehat',
+          deltaStats: { energy: 3, joy: 1, stress: -3 },
+        },
+        {
+          id: 'act-2',
+          cycle: 1,
+          phase: 'Siang' as const,
+          type: 'CARD' as const,
+          techniqueId: 'TEK_46' as const,
+          title: 'Mainkan: Error Log & Review',
+          description: 'Review error',
+          deltaStats: { energy: -2, joy: 0, stress: 0 },
+        },
+        {
+          id: 'act-1',
+          cycle: 1,
+          phase: 'Pagi' as const,
+          type: 'CARD' as const,
+          techniqueId: 'TEK_49' as const,
+          title: 'Mainkan: Implementation Intention',
+          description: 'If-then plan',
+          deltaStats: { energy: -2, joy: 0, stress: 4 },
+        },
+      ]
+
+      const testRun: ActiveRunState = {
+        ...baseRun,
+        characterId: 'CHR-03',
+        actionHistory: newestFirstHistory,
+      }
+      const evalData = evaluateMaps15(testRun)
+      const payload = buildOpenResearchPayload(testRun, evalData, {
+        anonymousUserId: 'USR-CHRONO-01',
+        runSequenceNumber: 1,
+        playerLocale: 'id',
+        age: 20,
+        ageGroup: '18-21',
+        activityStatus: 'MAHASISWA',
+        gender: 'Perempuan',
+        signatureMeta: 'strokes:1|len:40|ts:2026-11-18',
+        signatureDataUrl: 'data:image/png;base64,TEST',
+      })
+
+      // Both TEK_49 and TEK_46 are V2 planning cards -> 2/2 = 100%
+      expect(payload.srlPlanningRatio).toBe(100)
+      // Chronologically: act-2 (CARD at stress 7) = 1 problemFocused, act-3 (REST at stress 7) = 1 avoidant -> 50%
+      expect(payload.copingProblemFocusedRate).toBe(50)
+      expect(payload.copingAvoidantRate).toBe(50)
+    })
   })
 })

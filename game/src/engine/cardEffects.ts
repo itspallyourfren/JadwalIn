@@ -11,6 +11,7 @@ import {
 } from '../data/constants'
 import { clampStat, clampCourseUnderstanding } from './formula'
 import { createRng } from './rng'
+import { checkIsPreviousActionStudy } from './technique'
 import { getClosingPhaseCard } from '../data/closingPhaseCards'
 import { getFallacyCard } from '../data/fallacyCards'
 import { getKarsaSinCard } from '../data/karsaCards'
@@ -369,8 +370,7 @@ export function resolveCardEffects(
 
     // 🟢 TEK_42 Nature Break
     case 'TEK_42': {
-      const lastAction = run.actionHistory[run.actionHistory.length - 1]
-      const wasStudy = lastAction?.type === 'CARD'
+      const wasStudy = checkIsPreviousActionStudy(run)
 
       if (wasStudy) {
         deltaJ = 3

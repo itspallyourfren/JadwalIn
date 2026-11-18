@@ -145,7 +145,7 @@ describe('resolveCardEffects for specific V2 techniques', () => {
     expect(res.run.activeConditions.some((c) => c.key === 'exercise_snack_focus')).toBe(true)
   })
 
-  it('TEK_42 Nature Break queues free reroll and gives +3 Joy / -3 Stress after study', () => {
+  it('TEK_42 Nature Break queues free reroll and gives +3 Joy / -3 Stress after study (using newest-first actionHistory[0])', () => {
     const run = makeTestRun({
       actionHistory: [{ phase: 'Pagi', type: 'CARD', title: 'Belajar', description: '' }],
     })
@@ -153,6 +153,28 @@ describe('resolveCardEffects for specific V2 techniques', () => {
     expect(res.deltaStats.joy).toBe(3)
     expect(res.deltaStats.stress).toBe(-3)
     expect(res.run.pendingHandMods?.freeRerolls).toBe(1)
+
+    // Newest-first: index 0 is REST (latest), index 1 is CARD (oldest). Must NOT grant study bonus!
+    const runAfterRest = makeTestRun({
+      actionHistory: [
+        { phase: 'Siang', type: 'REST', title: 'Istirahat', description: '' },
+        { phase: 'Pagi', type: 'CARD', title: 'Mainkan: Pomodoro Technique', description: '' },
+      ],
+    })
+    const resAfterRest = resolveCardEffects(runAfterRest, 'TEK_42', null, () => 0.5)
+    expect(resAfterRest.deltaStats.joy).toBe(2)
+    expect(resAfterRest.deltaStats.stress).toBe(-2)
+
+    // Newest-first: index 0 is CARD (latest), index 1 is REST (oldest). Must grant study bonus!
+    const runAfterCard = makeTestRun({
+      actionHistory: [
+        { phase: 'Siang', type: 'CARD', title: 'Mainkan: Pomodoro Technique', description: '' },
+        { phase: 'Pagi', type: 'REST', title: 'Istirahat', description: '' },
+      ],
+    })
+    const resAfterCard = resolveCardEffects(runAfterCard, 'TEK_42', null, () => 0.5)
+    expect(resAfterCard.deltaStats.joy).toBe(3)
+    expect(resAfterCard.deltaStats.stress).toBe(-3)
   })
 
   it('TEK_43 Peer Teaching boosts U to 18 if same course, or gives tahu_celah if different', () => {

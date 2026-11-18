@@ -189,10 +189,10 @@ export const WARTA_ZH: WartaLocaleContent = {
       {
         name: 'Temptation Bundling',
         type: 'ADJUST',
-        scope: '稀有度上调：普通 → 稀有',
-        before: '普通级 · +3 愉悦、-2 压力、2时段免疫愉悦下降',
-        after: '稀有级 · +3 愉悦、-2 压力、2时段免疫愉悦下降',
-        reason: '避免前期过早频繁获得愉悦免疫效果。',
+        scope: '数值平衡（稀有级）',
+        before: '+8 进度、+3 理解度、+3 愉悦、-2 压力、2时段愉悦免疫',
+        after: '+6 进度、+2 理解度、+2 愉悦、-1 压力、2时段愉悦免疫',
+        reason: '保留愉悦免疫特色的同时适度下调综合收益，避免在抓牌时全面压制专精学习或减压卡。',
       },
       {
         name: 'The Zeigarnik Effect',

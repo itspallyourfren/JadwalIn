@@ -17,6 +17,8 @@ const allCharacters = [...characterData, ...EXPERT_CHARACTERS]
 const characters: CharacterId[] = [
   'CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06',
   'CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12',
+  'CHR-13', 'CHR-14', 'CHR-15',
+  'CHR-22', 'CHR-23', 'CHR-24',
 ]
 
 export interface FullSimulationMatrixReport {
@@ -63,7 +65,7 @@ function calcStats(nums: number[]): { min: number; max: number; mean: number; me
   return { min, max, mean, median }
 }
 
-export async function runFullMatrixSimulation(totalRuns: number = 120): Promise<FullSimulationMatrixReport> {
+export async function runFullMatrixSimulation(totalRuns: number = 180): Promise<FullSimulationMatrixReport> {
   console.log(`=== Step 1/5: Running ${techniquesData.length} Technique Cards Suite ===`)
   const cardsSuite = runCardSimulations()
 
@@ -288,7 +290,7 @@ ${m.cardFrequency
 }
 
 if (process.argv[1]?.includes('simulate_full_matrix.ts')) {
-  const runs = parseInt(process.argv[2] ?? '120', 10) || 120
+  const runs = parseInt(process.argv[2] ?? '180', 10) || 180
   runFullMatrixSimulation(runs).then(() => {
     console.log('Exhaustive Simulation & Verification Matrix completed successfully!')
   }).catch((err) => {

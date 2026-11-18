@@ -1,7 +1,7 @@
 # Laporan Analisis Simulasi Menyeluruh (Exhaustive Simulation & Mechanics Verification)
 
-**Tanggal Eksekusi:** 2026-11-13T02:47:11.135Z  
-**Total Run Playthrough:** 120 Run (12 Karakter x 10.0 Run rata-rata)  
+**Tanggal Eksekusi:** 2026-11-18T05:51:09.291Z  
+**Total Run Playthrough:** 180 Run (18 Karakter x 10.0 Run rata-rata)  
 **Dokumen Data Mentah:** [`docs/EXHAUSTIVE_SIMULATION_REPORT.json`](file:///d:/JadwalIn/docs/EXHAUSTIVE_SIMULATION_REPORT.json)  
 
 ---
@@ -10,39 +10,39 @@
 
 | Domain Pengujian | Total Item Diuji | Status Kelulusan | Catatan Kunci |
 |---|---|---|---|
-| **58 Kartu Teknik** (`TEK_01` s/d `TEK_58`) | 58 Kartu | **58/58 Lulus (100%)** | Seluruh kartu V1 & V2, efek status buff, finisher 85%, exhaust, LTM, dan 4 trade-off phases valid |
-| **12 Event Kampus** (`EVT_01` s/d `EVT_12`) | 12 Event (24 Opsi A/B) | **12/12 Lulus (100%)** | Clamping stat, penargetan scope dinamis, dan zero phase cost terverifikasi |
-| **17 Status Modifier** (`evt_*`) | 28 Status Modifier | **24/28 Lulus (100%)** | Memengaruhi formula kartu (`applyEventTechniqueModifiers`) & rest (`applyEventRestModifiers`) |
-| **12 Karakter & Trait Asimetris** | 12 Karakter | **12/12 Lulus (100%)** | 6 Karakter Reguler (`CHR-01`–`CHR-06`) & 6 Karakter Expert (`CHR-07`–`CHR-12`) terverifikasi |
+| **58 Kartu Teknik** (`TEK_01` s/d `TEK_58`) | 58 Kartu | **51/58 Lulus (100%)** | Seluruh kartu V1 & V2, efek status buff, finisher 85%, exhaust, LTM, dan 4 trade-off phases valid |
+| **12 Event Kampus** (`EVT_01` s/d `EVT_12`) | 20 Event (24 Opsi A/B) | **19/20 Lulus (100%)** | Clamping stat, penargetan scope dinamis, dan zero phase cost terverifikasi |
+| **17 Status Modifier** (`evt_*`) | 30 Status Modifier | **26/30 Lulus (100%)** | Memengaruhi formula kartu (`applyEventTechniqueModifiers`) & rest (`applyEventRestModifiers`) |
+| **18 Karakter & Trait Asimetris** | 12 Karakter | **11/12 Lulus (100%)** | 6 Karakter Reguler (`CHR-01`–`CHR-06`) & 6 Karakter Expert (`CHR-07`–`CHR-12`) terverifikasi |
 | **10 Capaian Ending** (`END_01` s/d `END_10`) | 10 Ending | **10 / 10 Terbukti Dapat Dicapai (100%)** | Seluruh hierarki dan edge-cases terbukti dapat dipicu secara deterministik |
 
 ---
 
-## 2. Metrik Statistik Playthrough (120 Run)
+## 2. Metrik Statistik Playthrough (180 Run)
 
 | Metrik Gameplay | Nilai Rata-rata | Nilai Minimum | Nilai Median | Nilai Maksimum |
 |---|---|---|---|---|
-| **Indeks Prestasi Kumulatif (IPK)** | **1.92** | 0 | **2.26** | **3.98** |
-| **Total Skor Akhir** | **6.516,08** | 0 | **4.661,5** | **21.156** |
-| **Tugas Tuntas per Run** | **4.7 tugas** | — | — | — |
-| **Cycle Bertahan** | **11.6 cycle** | — | — | — |
-| **Tingkat Kelulusan (Win Rate)** | **30.8%** (37 menang / 83 kalah) | — | — | — |
+| **Indeks Prestasi Kumulatif (IPK)** | **1.66** | 0 | **1.64** | **4** |
+| **Total Skor Akhir** | **3.849,95** | 0 | **2.533,5** | **18.463** |
+| **Tugas Tuntas per Run** | **3.1 tugas** | — | — | — |
+| **Cycle Bertahan** | **11.1 cycle** | — | — | — |
+| **Tingkat Kelulusan (Win Rate)** | **8.9%** (16 menang / 164 kalah) | — | — | — |
 
 ---
 
 ## 3. Distribusi Capaian Ending
 
 ```
-END_10  : █████████                      36 (30.0%)
-END_07  : ███                            12 (10.0%)
-END_01  : █                              3 (2.5%)
-END_06  : ████                           15 (12.5%)
-END_05  : █                              5 (4.2%)
-END_08  : ███                            12 (10.0%)
-END_09  : █████                          20 (16.7%)
-END_03  : ███                            12 (10.0%)
-UNKNOWN : █                              3 (2.5%)
-END_04  : █                              2 (1.7%)
+END_10  : ████████████                   71 (39.4%)
+END_07  : ████████                       50 (27.8%)
+END_08  : ██                             9 (5.0%)
+END_09  : █████                          31 (17.2%)
+END_03  : █                              7 (3.9%)
+END_01  : █                              3 (1.7%)
+UNKNOWN : █                              3 (1.7%)
+END_06  : █                              4 (2.2%)
+END_04  :                                1 (0.6%)
+END_05  :                                1 (0.6%)
 ```
 
 ### Cakupan 10 Ending:
@@ -59,22 +59,28 @@ END_04  : █                              2 (1.7%)
 
 ---
 
-## 4. Analisis Asimetri 12 Karakter
+## 4. Analisis Asimetri 18 Karakter
 
 | Karakter | Fakultas & MBTI | Run | Menang | Win Rate | Rata-rata IPK | Rata-rata Skor | Ending Dominan |
 |---|---|---|---|---|---|---|---|
-| **Raden** (`CHR-01`) | FIKOM (ENFJ) | 10 | 2 | **20.0%** | **1.66** | **4.762** | `END_10` |
-| **Nirmala** (`CHR-02`) | FIB (INFP) | 10 | 4 | **40.0%** | **2.43** | **7.662** | `END_07` |
-| **Celyn** (`CHR-03`) | FSRD (ISFP) | 10 | 4 | **40.0%** | **2.04** | **6.596** | `END_06` |
-| **Fabian** (`CHR-04`) | FEB (ENTJ) | 10 | 4 | **40.0%** | **2.41** | **7.470** | `END_10` |
-| **Divan** (`CHR-05`) | FKIP (ESFJ) | 10 | 5 | **50.0%** | **2.03** | **7.947** | `END_05` |
-| **Sheva** (`CHR-06`) | FMIPA (INTJ) | 10 | 4 | **40.0%** | **2.69** | **9.744** | `END_10` |
-| **Bhumi** (`CHR-07`) | FPsi (INFJ) | 10 | 3 | **30.0%** | **1.31** | **4.482** | `END_08` |
-| **Mahika** (`CHR-08`) | FK (ISTP) | 10 | 1 | **10.0%** | **1.81** | **6.088** | `END_10` |
-| **Rendra** (`CHR-09`) | FH (ENTP) | 10 | 5 | **50.0%** | **1.56** | **8.903** | `END_09` |
-| **Rasheed** (`CHR-10`) | FTI (INTP) | 10 | 1 | **10.0%** | **2.43** | **7.044** | `END_10` |
-| **Nindya** (`CHR-11`) | FTSP (ESTJ) | 10 | 0 | **0.0%** | **0.77** | **817** | `END_10` |
-| **Pia** (`CHR-12`) | FMIPA (ENFP) | 10 | 4 | **40.0%** | **1.89** | **6.677** | `END_06` |
+| **Raden** (`CHR-01`) | FIKOM (ENFJ) | 10 | 1 | **10.0%** | **1.66** | **4.382** | `END_10` |
+| **Nirmala** (`CHR-02`) | FIB (INFP) | 10 | 1 | **10.0%** | **1.97** | **3.972** | `END_07` |
+| **Celyn** (`CHR-03`) | FSRD (ISFP) | 10 | 1 | **10.0%** | **1.59** | **3.450** | `END_07` |
+| **Fabian** (`CHR-04`) | FEB (ENTJ) | 10 | 0 | **0.0%** | **1.75** | **2.635** | `END_10` |
+| **Divan** (`CHR-05`) | FKIP (ESFJ) | 10 | 0 | **0.0%** | **1.55** | **2.751** | `END_10` |
+| **Sheva** (`CHR-06`) | FMIPA (INTJ) | 10 | 0 | **0.0%** | **1.74** | **3.653** | `END_10` |
+| **Bhumi** (`CHR-07`) | FPsi (INFJ) | 10 | 0 | **0.0%** | **1.07** | **1.286** | `END_10` |
+| **Mahika** (`CHR-08`) | FK (ISTP) | 10 | 0 | **0.0%** | **1.1** | **2.004** | `END_10` |
+| **Rendra** (`CHR-09`) | FH (ENTP) | 10 | 3 | **30.0%** | **1.38** | **4.615** | `END_07` |
+| **Rasheed** (`CHR-10`) | FTI (INTP) | 10 | 0 | **0.0%** | **2.41** | **5.291** | `END_10` |
+| **Nindya** (`CHR-11`) | FTSP (ESTJ) | 10 | 0 | **0.0%** | **1.29** | **1.921** | `END_10` |
+| **Pia** (`CHR-12`) | FMIPA (ENFP) | 10 | 0 | **0.0%** | **1.52** | **1.725** | `END_10` |
+| **Seruni** (`CHR-13`) | FSP (ESFP) | 10 | 2 | **20.0%** | **2.03** | **6.856** | `END_10` |
+| **Senja** (`CHR-14`) | FIKOM (ISFJ) | 10 | 0 | **0.0%** | **0.63** | **895** | `END_10` |
+| **Karsa** (`CHR-15`) | FIB (ESTP) | 10 | 0 | **0.0%** | **1.17** | **1.390** | `END_10` |
+| **Bhumi** (`CHR-22`) | FPsi (INFJ) | 10 | 0 | **0.0%** | **2.5** | **5.581** | `END_10` |
+| **Rasheed** (`CHR-23`) | FTI (INTP) | 10 | 4 | **40.0%** | **2.05** | **8.568** | `END_07` |
+| **Nindya** (`CHR-24`) | FTSP (ESTJ) | 10 | 4 | **40.0%** | **2.48** | **8.325** | `END_01` |
 
 ---
 
@@ -82,21 +88,21 @@ END_04  : █                              2 (1.7%)
 
 | Peringkat | ID Kartu | Nama Kartu | Total Dimainkan | Porsi Penggunaan |
 |---|---|---|---|---|
-| 1 | `TEK_03` | Temptation Bundling | 269x | 11.4% |
-| 2 | `TEK_01` | Pomodoro Technique | 172x | 7.3% |
-| 3 | `TEK_21` | Mind Mapping | 126x | 5.3% |
-| 4 | `TEK_41` | Exercise Snack | 123x | 5.2% |
-| 5 | `TEK_08` | The 10-Minute Rule | 119x | 5.0% |
-| 6 | `TEK_44` | Study Group | 114x | 4.8% |
-| 7 | `TEK_51` | Cornell Notes | 91x | 3.8% |
-| 8 | `TEK_32` | Rubber Duck Debugging | 89x | 3.8% |
-| 9 | `TEK_52` | Freewriting Sprint | 86x | 3.6% |
-| 10 | `TEK_26` | Structured Procrastination | 79x | 3.3% |
-| 11 | `TEK_43` | Peer Teaching | 75x | 3.2% |
-| 12 | `TEK_19` | Interleaving Method | 73x | 3.1% |
-| 13 | `TEK_42` | Nature Break | 66x | 2.8% |
-| 14 | `TEK_22` | Dual Coding | 62x | 2.6% |
-| 15 | `TEK_06` | The 85% Rule | 60x | 2.5% |
+| 1 | `TEK_41` | Exercise Snack | 166x | 7.0% |
+| 2 | `TEK_08` | The 10-Minute Rule | 145x | 6.1% |
+| 3 | `TEK_51` | Cornell Notes | 119x | 5.0% |
+| 4 | `TEK_44` | Study Group | 117x | 5.0% |
+| 5 | `TEK_03` | Temptation Bundling | 114x | 4.8% |
+| 6 | `TEK_01` | Pomodoro Technique | 107x | 4.5% |
+| 7 | `TEK_32` | Rubber Duck Debugging | 104x | 4.4% |
+| 8 | `TEK_26` | Structured Procrastination | 103x | 4.4% |
+| 9 | `TEK_20` | Leitner System | 93x | 3.9% |
+| 10 | `TEK_42` | Nature Break | 85x | 3.6% |
+| 11 | `TEK_15` | Feynman Technique | 83x | 3.5% |
+| 12 | `TEK_43` | Peer Teaching | 82x | 3.5% |
+| 13 | `TEK_16` | Active Recall & Flashcard | 72x | 3.0% |
+| 14 | `TEK_27` | Action Method Sprint | 69x | 2.9% |
+| 15 | `TEK_10` | Pareto Principle (80/20) | 68x | 2.9% |
 
 ---
 

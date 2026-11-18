@@ -189,10 +189,10 @@ export const WARTA_EN_SLANG: WartaLocaleContent = {
       {
         name: 'Temptation Bundling',
         type: 'ADJUST',
-        scope: 'Tier Up: Common → Rare',
-        before: 'Common Tier · +3 Vibe, -2 Panic, 2-phase Vibe shield',
-        after: 'Rare Tier · +3 Vibe, -2 Panic, 2-phase Vibe shield',
-        reason: 'Prevents free Vibe-shield spam in Common.',
+        scope: 'Stat Balance (Rare Tier)',
+        before: '+8 Grind, +3 Brain Juice, +3 Vibe, -2 Panic, 2-phase Vibe shield',
+        after: '+6 Grind, +2 Brain Juice, +2 Vibe, -1 Panic, 2-phase Vibe shield',
+        reason: 'Toned down slightly so it stays a clutch Vibe shield instead of auto-pick over every study and chill card.',
       },
       {
         name: 'The Zeigarnik Effect',

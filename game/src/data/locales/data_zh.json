@@ -13,7 +13,7 @@
     "TEK_03": {
       "name": "Temptation Bundling",
       "description": "把最爱的音乐歌单和温热咖啡与枯燥课业绑定，让学习过程更舒适愉快。",
-      "specialEffect": "立即恢复+3精力（Joy）并消除-2压力。随后的2个回合内，使用学习卡不会损失精力。"
+      "specialEffect": "立即恢复+2愉悦（Joy）并消除-1压力。随后的2个回合内，使用学习卡不会损失愉悦。"
     },
     "TEK_04": {
       "name": "The Zeigarnik Effect",

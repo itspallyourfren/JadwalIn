@@ -189,10 +189,10 @@ export const WARTA_ES_MX: WartaLocaleContent = {
       {
         name: 'Temptation Bundling',
         type: 'ADJUST',
-        scope: 'Sube de Nivel: Común → Rara',
-        before: 'Nivel Común · +3 Ánimo, -2 Estrés, inmunidad de Ánimo 2 fases',
-        after: 'Nivel Rara · +3 Ánimo, -2 Estrés, inmunidad de Ánimo 2 fases',
-        reason: 'Evita que la inmunidad de Ánimo aparezca con demasiada facilidad.',
+        scope: 'Ajuste de Balance (Nivel Rara)',
+        before: '+8 Avance, +3 Entendimiento, +3 Ánimo, -2 Estrés, escudo de Ánimo 2 fases',
+        after: '+6 Avance, +2 Entendimiento, +2 Ánimo, -1 Estrés, escudo de Ánimo 2 fases',
+        reason: 'Equilibra su aporte total para seguir protegiendo el Ánimo sin opacar a las cartas enfocadas en estudio o alivio.',
       },
       {
         name: 'The Zeigarnik Effect',

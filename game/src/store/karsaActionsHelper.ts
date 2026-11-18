@@ -662,6 +662,7 @@ export function hasKarsaPlayableCard(run: ActiveRunState): boolean {
     return isTechniquePlayable(c, run.stats.energy, run.phase, hasTa, null, run.characterId, isFree, effE, {
       targetTaskScale: selectedTask?.scale,
       targetCourseUnderstanding,
+      targetCourseName: selectedTask?.course,
     })
   })
 }

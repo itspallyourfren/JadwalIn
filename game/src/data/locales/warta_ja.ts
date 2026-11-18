@@ -189,10 +189,10 @@ export const WARTA_JA: WartaLocaleContent = {
       {
         name: 'Temptation Bundling',
         type: 'ADJUST',
-        scope: 'レア度上昇：コモン → レア',
-        before: 'コモン · メンタル +3、ストレス -2、2フェーズメンタル減少無効',
-        after: 'レア · メンタル +3、ストレス -2、2フェーズメンタル減少無効',
-        reason: '序盤からメンタル保護が過剰に揃わないよう調整。',
+        scope: 'ステータス調整（レア）',
+        before: '進捗 +8、理解度 +3、メンタル +3、ストレス -2、2フェーズ保護',
+        after: '進捗 +6、理解度 +2、メンタル +2、ストレス -1、2フェーズ保護',
+        reason: '勉強カードと回復カードの役割を食わないよう、メンタル保護の強みを残しつつ数値を調整しました。',
       },
       {
         name: 'The Zeigarnik Effect',

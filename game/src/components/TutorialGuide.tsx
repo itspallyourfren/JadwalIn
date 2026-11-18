@@ -10,11 +10,12 @@ import {
   getInteractiveTutorialSteps,
   getInteractiveTutorialLabels,
   getInteractivePracticeStepText,
+  getDriverStageConfig,
   type TutorialModalView,
 } from './GameplayHelpTour'
 import { LectureSlot } from './LectureSlot'
 import { TutorialCompletionModal } from './TutorialCompletionModal'
-import type { Phase, TaskRunState, TechniqueId } from '../data/types'
+import type { CharacterId, Phase, TaskRunState, TechniqueId } from '../data/types'
 import { useGameStore } from '../store/useGameStore'
 import { useSettingsStore } from '../store/useSettingsStore'
 
@@ -28,6 +29,7 @@ export interface TutorialGuideProps {
   isTurnInModalOpen?: boolean
   onSetSidebarOpen?: (open: boolean) => void
   onStartNewRun: () => void
+  onStartRecommendedChar?: (characterId: CharacterId) => void
   onQuit: () => void
 }
 
@@ -65,6 +67,7 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
   isTurnInModalOpen = false,
   onSetSidebarOpen,
   onStartNewRun,
+  onStartRecommendedChar,
   onQuit,
 }) => {
   const locale = useSettingsStore((s) => s.locale)
@@ -250,9 +253,10 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
     const timer = setTimeout(() => {
       if (isCancelled) return
       window.scrollTo(0, 0)
+      const { stagePadding, stageRadius } = getDriverStageConfig()
       const driverObj = driver({
         animate: true, allowClose: false, allowKeyboardControl: false, allowScroll: false, smoothScroll: false,
-        overlayOpacity: 0.72, overlayClickBehavior: 'none', stagePadding: 8, stageRadius: 12,
+        overlayOpacity: 0.72, overlayClickBehavior: 'none', stagePadding, stageRadius,
         popoverClass: 'crystal-driver-popover', nextBtnText: labels.next, prevBtnText: labels.prev,
         doneBtnText: labels.done, showProgress: true, progressText: labels.progress,
         onPopoverRender: () => { window.scrollTo(0, 0); soundManager.playSfx('open') },
@@ -411,9 +415,10 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
       }
 
       if (driverInstanceRef.current?.isActive()) driverInstanceRef.current.destroy()
+      const { stagePadding, stageRadius } = getDriverStageConfig()
       const interactiveDriver = driver({
         animate: true, allowClose: false, allowKeyboardControl: false, allowScroll: false, smoothScroll: false,
-        overlayOpacity: 0.65, overlayClickBehavior: 'none', stagePadding: 8, stageRadius: 12,
+        overlayOpacity: 0.65, overlayClickBehavior: 'none', stagePadding, stageRadius,
         popoverClass: 'crystal-driver-popover interactive-step-popover', showButtons: [],
         onPopoverRender: () => {
           window.scrollTo(0, 0)
@@ -481,6 +486,11 @@ export const TutorialGuide: React.FC<TutorialGuideProps> = ({
       <TutorialCompletionModal
         isOpen={isCompletedModalOpen}
         onStartNewRun={() => exitTour(() => { finishTutorialRun(); onStartNewRun() })}
+        onStartRecommendedChar={
+          onStartRecommendedChar
+            ? (charId) => exitTour(() => { finishTutorialRun(); onStartRecommendedChar(charId) })
+            : undefined
+        }
         onReturnToMainMenu={() => exitTour(() => { quitTutorialRun(); onQuit() })}
       />
     </>

@@ -18,6 +18,7 @@ import {
   PanelLeftOpen,
   ChevronLeft,
   ChevronRight,
+  Crosshair,
 } from 'lucide-react'
 import { soundManager } from './AudioPlayer'
 import { GlassPanel } from './GlassPanel'
@@ -26,6 +27,9 @@ import { useSettingsStore } from '../store/useSettingsStore'
 import { t } from '../engine/i18n'
 import { ACADEMIC_GUIDE_DATA } from '../data/locales/tutorialGuideData'
 import type { LocaleId } from '../data/locales/types'
+import type { ActiveRunState } from '../data/types'
+import charactersData from '../data/karakter.json'
+import { EXPERT_CHARACTERS } from '../data/expertCharacters'
 import type {
   CharacterCategoryFilter,
   GuideCardItem,
@@ -36,6 +40,10 @@ import type {
 interface TutorialModalProps {
   isOpen: boolean
   onClose: () => void
+  isInGame?: boolean
+  currentRun?: ActiveRunState | null
+  onStartSpotlightTour?: () => void
+  initialChapter?: GuidebookChapterId
 }
 
 const CHAPTER_ICONS: Record<GuidebookChapterId, React.ElementType> = {
@@ -168,8 +176,15 @@ const GuideCard: React.FC<{ item: GuideCardItem; compact?: boolean }> = ({ item,
   )
 }
 
-export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose }) => {
-  const [activeChapter, setActiveChapter] = useState<GuidebookChapterId>('basics')
+export const TutorialModal: React.FC<TutorialModalProps> = ({
+  isOpen,
+  onClose,
+  isInGame = false,
+  currentRun = null,
+  onStartSpotlightTour,
+  initialChapter = 'basics',
+}) => {
+  const [activeChapter, setActiveChapter] = useState<GuidebookChapterId>(initialChapter)
   const [isSidebarOpen, setIsSidebarOpen] = useState(true)
   const [restFilter, setRestFilter] = useState<RestValenceFilter>('all')
   const [charFilter, setCharFilter] = useState<CharacterCategoryFilter>('all')
@@ -177,6 +192,12 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
 
   const locale = useSettingsStore((s) => s.locale)
   const guide = ACADEMIC_GUIDE_DATA[locale] ?? ACADEMIC_GUIDE_DATA.id
+
+  useEffect(() => {
+    if (isOpen && initialChapter) {
+      setActiveChapter(initialChapter)
+    }
+  }, [isOpen, initialChapter])
 
   useEffect(() => {
     if (contentScrollRef.current) {
@@ -224,7 +245,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
             innerClassName="p-7 flex flex-col justify-between text-[#3D2614] h-full"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b-2 border-[#D4C3A3]/70 pb-4 shrink-0">
+            <div className="flex items-center justify-between gap-4 border-b-2 border-[#D4C3A3]/70 pb-4 shrink-0">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-2xl bg-[#EADBCE] border-2 border-[#CBB59D] flex items-center justify-center text-[#3D2614] shadow-xs">
                   <BookOpen size={24} />
@@ -236,18 +257,91 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
                   <p className="text-base text-[#7A583A] font-bold mt-0.5">{guide.headerDesc}</p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  soundManager.playSfx('click')
-                  onClose()
-                }}
-                className="p-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#FEE2E2] text-[#7A583A] hover:text-[#991B1B] border-2 border-[#D4C3A3] hover:border-[#FECACA] transition-colors cursor-pointer"
-                title={guide.closeTooltip}
-              >
-                <X size={24} />
-              </button>
+              <div className="flex items-center gap-3 shrink-0">
+                {onStartSpotlightTour && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundManager.playSfx('click')
+                      onStartSpotlightTour()
+                    }}
+                    className="px-4 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D24] text-[#FAF6EE] border-2 border-[#3D2614] text-sm font-black tracking-wide flex items-center gap-2 cursor-pointer transition-colors shadow-xs flat-sheen"
+                  >
+                    <Crosshair size={18} />
+                    <span>{t('tutorialV2.spotlightTourBtn', undefined, locale)}</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundManager.playSfx('click')
+                    onClose()
+                  }}
+                  className="p-2.5 rounded-xl bg-[#FAF6EE] hover:bg-[#FEE2E2] text-[#7A583A] hover:text-[#991B1B] border-2 border-[#D4C3A3] hover:border-[#FECACA] transition-colors cursor-pointer"
+                  title={guide.closeTooltip}
+                >
+                  <X size={24} />
+                </button>
+              </div>
             </div>
+
+            {/* In-Game Contextual Emergency Diagnosis Strip */}
+            {isInGame && currentRun && (() => {
+              const activeChar =
+                charactersData.find((c) => c.id === currentRun.characterId) ??
+                EXPERT_CHARACTERS.find((c) => c.id === currentRun.characterId)
+              const hasReadyTask = currentRun.activeTasks.some(
+                (tk) => tk.status === 'ACTIVE' && tk.progress >= tk.targetProgress
+              )
+              const alerts: string[] = []
+              if (currentRun.stats.stress >= 8) {
+                alerts.push(t('tutorialV2.emergencyStress', { stress: currentRun.stats.stress }, locale))
+              }
+              if (currentRun.stats.joy <= 2) {
+                alerts.push(t('tutorialV2.emergencyJoy', { joy: currentRun.stats.joy }, locale))
+              }
+              if (currentRun.absenceCount >= 1) {
+                alerts.push(t('tutorialV2.emergencyAbsence', { count: currentRun.absenceCount }, locale))
+              }
+              if (hasReadyTask) {
+                alerts.push(t('tutorialV2.emergencyReadyTask', undefined, locale))
+              }
+              const isAlert = currentRun.stats.stress >= 8 || currentRun.stats.joy <= 2 || currentRun.absenceCount >= 1
+              return (
+                <div
+                  className={`mt-3 px-4 py-3 rounded-xl border-2 flex items-center justify-between gap-4 shrink-0 ${
+                    isAlert
+                      ? 'bg-[#FEF2F2] border-[#FCA5A5] text-[#991B1B]'
+                      : 'bg-[#EFF6FF] border-[#93C5FD] text-[#1E3A8A]'
+                  }`}
+                >
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <AlertTriangle size={20} className="shrink-0 mt-0.5" />
+                    <div className="text-sm font-bold leading-snug">
+                      <span className="font-black uppercase tracking-wider mr-2">
+                        {t('tutorialV2.emergencyTitle', undefined, locale)}:
+                      </span>
+                      <span>
+                        {alerts.length > 0 ? alerts.join(' · ') : t('tutorialV2.emergencySafe', undefined, locale)}
+                      </span>
+                    </div>
+                  </div>
+                  {activeChar && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundManager.playSfx('click')
+                        setCharFilter(EXPERT_CHARACTERS.some((c) => c.id === activeChar.id) ? 'expert' : 'regular')
+                        setActiveChapter('characters')
+                      }}
+                      className="px-3.5 py-2 rounded-lg bg-[#FAF6EE] hover:bg-[#EADBCE] text-[#3D2614] border-2 border-[#CBB59D] text-xs font-black uppercase tracking-wider shrink-0 cursor-pointer transition-colors"
+                    >
+                      {t('tutorialV2.openCharGuideBtn', { name: activeChar.name }, locale)}
+                    </button>
+                  )}
+                </div>
+              )
+            })()}
 
             {/* 2-Panel Binder Body */}
             <div className="flex-1 flex my-4 min-h-0">

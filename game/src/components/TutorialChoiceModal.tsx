@@ -6,12 +6,14 @@ import { soundManager } from './AudioPlayer'
 import { ModalBackdrop } from './ModalBackdrop'
 import { useSettingsStore } from '../store/useSettingsStore'
 import { t } from '../engine/i18n'
+import { ANNA_SQUARE_SPRITES } from '../data/annaCompanionData'
 
 interface TutorialChoiceModalProps {
   isOpen: boolean
   onClose: () => void
   onSelectQuickGuide: () => void
   onSelectInteractive: () => void
+  isFirstTimePrompt?: boolean
 }
 
 export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
@@ -19,6 +21,7 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
   onClose,
   onSelectQuickGuide,
   onSelectInteractive,
+  isFirstTimePrompt = false,
 }) => {
   const locale = useSettingsStore((s) => s.locale)
   if (!isOpen) return null
@@ -27,28 +30,52 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
     <ModalBackdrop zIndex="z-50" onClose={onClose}>
       <div className="w-[1080px] max-w-[95%] bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-3xl shadow-2xl p-7 flex flex-col justify-between select-none">
         {/* Header Bar */}
-        <div className="flex justify-between items-center border-b-2 border-[#EADBCE] pb-4">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <span className="text-xs font-black tracking-widest text-[#5C3D24] uppercase px-3 py-1 rounded-lg bg-[#EADBCE] border border-[#CBB59D]">
-                {t('tutorialChoice.tag', undefined, locale)}
-              </span>
-              <span className="text-sm font-bold text-[#8C6D53]">{t('tutorialChoice.subtitle', undefined, locale)}</span>
+        <div className="flex justify-between items-center border-b-2 border-[#EADBCE] pb-4 gap-4">
+          {isFirstTimePrompt ? (
+            <div className="flex items-center gap-4 min-w-0">
+              <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-[#8C6D53] bg-[#F5EFE6] shrink-0 shadow-xs">
+                <img
+                  src={ANNA_SQUARE_SPRITES.celebrate}
+                  alt="Anna"
+                  className="w-full h-full object-cover"
+                  draggable={false}
+                />
+              </div>
+              <div className="min-w-0">
+                <span className="text-xs font-black tracking-widest text-[#92400E] uppercase px-3 py-1 rounded-lg bg-[#FEF3C7] border border-[#FCD34D] inline-block">
+                  {t('tutorialV2.welcomeTag', undefined, locale)}
+                </span>
+                <h3 className="font-black text-3xl text-[#3D2614] mt-1 tracking-wide">
+                  {t('tutorialV2.welcomeTitle', undefined, locale)}
+                </h3>
+                <p className="text-sm text-[#5C3D24] mt-1 font-semibold leading-snug">
+                  {t('tutorialV2.welcomeGreeting', undefined, locale)}
+                </p>
+              </div>
             </div>
-            <h3 className="font-black text-3xl text-[#3D2614] mt-1.5 tracking-wide">
-              {t('tutorialChoice.title', undefined, locale)}
-            </h3>
-            <p className="text-sm text-[#5C3D24] mt-1 font-semibold">
-              {t('tutorialChoice.desc', undefined, locale)}
-            </p>
-          </div>
+          ) : (
+            <div>
+              <div className="flex items-center gap-2.5">
+                <span className="text-xs font-black tracking-widest text-[#5C3D24] uppercase px-3 py-1 rounded-lg bg-[#EADBCE] border border-[#CBB59D]">
+                  {t('tutorialChoice.tag', undefined, locale)}
+                </span>
+                <span className="text-sm font-bold text-[#8C6D53]">{t('tutorialChoice.subtitle', undefined, locale)}</span>
+              </div>
+              <h3 className="font-black text-3xl text-[#3D2614] mt-1.5 tracking-wide">
+                {t('tutorialChoice.title', undefined, locale)}
+              </h3>
+              <p className="text-sm text-[#5C3D24] mt-1 font-semibold">
+                {t('tutorialChoice.desc', undefined, locale)}
+              </p>
+            </div>
+          )}
           <button
             type="button"
             onClick={() => {
               soundManager.playSfx('click')
               onClose()
             }}
-            className="p-2 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#5C3D24] hover:text-[#3D2614] transition-colors cursor-pointer border border-[#CBB59D]"
+            className="p-2 rounded-xl bg-[#EADBCE] hover:bg-[#D4C3A3] text-[#5C3D24] hover:text-[#3D2614] transition-colors cursor-pointer border border-[#CBB59D] shrink-0"
             title={t('tutorialChoice.closeTooltip', undefined, locale)}
           >
             <X size={24} />
@@ -229,9 +256,22 @@ export const TutorialChoiceModal: React.FC<TutorialChoiceModalProps> = ({
               ? '💡 Kamu dapat melewati tutorial sewaktu-waktu di dalam game melalui tombol pojok kanan atas.'
               : '💡 You can skip the tutorial at any time using the button in the top-right corner.'}
           </span>
-          <span className="font-black text-[#5C3D24] bg-[#EADBCE] px-3 py-1 rounded-lg border border-[#CBB59D]">
-            {locale === 'id' ? 'Tekan [ESC] untuk batal' : 'Press [ESC] to cancel'}
-          </span>
+          {isFirstTimePrompt ? (
+            <button
+              type="button"
+              onClick={() => {
+                soundManager.playSfx('click')
+                onClose()
+              }}
+              className="font-black text-[#5C3D24] bg-[#EADBCE] hover:bg-[#D4C3A3] px-4 py-2 rounded-xl border border-[#CBB59D] cursor-pointer transition-colors"
+            >
+              {t('tutorialV2.firstTimeSkipBtn', undefined, locale)}
+            </button>
+          ) : (
+            <span className="font-black text-[#5C3D24] bg-[#EADBCE] px-3 py-1 rounded-lg border border-[#CBB59D]">
+              {locale === 'id' ? 'Tekan [ESC] untuk batal' : 'Press [ESC] to cancel'}
+            </span>
+          )}
         </div>
       </div>
     </ModalBackdrop>

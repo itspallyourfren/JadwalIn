@@ -6,20 +6,36 @@ import { soundManager } from './AudioPlayer'
 import { ModalBackdrop } from './ModalBackdrop'
 import { useSettingsStore } from '../store/useSettingsStore'
 import { t } from '../engine/i18n'
+import { CHARACTER_ASSETS } from '../data/assetMap'
+import charactersData from '../data/karakter.json'
+import { EXPERT_CHARACTERS } from '../data/expertCharacters'
+import { WELCOME_ORIENTATION_COPY } from '../data/locales/welcomeOrientationLocales'
+import type { CharacterId } from '../data/types'
 
 interface TutorialCompletionModalProps {
   isOpen: boolean
   onStartNewRun: () => void
+  onStartRecommendedChar?: (characterId: CharacterId) => void
   onReturnToMainMenu: () => void
 }
 
 export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = ({
   isOpen,
   onStartNewRun,
+  onStartRecommendedChar,
   onReturnToMainMenu,
 }) => {
   const locale = useSettingsStore((s) => s.locale)
+  const recommendedStarterCharId = useSettingsStore((s) => s.recommendedStarterCharId)
+  const setRecommendedStarterCharId = useSettingsStore((s) => s.setRecommendedStarterCharId)
   if (!isOpen) return null
+
+  const copy = WELCOME_ORIENTATION_COPY[locale] ?? WELCOME_ORIENTATION_COPY.id
+  const recChar = recommendedStarterCharId
+    ? (charactersData.find((c) => c.id === recommendedStarterCharId) ??
+       EXPERT_CHARACTERS.find((c) => c.id === recommendedStarterCharId))
+    : null
+  const recAsset = recommendedStarterCharId ? CHARACTER_ASSETS[recommendedStarterCharId] : null
 
   return (
     <ModalBackdrop zIndex="z-[50000]" onClose={() => {}}>
@@ -132,6 +148,44 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
           </div>
         </div>
 
+        {/* Recommended Character Banner from First-Time Orientation Quiz */}
+        {recommendedStarterCharId && recChar && recAsset && onStartRecommendedChar && (
+          <div className="mb-4 px-5 py-3.5 rounded-2xl bg-[#FFFBF5] border-2 border-[#B45309] flex items-center justify-between gap-4 shrink-0">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-12 h-12 rounded-xl overflow-hidden border-2 border-[#8C6D53] bg-[#F5EFE6] shrink-0">
+                <img
+                  src={recAsset.avatar}
+                  alt={recChar.name}
+                  className="w-full h-full object-cover"
+                  draggable={false}
+                />
+              </div>
+              <div className="min-w-0">
+                <span className="text-xs font-black uppercase tracking-wider text-[#B45309]">
+                  {copy.charRecLabel}
+                </span>
+                <div className="text-base font-black text-[#3D2614] truncate">
+                  {recChar.name} · <span className="text-sm font-bold text-[#7A583A]">{recChar.major}</span>
+                </div>
+              </div>
+            </div>
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => {
+                soundManager.playCue('select')
+                const charId = recommendedStarterCharId
+                setRecommendedStarterCharId(null)
+                onStartRecommendedChar(charId)
+              }}
+              className="px-5 py-3 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-[#FAF6EE] font-black text-sm flex items-center gap-2 cursor-pointer transition-colors shrink-0 shadow-xs flat-sheen"
+            >
+              <Play size={16} fill="currentColor" />
+              <span>{copy.startWithCharBtn.replace('{{name}}', recChar.name)}</span>
+            </motion.button>
+          </div>
+        )}
+
         {/* Footer Actions */}
         <div className="flex gap-4 items-center justify-between pt-3 border-t border-[#D4C3A3] shrink-0">
           <motion.button
@@ -139,6 +193,7 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
             whileTap={{ scale: 0.98 }}
             onClick={() => {
               soundManager.playSfx('click')
+              setRecommendedStarterCharId(null)
               onReturnToMainMenu()
             }}
             className="flex-1 h-14 rounded-2xl bg-[#EADBCE] hover:bg-[#D4C3A3] border border-[#CBB59D] text-[#5C3D24] hover:text-[#3D2614] font-black text-sm flex items-center justify-center gap-2 cursor-pointer transition-all relative overflow-hidden flat-sheen"
@@ -152,6 +207,7 @@ export const TutorialCompletionModal: React.FC<TutorialCompletionModalProps> = (
             whileTap={{ scale: 0.98 }}
             onClick={() => {
               soundManager.playSfx('click')
+              setRecommendedStarterCharId(null)
               onStartNewRun()
             }}
             className="flex-1 h-14 rounded-2xl bg-[#3D2614] hover:bg-[#5C3D24] text-[#FAF6EE] font-black text-base flex items-center justify-center gap-2.5 cursor-pointer transition-all relative overflow-hidden flat-sheen shadow-sm"

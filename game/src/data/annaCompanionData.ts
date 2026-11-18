@@ -1,6 +1,8 @@
 // src/data/annaCompanionData.ts - Square Mascot Assets & Contextual Dialogue Data
+import type { GuidebookChapterId } from './locales/guidebookTypes';
 
 export type AnnaCompanionPose = 'biasa' | 'celebrate' | 'hmm' | 'ngomong' | 'thumb';
+export type AnnaBubbleTone = 'normal' | 'tip' | 'warning' | 'danger';
 
 export const ANNA_SQUARE_SPRITES: Record<AnnaCompanionPose, string> = {
   biasa: '/assets/char/anna_square/anna biasa.png',
@@ -23,6 +25,10 @@ export interface AnnaSpeechEntry {
     | 'potret_tip'
     | 'steady';
   pose: AnnaCompanionPose;
+  tone?: AnnaBubbleTone;
+  badgeText?: string;
+  actionLabel?: string;
+  targetChapter?: GuidebookChapterId;
   title: string;
   message: string;
 }

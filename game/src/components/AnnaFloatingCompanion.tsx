@@ -1,13 +1,16 @@
 // src/components/AnnaFloatingCompanion.tsx - Reactive Auto-Popup Companion Bubble
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { BookOpen } from 'lucide-react';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { evaluateAnnaCompanionSpeech } from '../engine/annaCompanion';
 import {
   ANNA_SQUARE_SPRITES,
+  type AnnaBubbleTone,
   type AnnaSpeechEntry,
 } from '../data/annaCompanionData';
+import type { GuidebookChapterId } from '../data/locales/guidebookTypes';
 import { soundManager } from './AudioPlayer';
 
 /**
@@ -187,13 +190,85 @@ const renderHighlightedMessage = (text: string) => {
   });
 };
 
-export const AnnaFloatingCompanion: React.FC = () => {
+const BUBBLE_TONE_STYLES: Record<
+  AnnaBubbleTone,
+  {
+    container: string;
+    headerBar: string;
+    badge: string;
+    speakerText: string;
+    closeText: string;
+    bodyText: string;
+    tailOuter: string;
+    tailInner: string;
+    avatarRing: string;
+    actionBtn: string;
+  }
+> = {
+  normal: {
+    container: 'bg-[#FFFDF9] border-2 border-[#8C6D53] shadow-[0_4px_12px_rgba(36,23,17,0.18)]',
+    headerBar: 'pb-1 mb-1.5 border-b border-[#D4C3A3]/50',
+    badge: 'bg-[#EADBCE] text-[#5C3D24] border border-[#CBB59D]',
+    speakerText: 'text-[#8C6D53]',
+    closeText: 'text-[#A38262]',
+    bodyText: 'text-[#3D2614]',
+    tailOuter: 'border-l-[#8C6D53]',
+    tailInner: 'border-l-[#FFFDF9]',
+    avatarRing: 'border-2 border-[#8C6D53] bg-[#FAF6EE] ring-2 ring-[#EADBCE]/80',
+    actionBtn: 'bg-[#F5EFE6] text-[#5C3D24] border-[#D4C3A3] hover:bg-[#EADBCE]',
+  },
+  tip: {
+    container: 'bg-[#EFF6FF] border-[2.5px] border-[#2563EB] shadow-[0_4px_12px_rgba(29,78,216,0.20)]',
+    headerBar: 'bg-[#1D4ED8] -mx-3.5 -mt-3.5 px-3.5 py-1.5 rounded-t-[13px] mb-2',
+    badge: 'bg-[#DBEAFE] text-[#1E3A8A] border border-[#93C5FD]',
+    speakerText: 'text-[#FAF6EE]',
+    closeText: 'text-[#BFDBFE]',
+    bodyText: 'text-[#1E293B]',
+    tailOuter: 'border-l-[#2563EB]',
+    tailInner: 'border-l-[#EFF6FF]',
+    avatarRing: 'border-[3px] border-[#2563EB] bg-[#EFF6FF]',
+    actionBtn: 'bg-[#DBEAFE] text-[#1E40AF] border-[#93C5FD] hover:bg-[#BFDBFE]',
+  },
+  warning: {
+    container: 'bg-[#FFFBEB] border-[3px] border-[#D97706] shadow-[0_4px_12px_rgba(180,83,9,0.22)]',
+    headerBar: 'bg-[#D97706] -mx-3.5 -mt-3.5 px-3.5 py-1.5 rounded-t-[13px] mb-2',
+    badge: 'bg-[#FEF3C7] text-[#92400E] border border-[#FCD34D]',
+    speakerText: 'text-[#FFFBEB]',
+    closeText: 'text-[#FDE68A]',
+    bodyText: 'text-[#451A03]',
+    tailOuter: 'border-l-[#D97706]',
+    tailInner: 'border-l-[#FFFBEB]',
+    avatarRing: 'border-[3px] border-[#D97706] bg-[#FFFBEB]',
+    actionBtn: 'bg-[#FEF3C7] text-[#92400E] border-[#F59E0B] hover:bg-[#FDE68A]',
+  },
+  danger: {
+    container: 'bg-[#FEF2F2] border-[3px] border-[#DC2626] shadow-[0_6px_16px_rgba(185,28,28,0.28)]',
+    headerBar: 'bg-[#DC2626] -mx-3.5 -mt-3.5 px-3.5 py-1.5 rounded-t-[13px] mb-2',
+    badge: 'bg-[#FEF08A] text-[#991B1B] border border-[#FACC15]',
+    speakerText: 'text-[#FEF08A]',
+    closeText: 'text-[#FECACA]',
+    bodyText: 'text-[#450A0A]',
+    tailOuter: 'border-l-[#DC2626]',
+    tailInner: 'border-l-[#FEF2F2]',
+    avatarRing: 'border-[3px] border-[#DC2626] bg-[#FEF2F2]',
+    actionBtn: 'bg-[#FEE2E2] text-[#991B1B] border-[#F87171] hover:bg-[#FECACA]',
+  },
+};
+
+export interface AnnaFloatingCompanionProps {
+  onOpenGuidebook?: (chapter?: GuidebookChapterId) => void;
+}
+
+export const AnnaFloatingCompanion: React.FC<AnnaFloatingCompanionProps> = ({ onOpenGuidebook }) => {
   const currentRun = useGameStore((s) => s.currentRun);
   const locale = useSettingsStore((s) => s.locale);
   const [currentSpeech, setCurrentSpeech] = useState<AnnaSpeechEntry | null>(null);
   const lastSpeechBabakRef = useRef<{ cycle: number; phase: any } | null>(null);
   const triggeredIdsRef = useRef<Set<string>>(new Set());
   const dismissTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hasReadyTask = Boolean(
+    currentRun?.activeTasks?.some((t) => t.status === 'ACTIVE' && t.progress >= t.targetProgress)
+  );
 
   useEffect(() => {
     if (!currentRun) {
@@ -212,14 +287,14 @@ export const AnnaFloatingCompanion: React.FC = () => {
       triggeredIdsRef.current.add(speech.id);
       lastSpeechBabakRef.current = { cycle: currentRun.cycle, phase: currentRun.phase };
       setCurrentSpeech(speech);
-      soundManager.playCue('info');
+      soundManager.playCue(speech.tone === 'danger' ? 'warning' : 'info');
 
       if (dismissTimerRef.current) clearTimeout(dismissTimerRef.current);
 
-      // Tampil selama 9 detik lalu menghilang halus
+      const durationMs = speech.tone === 'danger' ? 12000 : 9000;
       dismissTimerRef.current = setTimeout(() => {
         setCurrentSpeech(null);
-      }, 9000);
+      }, durationMs);
     }
   }, [
     currentRun?.cycle,
@@ -227,9 +302,12 @@ export const AnnaFloatingCompanion: React.FC = () => {
     currentRun?.stats.stress,
     currentRun?.stats.energy,
     currentRun?.stats.joy,
+    currentRun?.burnoutStreak,
+    currentRun?.apathyStreak,
     currentRun?.absenceCount,
     currentRun?.senjaRuminationTurnsLeft,
     currentRun?.senjaFilmRollsLeft,
+    hasReadyTask,
     locale,
   ]);
 
@@ -256,61 +334,85 @@ export const AnnaFloatingCompanion: React.FC = () => {
   return (
     <div className={`absolute right-8 ${topOffsetClass} z-35 pointer-events-none select-none flex items-start gap-3.5 transition-all duration-200`}>
       <AnimatePresence mode="wait">
-        {currentSpeech && (
-          <motion.div
-            key={currentSpeech.id}
-            initial={{ opacity: 0, y: -8, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.96 }}
-            transition={{
-              type: 'spring',
-              stiffness: 350,
-              damping: 26,
-            }}
-            onClick={handleDismiss}
-            whileHover={{ scale: 1.015 }}
-            whileTap={{ scale: 0.98 }}
-            className="flex items-start gap-3.5 pointer-events-auto cursor-pointer group"
-            title={locale === 'id' ? 'Klik untuk menutup pesan Anna' : 'Click to dismiss'}
-          >
-            {/* Visual Manga/Anime Speech Bubble (Natural paper warmth with subtle shadow) */}
-            <div className="relative w-80 rounded-2xl bg-[#FFFDF9] border-2 border-[#8C6D53] shadow-[0_4px_12px_rgba(36,23,17,0.18)] p-3.5 text-[#3D2614] group-hover:border-[#5C3D28] transition-colors">
-              {/* Speaker Header: Just 'Anna' like someone actually speaking */}
-              <div className="flex items-center justify-between pb-1 mb-1.5 border-b border-[#D4C3A3]/50">
-                <span className="text-sm font-black text-[#8C6D53] tracking-wide">
-                  Anna
-                </span>
-                <span className="text-xs font-bold text-[#A38262] opacity-80 group-hover:opacity-100 transition-opacity">
-                  {locale === 'zh' ? '点击关闭 ✕' : locale === 'ja' ? 'クリックで閉じる ✕' : locale === 'es-MX' ? 'Click para cerrar ✕' : (locale === 'en' || locale === 'en-slang') ? 'Click to close ✕' : 'Klik untuk tutup ✕'}
-                </span>
+        {currentSpeech && (() => {
+          const tone: AnnaBubbleTone = currentSpeech.tone ?? 'normal';
+          const toneStyle = BUBBLE_TONE_STYLES[tone];
+          const isDanger = tone === 'danger';
+          return (
+            <motion.div
+              key={currentSpeech.id}
+              initial={isDanger ? { opacity: 0, x: 16, scale: 0.94 } : { opacity: 0, y: -8, scale: 0.95 }}
+              animate={isDanger ? { opacity: 1, x: [0, -6, 6, -4, 4, 0], scale: 1 } : { opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -6, scale: 0.96 }}
+              transition={isDanger ? { duration: 0.35 } : { type: 'spring', stiffness: 350, damping: 26 }}
+              onClick={handleDismiss}
+              whileHover={{ scale: 1.015 }}
+              whileTap={{ scale: 0.98 }}
+              className="flex items-start gap-3.5 pointer-events-auto cursor-pointer group"
+              title={locale === 'id' ? 'Klik untuk menutup pesan Anna' : 'Click to dismiss'}
+            >
+              {/* Visual Manga/Anime Speech Bubble (Multi-Variant Urgency Themes) */}
+              <div className={`relative w-84 rounded-2xl p-3.5 transition-colors ${toneStyle.container}`}>
+                <div className={`flex items-center justify-between ${toneStyle.headerBar}`}>
+                  <span className={`text-sm font-black tracking-wide ${toneStyle.speakerText}`}>
+                    {currentSpeech.title || 'Anna'}
+                  </span>
+                  <span className={`text-xs font-bold opacity-85 group-hover:opacity-100 transition-opacity ${toneStyle.closeText}`}>
+                    {locale === 'zh' ? '点击关闭 ✕' : locale === 'ja' ? 'クリックで閉じる ✕' : locale === 'es-MX' ? 'Click para cerrar ✕' : (locale === 'en' || locale === 'en-slang') ? 'Click to close ✕' : 'Klik untuk tutup ✕'}
+                  </span>
+                </div>
+
+                {currentSpeech.badgeText && (
+                  <div className="mb-1.5">
+                    <span className={`inline-block px-2 py-0.5 rounded-md text-xs font-black uppercase tracking-wider ${toneStyle.badge}`}>
+                      {currentSpeech.badgeText}
+                    </span>
+                  </div>
+                )}
+
+                <p className={`text-sm font-bold leading-relaxed ${toneStyle.bodyText}`}>
+                  {renderHighlightedMessage(currentSpeech.message)}
+                </p>
+
+                {currentSpeech.actionLabel && onOpenGuidebook && (
+                  <div className="mt-2.5 pt-2 border-t border-black/10 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDismiss();
+                        onOpenGuidebook(currentSpeech.targetChapter);
+                      }}
+                      className={`px-3 py-1 rounded-lg border text-xs font-black flex items-center gap-1.5 cursor-pointer transition-transform active:scale-95 ${toneStyle.actionBtn}`}
+                    >
+                      <BookOpen size={13} />
+                      <span>{currentSpeech.actionLabel}</span>
+                    </button>
+                  </div>
+                )}
+
+                {/* Speech Bubble Tail pointing right to Anna's circle */}
+                <div className={`absolute top-5 -right-2 w-0 h-0 border-solid border-l-8 border-y-6 border-y-transparent ${toneStyle.tailOuter}`} />
+                <div className={`absolute top-5 -right-[6px] w-0 h-0 border-solid border-l-7 border-y-5 border-y-transparent ${toneStyle.tailInner}`} />
               </div>
 
-              {/* Speech Message Body with Colored Stat Highlights */}
-              <p className="text-sm font-bold text-[#3D2614] leading-relaxed">
-                {renderHighlightedMessage(currentSpeech.message)}
-              </p>
-
-              {/* Speech Bubble Tail pointing right to Anna's circle */}
-              <div className="absolute top-5 -right-2 w-0 h-0 border-solid border-l-8 border-l-[#8C6D53] border-y-6 border-y-transparent" />
-              <div className="absolute top-5 -right-[6px] w-0 h-0 border-solid border-l-7 border-l-[#FFFDF9] border-y-5 border-y-transparent" />
-            </div>
-
-            {/* 1:1 Circle Mascot Avatar (80px, Natural Warm Border & Subtle Shadow) */}
-            <motion.div
-              initial={{ scale: 0.85 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.85 }}
-              transition={{ type: 'spring', stiffness: 380, damping: 24 }}
-              className="relative w-20 h-20 rounded-full overflow-hidden border-2 border-[#8C6D53] bg-[#FAF6EE] shadow-[0_4px_12px_rgba(36,23,17,0.18)] shrink-0 ring-2 ring-[#EADBCE]/80 group-hover:ring-[#8C6D53]/60 transition-all"
-            >
-              <img
-                src={ANNA_SQUARE_SPRITES[currentSpeech.pose] || ANNA_SQUARE_SPRITES.biasa}
-                alt="Anna"
-                className="w-full h-full object-cover object-center"
-              />
+              {/* 1:1 Circle Mascot Avatar */}
+              <motion.div
+                initial={{ scale: 0.85 }}
+                animate={{ scale: 1 }}
+                exit={{ scale: 0.85 }}
+                transition={{ type: 'spring', stiffness: 380, damping: 24 }}
+                className={`relative w-20 h-20 rounded-full overflow-hidden shadow-[0_4px_12px_rgba(36,23,17,0.18)] shrink-0 transition-all ${toneStyle.avatarRing}`}
+              >
+                <img
+                  src={ANNA_SQUARE_SPRITES[currentSpeech.pose] || ANNA_SQUARE_SPRITES.biasa}
+                  alt="Anna"
+                  className="w-full h-full object-cover object-center"
+                />
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
+          );
+        })()}
       </AnimatePresence>
     </div>
   );

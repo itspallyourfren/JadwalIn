@@ -18,7 +18,9 @@ import { LectureSlot } from '../components/LectureSlot';
 import { SeruniScoreTray } from '../components/SeruniScoreTray';
 import { SenjaCameraTray } from '../components/SenjaCameraTray';
 import { SenjaAlbumModal } from '../components/SenjaAlbumModal';
+import type { GuidebookChapterId } from '../data/locales/guidebookTypes';
 import { TutorialGuide } from '../components/TutorialGuide';
+import { TutorialModal } from '../components/TutorialModal';
 import type { TabType } from '../components/DeckViewerModal';
 import { getClosingPhaseCard } from '../data/closingPhaseCards';
 import { getFallacyCard, isFallacyCard } from '../data/fallacyCards';
@@ -33,7 +35,7 @@ import {
 import { KARSA_SINS_META } from '../data/karsaCards';
 import { canKarsaRest, canKarsaReroll } from '../engine/karsaMechanics';
 import teknikJson from '../data/teknik.json';
-import type { ActiveRunState, KarsaSinId, Phase, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
+import type { ActiveRunState, CharacterId, KarsaSinId, Phase, TaskId, TaskRunState, TechniqueData, TechniqueId } from '../data/types';
 import { calcMentalBurden, calcTensionMetrics, getChapter, getSkippedPhasesBetween, getTaskEffectiveRemainingBabak } from '../engine/formula';
 import { isTechniquePlayable, sanitizeDeckPiles } from '../engine/deck';
 import { calcEffectiveCardEnergy, calcEffectiveCardStats, checkIsPreviousActionStudy } from '../engine/technique';
@@ -41,9 +43,15 @@ import { t, tPhase, tCourse } from '../engine/i18n';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 
-export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () => void; run?: ActiveRunState }> = ({
+export const GameplayScreen: React.FC<{
+  onQuit: () => void;
+  onStartNewRun?: () => void;
+  onStartRecommendedChar?: (characterId: CharacterId) => void;
+  run?: ActiveRunState;
+}> = ({
   onQuit,
   onStartNewRun,
+  onStartRecommendedChar,
   run: propRun,
 }) => {
   const locale = useSettingsStore((s) => s.locale);
@@ -73,6 +81,8 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const [deckInitialTab, setDeckInitialTab] = useState<TabType>('ALL');
   const [isLogOpen, setLogOpen] = useState(false);
   const [isTargetModalOpen, setTargetModalOpen] = useState(false);
+  const [isHelpGuideOpen, setHelpGuideOpen] = useState(false);
+  const [helpInitialChapter, setHelpInitialChapter] = useState<GuidebookChapterId>('basics');
   const [selectedCardId, setSelectedCardId] = useState<TechniqueId | null>(null);
   const [selectedCardIndex, setSelectedCardIndex] = useState<number | null>(null);
   const [pendingCardIdToPlay, setPendingCardIdToPlay] = useState<TechniqueId | null>(null);
@@ -325,7 +335,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
   const handleTurnInClick = useCallback((task: TaskRunState) => { setHoveredCardId(null); setTurnInTaskTarget(task); }, []);
   const handleOpenDeck = useCallback(() => { setHoveredCardId(null); setDeckInitialTab('ALL'); setDeckOpen(true); }, []);
   const handleOpenLog = useCallback(() => { setHoveredCardId(null); setLogOpen(true); }, []);
-  const handleOpenHelp = useCallback(() => { setHoveredCardId(null); startGameplayHelpTour(undefined, locale); }, [locale]);
+  const handleOpenHelp = useCallback(() => { setHoveredCardId(null); soundManager.playCue('open'); setHelpInitialChapter('basics'); setHelpGuideOpen(true); }, []);
 
   const handleCloseDraft = useCallback(() => {
     setDraftOpen(false);
@@ -879,7 +889,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
       if (e.key === 'h' || e.key === 'H') {
         e.preventDefault();
-        startGameplayHelpTour(undefined, locale);
+        setHelpGuideOpen((v) => !v);
         return;
       }
     };
@@ -926,20 +936,27 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         />
       )}
 
-      {/* 0.2 Cumulative Flat Crimson Tension Border (Notebook Warning Frame) */}
-      {tension.vignetteOpacity > 0 && (
+      {/* 0.2 Cumulative Flat Caution Tension Border (Notebook Warning Frame) */}
+      {tension.vignetteOpacity > 0 && !isCriticalDanger && (
         <div
-          className="absolute inset-0 pointer-events-none z-10 border-4 border-[#991B1B] animate-pulse transition-opacity duration-500 ease-out"
-          style={{
-            animationDuration: `${Math.max(0.7, tension.heartbeatIntervalMs / 1000)}s`,
-            opacity: Math.min(0.85, tension.vignetteOpacity),
-          }}
-        />
+          className="absolute inset-0 pointer-events-none z-10 border-[5px] border-[#D97706] transition-opacity duration-500 ease-out"
+          style={{ opacity: Math.min(0.85, tension.vignetteOpacity) }}
+        >
+          <span className="absolute top-0 left-0 w-7 h-7 border-t-[6px] border-l-[6px] border-[#991B1B]" />
+          <span className="absolute top-0 right-0 w-7 h-7 border-t-[6px] border-r-[6px] border-[#991B1B]" />
+          <span className="absolute bottom-0 left-0 w-7 h-7 border-b-[6px] border-l-[6px] border-[#991B1B]" />
+          <span className="absolute bottom-0 right-0 w-7 h-7 border-b-[6px] border-r-[6px] border-[#991B1B]" />
+        </div>
       )}
 
-      {/* 0.3 Tier 3 Imminent Game Over Hazard Frame */}
+      {/* 0.3 Tier 3 Imminent Game Over Police-Line Hazard Frame (0% blur/glow, flat stripes) */}
       {isCriticalDanger && (
-        <div className="absolute inset-0 pointer-events-none z-10 border-4 border-dashed border-[#991B1B] animate-pulse" />
+        <div className="absolute inset-0 pointer-events-none z-10 animate-pulse" style={{ animationDuration: '1.1s' }}>
+          <div className="absolute top-0 left-0 right-0 h-2.5 hazard-police-stripe border-b-2 border-[#7F1D1D]" />
+          <div className="absolute bottom-0 left-0 right-0 h-2.5 hazard-police-stripe border-t-2 border-[#7F1D1D]" />
+          <div className="absolute top-2.5 bottom-2.5 left-0 w-2.5 hazard-police-stripe border-r-2 border-[#7F1D1D]" />
+          <div className="absolute top-2.5 bottom-2.5 right-0 w-2.5 hazard-police-stripe border-l-2 border-[#7F1D1D]" />
+        </div>
       )}
 
       {/* 1. Watermark di Tengah Layar (Vertikal 3 Baris di Belakang Meja Belajar) */}
@@ -1080,12 +1097,12 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
 
       {/* 3. Anna Reactive Companion Bubble & Seruni Right-Side Musical Staff / Senja Camera Tray */}
       {run.characterId === 'CHR-13' && !isPiaLabActive && (
-        <div className="absolute right-6 top-[128px] z-40 pointer-events-none">
+        <div id="tutorial-seruni-tray" className="absolute right-6 top-[128px] z-40 pointer-events-none">
           <SeruniScoreTray run={run} />
         </div>
       )}
       {run.characterId === 'CHR-14' && !isPiaLabActive && (
-        <div className="absolute right-6 top-[128px] z-30">
+        <div id="tutorial-senja-tray" className="absolute right-6 top-[128px] z-30">
           <SenjaCameraTray
             run={run}
             disabled={isOverlayOpen}
@@ -1095,7 +1112,15 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           />
         </div>
       )}
-      {!isTutorialMode && !(run.characterId === 'CHR-15' && run.karsaIsInFinale) && <AnnaFloatingCompanion />}
+      {!isTutorialMode && !(run.characterId === 'CHR-15' && run.karsaIsInFinale) && (
+        <AnnaFloatingCompanion
+          onOpenGuidebook={(chapter) => {
+            soundManager.playCue('open');
+            setHelpInitialChapter(chapter ?? 'basics');
+            setHelpGuideOpen(true);
+          }}
+        />
+      )}
 
       {/* 4. Center Desk: Tabletop Study Space & Card Fan */}
       {!isPiaLabActive && (
@@ -1437,6 +1462,19 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
         )}
       </AnimatePresence>
 
+      {/* 7.5 In-Game Emergency Help & Guidebook Modal */}
+      <TutorialModal
+        isOpen={isHelpGuideOpen}
+        onClose={() => setHelpGuideOpen(false)}
+        isInGame
+        currentRun={run}
+        initialChapter={helpInitialChapter}
+        onStartSpotlightTour={() => {
+          setHelpGuideOpen(false);
+          setTimeout(() => startGameplayHelpTour(undefined, locale, run.characterId), 120);
+        }}
+      />
+
       {/* 8. Interactive Tutorial Guide & 1-Cycle Sandbox Controller */}
       {isTutorialMode && (
         <TutorialGuide
@@ -1449,6 +1487,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
           isTurnInModalOpen={!!turnInTaskTarget}
           onSetSidebarOpen={setSidebarOpen}
           onStartNewRun={() => (onStartNewRun ? onStartNewRun() : onQuit())}
+          onStartRecommendedChar={onStartRecommendedChar}
           onQuit={onQuit}
         />
       )}

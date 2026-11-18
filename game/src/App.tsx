@@ -31,6 +31,9 @@ const GameplayPrototypeScreen = lazy(() =>
 const StoryPrototypeScreen = lazy(() =>
   import('./prototype/StoryPrototypeScreen').then((m) => ({ default: m.StoryPrototypeScreen }))
 )
+const AnnaBubblePreviewScreen = lazy(() =>
+  import('./prototype/AnnaBubblePreviewScreen').then((m) => ({ default: m.AnnaBubblePreviewScreen }))
+)
 
 const screenTransitionVariants: Variants = {
   initial: { opacity: 0 },
@@ -154,6 +157,13 @@ export function App() {
       return false
     }
   })
+  const [isAnnaPrototype, setIsAnnaPrototype] = useState(() => {
+    try {
+      return typeof window !== 'undefined' && window.location.search.includes('preview=anna')
+    } catch {
+      return false
+    }
+  })
   const [isPrototype, setIsPrototype] = useState(() => {
     try {
       return typeof window !== 'undefined' && (window.location.search.includes('preview=proto') || window.location.search.includes('preview=layout'))
@@ -246,10 +256,13 @@ export function App() {
     setIsCharSelect(false)
     setIsPrototype(false)
     setIsStoryPrototype(false)
+    setIsAnnaPrototype(false)
     setIsMainMenu(true)
   }
 
   const getScreenKey = () => {
+    if (isAnnaPrototype) return 'anna_prototype'
+    if (typeof window !== 'undefined' && window.location.search.includes('preview=anna')) return 'anna_prototype'
     if (isStoryPrototype) return 'story_prototype'
     if (typeof window !== 'undefined' && window.location.search.includes('preview=story')) return 'story_prototype'
     if (isPrototype) return 'prototype'
@@ -351,6 +364,7 @@ export function App() {
                   onStartNewRun={handleStartNewRun}
                   onResumeRun={handleResumeRun}
                   onStartInteractiveTutorial={handleStartInteractiveTutorial}
+                  onSelectRecommendedChar={handleProceedToBriefing}
                   onOpenPrototype={() => setIsPrototype(true)}
                   onOpenStoryPrototype={() => setIsStoryPrototype(true)}
                 />
@@ -376,6 +390,21 @@ export function App() {
                     onComplete={() => useGameStore.getState().dismissStoryAction()}
                   />
                 ) : null}
+              </AnimatePresence>
+            </motion.div>
+          )}
+
+          {screenKey === 'anna_prototype' && (
+            <motion.div
+              key="anna_prototype"
+              variants={screenTransitionVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              className="w-full h-full absolute inset-0 overflow-hidden transform-gpu"
+            >
+              <AnimatePresence>
+                <AnnaBubblePreviewScreen onReturnToMainMenu={handleReturnToMainMenu} />
               </AnimatePresence>
             </motion.div>
           )}
@@ -438,6 +467,7 @@ export function App() {
                 <GameplayScreen
                   onQuit={handleReturnToMainMenu}
                   onStartNewRun={handleStartNewRun}
+                  onStartRecommendedChar={handleProceedToBriefing}
                 />
               </AnimatePresence>
             </motion.div>

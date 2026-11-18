@@ -1256,6 +1256,8 @@ export const UI_ZH = {
     finalePickModalBtn: '戴上 {{sin}} 面具',
     finaleMaskHint: '终幕演出期间书桌任务暂时锁定，学习牌产生的全部进度与理解度都将注入终幕能量条。',
     fpCounterLabel: 'Final Performance（目标 60 层）',
+    finalPerformanceObj: 'Final Performance',
+    finalPerformanceReqTooltip: '提交毕业设计前必须先完成至少 1 次 Final Performance',
     fpReadyTag: '终幕已就绪！',
     fpFormulaHint: 'Final Performance 总层数 = 本我（面具牌+2）+ 超我（普通牌+1）+ 自我（休息/上课+1）。达到 60 层 Final Performance 立即触发舞台！本我主导：1.8× 学术产出 · 超我主导：每次+8学术与-2压力 · 自我主导：开局+8活力与-3压力。',
     idLabel: '本我',

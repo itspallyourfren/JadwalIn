@@ -438,6 +438,7 @@ export const applyTurnInTask = (run: ActiveRunState, taskId: TaskId): ActiveRunS
   const isReady = target.progress >= target.targetProgress
   if (isTA && !isReady) return run
   if (target.requiresScoreExplosion && !target.isScoreExplosionMet) return run
+  if (target.requiresFinalPerformance && !target.isFinalPerformanceMet) return run
 
   // Nindya (CHR-11): Tugas studio non-kecil wajib lolos Asistensi Dosen (ACC) sebelum dikumpulkan
   if (run.characterId === 'CHR-11' && target.scale !== 'Kecil' && !target.isAccApproved) {

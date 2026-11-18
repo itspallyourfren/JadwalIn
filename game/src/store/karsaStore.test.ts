@@ -233,4 +233,64 @@ describe('Karsa (CHR-15) Store & Finale Lifecycle', () => {
     expect(afterDraw.lectureActive).toBe(false)
     expect(afterDraw.scheduledLectureCourse).toBeNull()
   })
+
+  it('unlocks Rest under Greed when all tasks are finished (no desk task to play cards on)', () => {
+    useGameStore.getState().initRun('CHR-15', 707)
+    const base = useGameStore.getState().currentRun!
+    const allCompleted = base.activeTasks.map((t) => ({ ...t, status: 'COMPLETED' as const }))
+    useGameStore.setState({
+      currentRun: {
+        ...base,
+        lectureActive: false,
+        activeTasks: allCompleted,
+        pinnedTaskIds: [],
+        selectedTaskId: null,
+        karsaActiveMask: 'greed',
+        karsaIsInFinale: false,
+        hand: ['TEK_01'],
+        karsaHandMasks: [null],
+        stats: { energy: 4, joy: 6, stress: 3 },
+        cycle: 3,
+        phase: 'Pagi',
+      },
+    })
+    useGameStore.getState().executeQuickRest('IST_01')
+    const afterRest = useGameStore.getState().currentRun!
+    // Phase must advance because Rest unlocked instead of softlocking
+    expect(afterRest.phase).not.toBe('Pagi')
+  })
+
+  it('requires 1x Final Performance before Karsa can turn in Tugas Akhir', () => {
+    useGameStore.getState().initRun('CHR-15', 808)
+    const base = useGameStore.getState().currentRun!
+    const ta = base.activeTasks.find((t) => t.scale === 'Tugas Akhir')!
+    expect(ta.requiresFinalPerformance).toBe(true)
+    expect(ta.isFinalPerformanceMet).toBe(false)
+
+    // Even with 100% progress, turnInTask must block before Final Performance is met
+    useGameStore.setState({
+      currentRun: {
+        ...base,
+        activeTasks: base.activeTasks.map((t) =>
+          t.id === ta.id ? { ...t, status: 'ACTIVE', progress: t.targetProgress } : t
+        ),
+      },
+    })
+    useGameStore.getState().turnInTask(ta.id)
+    const afterBlockedTurnIn = useGameStore.getState().currentRun!
+    expect(afterBlockedTurnIn.activeTasks.find((t) => t.id === ta.id)?.status).toBe('ACTIVE')
+
+    // After Final Performance is met, turnInTask succeeds
+    useGameStore.setState({
+      currentRun: {
+        ...afterBlockedTurnIn,
+        activeTasks: afterBlockedTurnIn.activeTasks.map((t) =>
+          t.id === ta.id ? { ...t, isFinalPerformanceMet: true } : t
+        ),
+      },
+    })
+    useGameStore.getState().turnInTask(ta.id)
+    const afterValidTurnIn = useGameStore.getState().currentRun!
+    expect(afterValidTurnIn.activeTasks.find((t) => t.id === ta.id)?.status).toBe('COMPLETED')
+  })
 })

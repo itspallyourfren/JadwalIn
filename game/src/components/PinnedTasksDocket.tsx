@@ -213,7 +213,9 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
             ? false
             : isCompetition
             ? task.progress >= task.targetProgress && currentUnderstanding >= reqUnderstanding
-            : task.progress >= task.targetProgress && (!task.requiresScoreExplosion || Boolean(task.isScoreExplosionMet));
+            : task.progress >= task.targetProgress &&
+              (!task.requiresScoreExplosion || Boolean(task.isScoreExplosionMet)) &&
+              (!task.requiresFinalPerformance || Boolean(task.isFinalPerformanceMet));
           const isClutchEligible = !isClosingStudy && !isOptional && !isReady && canClutchSubmitTask(run, task);
           const maxProgCap = isCelyn ? 1.2 : 1.0;
           const isNindyaLockedAt70 =
@@ -731,6 +733,33 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                           task.isScoreExplosionMet ? 'bg-emerald-600' : 'bg-[#D97706]'
                         }`}
                         style={{ width: task.isScoreExplosionMet ? '100%' : '0%' }}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {/* 3b. Syarat Khusus Final Performance (Karsa TA) */}
+                {task.requiresFinalPerformance && (
+                  <div className="space-y-0.5" title={t('karsa.finalPerformanceReqTooltip', undefined, locale)}>
+                    <div className="flex justify-between items-center text-xs font-bold leading-none">
+                      <span className="text-[var(--color-ink-muted)] flex items-center gap-1">
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                            task.isFinalPerformanceMet ? 'bg-emerald-600' : 'bg-[#D97706]'
+                          }`}
+                        />
+                        <span>🎭 {t('karsa.finalPerformanceObj', undefined, locale)}</span>
+                      </span>
+                      <span className={task.isFinalPerformanceMet ? 'text-emerald-700 font-black' : 'text-[#B45309] font-black'}>
+                        {task.isFinalPerformanceMet ? '1/1 ✓' : '0/1'}
+                      </span>
+                    </div>
+                    <div className="w-full h-2 bg-[#EADBCE] border border-[#CBB59D] rounded-full overflow-hidden">
+                      <div
+                        className={`h-full transition-all rounded-full ${
+                          task.isFinalPerformanceMet ? 'bg-emerald-600' : 'bg-[#D97706]'
+                        }`}
+                        style={{ width: task.isFinalPerformanceMet ? '100%' : '0%' }}
                       />
                     </div>
                   </div>

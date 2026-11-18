@@ -1256,6 +1256,8 @@ export const UI_ID = {
     finalePickModalBtn: 'Kenakan Topeng {{sin}}',
     finaleMaskHint: 'Selama Finale Performance, tugas di meja terkunci sementara dan seluruh Progres serta Pemahaman dikumpulkan ke Bar Performa.',
     fpCounterLabel: 'Final Performance (Target 60 Stack)',
+    finalPerformanceObj: 'Final Performance',
+    finalPerformanceReqTooltip: 'Wajib menyelesaikan 1× Final Performance sebelum tugas akhir dapat dikumpulkan',
     fpReadyTag: 'FINALE SIAP!',
     fpFormulaHint: 'Total Stack Final Performance = Id (+2 kartu bertopeng) + Superego (+1 kartu polos) + Ego (+1 Istirahat/Kuliah). Mencapai 60 Stack Final Performance langsung membuka panggung bebas! Dominan Id: 1.8× Akademik · Superego: +8 Akademik/aksi & −2 Stres · Ego: +8 Vitalitas awal & −3 Stres.',
     idLabel: 'Id',

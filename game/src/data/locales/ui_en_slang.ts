@@ -1256,6 +1256,8 @@ export const UI_EN_SLANG = {
     finalePickModalBtn: 'Equip {{sin}} Mask',
     finaleMaskHint: 'While Finale Performance runs, your desk tasks lock up and all Grind Meter & Brain Juice pour into the Hype Meter.',
     fpCounterLabel: 'Final Performance (Goal 60 Stacks)',
+    finalPerformanceObj: 'Final Performance',
+    finalPerformanceReqTooltip: 'Gotta clear 1× Final Performance before turning in this Final Project',
     fpReadyTag: 'FINALE LOCKED IN!',
     fpFormulaHint: 'Total Final Performance Stacks = Id (+2 masked) + Superego (+1 clean) + Ego (+1 Chill/Class). Hit 60 Final Performance Stacks to trigger the stage! Id Lead: 1.8× Academic · Superego Lead: +8 Academic/play & −2 Panic · Ego Lead: +8 Starting Vitality & −3 Panic.',
     idLabel: 'Id',

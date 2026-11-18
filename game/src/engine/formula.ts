@@ -344,13 +344,14 @@ export const getSkippedPhasesBetween = (
  */
 export const canClutchSubmitTask = (
   run: { characterId?: CharacterId | string; cycle?: number } | null | undefined,
-  task: Pick<TaskRunState, 'scale' | 'status' | 'progress' | 'targetProgress' | 'isAccApproved' | 'requiresScoreExplosion' | 'isScoreExplosionMet'> | null | undefined
+  task: Pick<TaskRunState, 'scale' | 'status' | 'progress' | 'targetProgress' | 'isAccApproved' | 'requiresScoreExplosion' | 'isScoreExplosionMet' | 'requiresFinalPerformance' | 'isFinalPerformanceMet'> | null | undefined
 ): boolean => {
   if (!run || !task) return false
   if (task.scale !== 'Tugas Akhir' || task.status !== 'ACTIVE') return false
   if (run.characterId === 'CHR-03' || run.characterId === 'CHR-08' || run.characterId === 'CHR-14') return false
   if (run.characterId === 'CHR-11' && !task.isAccApproved) return false
   if (task.requiresScoreExplosion && !task.isScoreExplosionMet) return false
+  if (task.requiresFinalPerformance && !task.isFinalPerformanceMet) return false
   if (task.targetProgress <= 0 || task.progress >= task.targetProgress) return false
   return task.progress * 100 >= task.targetProgress * CLUTCH_SUBMIT_THRESHOLD
 }

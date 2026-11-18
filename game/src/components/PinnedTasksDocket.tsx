@@ -315,7 +315,7 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                     {isReady
                       ? t('docket.readyToSubmit', undefined, locale)
                       : isRasheed
-                      ? (locale === 'id' ? 'SLOT 1 · MANUAL (SEDANG DIKERJAKAN)' : 'SLOT 1 · MANUAL (IN PROGRESS)')
+                      ? t('docket.slot1ManualInProgress', undefined, locale)
                       : t('common.selected', undefined, locale)}
                   </span>
                 </div>
@@ -331,15 +331,15 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                       ? 'bg-[#FEF3C7] border-amber-500 text-amber-900'
                       : 'bg-emerald-100 border-emerald-500 text-emerald-900'
                   }`}
-                  title={`${locale === 'id' ? 'Triase Klinis' : 'Clinical Triage'}: ${triageInfo.label} — Bonus +${triageInfo.bonusPercent}% ${t('common.progress', undefined, locale)}`}
+                  title={`${t('docket.triageTitle', undefined, locale)}: ${triageInfo.label} — Bonus +${triageInfo.bonusPercent}% ${t('common.progress', undefined, locale)}`}
                 >
                   <Activity size={12} className={triageInfo.tier === 'DARURAT' ? 'text-rose-600' : triageInfo.tier === 'PRIORITAS' ? 'text-amber-600' : 'text-emerald-600'} />
                   <span>
                     {triageInfo.tier === 'DARURAT'
-                      ? (locale === 'id' ? '🚨 TRIASE: DARURAT (+45%)' : '🚨 TRIAGE: EMERGENCY (+45%)')
+                      ? t('docket.triageEmergency', undefined, locale)
                       : triageInfo.tier === 'PRIORITAS'
-                      ? (locale === 'id' ? '⚠️ TRIASE: PRIORITAS (+30%)' : '⚠️ TRIAGE: PRIORITY (+30%)')
-                      : (locale === 'id' ? '🩺 TRIASE: STABIL (+15%)' : '🩺 TRIAGE: STABLE (+15%)')}
+                      ? t('docket.triagePriority', undefined, locale)
+                      : t('docket.triageStable', undefined, locale)}
                   </span>
                 </div>
               )}
@@ -446,36 +446,17 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                     </span>
                   ) : (() => {
                     const deadlinePhaseTranslated = tPhase(deadlineInfo.deadlinePhase, locale);
-                    const localizedShortDeadline =
-                      locale === 'zh'
-                        ? `第${deadlineInfo.deadlineCycle}天 ${deadlinePhaseTranslated}`
-                        : locale === 'ja'
-                        ? `${deadlineInfo.deadlineCycle}日目 ${deadlinePhaseTranslated}`
-                        : locale === 'es-MX'
-                        ? `D${deadlineInfo.deadlineCycle} ${deadlinePhaseTranslated}`
-                        : locale === 'en' || locale === 'en-slang'
-                        ? `D${deadlineInfo.deadlineCycle} ${deadlinePhaseTranslated}`
-                        : deadlineInfo.shortLabel;
-                    const localizedRemainingBabak =
-                      locale === 'zh'
-                        ? `${rem}回合`
-                        : locale === 'ja'
-                        ? `${rem}F`
-                        : locale === 'es-MX'
-                        ? `${rem}f`
-                        : locale === 'en' || locale === 'en-slang'
-                        ? `${rem}p`
-                        : `${rem}b`;
-                    const deadlineTooltip =
-                      locale === 'zh'
-                        ? `截止时间: 第${deadlineInfo.deadlineCycle}天 (${deadlinePhaseTranslated}) (剩余 ${rem} 回合)`
-                        : locale === 'ja'
-                        ? `締切: ${deadlineInfo.deadlineCycle}日目 (${deadlinePhaseTranslated}) (残り ${rem} フェーズ)`
-                        : locale === 'es-MX'
-                        ? `Entrega: Día ${deadlineInfo.deadlineCycle} (${deadlinePhaseTranslated}) (${rem} fases restantes)`
-                        : locale === 'en' || locale === 'en-slang'
-                        ? `Deadline: Day ${deadlineInfo.deadlineCycle} (${deadlinePhaseTranslated}) (${rem} phases remaining)`
-                        : `Tenggat: ${deadlineInfo.label} (Sisa ${rem} babak)`;
+                    const localizedShortDeadline = t(
+                      'docket.shortDeadline',
+                      { cycle: deadlineInfo.deadlineCycle, phase: deadlinePhaseTranslated },
+                      locale
+                    );
+                    const localizedRemainingBabak = t('docket.remainingUnit', { rem }, locale);
+                    const deadlineTooltip = t(
+                      'docket.deadlineTooltip',
+                      { cycle: deadlineInfo.deadlineCycle, phase: deadlinePhaseTranslated, rem },
+                      locale
+                    );
                     return (
                       <span
                         title={deadlineTooltip}
@@ -497,10 +478,10 @@ export const PinnedTasksDocket: React.FC<PinnedTasksDocketProps> = ({
                         e.stopPropagation();
                         handleUnpinSlot(slotIndex, task);
                       }}
-                      className="w-5 h-5 rounded hover:bg-rose-100 text-stone-500 hover:text-rose-700 flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-8 h-8 -mr-1.5 -my-1.5 rounded-lg hover:bg-rose-100 text-stone-500 hover:text-rose-700 flex items-center justify-center transition-colors cursor-pointer"
                       title={isAiSlot ? t('docket.unpinAiTooltip', undefined, locale) : t('docket.unpinTooltip', undefined, locale)}
                     >
-                      <X size={13} className="stroke-[2.5]" />
+                      <X size={15} className="stroke-[2.5]" />
                     </button>
                   )}
                 </div>

@@ -181,6 +181,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                 const localizedC = localizeCharacter(c, locale);
                 const asset = getCharacterAsset(c.id);
                 const theme = CHARACTER_THEMES[c.id];
+                const isRegularMode =
+                  regularRoster.some((r) => r.id === c.id) ||
+                  easyRoster.some((r) => r.id === c.id);
 
                 return (
                   <div
@@ -209,7 +212,18 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                       style={isSelected ? { borderColor: theme.primary } : undefined}
                     >
                       <div className={`absolute inset-x-0 top-0 bottom-[62px] rounded-t-[13px] overflow-hidden transition-colors ${isSelected ? 'bg-white' : theme.photoBg}`} />
-                      <div className="absolute top-2.5 left-2.5 right-2.5 z-20 flex items-center justify-end pointer-events-none">
+                      <div className="absolute top-2.5 left-2.5 right-2.5 z-20 flex items-center justify-between pointer-events-none">
+                        <span
+                          className={`text-xs font-black px-2 py-0.5 rounded border tracking-wider uppercase shadow-2xs ${
+                            isRegularMode
+                              ? 'bg-[#DCFCE7] border-[#4ADE80] text-[#166534]'
+                              : 'bg-[#FEF3C7] border-[#F59E0B] text-[#92400E]'
+                          }`}
+                        >
+                          {isRegularMode
+                            ? t('characterSelect.modeRegular', undefined, locale)
+                            : t('characterSelect.modeExpert', undefined, locale)}
+                        </span>
                         {isSelected ? (
                           <span className="text-white px-2 py-0.5 text-xs font-black tracking-widest uppercase rounded rotate-[-2deg] shadow-xs flex items-center gap-1 border border-white/60" style={{ backgroundColor: theme.primary }}>
                             {c.isComingSoon ? <Lock size={12} /> : <span>★</span>}
@@ -244,7 +258,9 @@ export const CharacterSelectScreen: React.FC<CharacterSelectScreenProps> = ({
                           <h4 className={`text-base font-black truncate ${isSelected ? 'text-[#FAF6EE]' : 'text-[#3D2614]'}`}>{localizedC.name}</h4>
                           <span className={`text-xs font-black px-2 py-0.5 rounded ${isSelected ? 'bg-white/20 text-white' : 'bg-[#EADBCE] text-[#5C3D28]'}`}>{t('common.totalSks', { sks: c.totalSks }, locale)}</span>
                         </div>
-                        <p className={`text-xs font-bold truncate mt-0.5 ${isSelected ? 'text-[#D4C3A3]' : 'text-[#7A583A]'}`}>{localizedC.major}</p>
+                        <p className={`text-xs font-bold truncate mt-0.5 ${isSelected ? 'text-[#D4C3A3]' : 'text-[#7A583A]'}`}>
+                          {localizedC.traitName} · {localizedC.major}
+                        </p>
                       </div>
                     </div>
                   </div>

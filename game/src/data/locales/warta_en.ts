@@ -189,10 +189,10 @@ export const WARTA_EN: WartaLocaleContent = {
       {
         name: 'Temptation Bundling',
         type: 'ADJUST',
-        scope: 'Tier Raised: Common → Rare',
-        before: 'Common Tier · +3 Joy, -2 Stress, 2-phase Joy immunity',
-        after: 'Rare Tier · +3 Joy, -2 Stress, 2-phase Joy immunity',
-        reason: 'Keeps Joy-loss immunity from appearing too easily in early drafts.',
+        scope: 'Card Balancing (Rare Tier)',
+        before: '+8 Progress, +3 Understanding, +3 Joy, -2 Stress, 2-phase Joy shield',
+        after: '+6 Progress, +2 Understanding, +2 Joy, -1 Stress, 2-phase Joy shield',
+        reason: 'Tunes overall output so it remains a reliable Joy shield without overshadowing dedicated study or stress-relief cards.',
       },
       {
         name: 'The Zeigarnik Effect',

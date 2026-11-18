@@ -105,8 +105,11 @@ export const applyTechniqueToRun = (
   if (techniqueId === 'TEK_56' && primaryTask?.scale === 'Kecil') {
     return { nextRun: run, skipNextPhase: false }
   }
-  if (techniqueId === 'TEK_58' && (run.courseUnderstanding[course] ?? 0) < 72) {
-    return { nextRun: run, skipNextPhase: false }
+  if (techniqueId === 'TEK_58') {
+    const undCap = getCourseUnderstandingCap(run.characterId, course)
+    if ((run.courseUnderstanding[course] ?? 0) < Math.ceil(undCap * 0.5)) {
+      return { nextRun: run, skipNextPhase: false }
+    }
   }
 
   if (isV2) {

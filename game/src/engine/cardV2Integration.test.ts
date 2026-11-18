@@ -207,7 +207,7 @@ describe('Card V2 Integration & Comprehensive Mechanics (TEK_39 to TEK_58)', () 
     expect(isTechniquePlayable(tek56, 10, 'Sore', false, null, undefined, false, undefined, { targetTaskScale: 'Tugas Akhir' })).toBe(true)
   })
 
-  it('TEK_58 Deliberate Practice understanding requirement: blocked below 60 pt (50%), allowed at >= 60 pt', () => {
+  it('TEK_58 Deliberate Practice understanding requirement: dynamic 50% cap across deck.ts and applyTechniqueToRun', () => {
     const allTek = teknikJson as any[]
     const tek58 = allTek.find((t) => t.id === 'TEK_58')!
 
@@ -216,6 +216,33 @@ describe('Card V2 Integration & Comprehensive Mechanics (TEK_39 to TEK_58)', () 
 
     expect(isTechniquePlayable(tek58, 10, 'Pagi', false, null, undefined, false, undefined, { targetCourseUnderstanding: 60 })).toBe(true)
     expect(isTechniquePlayable(tek58, 10, 'Pagi', false, null, undefined, false, undefined, { targetCourseUnderstanding: 90 })).toBe(true)
+
+    // Store execution must agree with 50% (60 pt on standard cap 120, NOT silently blocked below 72!)
+    const baseRun = useGameStore.getState().currentRun!
+    const task = baseRun.activeTasks[0]
+    const runAt60 = {
+      ...baseRun,
+      stats: { ...baseRun.stats, energy: 10 },
+      courseUnderstanding: { ...baseRun.courseUnderstanding, [task.course]: 60 },
+      hand: ['TEK_58', 'TEK_01', 'TEK_02'] as TechniqueId[],
+    }
+    const { nextRun: executedAt60 } = applyTechniqueToRun(runAt60, 'TEK_58', task.id)
+    expect(executedAt60.exhaustPile).toContain('TEK_58')
+
+    // Seruni CHR-13 TA course has cap 250 -> 50% is 125 (blocked at 124, allowed at 125)
+    const seruniCourse = 'Komposisi & Orkestrasi Modern'
+    expect(
+      isTechniquePlayable(tek58, 10, 'Pagi', false, null, 'CHR-13', false, undefined, {
+        targetCourseUnderstanding: 124,
+        targetCourseName: seruniCourse,
+      })
+    ).toBe(false)
+    expect(
+      isTechniquePlayable(tek58, 10, 'Pagi', false, null, 'CHR-13', false, undefined, {
+        targetCourseUnderstanding: 125,
+        targetCourseName: seruniCourse,
+      })
+    ).toBe(true)
   })
 
   it('calcEffectiveCardStats WYSIWYG recalculates real-time stats for V2 cards and buffs', () => {

@@ -71,7 +71,7 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
               </div>
               <div>
                 <span className="text-xs font-black uppercase tracking-wider text-[#8C6D53] block">
-                  {t('mainMenu.bulletinEdition', undefined, currentLocale)} · Ganti Bahasa
+                  {t('mainMenu.bulletinEdition', undefined, currentLocale)} · {t('languageConfirm.subtitle', undefined, currentLocale)}
                 </span>
                 <h3 className="text-xl font-black text-[#3D2614] tracking-tight">
                   {targetOpt.nativeLabel} ({targetOpt.label})
@@ -90,16 +90,10 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
           {/* Description & Notice */}
           <div className="bg-[#F5EFE6] border border-[#D4C3A3] rounded-2xl p-4.5 space-y-2">
             <p className="text-sm font-bold text-[#3D2614] leading-relaxed">
-              {currentLocale === 'id'
-                ? `Apakah kamu yakin ingin mengganti bahasa game ke "${targetOpt.nativeLabel}"?`
-                : currentLocale === 'en-slang'
-                ? `Switch the vibe to "${targetOpt.nativeLabel}"? We gotta reload to sync all cards, dialogue, and UI!`
-                : `Switch game language to "${targetOpt.nativeLabel}"?`}
+              {t('languageConfirm.confirmQuestion', { language: targetOpt.nativeLabel }, currentLocale)}
             </p>
             <p className="text-xs font-semibold text-[#7A583A] leading-relaxed">
-              {currentLocale === 'id'
-                ? 'Halaman permainan akan otomatis dimuat ulang (refresh) agar seluruh teks antarmuka, cerita visual novel, kartu teknik, dan lembar akademik tersinkronisasi 100% tanpa kendala.'
-                : 'The game will automatically refresh to synchronize all interface text, visual novel scenes, technique cards, and coursework cleanly.'}
+              {t('languageConfirm.confirmDesc', undefined, currentLocale)}
             </p>
           </div>
 
@@ -118,13 +112,7 @@ export const LanguageConfirmModal: React.FC<LanguageConfirmModalProps> = ({
               className="flat-sheen px-6 py-2.5 rounded-xl bg-[#3D2614] hover:bg-[#5C3D24] text-[#FAF6EE] text-xs font-black tracking-wider uppercase flex items-center gap-2 border border-[#8C6D53] cursor-pointer shadow-md transition-all active:scale-95"
             >
               <RotateCcw size={15} />
-              <span>
-                {currentLocale === 'id'
-                  ? 'Terapkan & Muat Ulang'
-                  : currentLocale === 'en-slang'
-                  ? 'Lock In & Reload'
-                  : 'Apply & Reload'}
-              </span>
+              <span>{t('languageConfirm.applyBtn', undefined, currentLocale)}</span>
             </button>
           </div>
         </div>

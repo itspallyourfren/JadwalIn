@@ -28,7 +28,7 @@ import type { ActiveRunState, CharacterData, EndingData } from '../data/types';
 import { useGameStore } from '../store/useGameStore';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, localizeEnding, localizeCharacter } from '../engine/i18n';
-import { evaluateMaps15 } from '../engine/mapsReflection';
+import { calcRunActionTiming, evaluateMaps15 } from '../engine/mapsReflection';
 import {
   buildOpenResearchPayload,
   enqueueOpenResearchRun,
@@ -166,10 +166,32 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
   };
 
   const currentSummary = React.useMemo(() => {
-    // Ambil summary dari archive jika sudah tersimpan
-    const matched = archive.completedRuns.find((r) => r.runId === (displayRun as any).runId);
-    if (matched) return matched;
-    // Fallback sintetis dari displayRun
+    // 1. Cocokkan by runId jika berasal dari modal Arsip
+    const explicitRunId = (displayRun as { runId?: string }).runId;
+    if (explicitRunId) {
+      const matched = archive.completedRuns.find((r) => r.runId === explicitRunId);
+      if (matched) return matched;
+    }
+    // 2. Untuk run aktif yang baru selesai (!isPreview), cocokkan entri arsip terbaru
+    if (!isPreview && currentRun) {
+      const latest = archive.completedRuns[0];
+      if (
+        latest &&
+        latest.characterId === displayRun.characterId &&
+        latest.endingId === endingId &&
+        Math.abs((latest.finalScore ?? 0) - (displayRun.finalScore ?? 0)) < 1
+      ) {
+        return latest;
+      }
+    }
+    // 3. Fallback sintetis lengkap (tetap menghitung maps15 & decision timing agar tidak 0/-)
+    const fallbackMaps15 = (displayRun as { maps15?: ReturnType<typeof evaluateMaps15> }).maps15 ?? evaluateMaps15(displayRun);
+    const fallbackTiming = calcRunActionTiming(
+      displayRun.actionHistory ?? [],
+      displayRun.runStartedAt,
+      Date.now(),
+      fallbackMaps15
+    );
     return {
       runId: 'active-run',
       characterId: displayRun.characterId,
@@ -183,10 +205,13 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({ onReturnToMainMenu }
       courseGrades: displayRun.courseGrades,
       courseUnderstanding: displayRun.courseUnderstanding,
       activeTasks: displayRun.activeTasks,
-      maps15: (displayRun as any).maps15,
-      commitmentPlan: (displayRun as any).commitmentPlan,
+      maps15: fallbackMaps15,
+      avgCardDecisionMs: fallbackTiming.avgCardDecisionMs,
+      avgRestDecisionMs: fallbackTiming.avgRestDecisionMs,
+      runDurationMs: fallbackTiming.runDurationMs,
+      commitmentPlan: (displayRun as { commitmentPlan?: import('../data/types').RunCommitmentPlan }).commitmentPlan,
     };
-  }, [archive.completedRuns, displayRun, endingId]);
+  }, [archive.completedRuns, currentRun, displayRun, endingId, isPreview]);
 
   const isVictory = displayRun.gameState === 'STATE_RUN_COMPLETE';
 

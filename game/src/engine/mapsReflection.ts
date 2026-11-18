@@ -1,5 +1,10 @@
 // src/engine/mapsReflection.ts - Pure Engine MAPS-15 Self-Regulation (9 Normalized Ratios) & Decision Latency Evaluator
-import { ARCHIVE_PINNED_LIMIT, ARCHIVE_RECENT_LIMIT } from '../data/constants'
+import {
+  ARCHIVE_PINNED_LIMIT,
+  ARCHIVE_RECENT_LIMIT,
+  HESITATION_DECISION_MS,
+  IMPULSIVE_DECISION_MS,
+} from '../data/constants'
 import type { LocaleId } from '../data/locales/types'
 import type {
   ActionLogEntry,
@@ -16,9 +21,18 @@ import type {
 } from '../data/types'
 import { clampStat, getChapter } from './formula'
 
-const INITIATION_TECHNIQUES = new Set(['TEK_31', 'TEK_08', 'TEK_09', 'TEK_04', 'TEK_27'])
-const PLANNING_TECHNIQUES = new Set(['TEK_02', 'TEK_10', 'TEK_11', 'TEK_12', 'TEK_25', 'TEK_28', 'TEK_30'])
-const SHIELD_TECHNIQUES = new Set(['TEK_01', 'TEK_05', 'TEK_07', 'TEK_13', 'TEK_14', 'TEK_29', 'TEK_35'])
+export const INITIATION_TECHNIQUES = new Set([
+  'TEK_31', 'TEK_08', 'TEK_09', 'TEK_04', 'TEK_27',
+  'TEK_40', 'TEK_52', 'TEK_57',
+])
+export const PLANNING_TECHNIQUES = new Set([
+  'TEK_02', 'TEK_10', 'TEK_11', 'TEK_12', 'TEK_25', 'TEK_28', 'TEK_30',
+  'TEK_39', 'TEK_46', 'TEK_48', 'TEK_49', 'TEK_50', 'TEK_51', 'TEK_55',
+])
+export const SHIELD_TECHNIQUES = new Set([
+  'TEK_01', 'TEK_05', 'TEK_07', 'TEK_13', 'TEK_14', 'TEK_29', 'TEK_35',
+  'TEK_41', 'TEK_42', 'TEK_47', 'TEK_53',
+])
 
 const clampRatio = (val: number): number => Math.max(0, Math.min(1, Number.isFinite(val) ? val : 0))
 
@@ -56,8 +70,8 @@ const calcLatencyMetrics = (run: ActiveRunState): DecisionLatencyMetrics => {
   for (const entry of timedEntries) {
     const ms = entry.decisionTimeMs ?? 0
     totalMs += ms
-    if (ms < 2500) impulsiveCount += 1
-    if (ms > 15000) hesitationCount += 1
+    if (ms < IMPULSIVE_DECISION_MS) impulsiveCount += 1
+    if (ms > HESITATION_DECISION_MS) hesitationCount += 1
 
     const chIdx = Math.min(3, Math.max(0, getChapter(entry.cycle) - 1))
     chapterSums[chIdx] += ms

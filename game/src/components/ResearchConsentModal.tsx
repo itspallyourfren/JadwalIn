@@ -13,7 +13,7 @@ import { ModalBackdrop } from './ModalBackdrop';
 import { modalVariants } from './motion';
 import { soundManager } from './AudioPlayer';
 import { LOCALE_OPTIONS, type LocaleId } from '../data/locales/types';
-import { t } from '../engine/i18n';
+import { t, preloadLocaleBundle } from '../engine/i18n';
 import {
   useSettingsStore,
   resolveAgeGroup,
@@ -30,7 +30,7 @@ interface ResearchConsentModalProps {
 type ModalStage = 'STEP1' | 'STEP2' | 'CONFIRM_DECLINE' | 'CONFIRM_GRANT';
 
 const MIN_SIGNATURE_PATH_PX = 18;
-const CANVAS_WIDTH = 440;
+const CANVAS_WIDTH = 340;
 const CANVAS_HEIGHT = 180;
 const EXPORT_WIDTH = 200;
 const EXPORT_HEIGHT = 70;
@@ -313,12 +313,14 @@ export const ResearchConsentModal: React.FC<ResearchConsentModalProps> = ({
                 <button
                   key={opt.id}
                   type="button"
-                  onClick={() => {
+                  onClick={async () => {
                     soundManager.playSfx('click');
-                    setLocale(opt.id as LocaleId);
+                    const targetLoc = opt.id as LocaleId;
+                    await preloadLocaleBundle(targetLoc);
+                    setLocale(targetLoc);
                   }}
                   title={opt.nativeLabel}
-                  className={`px-2 py-1 rounded-lg text-xs font-black transition-colors cursor-pointer ${
+                  className={`min-w-[32px] min-h-[32px] px-2.5 py-1.5 rounded-lg text-xs font-black transition-colors cursor-pointer flex items-center justify-center ${
                     isSelected
                       ? 'bg-[#FAF6EE] text-[#3D2614]'
                       : 'text-[#D4C3A3] hover:bg-[#5C3D24] hover:text-[#FAF6EE]'

@@ -60,6 +60,15 @@ export default defineConfig({
   },
   build: {
     chunkSizeWarningLimit: 1200,
+    modulePreload: {
+      resolveDependencies: (_filename, deps) =>
+        deps.filter(
+          (dep) =>
+            !dep.includes('game-locales-') &&
+            !dep.includes('game-locale-') &&
+            !dep.includes('game-story')
+        ),
+    },
     rollupOptions: {
       output: {
         manualChunks(id) {
@@ -81,19 +90,36 @@ export default defineConfig({
           if (id.includes('src/data/locales/warta_') || id.includes('src/data/locales/guidebook_')) {
             return 'game-locales-bulletin'
           }
-          if (id.includes('src/data/locales/data_') || id.includes('src/data/locales/real_world_')) {
-            return 'game-locales-data'
+          if (id.includes('src/data/locales/ui_en_slang') || id.includes('src/data/locales/data_en_slang')) {
+            return 'game-locale-en-slang'
           }
           if (
-            id.includes('src/data/locales/ui_') ||
-            id.includes('src/data/locales/conditionLocales') ||
-            id.includes('src/data/locales/dynamicConditionLocales') ||
-            id.includes('src/data/locales/expertConditionLocales') ||
-            id.includes('src/data/locales/systemConditionLocales') ||
-            id.includes('src/data/locales/optionalTaskLocales') ||
-            id.includes('src/data/locales/achievementCategories')
+            id.includes('src/data/locales/ui_en') ||
+            id.includes('src/data/locales/data_en') ||
+            id.includes('src/data/locales/real_world_en')
           ) {
-            return 'game-locales-ui'
+            return 'game-locale-en'
+          }
+          if (
+            id.includes('src/data/locales/ui_zh') ||
+            id.includes('src/data/locales/data_zh') ||
+            id.includes('src/data/locales/real_world_zh')
+          ) {
+            return 'game-locale-zh'
+          }
+          if (
+            id.includes('src/data/locales/ui_ja') ||
+            id.includes('src/data/locales/data_ja') ||
+            id.includes('src/data/locales/real_world_ja')
+          ) {
+            return 'game-locale-ja'
+          }
+          if (
+            id.includes('src/data/locales/ui_es_mx') ||
+            id.includes('src/data/locales/data_es_mx') ||
+            id.includes('src/data/locales/real_world_es')
+          ) {
+            return 'game-locale-es-mx'
           }
           if (
             id.includes('karakter.json') ||
@@ -114,5 +140,6 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
+    setupFiles: ['./src/engine/i18nTestSetup.ts'],
   },
 })

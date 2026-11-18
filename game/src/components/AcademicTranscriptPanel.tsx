@@ -4,6 +4,7 @@ import { CheckCircle, XCircle, GraduationCap } from 'lucide-react';
 import jadwalKuliahJson from '../data/jadwal_kuliah.json';
 import type { ActiveRunState, Grade } from '../data/types';
 import { calcPartialGrade, calcPassiveCourseGrade, getProjectedGrade } from '../engine/grade';
+import { getCourseUnderstandingCap } from '../engine/formula';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { t, tCourse, tScale, localizeTask } from '../engine/i18n';
 
@@ -189,12 +190,8 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                     <span>•</span>
                     <span>
                       {c.isPassive && c.taskCount === 0
-                        ? (locale === 'id' ? 'Studi Mandiri (Interpolasi SKS)' :
-                           locale === 'zh' ? '自主研习 (学分插值)' :
-                           locale === 'ja' ? '自主学習 (単位補間)' :
-                           locale === 'es-MX' ? 'Estudio Independiente (Interpolación)' :
-                           'Self Study (SKS Interpolation)')
-                        : `${t('common.understanding', undefined, locale)}: ${c.understanding}/120`}
+                        ? t('transcriptPanel.selfStudyInterpolation', undefined, locale)
+                        : `${t('common.understanding', undefined, locale)}: ${c.understanding}/${getCourseUnderstandingCap(currentRun.characterId, c.name)}`}
                     </span>
                   </div>
                 </div>
@@ -215,15 +212,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
 
         {/* Footer Note */}
         <div className="pt-2.5 text-xs text-[#8C6D53] font-semibold italic border-t-2 border-[#EADBCE] shrink-0 mt-3">
-          {locale === 'id'
-            ? '*Penilaian mengacu pada rata-rata hasil tugas per mata kuliah dan interpolasi rentang performa akademik untuk mata kuliah studi mandiri.'
-            : locale === 'zh'
-            ? '*评分依据各科作业平均完成度，以及针对自主研习课程的学业表现基线插值计算。'
-            : locale === 'ja'
-            ? '*成績は各科目の課題平均結果および自主学習科目の基礎学業パフォーマンス補間に基づいて算出されます。'
-            : locale === 'es-MX'
-            ? '*La calificación se calcula con base en el promedio de tareas por materia e interpolación de desempeño para materias de estudio independiente.'
-            : '*Grading is calculated from coursework average per subject and baseline academic performance interpolation for self-study subjects.'}
+          {t('transcriptPanel.coursesFooterNote', undefined, locale)}
         </div>
       </div>
 
@@ -234,11 +223,11 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
           <div className="flex items-center gap-2.5 text-[#5C3D28]">
             <GraduationCap size={22} />
             <h4 className="font-black text-base tracking-widest uppercase">
-              {locale === 'zh' ? '作业与毕业设计完成状态' : locale === 'ja' ? '課題＆卒論達成状況' : locale === 'es-MX' ? 'ESTADO DE TAREAS Y TESIS' : (locale === 'en' || locale === 'en-slang') ? 'COURSEWORK & THESIS STATUS' : 'STATUS KETUNTASAN TUGAS & SKRIPSI'}
+              {t('transcriptPanel.courseworkHeader', undefined, locale)}
             </h4>
           </div>
           <span className="text-xs font-black text-[#6F5643] bg-[#EADBCE] px-2.5 py-1 rounded-md border border-[#D4C3A3]">
-            {completedTaskCount}/{totalTaskCount} {locale === 'zh' ? '已完成' : locale === 'ja' ? '完了' : locale === 'es-MX' ? 'Listas' : locale === 'id' ? 'Tuntas' : 'Completed'}
+            {t('transcriptPanel.completedCount', { done: completedTaskCount, total: totalTaskCount }, locale)}
           </span>
         </div>
 
@@ -249,7 +238,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
               {t('transcriptPanel.completedTasksTitle', { count: relevantTasks.length }, locale)}
             </span>
             <span className="text-sm text-[#8C6D53] font-bold">
-              {locale === 'zh' ? '最终进度与评级' : locale === 'ja' ? '最終進捗＆評価' : locale === 'es-MX' ? 'Progreso Final y Grado' : locale === 'id' ? 'Progres Akhir & Predikat' : 'Final Progress & Grade'}
+              {t('transcriptPanel.finalProgressGrade', undefined, locale)}
             </span>
           </div>
 
@@ -325,9 +314,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
                           {tItem.progress}/{tItem.targetProgress}
                         </span>
                         <span className="text-xs text-[#8C6D53] font-black uppercase">
-                          {isCompleted
-                            ? (locale === 'zh' ? '已完成' : locale === 'ja' ? '完了' : locale === 'es-MX' ? 'COMPLETADA' : locale === 'id' ? 'TUNTAS' : 'COMPLETED')
-                            : (locale === 'zh' ? '未完成' : locale === 'ja' ? '未完了' : locale === 'es-MX' ? 'PENDIENTE' : locale === 'id' ? 'BELUM TUNTAS' : 'PENDING')}
+                          {t(isCompleted ? 'transcriptPanel.statusCompleted' : 'transcriptPanel.statusPending', undefined, locale)}
                         </span>
                       </div>
                       <div
@@ -348,22 +335,22 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
               <div className="p-4 rounded-xl bg-[#F5EFE6] border border-[#D4C3A3] space-y-2.5 mt-auto shrink-0">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-black uppercase tracking-wider text-[#8C6D53]">
-                    {locale === 'zh' ? '课业负担与表现概览' : locale === 'ja' ? '課題負荷＆実績サマリー' : locale === 'es-MX' ? 'RESUMEN DE CARGA Y DESEMPEÑO' : (locale === 'en' || locale === 'en-slang') ? 'COURSEWORK LOAD & PERFORMANCE SUMMARY' : 'RINGKASAN BEBAN & KINERJA PENUGASAN'}
+                    {t('transcriptPanel.loadSummaryTitle', undefined, locale)}
                   </span>
                   <span className="text-xs font-black px-2 py-0.5 rounded bg-[#EADBCE] border border-[#D4C3A3] text-[#5C3D28]">
-                    {completedTaskCount} {locale === 'zh' ? '已完成' : locale === 'ja' ? '完了' : locale === 'es-MX' ? 'Listas' : locale === 'id' ? 'Selesai' : 'Done'} · {totalTaskCount - completedTaskCount} {locale === 'zh' ? '未达成' : locale === 'ja' ? '未達' : locale === 'es-MX' ? 'Caídas' : locale === 'id' ? 'Gugur' : 'Dropped'}
+                    {t('transcriptPanel.doneDroppedSummary', { done: completedTaskCount, dropped: totalTaskCount - completedTaskCount }, locale)}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div className="p-2.5 rounded-lg bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
-                    <span className="text-[#6F5643] font-bold">{locale === 'zh' ? '完成比例:' : locale === 'ja' ? '達成率:' : locale === 'es-MX' ? 'Tasa de Finalización:' : locale === 'id' ? 'Rasio Ketuntasan:' : 'Completion Ratio:'}</span>
+                    <span className="text-[#6F5643] font-bold">{t('transcriptPanel.completionRatioLabel', undefined, locale)}</span>
                     <strong className="text-[#2D6A4F] font-black">
                       {totalTaskCount > 0 ? Math.round((completedTaskCount / totalTaskCount) * 100) : 0}%
                     </strong>
                   </div>
                   <div className="p-2.5 rounded-lg bg-[#FAF6EE] border border-[#D4C3A3] flex items-center justify-between">
-                    <span className="text-[#6F5643] font-bold">{locale === 'zh' ? '毕业设计状态:' : locale === 'ja' ? '卒業論文ステータス:' : locale === 'es-MX' ? 'Estado de Tesis:' : locale === 'id' ? 'Status Tugas Akhir:' : 'Thesis Status:'}</span>
+                    <span className="text-[#6F5643] font-bold">{t('transcriptPanel.thesisStatusLabel', undefined, locale)}</span>
                     <strong className={hasCompletedTA ? 'text-[#2D6A4F] font-black' : hasClutchTA ? 'text-[#B45309] font-black' : 'text-[#B91C1C] font-black'}>
                       {hasCompletedTA
                         ? t('transcriptPanel.thesisStatusComplete', undefined, locale)
@@ -382,15 +369,7 @@ export const AcademicTranscriptPanel: React.FC<AcademicTranscriptPanelProps> = (
 
         {/* Footer Note */}
         <div className="pt-2.5 text-xs text-[#8C6D53] font-semibold italic border-t-2 border-[#EADBCE] shrink-0 mt-3">
-          {locale === 'zh'
-            ? '*未完成（过期/放弃）的作业将拉低平均学业绩点。'
-            : locale === 'ja'
-            ? '*未完了（期限切れ・破棄）の課題は累積GPAを引き下げます。'
-            : locale === 'es-MX'
-            ? '*Las tareas no entregadas reducen el promedio de calificaciones (GPA).'
-            : locale === 'id'
-            ? '*Tugas yang tidak terselesaikan (expired/dropped) menurunkan rerata mutu akademik.'
-            : '*Unfinished assignments (expired/dropped) reduce cumulative academic GPA.'}
+          {t('transcriptPanel.tasksFooterNote', undefined, locale)}
         </div>
       </div>
     </div>

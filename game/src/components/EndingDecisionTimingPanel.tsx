@@ -40,13 +40,16 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
 
   const timingStats = useMemo(() => {
     const computed = calcRunActionTiming(history, undefined, undefined, summary.maps15);
-    const avgCardSec = computed.avgCardDecisionMs ? (computed.avgCardDecisionMs / 1000).toFixed(1) : '-';
-    const avgRestSec = computed.avgRestDecisionMs ? (computed.avgRestDecisionMs / 1000).toFixed(1) : '-';
-    const durationText = computed.runDurationMs
-      ? `${Math.floor(computed.runDurationMs / 60000)}m ${Math.floor((computed.runDurationMs % 60000) / 1000)}s`
+    const avgCardMs = summary.avgCardDecisionMs || computed.avgCardDecisionMs;
+    const avgRestMs = summary.avgRestDecisionMs || computed.avgRestDecisionMs;
+    const runDurationMs = summary.runDurationMs || computed.runDurationMs;
+    const avgCardSec = avgCardMs ? (avgCardMs / 1000).toFixed(1) : '-';
+    const avgRestSec = avgRestMs ? (avgRestMs / 1000).toFixed(1) : '-';
+    const durationText = runDurationMs
+      ? `${Math.floor(runDurationMs / 60000)}m ${Math.floor((runDurationMs % 60000) / 1000)}s`
       : '-';
     return { avgCardSec, avgRestSec, durationText };
-  }, [summary.maps15, history]);
+  }, [summary.avgCardDecisionMs, summary.avgRestDecisionMs, summary.runDurationMs, summary.maps15, history]);
 
   // Top 3 Favorite Cards
   const top3Cards = useMemo(() => {
@@ -61,7 +64,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
         const rawCard = getTechniqueData(id as TechniqueId);
         const card = rawCard ? localizeTechnique(rawCard, locale) : undefined;
         const isFallacy = isFallacyCard(id);
-        const name = card?.name ?? (isFallacy ? (locale === 'id' ? 'Kesesatan Logika' : 'Logical Fallacy') : (locale === 'id' ? 'Kartu Belajar' : 'Study Card'));
+        const name = card?.name ?? t(isFallacy ? 'finalDeckPanel.fallacyBtn' : 'finalDeckPanel.studyCardDefault', undefined, locale);
         const desc = card?.specialEffect || card?.description || '-';
         return {
           id,
@@ -130,7 +133,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
                         : 'bg-[#3D2614] text-[#FAF6EE] border-[#3D2614]'
                     }`}
                   >
-                    #{idx + 1} · {item.count}{locale === 'id' ? 'x Dipakai' : 'x Used'}
+                    #{idx + 1} · {item.count}{t('timingPanel.timesUsedSuffix', undefined, locale)}
                   </span>
 
                   <div className="w-28 aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#D4C3A3] bg-[#F5EFE6] flex items-center justify-center shadow-xs">
@@ -181,7 +184,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
           <div className="grid grid-cols-3 gap-3.5">
             <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 text-center shadow-2xs">
               <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
-                {locale === 'id' ? 'Total Waktu Run' : locale === 'zh' ? '总通关时间' : locale === 'ja' ? '総プレイ時間' : locale === 'es-MX' ? 'Tiempo Total' : locale === 'en-slang' ? 'Total Grind Time' : 'Total Run Time'}
+                {t('timingPanel.totalRunTime', undefined, locale)}
               </span>
               <strong className="text-2xl sm:text-3xl font-black text-[#075985]">
                 {timingStats.durationText}
@@ -190,7 +193,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
 
             <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 text-center shadow-2xs">
               <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
-                {locale === 'id' ? 'Pilih Kartu' : locale === 'zh' ? '选牌平均用时' : locale === 'ja' ? 'カード選択' : locale === 'es-MX' ? 'Elección de Carta' : locale === 'en-slang' ? 'Card Pick Speed' : 'Card Choice'}
+                {t('timingPanel.cardPick', undefined, locale)}
               </span>
               <strong className="text-2xl sm:text-3xl font-black text-[#3D2614]">
                 {timingStats.avgCardSec}s
@@ -199,7 +202,7 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
 
             <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4 text-center shadow-2xs">
               <span className="block text-xs font-black uppercase text-[#7A583A] mb-1">
-                {locale === 'id' ? 'Pilih Rehat' : locale === 'zh' ? '休息平均用时' : locale === 'ja' ? '休息選択' : locale === 'es-MX' ? 'Elección de Descanso' : locale === 'en-slang' ? 'Rest Pick Speed' : 'Rest Choice'}
+                {t('timingPanel.restPick', undefined, locale)}
               </span>
               <strong className="text-2xl sm:text-3xl font-black text-[#B45309]">
                 {timingStats.avgRestSec}s
@@ -215,10 +218,10 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
               </div>
               <div>
                 <span className="block text-xs font-black uppercase text-[#7A583A]">
-                  {locale === 'id' ? 'Aksi Spontan (< 2 Detik)' : locale === 'zh' ? '闪电决策 (< 2秒)' : locale === 'ja' ? '即断アクション (< 2秒)' : locale === 'es-MX' ? 'Acción Espontánea (< 2s)' : locale === 'en-slang' ? 'Snap Plays (< 2s)' : 'Quick Decisions (< 2s)'}
+                  {t('timingPanel.spontaneousLabel', undefined, locale)}
                 </span>
                 <strong className="text-xl font-black text-[#2D6A4F]">
-                  {summary.maps15?.latency?.impulsiveCount ?? 0} {locale === 'id' ? 'kali' : locale === 'zh' ? '次' : locale === 'ja' ? '回' : locale === 'es-MX' ? 'veces' : 'times'}
+                  {summary.maps15?.latency?.impulsiveCount ?? 0} {t('timingPanel.timesUnit', undefined, locale)}
                 </strong>
               </div>
             </div>
@@ -229,10 +232,10 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
               </div>
               <div>
                 <span className="block text-xs font-black uppercase text-[#7A583A]">
-                  {locale === 'id' ? 'Berpikir Lama (> 8 Detik)' : locale === 'zh' ? '深思熟虑 (> 8秒)' : locale === 'ja' ? '長考アクション (> 8秒)' : locale === 'es-MX' ? 'Pausa Reflexiva (> 8s)' : locale === 'en-slang' ? 'Deep Thinks (> 8s)' : 'Long Deliberations (> 8s)'}
+                  {t('timingPanel.hesitationLabel', undefined, locale)}
                 </span>
                 <strong className="text-xl font-black text-[#B91C1C]">
-                  {summary.maps15?.latency?.hesitationCount ?? 0} {locale === 'id' ? 'kali' : locale === 'zh' ? '次' : locale === 'ja' ? '回' : locale === 'es-MX' ? 'veces' : 'times'}
+                  {summary.maps15?.latency?.hesitationCount ?? 0} {t('timingPanel.timesUnit', undefined, locale)}
                 </strong>
               </div>
             </div>
@@ -245,29 +248,12 @@ export const EndingDecisionTimingPanel: React.FC<EndingDecisionTimingPanelProps>
           <div className="bg-[#FAF6EE] border-2 border-[#D4C3A3] rounded-2xl p-4.5 flex flex-col gap-2 shadow-2xs">
             <div className="flex items-center gap-2 text-sm font-black text-[#3D2614] uppercase">
               <Sparkles size={16} className="text-[#B45309]" />
-              <span>
-                {locale === 'id' ? 'Catatan Regulasi Diri & Gaya Belajar' :
-                 locale === 'en-slang' ? 'Self-Reg & Grind Style Notes' :
-                 locale === 'zh' ? '自我调节与学业风格笔记' :
-                 locale === 'ja' ? '自己調整とプレイスタイルの所見' :
-                 locale === 'es-MX' ? 'Notas de Autorregulación y Estilo de Juego' :
-                 'Self-Regulation & Playstyle Notes'}
-              </span>
+              <span>{t('timingPanel.notesTitle', undefined, locale)}</span>
             </div>
             <p className="text-sm font-medium text-[#5C3D24] leading-relaxed">
               {timingStats.avgCardSec !== '-' && Number(timingStats.avgCardSec) < 3.5
-                ? (locale === 'id' ? 'Kamu memiliki kecenderungan mengambil keputusan secara cepat dan gesit. Ini sangat menguntungkan saat tenggat tugas mendekat, namun pastikan tetap menjaga cadangan energi dan joy agar tidak terperangkap stres di babak berikutnya.' :
-                   locale === 'en-slang' ? 'You pull the trigger fast and keep moving. Super clutch when deadlines are breathing down your neck, but watch your energy and vibes so you don’t burn out next round.' :
-                   locale === 'zh' ? '你倾向于果断、迅速地做出决策。这在面对紧迫截止期时极具爆发力，但请务必保留充足的精力与兴致储备，防止在后续回合被突如其来的压力反噬。' :
-                   locale === 'ja' ? 'あなたは素早く決断を下すスタイルです。締め切りが迫った場面では非常に頼もしい速攻力ですが、後半でストレス過多にならないようエネルギーとやる気の残量には注意しましょう。' :
-                   locale === 'es-MX' ? 'Tiendes a tomar decisiones de forma rápida y decidida. Esto te da gran ventaja ante las entregas urgentes, pero cuida tu energía y alegría para no ahogarte en estrés más adelante.' :
-                   'You tend to make fast, decisive plays. This gives you high momentum as deadlines approach, but remember to preserve energy and morale so you don’t crash from stress in later phases.')
-                : (locale === 'id' ? 'Kamu mengambil waktu berpikir dan menimbang opsi secara tenang sebelum menentukan langkah. Sikap penuh deliberasi ini sangat membantu mencegah burnout dan menjaga kualitas pemahaman akademik tetap optimal.' :
-                   locale === 'en-slang' ? 'You take your time and cook every move carefully. Super smart for avoiding burnout and keeping your grades high and steady.' :
-                   locale === 'zh' ? '你在做出每一步抉择前都会深思熟虑、权衡利弊。这种从容沉稳的节奏极大降低了精力枯竭的风险，能让你始终保持高质量的学业理解与稳定发挥。' :
-                   locale === 'ja' ? 'あなたは一手ごとに慎重に選択肢を吟味して進めるタイプです。この冷静な判断は燃え尽き症候群を防ぎ、高い学業理解度を安定して保つ大きな強みとなります。' :
-                   locale === 'es-MX' ? 'Te tomas el tiempo necesario para sopesar tus opciones antes de actuar. Esta actitud calmada y deliberada previene el agotamiento y mantiene tu comprensión académica al máximo.' :
-                   'You take your time to carefully weigh every option before committing. This measured, deliberate approach prevents burnout and keeps your academic understanding consistently high.')}
+                ? t('timingPanel.fastDecisionNote', undefined, locale)
+                : t('timingPanel.deliberateDecisionNote', undefined, locale)}
             </p>
           </div>
         </div>

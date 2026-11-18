@@ -95,11 +95,11 @@ describe('Technique Cards Balancing & Special Effects Suite (TEK_01 to TEK_35)',
 
   // 1. TEK_03 Temptation Bundling & Joy Shield
   describe('TEK_03: Temptation Bundling (Joy Loss Immunity)', () => {
-    it('grants +3 Joy and -2 Stress on play, and creates buff_temptation_bundling', () => {
+    it('grants +2 Joy and -1 Stress on play, and creates buff_temptation_bundling', () => {
       const run = createMockRun({ stats: { energy: 7, joy: 4, stress: 5 } })
       const res = calculateTechniqueEffect(run, 'TEK_03', 'TSK-0101', rng)
-      expect(res.nextJoy).toBe(7) // 4 + 3 = 7
-      expect(res.nextStress).toBe(3) // 5 - 2 = 3
+      expect(res.nextJoy).toBe(6) // 4 + 2 = 6
+      expect(res.nextStress).toBe(4) // 5 - 1 = 4
       expect(res.energyCost).toBe(-3)
       expect(res.newConditions.some((c) => c.key === 'buff_temptation_bundling')).toBe(true)
     })

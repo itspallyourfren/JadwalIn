@@ -210,6 +210,7 @@ export const GameplayScreen: React.FC<{ onQuit: () => void; onStartNewRun?: () =
       const cardContext = {
         targetTaskScale: selectedTask?.scale,
         targetCourseUnderstanding,
+        targetCourseName: selectedTask?.course,
       };
       const karsaMaskOverride =
         run.characterId === 'CHR-15' && !run.karsaIsInFinale

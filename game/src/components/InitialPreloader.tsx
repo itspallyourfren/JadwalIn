@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { getActiveLocale } from '../engine/i18n'
+import { getActiveLocale, t } from '../engine/i18n'
+
+declare const __APP_VERSION__: string | undefined
 
 interface InitialPreloaderProps {
   onComplete: () => void
@@ -16,25 +18,15 @@ const CRITICAL_ASSETS = [
 
 export function InitialPreloader({ onComplete, freeze = false }: InitialPreloaderProps) {
   const locale = getActiveLocale()
-  const isEn = locale === 'en' || locale === 'en-slang'
-  const isZh = locale === 'zh'
-  const isJa = locale === 'ja'
-  const isEs = locale === 'es-MX'
+  const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.6.0'
 
-  const getLoadingString = (step: number) => {
-    if (step < 40) {
-      return isZh ? '正在初始化新学期...' : isJa ? '新学期を初期化中...' : isEs ? 'Inicializando Semestre...' : isEn ? 'Initializing Semester...' : 'Menginisialisasi Semester...'
-    } else if (step < 80) {
-      return isZh ? '正在准备学习书桌...' : isJa ? '勉強机を準備中...' : isEs ? 'Preparando Escritorio de Estudio...' : isEn ? 'Setting Up Study Desk...' : 'Menyiapkan Meja Belajar...'
-    } else {
-      return isZh ? '准备就绪，开始上课！' : isJa ? '講義開始の準備が整いました！' : isEs ? '¡Listo para Comenzar las Clases!' : isEn ? 'Ready for Classes!' : 'Siap Memulai Perkuliahan!'
-    }
-  }
+  const getStepKey = (step: number) =>
+    step < 40 ? 'preloader.step1' : step < 80 ? 'preloader.step2' : 'preloader.step3'
 
   const [progress, setProgress] = useState(freeze ? 68 : 0)
-  const [statusText, setStatusText] = useState(
-    getLoadingString(freeze ? 68 : 0)
-  )
+  const [statusKey, setStatusKey] = useState(getStepKey(freeze ? 68 : 0))
+  const lastPctRef = useRef(freeze ? 68 : 0)
+  const lastStepKeyRef = useRef(getStepKey(freeze ? 68 : 0))
 
   useEffect(() => {
     // 1. Kick off parallel network asset pre-warming for primary menu essentials only
@@ -58,8 +50,15 @@ export function InitialPreloader({ onComplete, freeze = false }: InitialPreloade
       const eased = 1 - Math.pow(1 - ratio, 3)
       const currentPct = Math.floor(eased * 100)
 
-      setProgress(currentPct)
-      setStatusText(getLoadingString(currentPct))
+      if (currentPct !== lastPctRef.current) {
+        lastPctRef.current = currentPct
+        setProgress(currentPct)
+      }
+      const nextStepKey = getStepKey(currentPct)
+      if (nextStepKey !== lastStepKeyRef.current) {
+        lastStepKeyRef.current = nextStepKey
+        setStatusKey(nextStepKey)
+      }
 
       if (ratio < 1) {
         frameId = requestAnimationFrame(tick)
@@ -81,7 +80,7 @@ export function InitialPreloader({ onComplete, freeze = false }: InitialPreloade
     return () => {
       cancelAnimationFrame(frameId)
     }
-  }, [onComplete])
+  }, [freeze, onComplete])
 
   return (
     <motion.div
@@ -123,7 +122,7 @@ export function InitialPreloader({ onComplete, freeze = false }: InitialPreloade
           <div className="flex items-center justify-between text-xs font-bold tracking-wider">
             <span className="text-[#5C3D28] flex items-center gap-2 font-black">
               <span className="inline-block w-2 h-2 rounded-full bg-[#2D6A4F]" />
-              {statusText}
+              {t(statusKey, undefined, locale)}
             </span>
             <span className="text-[#3D2614] font-black text-sm tracking-widest font-mono">
               {progress}%
@@ -141,12 +140,8 @@ export function InitialPreloader({ onComplete, freeze = false }: InitialPreloade
 
           {/* Subtitle / Tip */}
           <div className="flex items-center justify-between text-xs text-[#8C6D53] pt-2 border-t-2 border-[#EADBCE] font-semibold">
-            <span>
-              {isZh ? '牌组构建 · 大学生肉鸽 RPG' : isJa ? 'デッキ構築 · 大学生ローグライク RPG' : isEs ? 'Deckbuilding · RPG Roguelike Estudiantil' : isEn ? 'College Deckbuilding Roguelike RPG' : 'Deckbuilding · Roguelike RPG Mahasiswa'}
-            </span>
-            <span>
-              {isZh ? '正在加载资源 v2.2' : isJa ? 'アセット読込中 v2.2' : isEs ? 'Cargando Recursos v2.2' : isEn ? 'Loading Assets v2.2' : 'Memuat Aset v2.2'}
-            </span>
+            <span>{t('preloader.subtitle', undefined, locale)}</span>
+            <span>{t('preloader.loadingAssets', { version: appVersion }, locale)}</span>
           </div>
         </div>
       </div>

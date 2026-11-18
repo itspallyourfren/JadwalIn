@@ -2,9 +2,10 @@
 import './mock_storage'
 import { useGameStore } from '../src/store/useGameStore'
 import { checkLectureScheduled } from '../src/store/gameTurn'
-import { generateDraftOptions } from '../src/engine/deck'
+import { generateDraftOptions, isTechniquePlayable } from '../src/engine/deck'
+import { canKarsaRest, canKarsaReroll } from '../src/engine/karsaMechanics'
 import { createRng } from '../src/engine/rng'
-import { getChapter } from '../src/engine/formula'
+import { canClutchSubmitTask, getChapter } from '../src/engine/formula'
 import characterData from '../src/data/karakter.json'
 import { EXPERT_CHARACTERS } from '../src/data/expertCharacters'
 import techniquesData from '../src/data/teknik.json'
@@ -39,6 +40,8 @@ export const ALL_PERSONAS: readonly PersonaType[] = [
 const characters: CharacterId[] = [
   'CHR-01', 'CHR-02', 'CHR-03', 'CHR-04', 'CHR-05', 'CHR-06',
   'CHR-07', 'CHR-08', 'CHR-09', 'CHR-10', 'CHR-11', 'CHR-12',
+  'CHR-13', 'CHR-14', 'CHR-15',
+  'CHR-22', 'CHR-23', 'CHR-24',
 ]
 
 export interface RunReport {
@@ -87,9 +90,50 @@ export async function runSingleSimulation(
       break
     }
 
+    if (run.activeStoryId) {
+      store.dismissStoryAction()
+      continue
+    }
+
+    if (run.isSudokuDebugOpen) {
+      store.resolveSudokuSolution(true)
+      continue
+    }
+
+    if (run.characterId === 'CHR-15' && run.karsaIsInFinale && !run.karsaActiveMask) {
+      store.selectKarsaFinaleMask('wrath')
+      continue
+    }
+
+    if (run.endgamePhase?.isActive && !run.endgamePhase.choiceMode) {
+      store.finishSemesterEarly()
+      continue
+    }
+
+    if (run.pendingOptionalTaskOffer) {
+      store.rejectOptionalTask()
+      continue
+    }
+
     if (run.activeTechniqueChoice?.options?.length) {
       store.resolveTechniqueChoice(run.activeTechniqueChoice.options[0].id)
       continue
+    }
+
+    // Character-specific proactive mechanics (Pia reagent synthesis & Nindya 70% ACC)
+    if (run.characterId === 'CHR-12' && run.piaActiveChapter !== getChapter(run.cycle)) {
+      store.synthesizePiaReaction(['H+', 'OH-', 'Cat'])
+      continue
+    }
+    if (run.characterId === 'CHR-11') {
+      const nindyaBlocked = run.activeTasks.find(
+        (t) => t.status === 'ACTIVE' && t.scale !== 'Kecil' && !t.isAccApproved && t.progress >= Math.ceil(t.targetProgress * 0.7)
+      )
+      if (nindyaBlocked) {
+        store.requestLecturerAssistance(nindyaBlocked.id)
+        store.popModal()
+        continue
+      }
     }
 
     // 0. Handle Card Draft if due
@@ -123,7 +167,7 @@ export async function runSingleSimulation(
               c.joy * 4.0 -
               Math.abs(c.energy) * 1.5 -
               (c.stress > 0 ? c.stress * 2.0 : c.stress * -4.0)
-            if (['TEK_03', 'TEK_15', 'TEK_22', 'TEK_26', 'TEK_33'].includes(c.id)) score += 25
+            if (['TEK_15', 'TEK_22', 'TEK_26', 'TEK_33'].includes(c.id)) score += 25
             return score
           }
           return scoreCard(b) - scoreCard(a)
@@ -195,41 +239,57 @@ export async function runSingleSimulation(
       targetToSelect = trulyUrgent ?? (taTask && taTask.status === 'ACTIVE' && taTask.progress < taTask.targetProgress ? taTask : (urgentTasks[0] ?? activeTasks[0]))
     }
 
-    if (targetToSelect) {
-      const pinned = run.pinnedTaskIds ?? []
-      if (!pinned.includes(targetToSelect.id)) {
-        if (pinned.length < 3) store.pinTask(targetToSelect.id)
-        else store.swapPinnedSlot(0, targetToSelect.id)
+    const isKarsaFinaleLocked = run.characterId === 'CHR-15' && Boolean(run.karsaIsInFinale)
+    if (!isKarsaFinaleLocked) {
+      if (targetToSelect) {
+        const pinned = run.pinnedTaskIds ?? []
+        if (!pinned.includes(targetToSelect.id)) {
+          if (run.characterId === 'CHR-10') {
+            const isAiEligible = Boolean(targetToSelect.isAiCompatible || targetToSelect.name.includes('[AI]'))
+            const under75 = targetToSelect.progress < Math.ceil(targetToSelect.targetProgress * 0.75)
+            store.assignRasheedDocketSlot(isAiEligible && under75 ? 2 : 1, targetToSelect.id)
+          } else if (pinned.length < 3) {
+            store.pinTask(targetToSelect.id)
+          } else {
+            store.swapPinnedSlot(0, targetToSelect.id)
+          }
+        }
+        if (run.selectedTaskId !== targetToSelect.id && (run.pinnedTaskIds ?? []).includes(targetToSelect.id)) {
+          store.setSelectedTaskId(targetToSelect.id)
+        }
       }
-      if (run.selectedTaskId !== targetToSelect.id) {
-        store.setSelectedTaskId(targetToSelect.id)
+
+      if (run.characterId === 'CHR-10' && !run.aiSlotTaskId && !run.isAiCatastrophicCrash) {
+        const aiCandidate = activeTasks.find(
+          (t) => (t.isAiCompatible || t.name.includes('[AI]')) && t.progress < Math.ceil(t.targetProgress * 0.75)
+        )
+        if (aiCandidate) store.assignRasheedDocketSlot(2, aiCandidate.id)
       }
-    }
 
-    const pinnedAfter = run.pinnedTaskIds ?? []
-    if (persona !== 'Thesis Procrastinator' && taTask && !pinnedAfter.includes(taTask.id) && pinnedAfter.length < 3) {
-      store.pinTask(taTask.id)
-    }
+      const pinnedAfter = run.pinnedTaskIds ?? []
+      if (persona !== 'Thesis Procrastinator' && taTask && !pinnedAfter.includes(taTask.id) && pinnedAfter.length < 3) {
+        store.pinTask(taTask.id)
+      }
 
-    // 4. Turn in completed regular tasks
-    const readyTasks = run.activeTasks.filter(
-      (t) => t.status === 'ACTIVE' && t.scale !== 'Tugas Akhir' && t.progress >= t.targetProgress
-    )
-    if (readyTasks.length > 0) {
-      store.turnInTask(readyTasks[0].id)
-      continue
-    }
-
-    // 5. TA Turn-in or Clutch
-    if (taTask && taTask.status === 'ACTIVE') {
-      const isClutchAllowed = run.characterId !== 'CHR-03'
-      if (persona === 'Clutch Submitter' && isClutchAllowed && taTask.progress >= 85 && taTask.progress < taTask.targetProgress) {
-        store.submitClutchFinalProject()
+      // 4. Turn in completed regular tasks
+      const readyTasks = run.activeTasks.filter(
+        (t) => t.status === 'ACTIVE' && t.scale !== 'Tugas Akhir' && t.progress >= t.targetProgress
+      )
+      if (readyTasks.length > 0) {
+        store.turnInTask(readyTasks[0].id)
         continue
       }
-      if (taTask.progress >= taTask.targetProgress) {
-        store.turnInTask(taTask.id)
-        continue
+
+      // 5. TA Turn-in or Clutch
+      if (taTask && taTask.status === 'ACTIVE') {
+        if (persona === 'Clutch Submitter' && canClutchSubmitTask(run, taTask)) {
+          store.submitClutchFinalProject()
+          continue
+        }
+        if (taTask.progress >= taTask.targetProgress) {
+          store.turnInTask(taTask.id)
+          continue
+        }
       }
     }
 
@@ -265,7 +325,21 @@ export async function runSingleSimulation(
     }
 
     // 8. Resource Recovery / Rest
-    if (persona === 'Burnout Victim' || persona === 'Apathetic Quitter') {
+    const selectedTaskForPlay = run.activeTasks.find((t) => t.id === run.selectedTaskId) ?? run.activeTasks.find((t) => t.status === 'ACTIVE')
+    const hasTaActive = run.activeTasks.some((t) => t.scale === 'Tugas Akhir' && t.status === 'ACTIVE')
+    const playableCards = run.hand
+      .map((id) => techniquesData.find((t) => t.id === id))
+      .filter((c): c is typeof techniquesData[0] => {
+        if (!c) return false
+        return isTechniquePlayable(c as any, run.stats.energy, run.phase, hasTaActive, null, run.characterId, false, undefined, {
+          targetTaskScale: selectedTaskForPlay?.scale,
+          targetCourseUnderstanding: selectedTaskForPlay ? (run.courseUnderstanding[selectedTaskForPlay.course] ?? 0) : undefined,
+          targetCourseName: selectedTaskForPlay?.course,
+        })
+      })
+    const allowRest = canKarsaRest(run, playableCards.length > 0).allowed
+
+    if (!allowRest || persona === 'Burnout Victim' || persona === 'Apathetic Quitter') {
       // No rest
     } else if (persona === 'Stressed Overachiever' && run.cycle >= 14) {
       if (run.stats.energy <= 1) store.executeQuickRest()
@@ -305,14 +379,6 @@ export async function runSingleSimulation(
 
     // 9. Play Card Action or Reroll
     let played = false
-    const playableCards = run.hand
-      .map((id) => techniquesData.find((t) => t.id === id))
-      .filter((c): c is typeof techniquesData[0] => {
-        if (!c) return false
-        const cost = c.id === 'TEK_17' ? 4 : c.id === 'TEK_33' ? (run.phase === 'Pagi' ? 2 : 0) : c.energy < 0 ? Math.abs(c.energy) : 0
-        if (run.stats.energy < cost) return false
-        return c.timeRequirement === 'Bebas' || c.timeRequirement === run.phase
-      })
 
     if (playableCards.length > 0) {
       const selectedTask = run.activeTasks.find((t) => t.id === run.selectedTaskId)
@@ -370,7 +436,7 @@ export async function runSingleSimulation(
     }
 
     if (!played) {
-      if (run.rerollsLeft > 0 && run.phase !== 'Malam' && run.stats.energy >= 3) {
+      if (run.rerollsLeft > 0 && run.phase !== 'Malam' && run.stats.energy >= 3 && canKarsaReroll(run, false).allowed) {
         store.rerollHandAction()
         continue
       }
@@ -378,7 +444,7 @@ export async function runSingleSimulation(
         const sleepRest = persona !== 'Burnout Victim' && persona !== 'Apathetic Quitter'
         store.advancePhase(sleepRest)
       } else {
-        if (persona === 'Burnout Victim' || persona === 'Apathetic Quitter') {
+        if (!allowRest || persona === 'Burnout Victim' || persona === 'Apathetic Quitter') {
           store.advancePhase(false)
         } else {
           store.executeQuickRest()

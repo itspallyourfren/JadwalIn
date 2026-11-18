@@ -13,7 +13,7 @@
     "TEK_03": {
       "name": "Temptation Bundling",
       "description": "Pairing your favorite study playlist with warm coffee to keep yourself comfortable through tedious work.",
-      "specialEffect": "Grants +3 Joy & reduces -2 Stress immediately. Immune to Joy reduction when playing study cards for 2 Phases."
+      "specialEffect": "Grants +2 Joy & reduces -1 Stress immediately. Immune to Joy reduction when playing study cards for 2 Phases."
     },
     "TEK_04": {
       "name": "The Zeigarnik Effect",

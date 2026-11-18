@@ -61,11 +61,11 @@ describe('calculateTechniqueEffect engine - TEK_01 to TEK_35', () => {
     expect(res.chunkedTasks).toBeUndefined()
   })
 
-  it('calculates TEK_03 Temptation Bundling with +3 Joy, -2 Stress and creates buff_temptation_bundling', () => {
+  it('calculates TEK_03 Temptation Bundling with +2 Joy, -1 Stress and creates buff_temptation_bundling', () => {
     const run = createMockRun({ stats: { energy: 7, joy: 4, stress: 5 } })
     const res = calculateTechniqueEffect(run, 'TEK_03', 'TSK-0101', rng)
-    expect(res.nextJoy).toBe(7) // 4 + 3
-    expect(res.nextStress).toBe(3) // 5 - 2
+    expect(res.nextJoy).toBe(6) // 4 + 2
+    expect(res.nextStress).toBe(4) // 5 - 1
     expect(res.newConditions.some((c) => c.key === 'buff_temptation_bundling')).toBe(true)
 
     // Test that buff_temptation_bundling prevents joy loss on study cards

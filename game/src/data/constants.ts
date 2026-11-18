@@ -54,6 +54,8 @@ export const BURNOUT_STREAK = 3
 export const APATHY_STREAK = 4
 export const ARCHIVE_RECENT_LIMIT = 15
 export const ARCHIVE_PINNED_LIMIT = 5
+export const IMPULSIVE_DECISION_MS = 2500
+export const HESITATION_DECISION_MS = 15000
 
 export const GRADE_POINT_MAP: Record<Grade, number> = {
   A: 4.0,

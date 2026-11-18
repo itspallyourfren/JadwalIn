@@ -13,7 +13,7 @@
     "TEK_03": {
       "name": "Temptation Bundling",
       "description": "Pones tu playlist favorita y un buen café para que la chinga de la tarea sea más llevadera.",
-      "specialEffect": "Otorga +3 Ánimo (Joy) y reduce -2 de Estrés al instante. Inmune a la pérdida de Ánimo por 2 Fases al estudiar."
+      "specialEffect": "Otorga +2 Ánimo (Joy) y reduce -1 de Estrés al instante. Inmune a la pérdida de Ánimo por 2 Fases al estudiar."
     },
     "TEK_04": {
       "name": "The Zeigarnik Effect",

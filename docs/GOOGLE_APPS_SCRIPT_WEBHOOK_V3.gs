@@ -11,6 +11,11 @@
 //                                    + Matriks Korelasi Pearson (r) & Regresi Linear (Y = a + bX, R^2) + Conditional Formatting
 //       (4) Panduan_Mekanisme_Riset: Kamus Teori, Definisi Operasional, & Panduan Interpretasi Statistik
 // 3. Deploy -> Manage deployments -> Edit -> New version -> Deploy.
+// 4. (KHUSUS PERBAIKAN DATA LAMA / BACKFILL 1x SAJA):
+//    Jika sudah ada data riset masuk sebelum pembaruan rumus SRL / Coping / Burnout
+//    atau kolom tugas opsional / fase penutup (AU–BA) masih kosong,
+//    pilih fungsi "recomputeExistingSrlCopingBurnout" di dropdown atas editor, lalu klik "Run / Jalankan"
+//    untuk menghitung ulang kolom AB–AI, AK, serta AU–BA di Data_Utama_Run langsung dari log di Full_Gameplay_Record.
 
 var DATA_SHEET_NAME = 'Data_Utama_Run';
 var RECORD_SHEET_NAME = 'Full_Gameplay_Record';
@@ -487,5 +492,474 @@ function doPost(e) {
     ).setMimeType(ContentService.MimeType.JSON);
   } finally {
     lock.releaseLock();
+  }
+}
+
+/**
+ * Tabel kartu perencanaan (SRL Planning) V1 + V2 (identik dengan PLANNING_TECHNIQUES di src/engine/mapsReflection.ts).
+ */
+var PLANNING_TECHNIQUES_MAP_ = {
+  TEK_02: true, TEK_10: true, TEK_11: true, TEK_12: true, TEK_25: true,
+  TEK_28: true, TEK_30: true, TEK_39: true, TEK_46: true, TEK_48: true,
+  TEK_49: true, TEK_50: true, TEK_51: true, TEK_55: true
+};
+
+/**
+ * Stat awal tiap karakter [initialEnergy, initialJoy, initialStress] dari karakter.json & expertCharacters.ts.
+ */
+var CHAR_INITIAL_STATS_ = {
+  'CHR-01': [9, 6, 0],
+  'CHR-02': [7, 5, 1],
+  'CHR-03': [9, 5, 3],
+  'CHR-04': [10, 4, 1],
+  'CHR-05': [8, 7, 0],
+  'CHR-06': [8, 5, 2],
+  'CHR-07': [8, 5, 3],
+  'CHR-08': [10, 4, 2],
+  'CHR-09': [9, 6, 1],
+  'CHR-10': [9, 4, 2],
+  'CHR-11': [8, 5, 3],
+  'CHR-12': [10, 5, 1],
+  'CHR-13': [6, 5, 2],
+  'CHR-14': [4, 4, 7],
+  'CHR-15': [7, 7, 7],
+  'CHR-16': [9, 8, 0],
+  'CHR-17': [7, 5, 1],
+  'CHR-18': [6, 9, 3],
+  'CHR-19': [10, 4, 1],
+  'CHR-20': [8, 7, 0],
+  'CHR-21': [8, 5, 2],
+  'CHR-22': [6, 4, 0],
+  'CHR-23': [9, 6, 1],
+  'CHR-24': [9, 6, 3]
+};
+
+var PHASE_ORDER_MAP_ = { Pagi: 0, Siang: 1, Sore: 2, Malam: 3 };
+
+function clampRange_(val, minVal, maxVal) {
+  return Math.max(minVal, Math.min(maxVal, val));
+}
+
+function buildHeaderIndexMap_(headerRow) {
+  var map = {};
+  for (var i = 0; i < headerRow.length; i++) {
+    var key = String(headerRow[i] || '').replace(/^\s+|\s+$/g, '');
+    if (key) map[key] = i;
+  }
+  return map;
+}
+
+function parseRecordBundle_(rawJson, replayBase64) {
+  var history = null;
+  var bundle = null;
+
+  var str = String(rawJson || '');
+  if (str && str.indexOf('...[TRUNCATED]') === -1) {
+    try {
+      var parsed = JSON.parse(str);
+      if (parsed && typeof parsed.length === 'number') history = parsed;
+    } catch (e) {
+      // Lanjut fallback ke replayBundleBase64
+    }
+  }
+
+  var b64 = String(replayBase64 || '');
+  if (b64) {
+    try {
+      var decoded = Utilities.newBlob(Utilities.base64Decode(b64)).getDataAsString('UTF-8');
+      var parsedBundle = JSON.parse(decoded);
+      if (parsedBundle) {
+        bundle = parsedBundle;
+        if (!history && parsedBundle.actionHistory && typeof parsedBundle.actionHistory.length === 'number') {
+          history = parsedBundle.actionHistory;
+        }
+      }
+    } catch (e2) {
+      // Abaikan jika korup
+    }
+  }
+  return { history: history, bundle: bundle };
+}
+
+function parseActionHistoryFromRecord_(rawJson, replayBase64) {
+  return parseRecordBundle_(rawJson, replayBase64).history;
+}
+
+function isBlankCell_(val) {
+  return val === '' || val === null || typeof val === 'undefined';
+}
+
+function computeOptionalAndClosingFromRecord_(history, bundle) {
+  var offered = 0;
+  var accepted = 0;
+  var completed = 0;
+  var orgCount = 0;
+  var resCount = 0;
+  var cmpCount = 0;
+  var ipkBonusSum = 0;
+  var endgameChoice = 'NONE';
+  var hasTek59 = false;
+  var hasTek60 = false;
+
+  for (var i = 0; i < history.length; i++) {
+    var entry = history[i] || {};
+    var title = String(entry.title || '');
+
+    if (entry.type === 'TASK') {
+      if (title.indexOf('Tugas Opsional (') === 0) {
+        offered += 1;
+        accepted += 1;
+        if (title.indexOf('Tugas Opsional (Organisasi):') === 0) orgCount += 1;
+        else if (title.indexOf('Tugas Opsional (Penelitian):') === 0) resCount += 1;
+        else if (title.indexOf('Tugas Opsional (Perlombaan):') === 0) cmpCount += 1;
+      } else if (title.indexOf('Tolak Tugas Opsional (') === 0) {
+        offered += 1;
+      } else if (title.indexOf('Lanjut Lomba (') === 0) {
+        accepted += 1;
+        cmpCount += 1;
+      } else if (title === 'Selesaikan Semester Lebih Awal') {
+        endgameChoice = 'EARLY_COMPLETE';
+      } else if (title === 'Memasuki Fase Penutup Semester') {
+        if (endgameChoice === 'NONE') endgameChoice = 'CONTINUE';
+      }
+    } else if (entry.type === 'TURN_IN') {
+      if (title.indexOf('Selesai (Organisasi):') === 0 ||
+          title.indexOf('Selesai (Penelitian):') === 0 ||
+          title.indexOf('Selesai (Perlombaan):') === 0) {
+        completed += 1;
+        if (entry.specialEffects && typeof entry.specialEffects.length === 'number') {
+          for (var s = 0; s < entry.specialEffects.length; s++) {
+            var eff = String(entry.specialEffects[s] || '');
+            var match = eff.match(/Bonus IPK \+([0-9]+(?:\.[0-9]+)?)/);
+            if (match && match[1]) {
+              ipkBonusSum += Number(match[1]) || 0;
+            }
+          }
+        }
+      }
+    } else if (entry.type === 'CARD') {
+      if (entry.techniqueId === 'TEK_59') hasTek59 = true;
+      if (entry.techniqueId === 'TEK_60') hasTek60 = true;
+    }
+  }
+
+  var competitionIpkBonus = Math.round(ipkBonusSum * 100) / 100;
+  if (bundle) {
+    if (typeof bundle.competitionIpkBonus === 'number' && !isNaN(bundle.competitionIpkBonus)) {
+      competitionIpkBonus = Math.round(bundle.competitionIpkBonus * 100) / 100;
+    }
+    if (bundle.endgamePhase && bundle.endgamePhase.choiceMode) {
+      endgameChoice = String(bundle.endgamePhase.choiceMode);
+    }
+  }
+
+  var closingCards = [];
+  if (hasTek59) closingCards.push('TEK_59');
+  if (hasTek60) closingCards.push('TEK_60');
+
+  return {
+    optionalTasksOfferedCount: offered,
+    optionalTasksAcceptedCount: accepted,
+    optionalTasksCompletedCount: completed,
+    optionalCategoryBreakdown: 'ORG:' + orgCount + ',RES:' + resCount + ',CMP:' + cmpCount,
+    competitionIpkBonus: competitionIpkBonus,
+    endgameChoice: endgameChoice,
+    closingLifeQualityCardsUsed: closingCards.length > 0 ? closingCards.join(',') : 'NONE'
+  };
+}
+
+function toChronologicalHistoryGas_(history) {
+  if (!history || history.length <= 1) return history || [];
+  var first = history[0] || {};
+  var last = history[history.length - 1] || {};
+  var firstCycle = typeof first.cycle === 'number' ? first.cycle : 1;
+  var lastCycle = typeof last.cycle === 'number' ? last.cycle : 1;
+  var firstPhase = PHASE_ORDER_MAP_.hasOwnProperty(first.phase) ? PHASE_ORDER_MAP_[first.phase] : 0;
+  var lastPhase = PHASE_ORDER_MAP_.hasOwnProperty(last.phase) ? PHASE_ORDER_MAP_[last.phase] : 0;
+  var firstKey = firstCycle * 4 + firstPhase;
+  var lastKey = lastCycle * 4 + lastPhase;
+  return firstKey < lastKey ? history : history.slice().reverse();
+}
+
+function computeSrlCopingBurnoutFromHistory_(history, characterId, existingOverloadNights) {
+  var chronological = toChronologicalHistoryGas_(history);
+  var cardCount = 0;
+  var planningCardCount = 0;
+  for (var i = 0; i < history.length; i++) {
+    var item = history[i] || {};
+    if (item.type === 'CARD') {
+      cardCount += 1;
+      if (item.techniqueId && PLANNING_TECHNIQUES_MAP_[item.techniqueId]) {
+        planningCardCount += 1;
+      }
+    }
+  }
+
+  var srlPlanningRatio = cardCount > 0
+    ? clampRange_(Math.round((planningCardCount / cardCount) * 100), 0, 100)
+    : 0;
+
+  var initStats = CHAR_INITIAL_STATS_[characterId] || [10, 6, 0];
+  var runningEnergy = initStats[0];
+  var runningJoy = initStats[1];
+  var runningStress = initStats[2];
+
+  var highStressBabak = 0;
+  var lowJoyBabak = 0;
+  var proactiveRests = 0;
+  var totalRests = 0;
+  var problemFocusedUnderStress = 0;
+  var avoidantUnderStress = 0;
+
+  for (var j = 0; j < chronological.length; j++) {
+    var entry = chronological[j] || {};
+    var isUnderStress = runningStress >= 7;
+
+    if (entry.type === 'REST') {
+      totalRests += 1;
+      if (runningEnergy > 0 && runningStress < 9) {
+        proactiveRests += 1;
+      }
+      if (isUnderStress) avoidantUnderStress += 1;
+    } else if (entry.type === 'CARD') {
+      if (isUnderStress) problemFocusedUnderStress += 1;
+    } else if (entry.type === 'LECTURE') {
+      var lowerTitle = String(entry.title || '').toLowerCase();
+      if (lowerTitle.indexOf('bolos') !== -1 || lowerTitle.indexOf('skip') !== -1) {
+        if (isUnderStress) avoidantUnderStress += 1;
+      }
+    }
+
+    if (entry.deltaStats) {
+      var dE = typeof entry.deltaStats.energy === 'number' ? entry.deltaStats.energy : 0;
+      var dJ = typeof entry.deltaStats.joy === 'number' ? entry.deltaStats.joy : 0;
+      var dS = typeof entry.deltaStats.stress === 'number' ? entry.deltaStats.stress : 0;
+      runningEnergy = clampRange_(Math.round(runningEnergy + dE), 0, 10);
+      runningJoy = clampRange_(Math.round(runningJoy + dJ), 0, 10);
+      runningStress = clampRange_(Math.round(runningStress + dS), 0, 10);
+    }
+
+    if (entry.type !== 'NIGHT') {
+      if (runningStress >= 8) highStressBabak += 1;
+      if (runningJoy <= 2) lowJoyBabak += 1;
+    }
+  }
+
+  var srlMonitoringRatio = totalRests > 0
+    ? clampRange_(Math.round((proactiveRests / totalRests) * 100), 0, 100)
+    : 50;
+  var srlOverallScore = clampRange_(
+    Math.round(srlPlanningRatio * 0.5 + srlMonitoringRatio * 0.5),
+    0,
+    100
+  );
+
+  var stressResponses = problemFocusedUnderStress + avoidantUnderStress;
+  var copingProblemFocusedRate = stressResponses > 0
+    ? Math.round((problemFocusedUnderStress / stressResponses) * 100)
+    : (cardCount >= totalRests ? 75 : 40);
+  var copingAvoidantRate = 100 - copingProblemFocusedRate;
+  var copingDominantStyle = copingProblemFocusedRate >= 60
+    ? 'Problem-Focused'
+    : (copingAvoidantRate >= 60 ? 'Avoidant' : 'Balanced');
+
+  var overloadNights = Number(existingOverloadNights);
+  if (isNaN(overloadNights)) overloadNights = 0;
+
+  var burnoutRiskIndex = clampRange_(
+    Math.round(
+      Math.min(40, highStressBabak * 5) +
+      Math.min(30, lowJoyBabak * 4) +
+      Math.min(30, overloadNights * 5)
+    ),
+    0,
+    100
+  );
+
+  return {
+    srlPlanningRatio: srlPlanningRatio,
+    srlMonitoringRatio: srlMonitoringRatio,
+    srlOverallScore: srlOverallScore,
+    copingProblemFocusedRate: copingProblemFocusedRate,
+    copingAvoidantRate: copingAvoidantRate,
+    copingDominantStyle: copingDominantStyle,
+    burnoutHighStressBabak: highStressBabak,
+    burnoutLowJoyBabak: lowJoyBabak,
+    burnoutRiskIndex: burnoutRiskIndex
+  };
+}
+
+/**
+ * BACKFILL SEKALI PAKAI: Jalankan manual dari editor Apps Script
+ * ('recomputeExistingSrlCopingBurnout' -> Run) untuk menghitung ulang metrik
+ * SRL, Coping Strategy, Burnout Risk (AB–AI, AK) serta Tugas Opsional & Fase Penutup (AU–BA)
+ * pada seluruh baris lama di Data_Utama_Run menggunakan log aksi mentah di Full_Gameplay_Record.
+ * Aman dijalankan berulang kali (idempoten) dan tidak menghapus data lain.
+ */
+function recomputeExistingSrlCopingBurnout() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var dataSheet = ss.getSheetByName(DATA_SHEET_NAME);
+  var recordSheet = ss.getSheetByName(RECORD_SHEET_NAME);
+
+  if (!dataSheet || !recordSheet) {
+    throw new Error('Sheet Data_Utama_Run atau Full_Gameplay_Record tidak ditemukan.');
+  }
+
+  ensureDataHeaders(dataSheet);
+
+  var recValues = recordSheet.getDataRange().getValues();
+  if (recValues.length <= 1) {
+    Logger.log('Tidak ada baris data di Full_Gameplay_Record.');
+    return;
+  }
+
+  var recHeader = buildHeaderIndexMap_(recValues[0]);
+  var recRunIdIdx = recHeader.hasOwnProperty('runId') ? recHeader.runId : 0;
+  var recCharIdIdx = recHeader.hasOwnProperty('characterId') ? recHeader.characterId : 3;
+  var recActionIdx = recHeader.hasOwnProperty('actionHistoryJson') ? recHeader.actionHistoryJson : 6;
+  var recReplayIdx = recHeader.hasOwnProperty('replayBundleBase64') ? recHeader.replayBundleBase64 : 11;
+
+  var recordByRunId = {};
+  for (var r = 1; r < recValues.length; r++) {
+    var recRow = recValues[r];
+    var runId = String(recRow[recRunIdIdx] || '');
+    if (!runId) continue;
+    recordByRunId[runId] = {
+      characterId: String(recRow[recCharIdIdx] || ''),
+      actionHistoryJson: recRow[recActionIdx],
+      replayBundleBase64: recRow[recReplayIdx]
+    };
+  }
+
+  var dataRange = dataSheet.getDataRange();
+  var dataValues = dataRange.getValues();
+  if (dataValues.length <= 1) {
+    Logger.log('Tidak ada baris data di Data_Utama_Run.');
+    return;
+  }
+
+  var dataHeader = buildHeaderIndexMap_(dataValues[0]);
+  var colRunId = dataHeader.hasOwnProperty('runId') ? dataHeader.runId : 0;
+  var colCharId = dataHeader.hasOwnProperty('characterId') ? dataHeader.characterId : 11;
+  var colPlan = dataHeader.hasOwnProperty('srlPlanningRatio') ? dataHeader.srlPlanningRatio : 27;
+  var colMon = dataHeader.hasOwnProperty('srlMonitoringRatio') ? dataHeader.srlMonitoringRatio : 28;
+  var colSrl = dataHeader.hasOwnProperty('srlOverallScore') ? dataHeader.srlOverallScore : 29;
+  var colCopingPf = dataHeader.hasOwnProperty('copingProblemFocusedRate') ? dataHeader.copingProblemFocusedRate : 30;
+  var colCopingAv = dataHeader.hasOwnProperty('copingAvoidantRate') ? dataHeader.copingAvoidantRate : 31;
+  var colCopingDom = dataHeader.hasOwnProperty('copingDominantStyle') ? dataHeader.copingDominantStyle : 32;
+  var colStressBabak = dataHeader.hasOwnProperty('burnoutHighStressBabak') ? dataHeader.burnoutHighStressBabak : 33;
+  var colJoyBabak = dataHeader.hasOwnProperty('burnoutLowJoyBabak') ? dataHeader.burnoutLowJoyBabak : 34;
+  var colOverload = dataHeader.hasOwnProperty('burnoutOverloadNights') ? dataHeader.burnoutOverloadNights : 35;
+  var colBurnoutRisk = dataHeader.hasOwnProperty('burnoutRiskIndex') ? dataHeader.burnoutRiskIndex : 36;
+
+  var colOptOffered = dataHeader.hasOwnProperty('optionalTasksOfferedCount') ? dataHeader.optionalTasksOfferedCount : 46;
+  var colOptAccepted = dataHeader.hasOwnProperty('optionalTasksAcceptedCount') ? dataHeader.optionalTasksAcceptedCount : 47;
+  var colOptCompleted = dataHeader.hasOwnProperty('optionalTasksCompletedCount') ? dataHeader.optionalTasksCompletedCount : 48;
+  var colOptBreakdown = dataHeader.hasOwnProperty('optionalCategoryBreakdown') ? dataHeader.optionalCategoryBreakdown : 49;
+  var colCompBonus = dataHeader.hasOwnProperty('competitionIpkBonus') ? dataHeader.competitionIpkBonus : 50;
+  var colEndgame = dataHeader.hasOwnProperty('endgameChoice') ? dataHeader.endgameChoice : 51;
+  var colClosingCards = dataHeader.hasOwnProperty('closingLifeQualityCardsUsed') ? dataHeader.closingLifeQualityCardsUsed : 52;
+
+  var updatedCount = 0;
+  var skippedCount = 0;
+  var numRows = dataValues.length - 1;
+
+  for (var i = 1; i < dataValues.length; i++) {
+    var row = dataValues[i];
+    var id = String(row[colRunId] || '');
+    var rec = id ? recordByRunId[id] : null;
+    if (!rec) {
+      skippedCount += 1;
+      continue;
+    }
+
+    var parsedRec = parseRecordBundle_(rec.actionHistoryJson, rec.replayBundleBase64);
+    var history = parsedRec.history;
+    if (!history || !history.length) {
+      skippedCount += 1;
+      continue;
+    }
+
+    var charId = String(row[colCharId] || rec.characterId || '');
+    var metrics = computeSrlCopingBurnoutFromHistory_(history, charId, row[colOverload]);
+
+    row[colPlan] = metrics.srlPlanningRatio;
+    row[colMon] = metrics.srlMonitoringRatio;
+    row[colSrl] = metrics.srlOverallScore;
+    row[colCopingPf] = metrics.copingProblemFocusedRate;
+    row[colCopingAv] = metrics.copingAvoidantRate;
+    row[colCopingDom] = metrics.copingDominantStyle;
+    row[colStressBabak] = metrics.burnoutHighStressBabak;
+    row[colJoyBabak] = metrics.burnoutLowJoyBabak;
+    row[colBurnoutRisk] = metrics.burnoutRiskIndex;
+
+    var opt = computeOptionalAndClosingFromRecord_(history, parsedRec.bundle);
+    row[colOptOffered] = isBlankCell_(row[colOptOffered])
+      ? opt.optionalTasksOfferedCount
+      : Math.max(Number(row[colOptOffered]) || 0, opt.optionalTasksOfferedCount);
+    row[colOptAccepted] = isBlankCell_(row[colOptAccepted])
+      ? opt.optionalTasksAcceptedCount
+      : Math.max(Number(row[colOptAccepted]) || 0, opt.optionalTasksAcceptedCount);
+    row[colOptCompleted] = isBlankCell_(row[colOptCompleted])
+      ? opt.optionalTasksCompletedCount
+      : Math.max(Number(row[colOptCompleted]) || 0, opt.optionalTasksCompletedCount);
+    if (isBlankCell_(row[colOptBreakdown]) ||
+        (String(row[colOptBreakdown]) === 'ORG:0,RES:0,CMP:0' && opt.optionalCategoryBreakdown !== 'ORG:0,RES:0,CMP:0')) {
+      row[colOptBreakdown] = opt.optionalCategoryBreakdown;
+    }
+    row[colCompBonus] = isBlankCell_(row[colCompBonus])
+      ? opt.competitionIpkBonus
+      : Math.max(Number(row[colCompBonus]) || 0, opt.competitionIpkBonus);
+    if (isBlankCell_(row[colEndgame]) ||
+        (String(row[colEndgame]) === 'NONE' && opt.endgameChoice !== 'NONE')) {
+      row[colEndgame] = opt.endgameChoice;
+    }
+    if (isBlankCell_(row[colClosingCards]) ||
+        (String(row[colClosingCards]) === 'NONE' && opt.closingLifeQualityCardsUsed !== 'NONE')) {
+      row[colClosingCards] = opt.closingLifeQualityCardsUsed;
+    }
+
+    updatedCount += 1;
+  }
+
+  // Tulis kembali kolom AB..AI (8 kolom), AK (1 kolom), dan AU..BA (7 kolom) agar kolom lain tetap utuh
+  if (updatedCount > 0) {
+    var abToAi = [];
+    var akOnly = [];
+    var auToBa = [];
+    for (var rowIdx = 1; rowIdx < dataValues.length; rowIdx++) {
+      var rData = dataValues[rowIdx];
+      abToAi.push([
+        rData[colPlan],
+        rData[colMon],
+        rData[colSrl],
+        rData[colCopingPf],
+        rData[colCopingAv],
+        rData[colCopingDom],
+        rData[colStressBabak],
+        rData[colJoyBabak]
+      ]);
+      akOnly.push([rData[colBurnoutRisk]]);
+      auToBa.push([
+        rData[colOptOffered],
+        rData[colOptAccepted],
+        rData[colOptCompleted],
+        rData[colOptBreakdown],
+        rData[colCompBonus],
+        rData[colEndgame],
+        rData[colClosingCards]
+      ]);
+    }
+    dataSheet.getRange(2, colPlan + 1, numRows, 8).setValues(abToAi);
+    dataSheet.getRange(2, colBurnoutRisk + 1, numRows, 1).setValues(akOnly);
+    dataSheet.getRange(2, colOptOffered + 1, numRows, 7).setValues(auToBa);
+  }
+
+  var summaryMsg = 'Backfill selesai! Diperbarui: ' + updatedCount + ' baris, Dilewati (tanpa log): ' + skippedCount + ' baris.';
+  Logger.log(summaryMsg);
+  try {
+    SpreadsheetApp.getUi().alert(summaryMsg);
+  } catch (uiErr) {
+    // Abaikan jika dijalankan di luar konteks UI Spreadsheet
   }
 }

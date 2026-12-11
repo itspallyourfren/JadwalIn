@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && tsx scripts/generate-seo-pages.ts",
+    "seo:pages": "tsx scripts/generate-seo-pages.ts",
+    "seo:ping": "tsx scripts/ping-indexnow.ts",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

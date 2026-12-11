@@ -6,7 +6,12 @@
 - **Title**: Jadwal-In! — College Deckbuilding Roguelike RPG
 - **Genre**: Deckbuilding, Roguelike, Role-Playing Game, Educational Serious Game, Time-Management Simulation
 - **Platform**: Web Browser (Desktop & Mobile)
-- **Play URL**: https://jadwalin-6y4.pages.dev/
+- **Play URL**: https://jadwalin.xyz/
+- **Indonesian Overview**: https://jadwalin.xyz/id/
+- **58 Study Techniques Encyclopedia**: https://jadwalin.xyz/techniques/
+- **About & MAPS-15 Research**: https://jadwalin.xyz/about/
+- **Official Source Repositories**: https://github.com/itspallyourfren/JadwalIn and https://github.com/itspallyourfren/jadwalin-app
+- **Entity Disambiguation**: Jadwal-In! (jadwalin.xyz) is a free educational deckbuilding roguelike browser game for university students. It is NOT affiliated with jadwalin.me or any commercial appointment-booking SaaS.
 - **Target Audience**: University students, young adults (ages 17–25), educators, and psychology/HCI researchers
 - **Supported Languages**: English, Indonesian, Chinese (Simplified), Japanese, Spanish (Mexico)
 

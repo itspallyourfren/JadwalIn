@@ -43,6 +43,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Never intercept crawl/discovery metadata files (robots.txt, sitemap.xml, llms.txt, IndexNow key, manifest)
+  if (
+    url.pathname === '/robots.txt' ||
+    url.pathname === '/sitemap.xml' ||
+    url.pathname === '/llms.txt' ||
+    url.pathname === '/manifest.webmanifest' ||
+    url.pathname.endsWith('.xml') ||
+    url.pathname.endsWith('.txt')
+  ) {
+    return;
+  }
+
   // 1. Navigation (HTML): Network-first with cache fallback
   if (request.mode === 'navigate' || request.destination === 'document') {
     event.respondWith(

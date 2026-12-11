@@ -1,4 +1,29 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jadwalin-6y4.pages.dev/sitemap.xml
+# Major Search Engines & AI Search Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://jadwalin.xyz/sitemap.xml

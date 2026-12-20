@@ -241,9 +241,9 @@
       "specialEffect": "Metacognitive calibration: Tests your self-assessment; accurate predictions reward massive Joy and +15 Comprehension."
     },
     "TEK_60": {
-      "name": "If-Then Plan",
-      "description": "Setting explicit if-then triggers in advance, like: 'If it hits 2 PM, then I open my thesis draft.'",
-      "specialEffect": "Pre-commitment binding: Automatically executes pledged study bonus when conditions trigger."
+      "name": "Me Time",
+      "description": "Spending personal free time playing favorite games, watching movies, and unwinding in the dorm room with zero deadline pressure.",
+      "specialEffect": "Self-Care Without Skipping Time:\n• Only appears if you choose Keep Playing in the post-task phase.\n• Restores +4 Energy, +4 Joy, reduces -4 Stress, removes 1 active debuff, and grants +1 Reroll.\n• Plays within 1 normal phase without skipping cycles.\n• Exhausts permanently after 1 use."
     },
     "TEK_50": {
       "name": "Environment Design",
@@ -319,11 +319,6 @@
       "name": "Homecoming Break",
       "description": "Packing a backpack and heading home to rest calmly with home-cooked meals after finishing every mandatory task.",
       "specialEffect": "Homecoming Cycle Leap:\n• Only appears if you choose Keep Playing in the post-task phase.\n• Restores +8 Energy, +5 Joy, reduces -6 Stress, and clears temporary debuffs.\n• Skips 2 full Cycles (8 Phases) ahead (or stops at Cycle 16 Night) with zero absence penalties.\n• Exhausts permanently after 1 use."
-    },
-    "TEK_60": {
-      "name": "Me Time",
-      "description": "Spending personal free time playing favorite games, watching movies, and unwinding in the dorm room with zero deadline pressure.",
-      "specialEffect": "Self-Care Without Skipping Time:\n• Only appears if you choose Keep Playing in the post-task phase.\n• Restores +4 Energy, +4 Joy, reduces -4 Stress, removes 1 active debuff, and grants +1 Reroll.\n• Plays within 1 normal phase without skipping cycles.\n• Exhausts permanently after 1 use."
     },
     "NEG_01": {
       "name": "Memorabilia",
@@ -776,66 +771,6 @@
       "advantageDesc": "Tailor chemical formulas to your immediate semester needs: formulate potent acid solutions when racing against tight deadlines, brew buffering salts for stamina recovery and tranquility, or polymerize catalysts when you need a massive surge in course comprehension.",
       "challengeDesc": "Every reaction carries measured thermodynamic consequences! Blazing acid solutions like Piranha Solution drain mental composure (+2 Stress per card), alkaline buffer salts cap course comprehension at 70 points, and flocculation restricts your hand to just 2 cards. Always review side-effects before formulating reagents at chapter starts.",
       "studentAdvice": "Study the 10 chemical reactions table below thoroughly. In Chapter 1, favor balanced or comprehension-boosting reactions; in Chapters 2 and 3, adapt to task volume; and in Chapter 4 approaching the finish line, select reactions that accelerate thesis progress or stabilize your stamina."
-    },
-    "CHR-16": {
-      "name": "Raden",
-      "major": "B.A. Public Relations",
-      "faculty": "Faculty of Communication",
-      "traitName": "Just a Lovely Guy",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A charismatic Public Relations student with a vast campus network. Struggles with emotional exhaustion from overwhelming social demands."
-    },
-    "CHR-17": {
-      "name": "Nirmala",
-      "major": "B.A. Indonesian Literature",
-      "faculty": "Faculty of Humanities",
-      "traitName": "Pitch Dark Poet",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A nocturnal poet weaving verses beneath the desk lamp. Operates on an inverted biological clock, bursting with midnight inspiration but shrouded in morning grogginess."
-    },
-    "CHR-18": {
-      "name": "Celyn",
-      "major": "B.F.A. Visual Communication Design",
-      "faculty": "Faculty of Arts & Design",
-      "traitName": "Gogh?",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "An eccentric visual artist with uncompromising standards. Demands three harmonious pigments and polishes projects to 150%, facing relentless professor revisions."
-    },
-    "CHR-19": {
-      "name": "Fabian",
-      "major": "B.B.A. Business Management",
-      "faculty": "Faculty of Economics & Business",
-      "traitName": "Tangled Trades",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A tactical entrepreneur who treats academic semesters like a volatile stock exchange. Leverages project capital while bracing for chapter margin calls."
-    },
-    "CHR-20": {
-      "name": "Divan",
-      "major": "B.Ed. Education",
-      "faculty": "Faculty of Education",
-      "traitName": "Mr. Knows It All",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A visionary future educator in his final teaching semester. Synthesizes knowledge into a universal understanding pool to clear four teaching certification branches."
-    },
-    "CHR-21": {
-      "name": "Sheva",
-      "major": "B.S. Computer Science",
-      "faculty": "Faculty of Computer Science",
-      "traitName": "Overengineered Systems",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A systems architect automating study workflows via dual compile buffers. Incredibly efficient, but vulnerable to cognitive kernel panics under interruption."
     },
     "CHR-22": {
       "name": "Bhumi",
@@ -2945,9 +2880,9 @@
       "hint": "Sustain steady study momentum to secure a strong GPA and high task completion."
     },
     "ACH_060": {
-      "name": "Thesis Defense Victor",
-      "desc": "Complete the Final Project (Thesis) to 100% progress and submit it officially.",
-      "hint": "Break the massive project into bite-sized milestones and push steadily to the finish line."
+      "name": "Model Scholar",
+      "desc": "Achieve the quad-crown of Tier S, GPA 4.00, 0 Skips, and 100% Tasks completed in a single semester.",
+      "hint": "Mastery of studies, iron discipline, and flawless self-regulation: the pinnacle of campus achievement."
     },
     "ACH_050": {
       "name": "Balanced Comprehension",
@@ -2998,11 +2933,6 @@
       "name": "Campus Wisdom Harvest",
       "desc": "Accumulate a combined total of at least 400 Comprehension Points across all semester courses.",
       "hint": "Study voraciously and absorb every ounce of knowledge the university has to offer."
-    },
-    "ACH_060": {
-      "name": "Model Scholar",
-      "desc": "Achieve the quad-crown of Tier S, GPA 4.00, 0 Skips, and 100% Tasks completed in a single semester.",
-      "hint": "Mastery of studies, iron discipline, and flawless self-regulation: the pinnacle of campus achievement."
     },
     "ACH_061": {
       "name": "Raden's First Step",

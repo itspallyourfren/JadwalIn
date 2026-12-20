@@ -241,9 +241,9 @@
       "specialEffect": "Calibración metacognitiva: Evalúa tu propia precisión de aprendizaje; acertar otorga gran cantidad de Joy y +15 Comprensión."
     },
     "TEK_60": {
-      "name": "If-Then Plan",
-      "description": "Fijas una regla clara: 'Si dan las dos de la tarde, de inmediato me pongo a escribir la tesis'.",
-      "specialEffect": "Plan Si-Entonces: Ejecuta automáticamente la bonificación de estudio prometida en cuanto se cumplan las condiciones."
+      "name": "Me Time",
+      "description": "Dedicar tiempo libre personal a jugar tus videojuegos favoritos, ver películas y consentirte en tu cuarto sin presión de entregas.",
+      "specialEffect": "Tiempo Personal sin Saltar Ciclos (solo en etapa de cierre):\n• Recupera +4 Pilas, +4 Ánimo, reduce -4 Estrés, limpia 1 estado negativo y otorga +1 Reintento.\n• Avanza 1 fase normal sin saltar días.\n• Se agota permanentemente tras 1 uso."
     },
     "TEK_50": {
       "name": "Environment Design",
@@ -319,11 +319,6 @@
       "name": "Homecoming Break",
       "description": "Empacar la mochila y volver a casa con tu familia para descansar tranquilo disfrutando comida casera tras terminar tus tareas obligatorias.",
       "specialEffect": "Salto de Regreso a Casa (solo si sigues jugando al terminar tareas):\n• Recupera +8 Pilas, +5 Ánimo, reduce -6 Estrés y limpia estados negativos temporales.\n• Salta 2 Ciclos completos (8 Fases) sin penalización de inasistencia.\n• Se agota permanentemente tras 1 uso."
-    },
-    "TEK_60": {
-      "name": "Me Time",
-      "description": "Dedicar tiempo libre personal a jugar tus videojuegos favoritos, ver películas y consentirte en tu cuarto sin presión de entregas.",
-      "specialEffect": "Tiempo Personal sin Saltar Ciclos (solo en etapa de cierre):\n• Recupera +4 Pilas, +4 Ánimo, reduce -4 Estrés, limpia 1 estado negativo y otorga +1 Reintento.\n• Avanza 1 fase normal sin saltar días.\n• Se agota permanentemente tras 1 uso."
     },
     "NEG_01": {
       "name": "Memorabilia",
@@ -776,66 +771,6 @@
       "advantageDesc": "Adapta tu química según tu momento: crea ácidos potentes contra entregas urgentes, sales amortiguadoras para recuperar energía y paz, o polimerización catalítica para disparar la comprensión de materias.",
       "challengeDesc": "¡Toda reacción tiene su costo! Ácidos veloces como la Piranha Solution desgastan tu salud mental (+2 Estrés por carta), las bases fijan el tope de comprensión en 70 puntos y la floculación reduce la mano a solo 2 cartas. Lee los efectos secundarios antes de mezclar.",
       "studentAdvice": "Estudia bien la tabla de 10 reacciones químicas abajo. En el Capítulo 1 opta por balances o comprensión; en Capítulos 2 y 3 adáptate a la carga de tareas; y en el Capítulo 4 elige acelerar tu tesis o blindar tu energía."
-    },
-    "CHR-16": {
-      "name": "Raden",
-      "major": "Licenciatura en Relaciones Públicas",
-      "faculty": "Facultad de Comunicación",
-      "traitName": "Just a Lovely Guy",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "Estudiante de Relaciones Públicas con una red inmensa de amistades en el campus. Sufre de agotamiento emocional por tantas demandas sociales."
-    },
-    "CHR-17": {
-      "name": "Nirmala",
-      "major": "Licenciatura en Literatura Indonesia",
-      "faculty": "Facultad de Humanidades",
-      "traitName": "Pitch Dark Poet",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "Poeta nocturna que teje rimas bajo la lámpara de escritorio. Su reloj biológico está invertido, con ráfagas de inspiración a medianoche y modorra matutina."
-    },
-    "CHR-18": {
-      "name": "Celyn",
-      "major": "Licenciatura en Diseño de Comunicación Visual",
-      "faculty": "Facultad de Artes y Diseño",
-      "traitName": "Gogh?",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "Artista excéntrica con estándares visuales implacables. Exige tres pigmentos armónicos y pule sus entregas al 150%, lidiando con revisiones eternas del docente."
-    },
-    "CHR-19": {
-      "name": "Fabian",
-      "major": "Licenciatura en Administración de Empresas",
-      "faculty": "Facultad de Economía y Negocios",
-      "traitName": "Tangled Trades",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "Emprendedor táctico que trata las clases como una casa de bolsa. Maneja capital y asistentes de investigación, atento a las liquidaciones al final de cada capítulo."
-    },
-    "CHR-20": {
-      "name": "Divan",
-      "major": "Licenciatura en Educación",
-      "faculty": "Facultad de Educación",
-      "traitName": "Mr. Knows It All",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "Futuro pedagogo en su último semestre de prácticas docentes. Unifica el saber en un fondo universal para superar cuatro ramas de certificación escolar."
-    },
-    "CHR-21": {
-      "name": "Sheva",
-      "major": "Licenciatura en Ciencias de la Computación",
-      "faculty": "Facultad de Ciencias de la Computación",
-      "traitName": "Overengineered Systems",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "Arquitecto de software que programa su estudio mediante búferes de compilación doble. Hiperproductivo, pero vulnerable a pánicos de memoria por interrupciones."
     },
     "CHR-22": {
       "name": "Bhumi",
@@ -2945,9 +2880,9 @@
       "hint": "Mantén un rendimiento constante y entrega tus proyectos para asegurar un gran promedio."
     },
     "ACH_060": {
-      "name": "Defensa Exitosa de Tesis",
-      "desc": "Completa la Tesis de Grado al 100% de progreso y entrégala formalmente.",
-      "hint": "Divide el gran proyecto en etapas y avanza con constancia hasta cruzar la meta."
+      "name": "Egresado Ejemplar del Campus",
+      "desc": "Alcanza la combinación de Tier S, GPA 4.00, 0 Faltas y 100% de Tareas entregadas en un solo semestre.",
+      "hint": "Disciplina de hierro, estudio perfecto y equilibrio total: el mayor honor académico."
     },
     "ACH_050": {
       "name": "Comprensión Equilibrada",
@@ -2998,11 +2933,6 @@
       "name": "Cosecha de Conocimiento",
       "desc": "Acumula un total combinado de al menos 400 Puntos de Comprensión entre todas las materias.",
       "hint": "Estudia con pasión y absorbe todo el conocimiento que la universidad puede ofrecer."
-    },
-    "ACH_060": {
-      "name": "Egresado Ejemplar del Campus",
-      "desc": "Alcanza la combinación de Tier S, GPA 4.00, 0 Faltas y 100% de Tareas entregadas en un solo semestre.",
-      "hint": "Disciplina de hierro, estudio perfecto y equilibrio total: el mayor honor académico."
     },
     "ACH_061": {
       "name": "El Primer Paso de Raden",

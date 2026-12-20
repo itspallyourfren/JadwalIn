@@ -241,9 +241,9 @@
       "specialEffect": "Reality check: Predict your mastery; guessing right pays out massive Joy and +15 Comprehension."
     },
     "TEK_60": {
-      "name": "If-Then Plan",
-      "description": "Locking in an If-Then trigger: 'If the clock hits 2 PM, then I immediately open my draft.'",
-      "specialEffect": "Pre-committed move: Automatically drops pledged study bonus when your trigger condition hits."
+      "name": "Me Time",
+      "description": "Taking a full personal chill session to game, binge shows, and recharge in your dorm with zero deadline stress.",
+      "specialEffect": "Chill Recharge:\n• Only drops if you Keep Playing in the post-quest chill phase.\n• Grants +4 Stamina, +4 Vibe, -4 Panic, clears 1 debuff, and adds +1 Reroll.\n• Keeps the clock normal with no cycle skip.\n• Burns out permanently after 1 use."
     },
     "TEK_50": {
       "name": "Environment Design",
@@ -319,11 +319,6 @@
       "name": "Homecoming Break",
       "description": "Packing your bag and dipping back to your hometown for real home cooking once all main quests are done.",
       "specialEffect": "Homecoming Skip:\n• Only drops if you Keep Playing in the post-quest chill phase.\n• Grants +8 Stamina, +5 Vibe, -6 Panic, and wipes temporary debuffs.\n• Fast-forwards 2 full Cycles (8 Phases) ahead with zero attendance penalties.\n• Burns out permanently after 1 use."
-    },
-    "TEK_60": {
-      "name": "Me Time",
-      "description": "Taking a full personal chill session to game, binge shows, and recharge in your dorm with zero deadline stress.",
-      "specialEffect": "Chill Recharge:\n• Only drops if you Keep Playing in the post-quest chill phase.\n• Grants +4 Stamina, +4 Vibe, -4 Panic, clears 1 debuff, and adds +1 Reroll.\n• Keeps the clock normal with no cycle skip.\n• Burns out permanently after 1 use."
     },
     "NEG_01": {
       "name": "Memorabilia",
@@ -776,66 +771,6 @@
       "advantageDesc": "Customize your chemical formulas to whatever your semester needs right then: brew strong acids when racing tight deadlines, mix buffering salts for stamina recovery and peace of mind, or run catalyst polymerization for massive surges in subject mastery.",
       "challengeDesc": "Every reaction carries real trade-offs! Blazing acid brews like Piranha Solution burn mental resilience (+2 Panic per card), alkaline buffer salts cap comprehension at 70 points, and flocculation chokes your hand to just 2 cards. Always check side-effects before mixing reagents at chapter start.",
       "studentAdvice": "Study the 10 chemical reactions table below closely. In Chapter 1, go for balanced or comprehension-boosting recipes; in Chapters 2 and 3, adapt to your task load; and in Chapter 4 near the finish line, pick reactions that turbocharge your thesis or stabilize your stamina."
-    },
-    "CHR-16": {
-      "name": "Raden",
-      "major": "B.A. Public Relations",
-      "faculty": "Faculty of Communication",
-      "traitName": "Just a Lovely Guy",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "The ultimate social butterfly and committee warlord. Always down to help the homies, but his social battery is constantly hanging by a thread."
-    },
-    "CHR-17": {
-      "name": "Nirmala",
-      "major": "B.A. Indonesian Literature",
-      "faculty": "Faculty of Humanities",
-      "traitName": "Pitch Dark Poet",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A certified night owl dropping poetic bangers at 3 AM. Absolute creative menace at midnight, completely zombie-mode at sunrise."
-    },
-    "CHR-18": {
-      "name": "Celyn",
-      "major": "B.F.A. Visual Communication Design",
-      "faculty": "Faculty of Arts & Design",
-      "traitName": "Gogh?",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "An aesthetic visionary who refuses to ship mid work. Polishes art to a wild 150% cap while surviving brutal feedback from nitpicky profs."
-    },
-    "CHR-19": {
-      "name": "Fabian",
-      "major": "B.B.A. Business Management",
-      "faculty": "Faculty of Economics & Business",
-      "traitName": "Tangled Trades",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "A corporate grindset king playing college like a hedge fund. Leverages fat stacks of capital while sweating bullets over chapter margin calls."
-    },
-    "CHR-20": {
-      "name": "Divan",
-      "major": "B.Ed. Education",
-      "faculty": "Faculty of Education",
-      "traitName": "Mr. Knows It All",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "The campus mentor tackling student-teaching mode. Flexes massive universal brainpower to speedrun four grueling school certification tracks."
-    },
-    "CHR-21": {
-      "name": "Sheva",
-      "major": "B.S. Computer Science",
-      "faculty": "Faculty of Computer Science",
-      "traitName": "Overengineered Systems",
-      "positiveTrait": "???",
-      "negativeTrait": "???",
-      "finalProjectSpawn": "???",
-      "description": "An overclocked code wizard queuing dual-card macros. S-tier efficiency until a sudden notification triggers an absolute brain freeze."
     },
     "CHR-22": {
       "name": "Bhumi",
@@ -2945,9 +2880,9 @@
       "hint": "Stay consistent throughout the 16 days to comfortably land in Tier A."
     },
     "ACH_060": {
-      "name": "Thesis Defense W",
-      "desc": "Finished the Final Thesis 100% and slammed it on the desk. You're officially done.",
-      "hint": "Don't let the final project freeze you. Chip away at it every cycle."
+      "name": "GOAT Student",
+      "desc": "Hit Tier S, 4.00 GPA, 0 skips, and 100% tasks all in one single run. Hall of fame status.",
+      "hint": "Flawless game. Every assignment turned in, every class attended, perfect straight A's."
     },
     "ACH_050": {
       "name": "Balanced Stats W",
@@ -2998,11 +2933,6 @@
       "name": "Campus Brain Feast",
       "desc": "Stacked over 400 total Comprehension points across all courses. Giant brain energy.",
       "hint": "Keep generating understanding points across all your classes until the total breaks 400."
-    },
-    "ACH_060": {
-      "name": "GOAT Student",
-      "desc": "Hit Tier S, 4.00 GPA, 0 skips, and 100% tasks all in one single run. Hall of fame status.",
-      "hint": "Flawless game. Every assignment turned in, every class attended, perfect straight A's."
     },
     "ACH_061": {
       "name": "Raden's Day 1",
